@@ -157,6 +157,7 @@ i.sp1{display:block;width:100%;transform:scale(1.45);transform-origin:50% 92%;as
 table.ttl td{vertical-align:middle}
 #bkban{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 84px);z-index:60;width:min(560px,calc(100% - 20px));display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:#fff8ec;color:#3b2a20;border:2px solid #f0a03c;border-radius:16px;padding:10px 12px;box-shadow:0 6px 18px #0004;font-size:14px;line-height:1.5}
 #bkban button{min-height:36px;padding:4px 12px;white-space:nowrap}#bkban>span:first-child{flex:1 1 220px}#bkban .row{margin-left:auto!important}
+#box button.done.late{background:#fdf0d5!important;border-color:#e0b25a!important;color:#7a5a1c!important}
 .units button.pass{background:#fff3c4;color:#3b2a20}
 .pt .zh{font-size:28px;font-weight:700;text-align:center;margin:18px 0 6px}
 .pt input{width:100%;font-size:22px;padding:10px 12px;border:2px solid var(--line);border-radius:14px;text-align:center;font-family:inherit;box-sizing:border-box}
@@ -1586,8 +1587,8 @@ function quizClick(e){
  if(Q.m==='match'){if(t.dataset.me!=null){$('#box').querySelectorAll('[data-me]').forEach(b=>b.classList.remove('sel'));t.classList.add('sel');Q.sel=t.dataset.me;return}
   if(t.dataset.mz!=null){if(Q.sel==null){$('#fb').textContent='先點左邊的英文喔';return}
    const L=$('#box').querySelector('[data-me].sel');
-   if(t.dataset.mz===Q.sel){dWord(Q.sel);L.classList.add('done');t.classList.add('done');rec(1);award(1);Q.earn++;Q.ok++;Q.sel=null;Q.left--;$('#fb').innerHTML='<span style="color:var(--good)">配對成功 +1 寶石</span>';$('#box').querySelector('.prog').outerHTML=head();if(!Q.left){Q.i=1;setTimeout(()=>{if(Q)endQ()},500)}}
-   else{rec(0);t.classList.add('no');setTimeout(()=>t.classList.remove('no'),400);$('#fb').innerHTML='<span style="color:var(--bad)">不對喔，再試一次</span>'}}
+   if(t.dataset.mz===Q.sel){Q.miss=Q.miss||{};const late=Q.miss[Q.sel];L.classList.add('done');t.classList.add('done');if(late){L.classList.add('late');t.classList.add('late');$('#fb').innerHTML='<span style="color:#b07a1e">配對成功，但這組剛剛配錯過，不算答對、不給寶石</span>'}else{dWord(Q.sel);rec(1);award(1);Q.earn++;Q.ok++;$('#fb').innerHTML='<span style="color:var(--good)">配對成功 +1 寶石</span>'}Q.sel=null;Q.left--;$('#box').querySelector('.prog').outerHTML=head();if(!Q.left){Q.i=1;setTimeout(()=>{if(Q)endQ()},500)}}
+   else{Q.miss=Q.miss||{};if(!Q.miss[Q.sel]){Q.miss[Q.sel]=1;rec(0)}t.classList.add('no');setTimeout(()=>t.classList.remove('no'),400);$('#fb').innerHTML='<span style="color:var(--bad)">不對喔，再試一次</span>'}}
   return}
  if(Q.m==='spell'){if(Q.locked)return;
   if(t.dataset.tile!=null){Q.fill.push(+t.dataset.tile);drawSlots();if(Q.fill.length===Q.letters.length)checkSpell();return}

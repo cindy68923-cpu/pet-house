@@ -24,6 +24,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 input{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);width:100%}
 .hide{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.rwgot{display:flex;gap:10px;align-items:center;background:var(--card2,#fff6e0);border:2px solid #f0c35a;border-radius:12px;padding:8px;margin:8px 0;color:#5a3d12}.rwgot .pic{width:56px;height:56px;flex:none}.rwgot .pic svg{width:100%;height:100%}.rwp{display:flex;align-items:center;gap:6px;font-size:13px;margin:2px 0 6px}.rwp .pic{width:26px;height:26px;display:inline-block}.rwp .pic svg{width:100%;height:100%}
 </style>
 </head>
 <body>
@@ -523,6 +524,16 @@ const IT=[
 ['col7','櫻花項圈','i_col7',15,'collar','both',0,{},'項圈：可以幫毛孩戴上，也可以收藏'],
 ['col8','毛線毛球項圈','i_col8',18,'collar','both',0,{},'項圈：可以幫毛孩戴上，也可以收藏'],
 ['col9','綠格紋小魚項圈','i_col9',15,'collar','both',0,{},'項圈：可以幫毛孩戴上，也可以收藏'],
+['r_cert','英文老師的獎狀','i_r_cert',0,'wall','both',13,{},'英文老師好感度滿 5 顆心的專屬獎勵'],
+['r_card','用品店會員集點卡','i_r_card',0,'gear','both',0,{},'用品店老闆好感度滿 5 顆心的專屬獎勵：商店買東西 9 折'],
+['r_book','毛孩健康手冊','i_r_book',0,'gear','both',0,{},'獸醫好感度滿 5 顆心的專屬獎勵：保健品 8 折'],
+['r_vanity','美容梳妝台','i_r_vanity',0,'deco','both',20,{},'寵物美容師好感度滿 5 顆心的專屬獎勵'],
+['r_frisbee','冠軍飛盤','i_r_frisbee',0,'wall','both',12,{},'寵物訓練師好感度滿 5 顆心的專屬獎勵'],
+['r_bask_red','叔叔的野餐籃','i_r_bask_red',0,'deco','both',14,{},'公園的叔叔好感度滿 5 顆心的專屬獎勵'],
+['r_bask_blue','大姊姊的野餐籃','i_r_bask_blue',0,'deco','both',14,{},'公園的大姊姊好感度滿 5 顆心的專屬獎勵'],
+['r_bask_green','小朋友的野餐籃','i_r_bask_green',0,'deco','both',14,{},'公園的小朋友好感度滿 5 顆心的專屬獎勵'],
+['r_bask_floral','奶奶的野餐籃','i_r_bask_floral',0,'deco','both',14,{},'公園的奶奶好感度滿 5 顆心的專屬獎勵'],
+['r_frame','小鎮合照相框','i_r_frame',0,'wall','both',13,{},'第一位 NPC 好感度滿 10 顆心的專屬獎勵'],
 ['fl2','灰白磁磚','fl:#cfcac4',12,'theme','both',0,{fl:'#d6d1cb',fl2:'#bdb7b0'},'換地板']
 ].map(a=>({id:a[0],name:a[1],pic:a[2],price:a[3],cat:a[4],for:a[5],size:a[6],ef:a[7],desc:a[8]}));
 const ITM=Object.fromEntries(IT.map(i=>[i.id,i]));['brush','toothbrush','clipper','dryer','scoop'].forEach(k=>ITM[k].perm=1);
@@ -718,6 +729,12 @@ const PIC={
 const ATL={W:2048,H:3002,p:{"frame":[0,0,207,260],"flamp":[211,0,107,260],"dart":[322,0,251,260],"clock":[577,0,155,260],"dclock":[736,0,217,260],"catfood":[957,0,218,260],"brush":[1179,0,205,260],"milk":[1388,0,121,260],"can":[1513,0,230,260],"carrier":[1747,0,260,260],"cattower":[0,264,175,260],"cattree":[179,264,194,260],"box3":[377,264,206,260],"feeder":[587,264,249,260],"guitar":[840,264,136,260],"cactus":[980,264,143,260],"sunflower":[1127,264,196,260],"poster":[1327,264,193,260],"catposter":[1524,264,195,260],"dogposter":[1723,264,194,260],"teddy":[0,528,203,260],"window":[207,528,220,260],"dcan":[431,528,232,260],"hairball":[667,528,237,260],"fishoil":[908,528,144,260],"vitsnack":[1056,528,216,260],"shampoo":[1276,528,125,260],"toothbrush":[1405,528,201,260],"clipper":[1610,528,181,260],"dryer":[1795,528,241,260],"scoop":[0,792,196,260],"spray":[200,792,150,260],"litter":[354,792,226,260],"bottle":[584,792,210,260],"puzzle":[798,792,212,260],"poopbag":[1014,792,195,260],"books":[1213,792,260,256],"desk":[1477,792,260,255],"carrier_b":[1741,792,260,251],"tv":[0,1056,260,246],"catstep":[264,1056,260,244],"doghouse":[528,1056,260,243],"catbed4":[792,1056,260,242],"piano":[1056,1056,260,242],"dogfood":[1320,1056,260,242],"wand_3":[1584,1056,260,240],"harness":[0,1306,260,239],"holeball":[264,1306,241,235],"deworm":[509,1306,260,234],"hoop":[773,1306,224,233],"beanbag":[1001,1306,260,232],"tower":[1265,1306,260,227],"plant":[1529,1306,260,223],"leash":[0,1549,260,223],"curtain":[264,1549,260,221],"yarn":[528,1549,226,221],"paperball":[758,1549,251,221],"scratcher":[1013,1549,256,220],"catbed3":[1273,1549,260,220],"fishwand_3":[1537,1549,260,219],"box4":[0,1776,260,214],"wand_2":[264,1776,260,210],"litterbox":[528,1776,260,206],"aquarium":[792,1776,260,205],"ball":[1056,1776,208,203],"game":[1268,1776,260,201],"catbed2":[1532,1776,260,200],"wand":[0,1994,260,198],"fishwand_2":[264,1994,260,198],"bookshelf":[528,1994,260,197],"fence":[792,1994,260,196],"worldmap":[1056,1994,260,194],"catnip":[1320,1994,169,189],"duck":[1493,1994,260,188],"snuffle":[1757,1994,260,188],"fishwand":[0,2196,260,186],"box":[264,2196,260,184],"rug":[528,2196,260,182],"fountain":[792,2196,260,181],"silvervine":[1056,2196,260,180],"treat":[1320,2196,260,177],"stairs":[1584,2196,250,174],"pad":[0,2386,260,172],"dogbed":[264,2386,260,169],"roller":[528,2386,239,168],"bowl":[771,2386,260,167],"box2":[1035,2386,260,166],"waterbowl":[1299,2386,260,163],"fishkick":[1563,2386,260,160],"sofa":[0,2562,260,159],"table":[264,2562,260,156],"frisbee":[528,2562,260,154],"shelf":[792,2562,260,151],"chew":[1056,2562,260,151],"hammock":[1320,2562,260,150],"bone":[1584,2562,260,148],"catbubble":[0,2725,260,144],"boxtunnel":[264,2725,260,144],"catbed5":[528,2725,260,143],"catbed":[792,2725,260,142],"tunnel":[1056,2725,260,136],"laser":[1320,2725,260,130],"catshelf":[1584,2725,260,130],"warmmat":[0,2873,260,129],"mouse":[264,2873,260,117],"catbench":[528,2873,260,115],"cushion":[792,2873,260,112],"coolmat":[1056,2873,260,111],"rope":[1320,2873,260,101]}};
 Object.entries(ATL.p).forEach(([k,[x,y,w,h]])=>{PIC['i_'+k]=`<svg viewBox="${x} ${y} ${w} ${h}" xmlns="http://www.w3.org/2000/svg"><image href="items/atlas.webp" width="${ATL.W}" height="${ATL.H}"/></svg>`});
 const CATL={"W":792,"H":1281,"p":{"col1":[0,0,260,170],"col1f":[264,0,260,107],"col2":[528,0,260,179],"col2f":[0,183,260,110],"col3":[264,183,260,158],"col3f":[528,183,260,105],"col4":[0,345,260,163],"col4f":[264,345,260,109],"col5":[528,345,260,165],"col5f":[0,514,260,105],"col6":[264,514,260,163],"col6f":[528,514,260,104],"col7":[0,681,260,167],"col7f":[264,681,260,112],"col8":[528,681,260,169],"col8f":[0,854,260,113],"col9":[264,854,260,163],"col9f":[528,854,260,105],"star":[0,1021,260,247],"medal":[264,1021,188,260],"trophy":[528,1021,260,252]}};Object.entries(CATL.p).forEach(([k,[x,y,w,h]])=>{PIC['i_'+k]=`<svg viewBox="${x} ${y} ${w} ${h}" xmlns="http://www.w3.org/2000/svg"><image href="items/collars.webp" width="${CATL.W}" height="${CATL.H}"/></svg>`});
+const RATL={"W":1056,"H":792,"p":{"r_cert":[0,0,260,252],"r_card":[264,0,260,210],"r_book":[528,0,260,232],"r_vanity":[792,0,255,260],"r_frisbee":[0,264,260,217],"r_frame":[264,264,260,238],"r_bask_red":[528,264,260,208],"r_bask_blue":[792,264,260,220],"r_bask_green":[0,528,260,226],"r_bask_floral":[264,528,260,206]}};Object.entries(RATL.p).forEach(([k,[x,y,w,h]])=>{PIC['i_'+k]=`<svg viewBox="${x} ${y} ${w} ${h}" xmlns="http://www.w3.org/2000/svg"><image href="items/rewards.webp" width="${RATL.W}" height="${RATL.H}"/></svg>`});
+const NREW={teacher:'r_cert',owner:'r_card',vet:'r_book',groomer:'r_vanity',trainer:'r_frisbee',uncle:'r_bask_red',girl:'r_bask_blue',kid:'r_bask_green',granny:'r_bask_floral'};
+const pr=i=>{let m=1;if(S.own&&S.own.r_book&&i.cat==='health')m=.8;else if(S.own&&S.own.r_card)m=.9;return m<1?Math.max(1,Math.floor(i.price*m)):i.price};
+function giveItem(id){const d=ITM[id];if(['toy','gear','collar'].includes(d.cat)||d.perm)S.own[id]=1;else S.inv[id]=(S.inv[id]||0)+1}
+function npcGrant(id){const st=npcSt(id),out=[];S.nrw=S.nrw||{};if(st.f>=5&&!S.nrw[id]&&NREW[id]){S.nrw[id]=1;giveItem(NREW[id]);out.push(NREW[id])}
+ if(st.f>=10&&!S.nrw.frame){S.nrw.frame=1;giveItem('r_frame');out.push('r_frame')}if(out.length)save();return out}
 {Object.keys(ATL.p).forEach(k=>{if(ITM[k])ITM[k].pic='i_'+k});['star','medal','trophy'].forEach(k=>{if(ITM[k])ITM[k].pic='i_'+k});
  const RN={poster:'風景畫',clock:'貓咪時鐘',warmmat:'暖暖毯',yarn:'鈴鐺布球',box2:'洞洞紙箱',box3:'紙箱公寓',catbed4:'洞穴窩',coolmat:'涼蓆',catbed5:'藤籃窩',mouse:'玩具老鼠',puzzle:'漏食玩具'};Object.entries(RN).forEach(([id,n])=>{if(ITM[id])ITM[id].name=n});
  const SZ={doghouse:26,fence:30,catbed3:20,catbed2:20,box4:24,feeder:12,tv:26,desk:22,aquarium:20,beanbag:18,piano:24,guitar:9,hoop:8,game:11,cactus:8,sunflower:9,teddy:10,books:9,window:16,poster:12,catposter:12,dogposter:12,sofa:30,frame:12,clock:9,worldmap:16,dart:10,plant:13,flamp:11,rug:36,curtain:28,shelf:22,bookshelf:22,bowl:11,waterbowl:11,fountain:13,litterbox:22,cattree:20,scratcher:16,catbed:20,dogbed:22,box:18,box2:20,box3:15,catbed4:18,catbed5:20,coolmat:22,warmmat:20,tunnel:24,stairs:16,hammock:20,catstep:18};Object.entries(SZ).forEach(([id,n])=>{if(ITM[id])ITM[id].size=n});
@@ -1331,8 +1348,9 @@ function npcWords(id){const n=NPCS[id];let L;
  const seen=new Set();return shuf(L.slice()).filter(w=>!seen.has(w.zh)&&seen.add(w.zh)).slice(0,5)}
 function npcBtn(id){if(!npcOpen(id))return '';const d=npcDone(id);return `<button class="npcb" data-npc="${id}" aria-label="${NPCS[id].name}">${PIC['npc_'+id+(d?'_h':'_n')]}<span>${d?'謝謝你！':'💬 委託'}</span></button>`}
 let NQ=null;
-function npcOv(id){const n=NPCS[id],st=npcSt(id),d=npcDone(id),hearts='❤️'.repeat(Math.min(st.f,10))+'🤍'.repeat(Math.max(0,10-Math.min(st.f,10)));
- openOv(`<div class="npcov"><div class="npcp">${PIC['npc_'+id+(d?'_h':'_n')]}</div><div><h2>${n.name}</h2><p class="sub">好感度 ${hearts}</p><div class="bubble">${d?'今天的委託已經完成囉，謝謝你！明天再來找我吧！':n.hi}</div></div></div>
+const rwHTML=L=>L.map(k=>`<div class="rwgot"><div class="pic">${picHTML(ITM[k].pic)}</div><div><b>🎁 得到專屬獎勵：${ITM[k].name}</b><br><small>${ITM[k].desc.split('：')[1]||'到背包把它放進房間吧！'}</small></div></div>`).join('');
+function npcOv(id){const gotR=npcGrant(id);const n=NPCS[id],st=npcSt(id),d=npcDone(id),hearts='❤️'.repeat(Math.min(st.f,10))+'🤍'.repeat(Math.max(0,10-Math.min(st.f,10)));
+ openOv(`<div class="npcov"><div class="npcp">${PIC['npc_'+id+(d?'_h':'_n')]}</div><div><h2>${n.name}</h2><p class="sub">好感度 ${hearts}</p>${NREW[id]?`<p class="rwp"><span class="pic">${picHTML(ITM[NREW[id]].pic)}</span>滿 5 顆心送：${ITM[NREW[id]].name}${(S.nrw||{})[id]?' ✅ 已獲得':''}</p>`:''}${rwHTML(gotR)}<div class="bubble">${d?'今天的委託已經完成囉，謝謝你！明天再來找我吧！':n.hi}</div></div></div>
  <div class="row"><button data-close>${d?'關閉':'下次再說'}</button>${d?'':`<button class="pri" data-npcgo="${id}">接受委託（5 題）</button>`}</div>`)}
 function npcStart(id){const ws=npcWords(id);if(ws.length<4)return toast('題目不夠，先去學校學幾個單字吧！');NQ={id,qs:ws.map((w,i)=>({w,m:i%2?'z2e':'e2z'})),i:0,ok:0,lock:false};npcQ()}
 function npcOpts(w,m){const n=NPCS[NQ.id],src=(NQ.id==='teacher'?pool():NTH[n.th||NQ.id].map(k=>ALL.find(x=>x.en===k)).filter(Boolean)).filter(x=>x.zh!==w.zh&&x.en!==w.en);
@@ -1348,8 +1366,8 @@ function npcAns(i){if(!NQ||NQ.lock)return;NQ.lock=true;const q=NQ.qs[NQ.i],o=q.o
  $('#npr').innerHTML=ok?'<span style="color:var(--good)">✔ 答對了！</span>':`<span style="color:var(--bad)">✘ 正確答案：${esc(q.m==='e2z'?q.w.zh:(q.w.disp||q.w.en))}</span>`;
  setTimeout(()=>{if(!NQ)return;NQ.i++;NQ.lock=false;if(NQ.i>=NQ.qs.length)npcEnd();else npcQ()},ok?800:1600)}
 function npcEnd(){const id=NQ.id,n=NPCS[id],k=NQ.ok,N=NQ.qs.length,pass=k>=4;let gem=0;
- if(pass){const st=npcSt(id);st.d=dkey();st.f++;S.cnt=S.cnt||{};S.cnt.npc=(S.cnt.npc||0)+1;gem=5;award(gem);save()}
- openOv(`<div class="npcov"><div class="npcp">${PIC['npc_'+id+(pass?'_h':'_n')]}</div><div><h2>${pass?'委託完成！':'再加油！'}</h2><p class="sub">答對 ${k}／${N} 題</p><div class="bubble">${pass?n.ok:n.ng}</div>${pass?`<p>得到 <span class="gi">${gemSVG()}</span> ${gem} 顆寶石，好感度 +1！</p>`:'<p class="sub">答對 4 題以上才算完成，可以再試一次。</p>'}</div></div>
+ let gotR=[];if(pass){const st=npcSt(id);st.d=dkey();st.f++;S.cnt=S.cnt||{};S.cnt.npc=(S.cnt.npc||0)+1;gem=5;award(gem);save();gotR=npcGrant(id)}
+ openOv(`<div class="npcov"><div class="npcp">${PIC['npc_'+id+(pass?'_h':'_n')]}</div><div><h2>${pass?'委託完成！':'再加油！'}</h2><p class="sub">答對 ${k}／${N} 題</p><div class="bubble">${pass?n.ok:n.ng}</div>${pass?`<p>得到 <span class="gi">${gemSVG()}</span> ${gem} 顆寶石，好感度 +1！</p>${rwHTML(gotR)}`:'<p class="sub">答對 4 題以上才算完成，可以再試一次。</p>'}</div></div>
  <div class="row">${pass?'':`<button data-npcgo="${id}">再試一次</button>`}<button class="pri" data-close>${pass?'太好了':'關閉'}</button></div>`);NQ=null;
  if(SCN&&$('#town').classList.contains('tscn'))openScene(SCN);else if(tab==='town')renderTown&&renderTown()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-npc]');if(b){const id=b.dataset.npc==='nb'?nbToday():b.dataset.npc;return npcOv(id)}
@@ -1506,7 +1524,7 @@ function renderView0(){
   const list=IT.filter(i=>i.cat===renderView.st&&typ(i)&&i.price>0);
   v.innerHTML=`<h2>寵物商店</h2><p class="sub">消耗品可以重複買；玩具、用品、項圈、壁紙買一次就永久擁有。🔒 的商品要小屋等級更高才能買（目前小屋 Lv.${HLV()}，每通過 2 個單元過關測驗升 1 級）。</p><div class="tabs">${cats.map(c=>`<button data-st="${c[0]}" class="${c[0]===renderView.st?'on':''}">${c[1]}</button>`).join('')}</div><div class="grid">${list.map(i=>{const perm=['toy','gear','theme','wear','collar'].includes(i.cat)||i.perm,own=perm&&S.own[i.id],lv=itemLv(i.id);
    if(lv>HLV()&&!own)return `<div class="card lk"><div class="pic">${picHTML(i.pic)}</div><b>${i.name}</b><small>${i.desc||'裝飾房間'}</small><button disabled>🔒 小屋 Lv.${lv}</button></div>`;
-   return `<div class="card"><div class="pic">${picHTML(i.pic)}</div><b>${i.name}</b><small>${i.desc||'裝飾房間'}${!perm&&S.inv[i.id]?`（有 ${S.inv[i.id]}）`:''}</small><button class="${own?'':'pri'}" data-buy="${i.id}" ${own||S.gems<i.price?'disabled':''}>${own?'已擁有':`<span class="price">${gemSVG()}<span class="num">${i.price}</span></span>`}</button></div>`}).join('')}</div>`;
+   return `<div class="card"><div class="pic">${picHTML(i.pic)}</div><b>${i.name}</b><small>${i.desc||'裝飾房間'}${!perm&&S.inv[i.id]?`（有 ${S.inv[i.id]}）`:''}</small><button class="${own?'':'pri'}" data-buy="${i.id}" ${own||S.gems<pr(i)?'disabled':''}>${own?'已擁有':`<span class="price">${gemSVG()}<span class="num">${pr(i)<i.price?`<s style="opacity:.55;font-weight:400">${i.price}</s> `:''}${pr(i)}</span></span>`}</button></div>`}).join('')}</div>`;
   v.querySelectorAll('.price svg').forEach(s=>{s.style.width='16px';s.style.height='16px'});return}
  if(tab==='bag'){const cons=Object.entries(S.inv).filter(([k,n])=>n>0&&ITM[k]);
   const toys=IT.filter(i=>S.own[i.id]&&i.cat!=='wear'&&(['toy','gear','collar'].includes(i.cat)||i.perm));
@@ -1531,7 +1549,7 @@ $('#view').addEventListener('click',e=>{
  if(e.target.closest('[data-ptest]'))return ptStart();
  const st=e.target.closest('[data-st]');if(st){renderView.st=st.dataset.st;return renderView()}
  const m=e.target.closest('[data-m]');if(m)return startQuiz(m.dataset.m);
- const b=e.target.closest('[data-buy]');if(b){const d=ITM[b.dataset.buy];if(S.gems<d.price||itemLv(d.id)>HLV())return;S.gems-=d.price;
+ const b=e.target.closest('[data-buy]');if(b){const d=ITM[b.dataset.buy],cost=pr(d);if(S.gems<cost||itemLv(d.id)>HLV())return;S.gems-=cost;
   if(['toy','gear','wear','collar'].includes(d.cat)||d.perm){S.own[d.id]=1;if(TDUR[d.id]){S.dur=S.dur||{};S.dur[d.id]=TDUR[d.id]}}else if(d.cat==='theme'){S.own[d.id]=1;Object.assign(S,d.ef)}else S.inv[d.id]=(S.inv[d.id]||0)+1;
   save();renderAll();toast(`買到 ${d.name}！`+(['furn','wall','deco'].includes(d.cat)?'到背包放進房間吧':''));return}
  const th=e.target.closest('[data-theme]');if(th){const id=th.dataset.theme,ef=id==='def'?{wall:ROOMDEF[S.ri][1],fl:ROOMDEF[S.ri][2],fl2:ROOMDEF[S.ri][3]}:ITM[id].ef;Object.assign(S,ef);save();renderAll();toast(`${CR().name}換好了！`);return}

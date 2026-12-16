@@ -1322,8 +1322,8 @@ const NPCS={
  granny:{name:'公園的奶奶',place:'park',th:'nb',hi:'孫子寄來一張英文卡片，奶奶看不懂，你可以念給我聽嗎？',ok:'原來是這個意思呀，謝謝你，乖孩子！',ng:'沒關係，慢慢來，明天再陪奶奶看看。'}};
 const NB=['kid','girl','uncle','granny'];
 const nbToday=()=>NB[Math.floor(Date.now()/864e5)%4];
-const npcSt=id=>{S.npc=S.npc||{};return S.npc[id]=S.npc[id]||{f:0,d:''}};
-const npcDone=id=>npcSt(NPCS[id].place==='park'?'nb':id).d===dkey();
+const npcSt=id=>{S.npc=S.npc||{};if(S.npc.nb){const o=S.npc.nb;NB.forEach(k=>{if(!S.npc[k])S.npc[k]={f:o.f,d:k===nbToday()?o.d:''}});delete S.npc.nb}return S.npc[id]=S.npc[id]||{f:0,d:''}};
+const npcDone=id=>npcSt(id).d===dkey();
 const npcOpen=id=>placeOpen(NPCS[id].place);
 function npcWords(id){const n=NPCS[id];let L;
  if(id==='teacher'){L=Object.keys(S.known||{}).map(k=>ALL.find(w=>w.en===k)).filter(Boolean);if(L.length<5)L=L.concat(pool())}
@@ -1331,7 +1331,7 @@ function npcWords(id){const n=NPCS[id];let L;
  const seen=new Set();return shuf(L.slice()).filter(w=>!seen.has(w.zh)&&seen.add(w.zh)).slice(0,5)}
 function npcBtn(id){if(!npcOpen(id))return '';const d=npcDone(id);return `<button class="npcb" data-npc="${id}" aria-label="${NPCS[id].name}">${PIC['npc_'+id+(d?'_h':'_n')]}<span>${d?'謝謝你！':'💬 委託'}</span></button>`}
 let NQ=null;
-function npcOv(id){const n=NPCS[id],st=npcSt(n.place==='park'?'nb':id),d=npcDone(id),hearts='❤️'.repeat(Math.min(st.f,10))+'🤍'.repeat(Math.max(0,10-Math.min(st.f,10)));
+function npcOv(id){const n=NPCS[id],st=npcSt(id),d=npcDone(id),hearts='❤️'.repeat(Math.min(st.f,10))+'🤍'.repeat(Math.max(0,10-Math.min(st.f,10)));
  openOv(`<div class="npcov"><div class="npcp">${PIC['npc_'+id+(d?'_h':'_n')]}</div><div><h2>${n.name}</h2><p class="sub">好感度 ${hearts}</p><div class="bubble">${d?'今天的委託已經完成囉，謝謝你！明天再來找我吧！':n.hi}</div></div></div>
  <div class="row"><button data-close>${d?'關閉':'下次再說'}</button>${d?'':`<button class="pri" data-npcgo="${id}">接受委託（5 題）</button>`}</div>`)}
 function npcStart(id){const ws=npcWords(id);if(ws.length<4)return toast('題目不夠，先去學校學幾個單字吧！');NQ={id,qs:ws.map((w,i)=>({w,m:i%2?'z2e':'e2z'})),i:0,ok:0,lock:false};npcQ()}
@@ -1348,7 +1348,7 @@ function npcAns(i){if(!NQ||NQ.lock)return;NQ.lock=true;const q=NQ.qs[NQ.i],o=q.o
  $('#npr').innerHTML=ok?'<span style="color:var(--good)">✔ 答對了！</span>':`<span style="color:var(--bad)">✘ 正確答案：${esc(q.m==='e2z'?q.w.zh:(q.w.disp||q.w.en))}</span>`;
  setTimeout(()=>{if(!NQ)return;NQ.i++;NQ.lock=false;if(NQ.i>=NQ.qs.length)npcEnd();else npcQ()},ok?800:1600)}
 function npcEnd(){const id=NQ.id,n=NPCS[id],k=NQ.ok,N=NQ.qs.length,pass=k>=4;let gem=0;
- if(pass){const st=npcSt(n.place==='park'?'nb':id);st.d=dkey();st.f++;S.cnt=S.cnt||{};S.cnt.npc=(S.cnt.npc||0)+1;gem=5;award(gem);save()}
+ if(pass){const st=npcSt(id);st.d=dkey();st.f++;S.cnt=S.cnt||{};S.cnt.npc=(S.cnt.npc||0)+1;gem=5;award(gem);save()}
  openOv(`<div class="npcov"><div class="npcp">${PIC['npc_'+id+(pass?'_h':'_n')]}</div><div><h2>${pass?'委託完成！':'再加油！'}</h2><p class="sub">答對 ${k}／${N} 題</p><div class="bubble">${pass?n.ok:n.ng}</div>${pass?`<p>得到 <span class="gi">${gemSVG()}</span> ${gem} 顆寶石，好感度 +1！</p>`:'<p class="sub">答對 4 題以上才算完成，可以再試一次。</p>'}</div></div>
  <div class="row">${pass?'':`<button data-npcgo="${id}">再試一次</button>`}<button class="pri" data-close>${pass?'太好了':'關閉'}</button></div>`);NQ=null;
  if(SCN&&$('#town').classList.contains('tscn'))openScene(SCN);else if(tab==='town')renderTown&&renderTown()}
@@ -1365,7 +1365,7 @@ const TTL=[
  {k:'streak',n:'每日照顧',v:()=>Math.max(S.bestStreak||0,S.streak||0),u:'天',t:[[3,'覺醒的飼主',2],[7,'不滅的守護者',5],[14,'永恆契約者',10],[30,'毛孩守護神',20]]}];
 const HTTL=[
  {k:'h_ftp',n:'零失誤之人',d:'單元過關測驗連續 5 次一次就過',ok:()=>((S.cnt||{}).ftp||0)>=5},
- {k:'h_love',n:'小鎮萬人迷',d:'所有 NPC 好感度都達到 5 顆心',ok:()=>{const L=['teacher','owner','vet','groomer','nb'].concat(S.pets.some(p=>SP[p.type]&&SP[p.type].needs==='dog')?['trainer']:[]);return L.every(k=>((S.npc||{})[k]||{}).f>=5)}},
+ {k:'h_love',n:'小鎮萬人迷',d:'所有 NPC 好感度都達到 5 顆心',ok:()=>{const L=['teacher','owner','vet','groomer','kid','girl','uncle','granny'].concat(S.pets.some(p=>SP[p.type]&&SP[p.type].needs==='dog')?['trainer']:[]);return L.every(k=>((S.npc||{})[k]||{}).f>=5)}},
  {k:'h_sum',n:'毛孩召喚師',d:'領養過 5 種不同品種的毛孩',ok:()=>(S.breeds||[]).length>=5},
  {k:'h_dex',n:'萌寵圖鑑師',d:'解鎖全部貓狗品種',ok:()=>Object.keys(SP).filter(k=>!SP[k].off).every(k=>breedLv(k)<=HLV())},
  {k:'h_rich',n:'寶石富翁',d:'身上同時擁有 500 顆寶石',ok:()=>S.gems>=500}];

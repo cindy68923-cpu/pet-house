@@ -90,7 +90,7 @@ i.sp1{display:block;width:100%;transform:scale(1.45);transform-origin:50% 92%;as
 .it svg{display:block;width:100%;height:auto}
 .room.deco .it{pointer-events:auto;cursor:grab;outline:2px dashed #fff9;outline-offset:3px;border-radius:8px}
 .it .x{position:absolute;top:-12px;right:-12px;width:28px;height:28px;min-height:0;padding:0;border-radius:50%;background:var(--bad);color:#fff;font-size:14px;display:none;box-shadow:none}
-.room.deco .it .x{display:block}
+.room.deco .it .x{display:block}.room.deco .pet,.room.deco .pet *{pointer-events:none!important}.room.deco .pet{display:none!important}.room.deco .it.drg{z-index:900!important}
 .pet{position:absolute;width:24cqw;transform:translate(-50%,-100%);transition:left 2.4s ease-in-out,top 2.4s ease-in-out;z-index:500;cursor:pointer}
 .pet .flip{transition:transform .3s}
 .pet svg,.big svg{width:100%;height:auto;display:block}
@@ -889,7 +889,7 @@ room.addEventListener('click',e=>{
 });
 // 裝飾模式拖曳
 let drag=null;
-room.addEventListener('pointerdown',e=>{if(!deco||PL)return;const it=e.target.closest('.it');if(!it||e.target.closest('.x'))return;e.preventDefault();drag={el:it,p:S.placed.find(p=>p.u===+it.dataset.u)};it.setPointerCapture(e.pointerId)});
+room.addEventListener('pointerdown',e=>{if(!deco||PL)return;const it=e.target.closest('.it');if(!it||e.target.closest('.x'))return;e.preventDefault();drag={el:it,p:S.placed.find(p=>p.u===+it.dataset.u)};room.querySelectorAll('.it.drg').forEach(x=>x.classList.remove('drg'));it.classList.add('drg');it.setPointerCapture(e.pointerId)});
 room.addEventListener('pointermove',e=>{if(!drag)return;const w=ITM[drag.p.id].cat==='wall',r=(w?STW():STF()).getBoundingClientRect();let x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100;
  x=Math.max(5,Math.min(95,x));y=w?Math.max(12,Math.min(55,y)):Math.max(62,Math.min(99,y));drag.p.x=x;drag.p.y=y;drag.el.style.left=x+'%';drag.el.style.top=y+'%';drag.el.style.zIndex=w?1:Math.round(y*4)});
 room.addEventListener('pointerup',()=>{if(drag){drag=null;save();renderRoom()}});

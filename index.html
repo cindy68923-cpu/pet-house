@@ -447,7 +447,7 @@ const IT=[
 ['toothbrush','牙刷牙膏','🪥',8,'clean','both',0,{},'刷牙：清潔 +10、成長 +2，買一次永久使用'],
 ['clipper','指甲剪','✂️',6,'clean','both',0,{},'剪指甲：清潔 +5，買一次永久使用'],
 ['dryer','毛巾吹風機組','dryer',10,'clean','both',0,{},'洗澡後吹乾：不會不開心、清潔再 +10'],
-['scoop','貓砂鏟','scoop',4,'clean','cat',0,{},'清貓砂時清潔再 +10'],
+['scoop','貓砂鏟','scoop',4,'clean','cat',0,{},'清貓砂時清潔再 +10，可以用 20 次，用壞了要再買新的'],
 ['spray','除臭噴霧','spray',4,'clean','both',0,{room:10},'整個房間的毛孩清潔 +10'],
 ['carrier','外出籠','carrier',15,'gear','cat',0,{},'貓咪裝進外出籠，才能去動物醫院和美容院'],
 ['harness','胸背帶','🦺',12,'gear','dog',0,{},'可以代替牽繩散步，快樂再 +5'],
@@ -945,7 +945,7 @@ function useItem(id){
  if(d.cat==='food'){if(!S.placed.some(p=>p.id==='bowl')){openOv(`<h2>需要食物碗</h2><p>飼料、罐頭和零食要倒進碗裡，毛孩才會過來吃。先到商店買「食物碗」（5 顆寶石），再到背包把它放進房間。</p><div class="row"><button data-close>關閉</button><button class="pri" data-go="shop">去商店</button></div>`);return}return startPlay('feed',id)}
  if(id==='litter'&&!S.placed.some(p=>p.id==='litterbox')){toast('要先買貓砂盆並放進房間喔！');return}
  S.inv[id]--;const ef=Object.assign({},d.ef);
- if(id==='litter'&&S.own.scoop)ef.c+=10;
+ if(id==='litter'&&S.own.scoop){ef.c+=10;useToy('scoop')}
  if(id==='shampoo'&&S.own.dryer){ef.f=5;ef.c+=10}
  if(ef.h)S.h=cl(S.h+ef.h);if(ef.f)S.f=cl(S.f+ef.f);if(ef.c)S.c=cl(S.c+ef.c);if(ef.g)S.grow+=ef.g;
  if(ef.hb)CP().hb=0;
@@ -1007,11 +1007,11 @@ const FEATHER=`<svg viewBox="0 0 40 40"><path d="M20 4q10 10 4 26q-4 6-8 0Q10 14
 function petH(){const pe=$('#pet'),st=$('#stf');if(pe&&st&&st.offsetHeight)return pe.offsetHeight/st.offsetHeight*100;return 29.3*STM(CP())*(isSpr(CP())?1.6:1)} // 毛孩高度（房間高度 %）
 
 /* ===== 玩具耐用次數 ===== */
-const TDUR={paperball:10,mouse:10,yarn:10,ball:10,wand:15,chew:20,rope:20,frisbee:20,duck:30,roller:30,holeball:30,fishkick:30,fishwand:30,snuffle:40,puzzle:40,tower:40};
+const TDUR={scoop:20,paperball:10,mouse:10,yarn:10,ball:10,wand:15,chew:20,rope:20,frisbee:20,duck:30,roller:30,holeball:30,fishkick:30,fishwand:30,snuffle:40,puzzle:40,tower:40};
 const durLeft=id=>TDUR[id]?((S.dur||{})[id]??TDUR[id]):null;
-function useToy(id){if(!TDUR[id]||!S.own[id])return;S.dur=S.dur||{};const r=durLeft(id)-1,n=ITM[id].name;
- if(r<=0){delete S.own[id];delete S.dur[id];save();setTimeout(()=>openOv(`<h2>💔 ${n}玩壞了！</h2><p>${esc(S.pet)}玩得太開心，${n}已經壞掉了。可以到用品店再買一個新的。</p><div class="row"><button data-close>知道了</button><button class="pri" data-place-go="shop" data-close>去用品店</button></div>`),900);return}
- S.dur[id]=r;save();if(r<=3)setTimeout(()=>toast(`${n}快玩壞了，只能再玩 ${r} 次`),1200)}
+function useToy(id){if(!TDUR[id]||!S.own[id])return;S.dur=S.dur||{};const r=durLeft(id)-1,n=ITM[id].name,tl=id==='scoop';
+ if(r<=0){delete S.own[id];delete S.dur[id];save();setTimeout(()=>openOv(tl?`<h2>💔 ${n}用壞了！</h2><p>${n}已經用了 ${TDUR[id]} 次，壞掉了。可以到用品店再買一把新的。</p>`:`<h2>💔 ${n}玩壞了！</h2><p>${esc(S.pet)}玩得太開心，${n}已經壞掉了。可以到用品店再買一個新的。</p><div class="row"><button data-close>知道了</button><button class="pri" data-place-go="shop" data-close>去用品店</button></div>`),900);return}
+ S.dur[id]=r;save();if(r<=3)setTimeout(()=>toast(tl?`${n}快用壞了，只能再用 ${r} 次`:`${n}快玩壞了，只能再玩 ${r} 次`),1200)}
 function startPlay(kind,id){
  if(kind==='toy'&&Date.now()-(cool['play'+S.cur]||0)<60000){closeOv();toast(`${S.pet}剛玩過，休息一下再玩吧～`);return}
  if(kind==='milk'||kind==='feed'){if(!(S.inv[id]>0))return;S.inv[id]--;save()}
@@ -1540,13 +1540,13 @@ function renderView0(){
   const list=IT.filter(i=>i.cat===renderView.st&&typ(i)&&i.price>0);
   v.innerHTML=`<h2>寵物商店</h2><p class="sub">消耗品可以重複買；玩具、用品、項圈、壁紙買一次就永久擁有。🔒 的商品要小屋等級更高才能買（目前小屋 Lv.${HLV()}，每通過 2 個單元過關測驗升 1 級）。</p><div class="tabs">${cats.map(c=>`<button data-st="${c[0]}" class="${c[0]===renderView.st?'on':''}">${c[1]}</button>`).join('')}</div><div class="grid">${list.map(i=>{const perm=['toy','gear','theme','wear','collar'].includes(i.cat)||i.perm,own=perm&&S.own[i.id],lv=itemLv(i.id);
    if(lv>HLV()&&!own)return `<div class="card lk"><div class="pic">${picHTML(i.pic)}</div><b>${i.name}</b><small>${i.desc||'裝飾房間'}</small><button disabled>🔒 小屋 Lv.${lv}</button></div>`;
-   return `<div class="card"><div class="pic">${picHTML(i.pic)}</div><b>${i.name}</b><small>${i.desc||'裝飾房間'}${!perm&&S.inv[i.id]?`（有 ${S.inv[i.id]}）`:''}</small><button class="${own?'':'pri'}" data-buy="${i.id}" ${own||S.gems<pr(i)?'disabled':''}>${own?'已擁有':`<span class="price">${gemSVG()}<span class="num">${pr(i)<i.price?`<s style="opacity:.55;font-weight:400">${i.price}</s> `:''}${pr(i)}</span></span>`}</button></div>`}).join('')}</div>`;
+   return `<div class="card"><div class="pic">${picHTML(i.pic)}</div><b>${i.name}</b><small>${i.desc||'裝飾房間'}${!perm&&S.inv[i.id]?`（有 ${S.inv[i.id]}）`:''}</small><button class="${own?'':'pri'}" data-buy="${i.id}" ${own||S.gems<pr(i)?'disabled':''}>${own?(durLeft(i.id)!==null?`已擁有（剩 ${durLeft(i.id)} 次）`:'已擁有'):`<span class="price">${gemSVG()}<span class="num">${pr(i)<i.price?`<s style="opacity:.55;font-weight:400">${i.price}</s> `:''}${pr(i)}</span></span>`}</button></div>`}).join('')}</div>`;
   v.querySelectorAll('.price svg').forEach(s=>{s.style.width='16px';s.style.height='16px'});return}
  if(tab==='bag'){const cons=Object.entries(S.inv).filter(([k,n])=>n>0&&ITM[k]);
   const toys=IT.filter(i=>S.own[i.id]&&i.cat!=='wear'&&(['toy','gear','collar'].includes(i.cat)||i.perm));
   v.innerHTML=`<h2>背包</h2><p class="sub">食物和清潔用品可以直接使用；家具按「放進房間」。</p>${cons.length?`<div class="grid">${cons.map(([k,n])=>{const d=ITM[k],f=['furn','wall','deco'].includes(d.cat);return `<div class="card"><div class="pic">${picHTML(d.pic)}</div><b>${d.name}</b><small class="num">x${n}</small>${['poopbag'].includes(k)?'<small>散步時自動使用</small>':`<button class="pri" data-${f?'place':'use'}="${k}">${f?'放進房間':'使用'}</button>`}</div>`}).join('')}</div>`:'<p class="empty">背包空空的，去答題賺寶石吧！</p>'}
   <h2 style="margin-top:16px;font-size:17px">壁紙與地板（套用到：${esc(CR().name)}）</h2><div class="grid">${[['def','房間原色','wp:'+ROOMDEF[S.ri][1],{wall:ROOMDEF[S.ri][1],fl:ROOMDEF[S.ri][2],fl2:ROOMDEF[S.ri][3]}],...IT.filter(i=>i.cat==='theme'&&S.own[i.id]).map(i=>[i.id,i.name,i.pic,i.ef])].map(t=>`<div class="card"><div class="pic">${picHTML(t[2])}</div><b>${t[1]}</b><button data-theme="${t[0]}">套用</button></div>`).join('')}</div>
-  ${toys.length?`<h2 style="margin-top:16px;font-size:17px">玩具與用品</h2><div class="grid">${toys.map(d=>{const L=durLeft(d.id);return `<div class="card"><div class="pic">${picHTML(d.pic)}</div><b>${d.name}</b>${L!==null?`<small class="num" style="color:${L<=3?'var(--bad)':'var(--mute)'}">還能玩 ${L}／${TDUR[d.id]} 次</small>`:''}</div>`}).join('')}</div>`:''}`;return}
+  ${toys.length?`<h2 style="margin-top:16px;font-size:17px">玩具與用品</h2><div class="grid">${toys.map(d=>{const L=durLeft(d.id);return `<div class="card"><div class="pic">${picHTML(d.pic)}</div><b>${d.name}</b>${L!==null?`<small class="num" style="color:${L<=3?'var(--bad)':'var(--mute)'}">還能${d.id==='scoop'?'用':'玩'} ${L}／${TDUR[d.id]} 次</small>`:''}</div>`}).join('')}</div>`:''}`;return}
  if(tab==='card'){const r=S.rec,tc=Object.values(r).reduce((s,x)=>s+x[0],0),tw=Object.values(r).reduce((s,x)=>s+x[1],0);
   const d=new Date(),ds=`${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
   v.innerHTML=`<h2>養育成果卡</h2><p class="sub">截圖這張卡片就能交作業。</p><div class="rc" id="rc"><div class="hd">${petArt(S.type,mood())}<div><h3>${esc(S.student)}${S.title?` <span class="ttc">${ttlName(S.title)}</span>`:''}</h3><div>養了 ${S.pets.length} 隻毛孩</div><div style="font-size:14px">${ds}</div></div></div>

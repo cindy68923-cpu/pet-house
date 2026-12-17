@@ -25,6 +25,7 @@ input{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius
 .hide{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .rwgot{display:flex;gap:10px;align-items:center;background:var(--card2,#fff6e0);border:2px solid #f0c35a;border-radius:12px;padding:8px;margin:8px 0;color:#5a3d12}.rwgot .pic{width:56px;height:56px;flex:none}.rwgot .pic svg{width:100%;height:100%}.rwp{display:flex;align-items:center;gap:6px;font-size:13px;margin:2px 0 6px}.rwp .pic{width:26px;height:26px;display:inline-block}.rwp .pic svg{width:100%;height:100%}
+.pet.inbed{width:18cqw!important}
 </style>
 </head>
 <body>
@@ -865,12 +866,19 @@ function bubble(){const pe=$('#pet');if(!pe)return;pe.querySelector('.bub')?.rem
 const VISIT={cushion:'💤',boxtunnel:'🐾',cattower:'🐾',catbench:'😌',waterbowl:'💧',fountain:'💧',box:'📦',box2:'📦',box3:'📦',box4:'📦',tunnel:'🐾',catbed:'💤',catbed2:'💤',catbed3:'💤',catbed4:'💤',catbed5:'💤',dogbed:'💤',coolmat:'😌',warmmat:'😌',aquarium:'👀',cattree:'🐾',scratcher:'💅'};
 const CATV=/^(aquarium|cattree|cattower|catbench|boxtunnel|scratcher)$/;
 function catJump(pe,p,q,x,y,end,zi){setPose(pe,'jump1');setTimeout(()=>{if(!pe.isConnected)return;pe.style.transition='left .55s ease-out,top .55s ease-out';setPose(pe,'jump2');q.x=x;q.y=y;pe.style.left=x+'%';pe.style.top=y+'%';pe.style.zIndex=zi;setTimeout(()=>{setPose(pe,'jump3');setTimeout(()=>{pe.style.transition='';setPose(pe,end,5000,p)},380)},580)},400)}
+const BEDS=/^(catbed\d?|dogbed|cushion)$/;
+function bedFor(p){const b=S.placed.filter(o=>BEDS.test(o.id)&&ITM[o.id]&&(ITM[o.id].for==='both'||ITM[o.id].for===needOf(p)));if(!b.length)return null;const q=pos(p);return b.sort((m,n)=>Math.abs(m.x-q.x)-Math.abs(n.x-q.x))[0]}
+function sleepIn(p,pe,vis,dur){const q=pos(p),el=room.querySelector(`.it[data-u="${vis.u}"]`),st=STF().getBoundingClientRect();const h=el&&st.height?el.getBoundingClientRect().height/st.height*100:10;
+ const tx=vis.x,ty=vis.y-h*.22,far=Math.hypot(tx-q.x,ty-q.y)>3;q.fl=tx<q.x;pe.querySelector('.flip').style.transform=q.fl?'scaleX(-1)':'';
+ if(far&&isSpr(p))setPose(pe,'run',2500,p);q.x=tx;q.y=ty;pe.style.left=tx+'%';pe.style.top=ty+'%';pe.style.zIndex=Math.round(vis.y*4)+2;
+ const w=far?2600:0;q.busy=Date.now()+w+dur;q.perch=0;
+ setTimeout(()=>{if(!pe.isConnected||(PL&&p===CP()))return;if(stageOf(p)===2){pe.classList.add('inbed');setTimeout(()=>pe.classList.remove('inbed'),dur)}if(isSpr(p))setPose(pe,'sleep',dur,p);fx('💤',tx,ty);if(Date.now()-(cool['v'+p.id]||0)>300000){cool['v'+p.id]=Date.now();p.f=cl(p.f+2);save();renderTop()}},w)}
 function wander(){if(deco)return;S&&S.pets.forEach((p,i)=>{if(PL&&i===S.cur)return;if(S.pets.length>1&&Math.random()<.35)return;const pe=room.querySelector(`.pet[data-p="${p.id}"]`);if(!pe)return;if(SP[p.type]&&SP[p.type].st&&stageOf(p)===0)return;const q=pos(p);let nx=12+Math.random()*76,ny=70+Math.random()*24,vis=null;
  const shc=SP[p.type]&&SP[p.type].sh&&stageOf(p)===2;
  if(q.busy&&Date.now()<q.busy&&!(PL&&p===CP()))return;
  if(q.perch){if(!shc||PL&&p===CP()){q.perch=0}else{const gx=Math.max(8,Math.min(92,q.x+(Math.random()<.5?-1:1)*(10+Math.random()*12))),gy=q.gy||88;q.fl=gx<q.x;pe.querySelector('.flip').style.transform=q.fl?'scaleX(-1)':'';q.perch=0;catJump(pe,p,q,gx,gy,'sit',Math.round(gy*4)+1);return}}
  const sp=S.placed.filter(o=>VISIT[o.id]&&(!CATV.test(o.id)||needOf(p)==='cat'));
- if(sp.length&&Math.random()<.35){vis=sp[Math.random()*sp.length|0];const box=/^box|^tunnel/.test(vis.id);nx=Math.max(8,Math.min(92,vis.x+(box?0:(Math.random()<.5?-1:1)*ITM[vis.id].size*.4)));ny=Math.max(68,Math.min(97,vis.y+.5))}
+ if(sp.length&&Math.random()<.35){vis=sp[Math.random()*sp.length|0];if(BEDS.test(vis.id)&&isSpr(p)&&Math.random()<.6&&(ITM[vis.id].for==='both'||ITM[vis.id].for===needOf(p))){sleepIn(p,pe,vis,8000+Math.random()*6000);return}const box=/^box|^tunnel/.test(vis.id);nx=Math.max(8,Math.min(92,vis.x+(box?0:(Math.random()<.5?-1:1)*ITM[vis.id].size*.4)));ny=Math.max(68,Math.min(97,vis.y+.5))}
  if(vis)setTimeout(()=>{if(!room.querySelector(`.pet[data-p="${p.id}"]`)||(PL&&p===CP()))return;fx(VISIT[vis.id],q.x,q.y);if(Date.now()-(cool['v'+p.id]||0)>300000){cool['v'+p.id]=Date.now();p.f=cl(p.f+2);save();renderTop()}},2600);
  const exw=hasEx(p)&&stageOf(p)===2;if(exw&&vis&&vis.id==='waterbowl'){const dir=q.x<vis.x?1:-1;nx=Math.max(6,Math.min(94,vis.x-dir*.2*24*1.6));ny=Math.max(68,Math.min(97,vis.y-.4))}
  if(isSpr(p)){const dx=nx-q.x,dy=ny-q.y;setPose(pe,Math.abs(dx)<5&&dy<-3?'back34':(exw&&Math.hypot(dx,dy)<40?'walk':'run'),exw&&Math.hypot(dx,dy)<40?3200:2500,p)}
@@ -985,7 +993,7 @@ function act(a){
   openOv(`<h2>拿哪個玩具？</h2><div class="pick">${toys.map(i=>`<button data-toy="${i.id}"><b>${picHTML(i.pic)}</b>${i.name}${durLeft(i.id)!==null?`<small style="display:block;font-size:11px;color:var(--mute)">剩 ${durLeft(i.id)} 次</small>`:''}</button>`).join('')}</div><div class="row"><button data-close>關閉</button></div>`);
   $('#box').querySelectorAll('.pick b svg').forEach(s=>{s.style.width='40px';s.style.height='40px'});return}
  if(a==='walk')return startWalk(true);
- if(a==='nap'||a==='climb'){if(Date.now()-(cool[a+S.cur]||0)<180000){toast('等一下再來吧～');return}cool[a+S.cur]=Date.now();S.f=cl(S.f+(a==='nap'?8:12));S.grow+=1;save();renderAll();fx(a==='nap'?'💤':'⭐');if(a==='nap'&&isSpr(CP()))setPose($('#pet'),'sleep',9000);else hop();toast(a==='nap'?`${S.pet}睡了個好覺`:`${S.pet}爬上跳台好開心！`);return}
+ if(a==='nap'||a==='climb'){if(Date.now()-(cool[a+S.cur]||0)<180000){toast('等一下再來吧～');return}cool[a+S.cur]=Date.now();S.f=cl(S.f+(a==='nap'?8:12));S.grow+=1;save();renderAll();fx(a==='nap'?'💤':'⭐');if(a==='nap'&&isSpr(CP())){const bd=bedFor(CP());if(bd)sleepIn(CP(),$('#pet'),bd,12000);else setPose($('#pet'),'sleep',9000)}else hop();toast(a==='nap'?`${S.pet}睡了個好覺`:`${S.pet}爬上跳台好開心！`);return}
  if(a==='deco'){deco=!deco;renderRoom();renderActs();$('#roomHint').textContent=deco?'拖曳家具調整位置；按 ✕ 收回背包。完成後按「完成裝飾」。':'點毛孩可以摸摸牠；按「裝飾模式」可以拖曳家具。'}
 }
 /* ===== 互動玩耍／餵奶 ===== */

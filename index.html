@@ -68,6 +68,7 @@ i.sp1{display:block;width:100%;transform:scale(1.45);transform-origin:50% 92%;as
 .pet[data-pose=sit] .p-sit{opacity:1}.pet[data-pose=sit34] .p-sit34{opacity:1}.pet[data-pose=side] .p-side{opacity:1}.pet[data-pose=back34] .p-back34{opacity:1}.pet[data-pose=back] .p-back{opacity:1}.pet[data-pose=lie] .p-lie{opacity:1}.pet[data-pose=wow] .p-wow{opacity:1}.pet[data-pose=sad] .p-sad{opacity:1}.pet[data-pose=happy] .p-happy{opacity:1}.pet[data-pose=eat] .p-eat{opacity:1}.pet[data-pose=sleep] .p-sleep{opacity:1}.pet[data-pose=run] .p-run1,.pet[data-pose=run] .p-run2,.pet[data-pose=run] .p-run3,.pet[data-pose=run] .p-run4{animation:f4 .52s linear infinite}.pet[data-pose=run] .p-run2{animation-delay:-.39s}.pet[data-pose=run] .p-run3{animation-delay:-.26s}.pet[data-pose=run] .p-run4{animation-delay:-.13s}@keyframes f4{0%,24.9%{opacity:1}25%,100%{opacity:0}}.pet.hop .sprs{animation:hop .5s 2}.pet[data-pose=sleep] .sprs{animation:breathe 2.4s ease-in-out infinite}@keyframes breathe{50%{transform:scaleY(1.03)}}.pet[data-pose=eat] .sprs{animation:chew .5s ease-in-out infinite}@keyframes chew{50%{transform:translateY(1.5%)}}.it.hid{visibility:hidden}img.sp1{width:100%;height:auto;display:block;transform:scale(1.45);transform-origin:50% 92%}
 .it.newit{animation:newit .65s ease-in-out 4}@keyframes newit{50%{filter:drop-shadow(0 0 10px #fff) drop-shadow(0 0 8px #ffd36b);transform:translate(-50%,-100%) scale(1.12)}}
 .it.hi{filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 4px #ffd36b)}
+.topr{display:flex;align-items:center;gap:8px}.sndb{width:40px;height:40px;border-radius:50%;padding:0;font-size:19px;line-height:1;flex:none}.sndrow{display:flex;justify-content:space-between;align-items:center;padding:10px 4px;border-bottom:1px solid var(--line);font-size:17px}.sndrow button{min-width:70px}.sndrow button.on{background:var(--good);border-color:var(--good);color:#fff}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:8px}
 .stat{font-size:13px;color:var(--mute)}
 .bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:3px}
@@ -76,7 +77,7 @@ i.sp1{display:block;width:100%;transform:scale(1.45);transform-origin:50% 92%;as
 <div id="app">
  <div class="top">
   <h1 id="ttl">單字萌寵小屋<small>答題賺寶石，把空房間變成毛孩的家</small></h1>
-  <div class="gems"><span id="gemIco"></span><span class="num" id="gemN">0</span></div>
+  <div class="topr"><button id="sndBtn" class="sndb" data-sndb aria-label="聲音設定">🔊</button><div class="gems"><span id="gemIco"></span><span class="num" id="gemN">0</span></div></div>
  </div>
  <div class="wrap">
  <section>
@@ -318,7 +319,7 @@ body.cm .cmhud button{flex:none;min-height:38px;padding:3px 10px;font-size:14px;
 body.cm .cmhud .pc i.sp1,body.cm .cmhud .pc svg,body.cm .cmhud .pc img{width:28px;height:auto;display:block}
 body.cm .cmhud .st{font-size:12px;color:var(--mute);font-weight:400}
 body.cm .cmhud .st.lo{color:var(--bad);font-weight:700}
-body.cm .cmhud .gm{margin-left:auto;font-weight:700}.cmhud .gm svg{width:20px;height:20px}
+body.cm .cmhud .sndc{padding:3px 8px;font-size:16px}body.cm .cmhud .gm{margin-left:auto;font-weight:700}.cmhud .gm svg{width:20px;height:20px}
 body.cm .cmhud .care{background:var(--coral);color:#fff;box-shadow:0 2px 0 var(--coralD);font-weight:700}
 body.cm section>#pets,body.cm section>#stats,body.cm section>#rtabs,body.cm section>#acts,body.cm #roomHint{display:none!important}
 body.cm[data-tab=room] #view,body.cm[data-tab=town] #view,body.cm[data-tab=house] #view,body.cm[data-tab=park] #view{display:none}
@@ -890,14 +891,68 @@ function wander(){if(deco)return;S&&S.pets.forEach((p,i)=>{if(PL&&i===S.cur)retu
  if(exw&&vis&&/waterbowl|coolmat|warmmat/.test(vis.id)){const vid=vis.id,vx=vis.x;setTimeout(()=>{if(!pe.isConnected||(PL&&p===CP()))return;if(vid==='waterbowl'){const f=vx<nx;pe.querySelector('.flip').style.transform=f?'scaleX(-1)':'';q.fl=f;setPose(pe,'drink',3000,p)}else setPose(pe,'belly',4000,p)},3300)}q.fl=nx<q.x;pe.querySelector('.flip').style.transform=q.fl?'scaleX(-1)':'';q.x=nx;q.y=ny;pe.style.left=nx+'%';pe.style.top=ny+'%';pe.style.zIndex=Math.round(ny*4)+1})}
 setInterval(wander,4500);
 function fx(t,x,y){const e=document.createElement('div');e.className='fx';e.textContent=t;e.style.left=(x??petPos.x)+'%';e.style.top=((y??petPos.y)-22)+'%';STF().appendChild(e);setTimeout(()=>e.remove(),1300)}
-function hop(){const pe=$('#pet');if(!pe)return;pe.classList.remove('hop');void pe.offsetWidth;pe.classList.add('hop')}
+function hop(o){petVoice(o);const pe=$('#pet');if(!pe)return;pe.classList.remove('hop');void pe.offsetWidth;pe.classList.add('hop')}
 let lastPat=0;
+/* ===== 聲音：背景音樂＋貓狗叫聲（Web Audio 即時合成，不用音檔） ===== */
+const SND=(()=>{const K='petSnd';let cfg={bgm:true,sfx:true};try{Object.assign(cfg,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
+ let ac=null,master=null,bgmG=null,sfxG=null,bgmT=null,step=0,last=0;
+ const sv=()=>{try{localStorage.setItem(K,JSON.stringify(cfg))}catch(e){}};
+ function init(){if(ac)return ac;const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;
+  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+  ac=new C();master=ac.createGain();master.gain.value=.9;master.connect(ac.destination);
+  bgmG=ac.createGain();bgmG.gain.value=0;bgmG.connect(master);sfxG=ac.createGain();sfxG.gain.value=1;sfxG.connect(master);return ac}
+ function wake(){if(!init())return;if(ac.state==='suspended')ac.resume();if(cfg.bgm)startBgm()}
+ ['pointerdown','keydown','touchend'].forEach(ev=>document.addEventListener(ev,wake,{passive:true}));
+ document.addEventListener('visibilitychange',()=>{if(!ac)return;if(document.hidden)ac.suspend();else if(cfg.bgm||cfg.sfx)ac.resume()});
+ let nb=null;const noise=()=>{if(nb)return nb;nb=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return nb};
+ // 母音共振峰：source → 3 個 bandpass 並聯
+ function formants(src,t,fs,dst){fs.forEach(([f,q,g])=>{const b=ac.createBiquadFilter();b.type='bandpass';b.Q.value=q;f.forEach(([v,dt],i)=>i?b.frequency.linearRampToValueAtTime(v,t+dt):b.frequency.setValueAtTime(v,t));const gg=ac.createGain();gg.gain.value=g;src.connect(b);b.connect(gg);gg.connect(dst)})}
+ const R=(a,b)=>a+Math.random()*(b-a);
+ function meow(t,baby){const d=baby?R(.45,.6):R(.6,.85),p=baby?R(780,900):R(520,620),o=ac.createOscillator(),env=ac.createGain(),lp=ac.createBiquadFilter(),out=ac.createGain();
+  o.type='sawtooth';o.frequency.setValueAtTime(p*.85,t);o.frequency.linearRampToValueAtTime(p*1.25,t+d*.3);o.frequency.linearRampToValueAtTime(p*1.05,t+d*.65);o.frequency.linearRampToValueAtTime(p*.7,t+d);
+  const vib=ac.createOscillator(),vg=ac.createGain();vib.frequency.value=6;vg.gain.value=p*.02;vib.connect(vg);vg.connect(o.frequency);
+  lp.type='lowpass';lp.frequency.setValueAtTime(500,t);lp.frequency.linearRampToValueAtTime(5000,t+d*.18);lp.frequency.linearRampToValueAtTime(2200,t+d);
+  o.connect(lp);env.gain.setValueAtTime(0,t);env.gain.linearRampToValueAtTime(.55,t+.05);env.gain.setValueAtTime(.55,t+d*.55);env.gain.exponentialRampToValueAtTime(.001,t+d);
+  formants(lp,t,[[[[380,0],[950,d*.35],[1000,d*.6],[520,d]],5,1],[[[2300,0],[1700,d*.35],[1300,d*.65],[900,d]],7,.6],[[[3300,0],[2900,d]],9,.25]],env);
+  out.gain.value=baby?1.3:1.5;env.connect(out);out.connect(sfxG);o.start(t);vib.start(t);o.stop(t+d+.05);vib.stop(t+d+.05);return d}
+ function woof(t,baby){const d=baby?R(.11,.15):R(.16,.22),p=baby?R(520,620):R(230,290),o=ac.createOscillator(),env=ac.createGain(),lp=ac.createBiquadFilter(),out=ac.createGain();
+  o.type='sawtooth';o.frequency.setValueAtTime(p*1.15,t);o.frequency.exponentialRampToValueAtTime(p*1.3,t+d*.2);o.frequency.exponentialRampToValueAtTime(p*.7,t+d);
+  lp.type='lowpass';lp.frequency.setValueAtTime(600,t);lp.frequency.exponentialRampToValueAtTime(baby?4500:3000,t+d*.25);lp.frequency.exponentialRampToValueAtTime(800,t+d);o.connect(lp);
+  const n=ac.createBufferSource();n.buffer=noise();const nf=ac.createBiquadFilter();nf.type='bandpass';nf.frequency.value=baby?2000:1200;nf.Q.value=1.2;const ng=ac.createGain();ng.gain.setValueAtTime(.0,t);ng.gain.linearRampToValueAtTime(.35,t+.01);ng.gain.exponentialRampToValueAtTime(.001,t+d*.8);n.connect(nf);nf.connect(ng);ng.connect(env);
+  env.gain.setValueAtTime(0,t);env.gain.linearRampToValueAtTime(.9,t+.012);env.gain.exponentialRampToValueAtTime(.3,t+d*.5);env.gain.exponentialRampToValueAtTime(.001,t+d);
+  formants(lp,t,[[[[500,0],[750,d*.3],[600,d]],4,1],[[[1100,0],[1400,d*.3],[1000,d]],6,.7],[[[2600,0],[2400,d]],8,.25]],env);
+  out.gain.value=baby?1.1:1.3;env.connect(out);out.connect(sfxG);o.start(t);o.stop(t+d+.05);n.start(t);n.stop(t+d);return d}
+ function purr(t){const d=1.6,n=ac.createBufferSource();n.buffer=noise();n.loop=true;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=260;const am=ac.createGain();am.gain.value=0;
+  const lfo=ac.createOscillator();lfo.type='sine';lfo.frequency.value=24;const lg=ac.createGain();lg.gain.value=.5;lfo.connect(lg);lg.connect(am.gain);
+  const env=ac.createGain();env.gain.setValueAtTime(0,t);env.gain.linearRampToValueAtTime(3,t+.3);env.gain.setValueAtTime(3,t+d-.4);env.gain.linearRampToValueAtTime(0,t+d);
+  n.connect(am);am.connect(lp);lp.connect(env);env.connect(sfxG);n.start(t);lfo.start(t);n.stop(t+d);lfo.stop(t+d)}
+ function voice(kind,baby,o={}){if(!cfg.sfx||!init())return;if(ac.state==='suspended')ac.resume();const now=ac.currentTime,gap=o.gap??1.2;if(now-last<gap)return;last=now;let t=now+.02;
+  if(kind==='dog'){const k=baby?(Math.random()<.5?2:3):(Math.random()<.6?1:2);for(let i=0;i<k;i++)t+=woof(t,baby)+R(.07,.13)}
+  else{if(o.purr&&Math.random()<.45){purr(t);last=now+1}else meow(t,baby)}}
+ // 背景音樂：溫柔的音樂盒（C 大調 I–vi–IV–V，每次旋律隨機，五聲音階）
+ const CH=[[60,64,67],[57,60,64],[53,57,60],[55,59,62]],PENT=[0,2,4,7,9],mf=m=>440*Math.pow(2,(m-69)/12),BEAT=.5;
+ function bell(f,t,v,dur){const o=ac.createOscillator(),o2=ac.createOscillator(),g=ac.createGain(),g2=ac.createGain();o.type='sine';o2.type='sine';o.frequency.value=f;o2.frequency.value=f*3.01;g2.gain.value=.18;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0008,t+dur);o.connect(g);o2.connect(g2);g2.connect(g);g.connect(bgmG);o.start(t);o2.start(t);o.stop(t+dur+.05);o2.stop(t+dur+.05)}
+ function pad(ms,t,dur){ms.forEach(m=>{const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=mf(m-12);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.035,t+.4);g.gain.setValueAtTime(.035,t+dur-.5);g.gain.linearRampToValueAtTime(0,t+dur);o.connect(g);g.connect(bgmG);o.start(t);o.stop(t+dur+.05)})}
+ let nextT=0,prevN=72;
+ function sched(H){if(!ac||(!cfg.bgm&&H==null))return;const hz=H??ac.currentTime+1.2;while(nextT<hz){const bar=Math.floor(step/8),ch=CH[bar%4],b=step%8,t=nextT;
+   if(b===0)pad(ch,t,BEAT*8);
+   if(b===0||b===4)bell(mf(ch[0]-12),t,.05,1.6);
+   const rest=Math.random()<(b%2?.55:.2);if(!rest){let cand=[];for(let o=60;o<=84;o+=12)PENT.forEach(x=>cand.push(o+x));if(b===0)cand=cand.filter(n=>ch.some(c=>(n-c)%12===0));cand=cand.filter(n=>Math.abs(n-prevN)<=7&&n>=67&&n<=84);const n=cand.length?cand[Math.floor(Math.random()*cand.length)]:72;prevN=n;bell(mf(n),t,.085,b%2?.9:1.4)}
+   step++;nextT+=BEAT}}
+ function startBgm(){if(!cfg.bgm||!init()||bgmT)return;if(ac.state==='suspended')ac.resume();nextT=Math.max(nextT,ac.currentTime+.1);bgmG.gain.cancelScheduledValues(ac.currentTime);bgmG.gain.setValueAtTime(bgmG.gain.value,ac.currentTime);bgmG.gain.linearRampToValueAtTime(.9,ac.currentTime+2);bgmT=setInterval(sched,300);sched()}
+ function stopBgm(){if(bgmT){clearInterval(bgmT);bgmT=null}if(ac){bgmG.gain.cancelScheduledValues(ac.currentTime);bgmG.gain.setValueAtTime(bgmG.gain.value,ac.currentTime);bgmG.gain.linearRampToValueAtTime(0,ac.currentTime+.6)}}
+ return{_off(c){ac=c;master=ac.createGain();master.gain.value=.9;master.connect(ac.destination);bgmG=ac.createGain();bgmG.gain.value=.9;bgmG.connect(master);sfxG=ac.createGain();sfxG.connect(master);nextT=0;step=0},_sched(T){sched(T)},cfg,voice,set(k,v){cfg[k]=v;sv();if(k==='bgm'){v?startBgm():stopBgm()}},init,_ac:()=>ac,meow,woof,purr}})();
+window.SNDOFF=!(SND.cfg.bgm||SND.cfg.sfx);setTimeout(()=>document.querySelectorAll('[data-sndb]').forEach(x=>x.textContent=window.SNDOFF?'🔇':'🔊'));function petVoice(o){const p=CP();if(!p)return;SND.voice(needOf(p),stageOf(p)<2,o)}
+function sndOv(){const c=SND.cfg;openOv(`<h2>🔊 聲音設定</h2><div class="sndrow"><span>🎵 背景音樂</span><button data-snd="bgm" class="${c.bgm?'on':''}">${c.bgm?'開':'關'}</button></div><div class="sndrow"><span>🐾 貓狗叫聲</span><button data-snd="sfx" class="${c.sfx?'on':''}">${c.sfx?'開':'關'}</button></div><p class="hint">在上課時可以先把聲音關掉。如果沒有聲音，請把手機音量調大，並確認沒有開啟靜音模式。</p><div class="row"><button class="pri" data-close>完成</button></div>`)}
+document.addEventListener('click',e=>{if(e.target.closest('[data-sndb]'))return sndOv();const b=e.target.closest('[data-snd]');if(b){const k=b.dataset.snd;SND.set(k,!SND.cfg[k]);if(k==='sfx'&&SND.cfg.sfx)petVoice({gap:0});sndOv();window.SNDOFF=!(SND.cfg.bgm||SND.cfg.sfx);document.querySelectorAll('[data-sndb]').forEach(x=>x.textContent=window.SNDOFF?'🔇':'🔊')}});
+
 room.addEventListener('click',e=>{
  const x=e.target.closest('.x');if(x){const u=+x.parentElement.dataset.u;const i=S.placed.findIndex(p=>p.u===u);if(i>=0){const id=S.placed[i].id;S.placed.splice(i,1);S.inv[id]=(S.inv[id]||0)+1;save();renderRoom();toast(ITM[id].name+' 收回背包了')}return}
  if(e.target.closest('[data-endplay]')){endPlay(true);return}
  if(PL)return;
  const tp=e.target.closest('.pet');if(tp&&!deco&&tp.id!=='pet'){const i=S.pets.findIndex(p=>p.id===+tp.dataset.p);if(i>=0)selectPet(i);return}
- if(e.target.closest('#pet')&&!deco){if(Date.now()-lastPat<3000){fx('💕');return}lastPat=Date.now();S.f=cl(S.f+3);if(stageOf()===0)dN('play');save();fx('💕');hop();renderTop()}
+ if(e.target.closest('#pet')&&!deco){if(Date.now()-lastPat<3000){fx('💕');petVoice({purr:true});return}lastPat=Date.now();S.f=cl(S.f+3);if(stageOf()===0)dN('play');save();fx('💕');hop({purr:true});renderTop()}
 });
 // 裝飾模式拖曳
 let drag=null;
@@ -1097,7 +1152,7 @@ function playLoop(){
   if(P.milk<=0)return endPlay(false);
  }else{
   // 物品在附近而且有在晃動 → 撲到一次
-  if(gap<9&&P.spd>.35&&now-P.lastC>900){P.lastC=now;P.gain=Math.min(20,P.gain+2);S.f=cl(S.f+2);renderTop();hop();fx(Math.random()<.5?'💕':'⭐',mouthX,mouthY+18)}
+  if(gap<9&&P.spd>.35&&now-P.lastC>900){P.lastC=now;P.gain=Math.min(20,P.gain+2);S.f=cl(S.f+2);renderTop();hop({gap:2.5});fx(Math.random()<.5?'💕':'⭐',mouthX,mouthY+18)}
   $('#pbar').style.width=P.gain/20*100+'%';
   $('#ptx').textContent=P.gain>=20?'玩得好開心！':P.spd<.2?'快晃一晃，吸引牠的注意！':`${S.pet}撲過來了！快樂 +${P.gain}`;
   if(P.gain>=20||now-P.t0>40000)return endPlay(false);
@@ -1231,7 +1286,7 @@ zmInit();setTimeout(rscFit,900);addEventListener('resize',()=>{clearTimeout(rscF
 document.addEventListener('click',e=>{if(!e.target.closest('[data-zoom]'))return;const z=!document.body.classList.contains('zm');document.body.classList.toggle('zm',z);try{localStorage.setItem('petvocab-zm',z?'1':'0')}catch(err){}cmHud();rscFit()});
 function cmHud(){const h=$('#cmhud');if(!h||!document.body.classList.contains('cm')||!S||!S.pets)return;const p=CP();const st=[['🍖',S.h],['😊',S.f],['🫧',S.c]];
  h.innerHTML=(p?`<button class="pc" data-sheet="pet">${petArt(p.type,mood(p),p.wear)}<b>${esc(p.name)}</b>${st.map(x=>`<span class="st${x[1]<25?' lo':''}">${x[0]}${x[1]}</span>`).join('')} ▾</button>`:`<button data-adopt>＋ 領養</button>`)+
- (tab==='room'?`<button data-sheet="room">🏠 ${esc(CR().name)} ▾</button><button class="care" data-sheet="acts">🐾 照顧</button><button class="zb" data-zoom aria-label="切換房間大小">🔍</button>`:'')+`<button class="gm" data-place-go="shop" aria-label="寶石（點一下去用品店）">${gemSVG()}<span class="num">${S.gems}</span></button>`}
+ (tab==='room'?`<button data-sheet="room">🏠 ${esc(CR().name)} ▾</button><button class="care" data-sheet="acts">🐾 照顧</button><button class="zb" data-zoom aria-label="切換房間大小">🔍</button>`:'')+`<button class="gm" data-place-go="shop" aria-label="寶石（點一下去用品店）">${gemSVG()}<span class="num">${S.gems}</span></button><button class="sndc" data-sndb aria-label="聲音設定">${window.SNDOFF?'🔇':'🔊'}</button>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sheet]');if(b)return sheetOpen(b.dataset.sheet);if(e.target.closest('[data-sheet-close]'))return sheetClose();
  if(SHK&&e.target.closest('#shB [data-room],#shB [data-house],#shB [data-pick],#shB [data-adopt],#shB [data-expand]'))setTimeout(sheetClose,0);
  if(SHK==='acts'&&e.target.closest('#shB #acts button'))setTimeout(sheetClose,0)});

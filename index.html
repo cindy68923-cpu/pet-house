@@ -857,7 +857,10 @@ function renderTop(){
  cmHudLater();$('#stats').innerHTML=st.map(s=>`<div class="stat">${s[0]} <span class="num">${s[1]}</span><div class="bar"><i style="width:${s[1]}%;background:${s[1]<25?'var(--bad)':s[2]}"></i></div></div>`).join('')+`<div class="stat">成長 <span class="num">${stageOf()===2?'MAX':wt?'待過關':gp+'%'}</span><div class="bar"><i style="width:${gp}%;background:${wt?'#f0a03c':'var(--good)'}"></i></div></div>`+(wt?`<p class="hint" style="grid-column:1/-1;margin:2px 0 0">🏁 再通過 <b>${wt}</b> 個單元過關測驗，${esc(S.pet)}就能長大！</p>`:'');
 }
 /* ===== 房間 ===== */
-const room=$('#room');let deco=false;const PP={};const pos=p=>PP[p.id]||(PP[p.id]={x:15+Math.random()*70,y:72+Math.random()*22});let petPos={x:50,y:82};
+const room=$('#room');let deco=false;const PP={};const pW=p=>24*STM(p)*(isSpr(p)?1.6:1);
+function crowd(p,x,y){return S.pets.some(o=>o!==p&&(o.r||0)===(p.r||0)&&PP[o.id]&&Math.abs(PP[o.id].x-x)<(pW(o)+pW(p))/2*.62&&Math.abs(PP[o.id].y-y)<13)}
+function freeSpot(p){let best=null,bd=-1;for(let k=0;k<16;k++){const x=12+Math.random()*76,y=72+Math.random()*22;if(!crowd(p,x,y))return{x,y};let d=99;S.pets.forEach(o=>{if(o!==p&&(o.r||0)===(p.r||0)&&PP[o.id])d=Math.min(d,Math.abs(PP[o.id].x-x))});if(d>bd){bd=d;best={x,y}}}return best}
+const pos=p=>PP[p.id]||(PP[p.id]=Object.assign({},freeSpot(p)));let petPos={x:50,y:82};
 const RIMG=[[76,92],[76,92],[79,93],[79,93],[81,93.5],[81,93.5],[84,95]];
 function roomGeo(i){const [F0,F1]=RIMG[i]||[60,100],hs=(F1-F0)/.36;return {t:F0-.62*hs,hs,wh:F0/.6}}
 const STF=()=>$('#stf')||room,STW=()=>$('#stw')||room;
@@ -872,7 +875,7 @@ function renderRoom(){
   if(d.id==='waterbowl'){const w=Math.round(wlv(CR()));e.classList.add('wb');if(w<=0)e.classList.add('wbe');e.insertAdjacentHTML('beforeend',`<span class="wlv${w<=0?' emp':w<40?' low':''}">💧${w<=0?'沒水了':w+'%'}</span>`)}
   (d.cat==='wall'?STW():STF()).appendChild(e)});
  renderRtabs();
- S.pets.forEach((p,i)=>{if((p.r||0)!==S.ri)return;const q=pos(p);if(q.perch){q.perch=0;q.y=q.gy||88}const pe=document.createElement('div');pe.className='pet';pe.dataset.p=p.id;if(i===S.cur){pe.id='pet';petPos=q}
+ S.pets.forEach((p,i)=>{if((p.r||0)!==S.ri)return;const q=pos(p);if(q.perch){q.perch=0;q.y=q.gy||88}if(crowd(p,q.x,q.y)){const f=freeSpot(p);q.x=f.x;q.y=f.y}const pe=document.createElement('div');pe.className='pet';pe.dataset.p=p.id;if(i===S.cur){pe.id='pet';petPos=q}
   const sc=STM(p)*(isSpr(p)?1.6:1);pe.style.width=24*sc+'cqw';pe.style.left=q.x+'%';pe.style.top=q.y+'%';pe.style.zIndex=Math.round(q.y*4)+1;
   pe.innerHTML=`<div class="flip" style="transform:${q.fl?'scaleX(-1)':''}">${isSpr(p)?sprHTML(p):petArt(p.type,mood(p),p.wear)}</div>`;if(isSpr(p)){pe.classList.add('spr');pe.dataset.pose=idlePose(p)}STF().appendChild(pe)});
  if(S.ri===0){const dr=document.createElement('button');dr.className='door hot';dr.setAttribute('aria-label','出門到小鎮');dr.dataset.door='1';dr.innerHTML='';room.appendChild(dr)}
@@ -891,12 +894,13 @@ function sleepIn(p,pe,vis,dur){const q=pos(p),el=room.querySelector(`.it[data-u=
  if(far&&isSpr(p))setPose(pe,'run',2500,p);q.x=tx;q.y=ty;pe.style.left=tx+'%';pe.style.top=ty+'%';pe.style.zIndex=Math.round(vis.y*4)+2;
  const w=far?2600:0;q.busy=Date.now()+w+dur;q.perch=0;
  setTimeout(()=>{if(!pe.isConnected||(PL&&p===CP()))return;if(stageOf(p)===2){pe.classList.add('inbed');setTimeout(()=>pe.classList.remove('inbed'),dur)}if(isSpr(p))setPose(pe,'sleep',dur,p);fx('💤',tx,ty);if(Date.now()-(cool['v'+p.id]||0)>300000){cool['v'+p.id]=Date.now();p.f=cl(p.f+2);save();renderTop()}},w)}
-function wander(){if(deco)return;S&&S.pets.forEach((p,i)=>{if(PL&&i===S.cur)return;if(S.pets.length>1&&Math.random()<.35)return;const pe=room.querySelector(`.pet[data-p="${p.id}"]`);if(!pe)return;if(SP[p.type]&&SP[p.type].st&&stageOf(p)===0)return;const q=pos(p);let nx=12+Math.random()*76,ny=70+Math.random()*24,vis=null;
+function wander(){if(deco)return;S&&S.pets.forEach((p,i)=>{if(PL&&i===S.cur)return;if(S.pets.length>1&&Math.random()<.35)return;const pe=room.querySelector(`.pet[data-p="${p.id}"]`);if(!pe)return;if(SP[p.type]&&SP[p.type].st&&stageOf(p)===0)return;const q=pos(p);let nx=12+Math.random()*76,ny=70+Math.random()*24,vis=null;for(let k=0;k<12&&crowd(p,nx,ny);k++){nx=12+Math.random()*76;ny=70+Math.random()*24}
  const shc=SP[p.type]&&SP[p.type].sh&&stageOf(p)===2;
  if(q.busy&&Date.now()<q.busy&&!(PL&&p===CP()))return;
  if(q.perch){if(!shc||PL&&p===CP()){q.perch=0}else{const gx=Math.max(8,Math.min(92,q.x+(Math.random()<.5?-1:1)*(10+Math.random()*12))),gy=q.gy||88;q.fl=gx<q.x;pe.querySelector('.flip').style.transform=q.fl?'scaleX(-1)':'';q.perch=0;catJump(pe,p,q,gx,gy,'sit',Math.round(gy*4)+1);return}}
  const sp=S.placed.filter(o=>VISIT[o.id]&&(!CATV.test(o.id)||needOf(p)==='cat'));
- if(sp.length&&Math.random()<.35){vis=sp[Math.random()*sp.length|0];if(BEDS.test(vis.id)&&isSpr(p)&&Math.random()<.6&&(ITM[vis.id].for==='both'||ITM[vis.id].for===needOf(p))){sleepIn(p,pe,vis,8000+Math.random()*6000);return}const box=/^box|^tunnel/.test(vis.id);nx=Math.max(8,Math.min(92,vis.x+(box?0:(Math.random()<.5?-1:1)*ITM[vis.id].size*.4)));ny=Math.max(68,Math.min(97,vis.y+.5))}
+ if(sp.length&&Math.random()<.35){vis=sp[Math.random()*sp.length|0];if(crowd(p,vis.x,Math.max(68,Math.min(97,vis.y))))vis=null}
+ if(vis){if(BEDS.test(vis.id)&&isSpr(p)&&Math.random()<.6&&(ITM[vis.id].for==='both'||ITM[vis.id].for===needOf(p))){sleepIn(p,pe,vis,8000+Math.random()*6000);return}const box=/^box|^tunnel/.test(vis.id);nx=Math.max(8,Math.min(92,vis.x+(box?0:(Math.random()<.5?-1:1)*ITM[vis.id].size*.4)));ny=Math.max(68,Math.min(97,vis.y+.5));if(crowd(p,nx,ny)){vis=null;nx=q.x;ny=q.y}}
  if(vis)setTimeout(()=>{if(!room.querySelector(`.pet[data-p="${p.id}"]`)||(PL&&p===CP()))return;fx(VISIT[vis.id],q.x,q.y);if(Date.now()-(cool['v'+p.id]||0)>300000){cool['v'+p.id]=Date.now();p.f=cl(p.f+2);save();renderTop()}},2600);
  const exw=hasEx(p)&&stageOf(p)===2;if(exw&&vis&&vis.id==='waterbowl'){const dir=q.x<vis.x?1:-1;nx=Math.max(6,Math.min(94,vis.x-dir*.2*24*1.6));ny=Math.max(68,Math.min(97,vis.y-.4))}
  if(isSpr(p)){const dx=nx-q.x,dy=ny-q.y;setPose(pe,Math.abs(dx)<5&&dy<-3?'back34':(exw&&Math.hypot(dx,dy)<40?'walk':'run'),exw&&Math.hypot(dx,dy)<40?3200:2500,p)}

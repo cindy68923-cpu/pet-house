@@ -931,7 +931,7 @@ const SND=(()=>{const K='petSnd';let cfg={bgm:true,sfx:true};try{Object.assign(c
  function voice(kind,baby,o={}){if(!cfg.sfx||!init())return;if(ac.state==='suspended')ac.resume();const now=ac.currentTime,gap=o.gap??1.2;if(now-last<gap)return;last=now;let t=now+.02;
   if(kind==='dog'){const k=baby?(Math.random()<.5?2:3):(Math.random()<.6?1:2);for(let i=0;i<k;i++)t+=woof(t,baby)+R(.07,.13)}
   else{if(o.purr&&Math.random()<.45){purr(t);last=now+1}else meow(t,baby)}}
- // 背景音樂：依場景切換（家＝木吉他、小鎮戶外＝輕快出遊、店家＝慵懶法式咖啡廳爵士）
+ // 背景音樂：依場景切換（家＝木吉他、小鎮戶外＝牧場風輕快民謠、店家＝慵懶法式咖啡廳爵士）
  const mf=m=>440*Math.pow(2,(m-69)/12),pick=a=>a[Math.floor(Math.random()*a.length)];
  let fx=null;function bus(){if(fx)return fx;const d=ac.createDelay(1),fb=ac.createGain(),wet=ac.createGain(),lp=ac.createBiquadFilter();d.delayTime.value=.42;fb.gain.value=.3;wet.gain.value=.22;lp.type='lowpass';lp.frequency.value=3500;d.connect(lp);lp.connect(fb);fb.connect(d);d.connect(wet);wet.connect(bgmG);const dry=ac.createGain();dry.connect(bgmG);dry.connect(d);fx={dry,wet};return fx}
  function tone(f,t,dur,o){o=o||{};const g=ac.createGain(),v=o.v??.08,a=o.a??.005,typ=o.type||'sine';const os=[];(o.parts||[[1,1]]).forEach(([r,amp])=>{const x=ac.createOscillator(),xg=ac.createGain();x.type=typ;x.frequency.value=f*r;if(o.vib){const l=ac.createOscillator(),lg=ac.createGain();l.frequency.value=5;lg.gain.value=f*r*.006;l.connect(lg);lg.connect(x.frequency);l.start(t);l.stop(t+dur+.1)}xg.gain.value=amp;x.connect(xg);xg.connect(g);x.start(t);x.stop(t+dur+.1);os.push(x)});
@@ -948,11 +948,13 @@ const SND=(()=>{const K='petSnd';let cfg={bgm:true,sfx:true};try{Object.assign(c
     if(b===0)pluckKS(ch[0],t,v*1.1);if(b===4)pluckKS(ch[1],t,v);
     const pat={1:2,2:3,3:4,5:3,6:4,7:5};if(pat[b]!=null)pluckKS(ch[pat[b]],t+(Math.random()*.012),v*(b===2||b===6?.8:.65));
     if(b===0||b===4){this.mel=this.mel||ch[5];if(Math.random()<.55){const sc=[67,69,71,74,76,79];const c=sc.filter(n=>Math.abs(n-this.mel)<=4);const n=b===0?ch[5]:pick(c.length?c:[ch[5]]);this.mel=n;pluckKS(n+(n<72?12:0),t+.01,v*.9)}}}},
-  out:{beat:.27,prog:[[67,71,74],[62,66,69],[64,67,71],[60,64,67]],
-   step(b,bar,ch,t,B){const r=ch[0]-24;if(b===0||b===4)tone(mf(r),t,.35,{v:.11,type:'triangle',wet:false});if(b===2||b===6)tone(mf(r+7),t,.3,{v:.08,type:'triangle',wet:false});
-    if(b%2===1)ch.forEach(m=>tone(mf(m),t,.18,{v:.025,type:'sawtooth',lp:2200,wet:false}));
-    if(b%2===1)hit(t,{v:.018,d:.04});if(b===2||b===6)hit(t,{v:.05,f:1800,ft:'bandpass',d:.09});
-    if(!this.mel||b===0)this.mel=this.mel||76;const sc=[67,69,71,74,76,79,81,83];if(Math.random()<(b%2?.45:.8)){const c=sc.filter(n=>Math.abs(n-this.mel)<=5);const n=b===0?pick(ch.map(x=>x+12).filter(x=>x>=71&&x<=86)):pick(c.length?c:sc);this.mel=n;tone(mf(n),t,B*1.6,{v:.05,vib:1,a:.02,sus:.05,parts:[[1,1],[2,.12]]})}}},
+  out:{beat:.25,prog:[[53,[65,69,72,77]],[58,[65,70,74,77]],[48,[64,67,70,76]],[53,[65,69,72,77]],[50,[65,69,74,77]],[58,[65,70,74,77]],[48,[64,67,72,76]],[53,[65,69,72,77]]],
+   step(b,bar,ch,t,B){const r=ch[0],v=ch[1];
+    if(b===0)pluckKS(r-12,t,.75);if(b===4)pluckKS(r-5,t,.65);if(b===6&&Math.random()<.5)pluckKS(r-10,t,.5);
+    if(b===2||b===6)v.forEach((m,k)=>pluckKS(m,t+k*.012,.32));if(b===3||b===7)v.slice(1).forEach((m,k)=>pluckKS(m,t+k*.01,.2));
+    hit(t,{v:b%2?.012:.02,d:.05,f:7000});if(b===2||b===6)hit(t,{v:.06,f:1600,ft:'bandpass',d:.04});
+    const ph=bar%4;if(b===0&&ph===0){const sc=[72,74,76,77,79,81,84];let n=pick([72,76,77,79]);this.motif=[];for(let k=0;k<8;k++){const c=sc.filter(x=>Math.abs(x-n)<=4);n=pick(c);this.motif.push(Math.random()<.22?null:n)}}
+    if(this.motif&&b%1===0){const idx=(ph%2)*4+(b>>1);if(b%2===0){let n=this.motif[idx];if(n!=null){if(ph===3&&b===6)n=v[3]+12>84?v[3]:v[3]+12;if(ph===3&&b>6)n=null}if(n!=null)tone(mf(n),t,B*1.8,{v:.055,vib:1,a:.015,sus:.06,parts:[[1,1],[2,.1],[3,.05]]})}}}},
   cafe:{beat:.3,prog:[[43,[58,62,65,69]],[36,[52,58,62,69]],[41,[57,60,64,67]],[38,[53,57,60,64]],[43,[58,62,65,69]],[36,[52,58,61,67]],[41,[57,60,64,67]],[41,[57,62,64,67]]],
    step(b,bar,ch,t,B){const r=ch[0],v=ch[1],sw=b%2?B*.32:0,T=t+sw,q=b>>1,nxt=ST.cafe.prog[(bar+1)%8][0];
     if(b%2===0){const walk=[r,r+7,r+(q===2?10:3),nxt+(Math.random()<.5?1:-1)];bassUp(walk[q],T,B*1.9)}

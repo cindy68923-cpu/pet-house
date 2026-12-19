@@ -184,7 +184,8 @@ table.ttl td{vertical-align:middle}
 .rvrow.k{background:#e8f6ee;color:#3b2a20}.rvrow.k .w{color:#b4532a}.rvrow.k .p,.rvrow.k .z{color:#6b5a4c}.rvrow.k button[data-know]{background:#2e9e5b;color:#fff;border-color:#2e9e5b}.rvrow.k .spk{color:#3b2a20}
 .spk{min-height:36px;min-width:36px;padding:0;border-radius:50%}
 .fc{margin:10px auto;min-height:190px;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;background:linear-gradient(160deg,#fff7ee,#ffe9d9);color:#3b2a20;box-shadow:0 4px 14px #7a4a2a22;padding:16px;text-align:center;width:100%}
-.fc .w{font-size:clamp(30px,9vw,44px);font-weight:700}.fc .p{font-size:14px;color:#8a7262}.fc .z{font-size:22px;font-weight:700}
+.fc .w{font-size:clamp(30px,9vw,44px);font-weight:700;line-height:1.15}
+.fc .w,.fc .bw{max-width:100%;overflow-wrap:anywhere}.fc .p{font-size:14px;color:#8a7262}.fc .z{font-size:22px;font-weight:700}
 .fc .bw{font-size:clamp(26px,7.5vw,36px);font-weight:700;color:#3b2a20;line-height:1.2}
 .fc .bw .kk{font-size:14px;font-weight:400}.fc small{font-size:12px;color:#8a7262}
 .roomlist{display:grid;gap:6px;margin:10px 0}
@@ -1584,13 +1585,14 @@ function speak(t){if(audPlay(t))return;const k=audKey(t);if(!k)return ttsSpeak(t
  Promise.resolve(AUDLOAD[k]).then(ok=>{if(!ok||!audPlay(t))ttsSpeak(t)})}
 let RV={i:0,flip:false,only:false};
 const exHTML=e=>esc(e).replace(/⟦(.+?)⟧/g,'<b>$1</b>');
-function fcBack(v){const j=v.lv>=7?JZX[v.en]:null;return `<span class="bw en">${esc(v.disp)}${j&&j[0]?` <span class="kk">[${esc(j[0])}]</span>`:''}</span><span class="z"><span class="p">${esc(v.pos)}</span> ${esc(v.zh)}</span>${j&&j[2]?`<span class="mn m${j[1]}"><i>${JZL[j[1]]||''}</i>${esc(j[2])}</span>`:''}${v.ex?`<span class="ex en">${exHTML(v.ex)}${j&&j[3]?`<br><small>${esc(j[3])}</small>`:''}</span>`:''}`}
+function fcW(t,mx){const L=Math.max(...String(t).split(/[\/\s]+/).map(x=>x.length),1);return ` style="font-size:min(${mx},calc((100vw - 96px)/${(L*.64).toFixed(2)}))">${esc(t).replace(/\//g,'/<wbr>')}`}
+function fcBack(v){const j=v.lv>=7?JZX[v.en]:null;return `<span class="bw en"${fcW(v.disp,'clamp(26px,7.5vw,36px)')}${j&&j[0]?` <span class="kk">[${esc(j[0])}]</span>`:''}</span><span class="z"><span class="p">${esc(v.pos)}</span> ${esc(v.zh)}</span>${j&&j[2]?`<span class="mn m${j[1]}"><i>${JZL[j[1]]||''}</i>${esc(j[2])}</span>`:''}${v.ex?`<span class="ex en">${exHTML(v.ex)}${j&&j[3]?`<br><small>${esc(j[3])}</small>`:''}</span>`:''}`}
 function reviewOv(mode){const all=pool(),ws=RV.only?all.filter(v=>!(S.known&&S.known[v.en])):all;S.known=S.known||{};
  const head=`<h2>📖 單字複習</h2><p class="sub">${unitLabel()}・已經會 ${knownN(all)}／${all.length} 字${curLv()>=7?'':'<br>英檢：'+[1,2,3].map(g=>[g,all.filter(v=>v.g===g).length]).filter(x=>x[1]).map(x=>GTXT[x[0]]+' '+x[1]+' 字').join('・')+(all.some(v=>!v.g)?'・未列 '+all.filter(v=>!v.g).length+' 字':'')}</p><div class="rvtabs"><button data-rv="list" class="${mode==='list'?'pri':''}">單字列表</button><button data-rv="card" class="${mode==='card'?'pri':''}">翻字卡</button><button data-rvonly>${RV.only?'✅ ':''}只看還不會的</button></div>`;
  if(mode==='list'){const ol=$('#box .rvlist'),st=ol?ol.scrollTop:0,bs=$('#box')?$('#box').scrollTop:0;openOv(head+(ws.length?`<div class="rvlist">${ws.map(v=>`<div class="rvrow ${S.known[v.en]?'k':''}"><button class="spk" data-say="${esc(v.en)}" aria-label="發音">🔊</button><div><span class="w en">${esc(v.disp)}</span><span class="p">${esc(v.pos)}</span>${gBadge(v)}<div class="z">${esc(v.zh)}</div></div><button data-know="${esc(v.en)}">${S.known[v.en]?'✓ 會了':'會了？'}</button></div>`).join('')}</div>`:'<p class="empty">這個單元的字都會了！</p>')+`<div class="row"><button data-close>關閉</button><button class="pri" data-go-quiz>開始測驗</button></div>`);if(ol){const nl=$('#box .rvlist');if(nl)nl.scrollTop=st;$('#box').scrollTop=bs}return}
  if(!ws.length){openOv(head+'<p class="empty">這個單元的字都會了！</p><div class="row"><button data-close>關閉</button></div>');return}
  RV.i=Math.min(RV.i,ws.length-1);const v=ws[RV.i];
- openOv(head+`<p class="prog"><span>第 ${RV.i+1}／${ws.length} 張</span><span>點卡片翻面</span></p><button class="fc" data-fc>${RV.flip?fcBack(v):`<span class="w en">${esc(v.disp)}</span><span class="p">${esc(v.pos)}</span>${gBadge(v)}<small>想一想中文是什麼？</small>`}</button>
+ openOv(head+`<p class="prog"><span>第 ${RV.i+1}／${ws.length} 張</span><span>點卡片翻面</span></p><button class="fc" data-fc>${RV.flip?fcBack(v):`<span class="w en"${fcW(v.disp,'clamp(30px,9vw,44px)')}</span><span class="p">${esc(v.pos)}</span>${gBadge(v)}<small>想一想中文是什麼？</small>`}</button>
  <div class="row" style="justify-content:space-between"><button data-rvp ${RV.i?'':'disabled'}>← 上一張</button><button class="spk" data-say="${esc(v.en)}" aria-label="發音">🔊</button><button data-know="${esc(v.en)}" data-adv>${S.known[v.en]?'✓ 會了':'我會了'}</button><button data-rvn ${RV.i<ws.length-1?'':'disabled'}>下一張 →</button></div>
  <div class="row"><button data-close>關閉</button><button class="pri" data-go-quiz>開始測驗</button></div>`);
  RV.mode='card'}

@@ -94,7 +94,14 @@ i.sp1{display:block;width:100%;transform:scale(1.45);transform-origin:50% 92%;as
 .it svg{display:block;width:100%;height:auto}
 .room.deco .it{pointer-events:auto;cursor:grab;outline:2px dashed #fff9;outline-offset:3px;border-radius:8px}
 .it .x{position:absolute;top:-12px;right:-12px;width:28px;height:28px;min-height:0;padding:0;border-radius:50%;background:var(--bad);color:#fff;font-size:14px;display:none;box-shadow:none}
-.room.deco .it .x{display:block}.room.deco .pet,.room.deco .pet *{pointer-events:none!important}.room.deco .pet{display:none!important}.room.deco .it.drg{z-index:900!important}
+.room.deco .it .x{display:block}
+.it.wb{pointer-events:auto;cursor:pointer}
+.it .wlv{position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);white-space:nowrap;font:700 11px system-ui,sans-serif;background:#fffd;color:#3a7bbf;border-radius:10px;padding:1px 6px;box-shadow:0 1px 3px #0003}
+.it .wlv.low{color:#c47a1a}
+.it .wlv.emp{color:#fff;background:#d9534f;animation:wbp 1.4s infinite}
+@keyframes wbp{50%{transform:translateX(-50%) scale(1.12)}}
+.it.wbe svg,.it.wbe img{filter:saturate(.4) brightness(.92)}
+.deco .it .wlv{display:none}.room.deco .pet,.room.deco .pet *{pointer-events:none!important}.room.deco .pet{display:none!important}.room.deco .it.drg{z-index:900!important}
 .pet{position:absolute;width:24cqw;transform:translate(-50%,-100%);transition:left 2.4s ease-in-out,top 2.4s ease-in-out;z-index:500;cursor:pointer}
 .pet .flip{transition:transform .3s}
 .pet svg,.big svg{width:100%;height:auto;display:block}
@@ -469,7 +476,7 @@ const IT=[
 ['sweater','毛衣','sweater',15,'wear','both',0,{},'穿搭：穿在身上'],
 ['tee','T恤','👕',10,'wear','both',0,{},'穿搭：穿在身上'],
 ['raincoat','狗狗雨衣','raincoat',12,'wear','dog',0,{},'穿搭：穿在身上'],
-['waterbowl','水碗','waterbowl',5,'furn','both',11,{},'同一間房的毛孩飽足下降變慢'],
+['waterbowl','水碗','waterbowl',5,'furn','both',11,{},'同一間房的毛孩飽足下降變慢；水大約 1 天會喝完，點水碗花 1 顆寶石加滿'],
 ['fountain','飲水機','fountain',18,'furn','both',13,{},'飽足下降更慢，毛孩會自己去喝水'],
 ['feeder','自動餵食器','feeder',25,'furn','both',12,{},'同一間房的毛孩飽足不會掉到 40 以下'],
 ['box','紙箱','box',3,'furn','both',18,{},'貓咪最愛鑽進去，會自己去待著'],
@@ -837,7 +844,8 @@ const sprHTML=p=>SP[p.type].sh?`<div class="sprs">${SPR_POSES.concat(SPR_EX,CEX)
 const idlePose=p=>{const m=mood(p);if(hasEx(p)&&stageOf(p)===2){if(m==='happy')return ['happy','bow','belly','sitf'][Math.random()*4|0];if(m==='sad')return 'sad';return ['sitf','sitf','sit','sit34','lie'][Math.random()*5|0]}if(m==='happy')return Math.random()<.5?'happy':'sit';if(m==='sad')return 'sad';return ['sit','sit','sit34','lie'][Math.random()*4|0]};
 function setPose(pe,pose,ms,p){if(!pe||!pe.classList.contains('spr'))return;pe.dataset.pose=pose;clearTimeout(pe._pt);if(ms)pe._pt=setTimeout(()=>{if(pe.isConnected)pe.dataset.pose=idlePose(p||S.pets.find(q=>q.id==pe.dataset.p)||CP())},ms)}
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.remove('hide');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.add('hide'),2200)}
-function tick(){const now=Date.now(),hr=(now-S.last)/3600000;if(hr>0){S.pets.forEach(p=>{const pl=(S.rooms[p.r||0]||{placed:[]}).placed,has=id=>pl.some(q=>q.id===id),hf=has('fountain')?.55:has('waterbowl')?.75:1;p.h=cl(p.h-5*hr*hf);if(has('feeder')&&p.h<40)p.h=40;p.f=cl(p.f-4*hr);p.c=cl(p.c-3*hr);if((LOOK[p.type]||{}).lh&&!p.hb&&Math.random()<Math.min(.6,hr*.08))p.hb=1});S.last=now;save()}}
+const WLR=100/24;function wlv(r){return r&&r.wl!=null?r.wl:100}
+function tick(){const now=Date.now(),hr=(now-S.last)/3600000;if(hr>0){S.rooms.forEach(r=>{if((r.placed||[]).some(q=>q.id==='waterbowl'))r.wl=Math.max(0,wlv(r)-hr*WLR)});S.pets.forEach(p=>{const rm=S.rooms[p.r||0]||{placed:[]},pl=rm.placed,has=id=>pl.some(q=>q.id===id),hf=has('fountain')?.55:has('waterbowl')&&wlv(rm)>0?.75:1;p.h=cl(p.h-5*hr*hf);if(has('feeder')&&p.h<40)p.h=40;p.f=cl(p.f-4*hr);p.c=cl(p.c-3*hr);if((LOOK[p.type]||{}).lh&&!p.hb&&Math.random()<Math.min(.6,hr*.08))p.hb=1});S.last=now;save()}}
 /* ===== 介面：頂部、數值 ===== */
 function cmHudLater(){setTimeout(cmHud,0)}
 function renderTop(){
@@ -861,6 +869,7 @@ function renderRoom(){
   e.style.cssText=`left:${p.x}%;top:${p.y}%;width:${d.size*.82}cqw;z-index:${d.cat==='wall'?1:Math.round(p.y*4)};`+(PIC[d.pic]?'':`font-size:${d.size*.74}cqw;width:auto`);
   e.innerHTML=picHTML(d.pic)+'<button class="x" aria-label="收回背包">✕</button>';
   if(d.id==='litterbox'&&!S.pets.some(q=>needOf(q)==='cat'&&q.c<50))e.querySelector('.dirt')?.remove();
+  if(d.id==='waterbowl'){const w=Math.round(wlv(CR()));e.classList.add('wb');if(w<=0)e.classList.add('wbe');e.insertAdjacentHTML('beforeend',`<span class="wlv${w<=0?' emp':w<40?' low':''}">💧${w<=0?'沒水了':w+'%'}</span>`)}
   (d.cat==='wall'?STW():STF()).appendChild(e)});
  renderRtabs();
  S.pets.forEach((p,i)=>{if((p.r||0)!==S.ri)return;const q=pos(p);if(q.perch){q.perch=0;q.y=q.gy||88}const pe=document.createElement('div');pe.className='pet';pe.dataset.p=p.id;if(i===S.cur){pe.id='pet';petPos=q}
@@ -870,7 +879,7 @@ function renderRoom(){
  room.classList.toggle('deco',deco);bubble();
 }
 function bubble(){const pe=$('#pet');if(!pe)return;pe.querySelector('.bub')?.remove();let t='';
- if(CP()&&CP().hb)t='咳咳…有毛球';else if(S.h<30)t='肚子好餓…';else if(S.c<30)t=need()==='cat'?'貓砂好髒…':'想上廁所…';else if(S.f<30)t='陪我玩～';
+ if(CP()&&CP().hb)t='咳咳…有毛球';else if(S.h<30)t='肚子好餓…';else if(S.c<30)t=need()==='cat'?'貓砂好髒…':'想上廁所…';else if(S.f<30)t='陪我玩～';else if(S.placed.some(q=>q.id==='waterbowl')&&wlv(CR())<=0)t='水碗沒水了…';
  if(t){const b=document.createElement('div');b.className='bub';b.textContent=t;pe.appendChild(b)}}
 const VISIT={cushion:'💤',boxtunnel:'🐾',cattower:'🐾',catbench:'😌',waterbowl:'💧',fountain:'💧',box:'📦',box2:'📦',box3:'📦',box4:'📦',tunnel:'🐾',catbed:'💤',catbed2:'💤',catbed3:'💤',catbed4:'💤',catbed5:'💤',dogbed:'💤',coolmat:'😌',warmmat:'😌',aquarium:'👀',cattree:'🐾',scratcher:'💅'};
 const CATV=/^(aquarium|cattree|cattower|catbench|boxtunnel|scratcher)$/;
@@ -892,7 +901,7 @@ function wander(){if(deco)return;S&&S.pets.forEach((p,i)=>{if(PL&&i===S.cur)retu
  const exw=hasEx(p)&&stageOf(p)===2;if(exw&&vis&&vis.id==='waterbowl'){const dir=q.x<vis.x?1:-1;nx=Math.max(6,Math.min(94,vis.x-dir*.2*24*1.6));ny=Math.max(68,Math.min(97,vis.y-.4))}
  if(isSpr(p)){const dx=nx-q.x,dy=ny-q.y;setPose(pe,Math.abs(dx)<5&&dy<-3?'back34':(exw&&Math.hypot(dx,dy)<40?'walk':'run'),exw&&Math.hypot(dx,dy)<40?3200:2500,p)}
  if(shc&&vis&&/cattree|cattower|scratcher/.test(vis.id)){const vv=vis;setTimeout(()=>{if(!pe.isConnected||(PL&&p===CP()))return;const f=vv.x<q.x;pe.querySelector('.flip').style.transform=f?'scaleX(-1)':'';q.fl=f;if(vv.id==='scratcher'){q.busy=Date.now()+4200;setPose(pe,'bow',3800,p);return}if(Math.random()<.35){q.busy=Date.now()+4200;setPose(pe,'scratch',3800,p);return}const el=room.querySelector(`.it[data-u="${vv.u}"]`),st=STF().getBoundingClientRect();if(!el||!st.height)return;const h=el.getBoundingClientRect().height/st.height*100,ph=pe.getBoundingClientRect().height,rt=room.getBoundingClientRect().top;let py=vv.y-h*.8;if(st.top+py/100*st.height-ph<rt+2)py=vv.y-h*.5;q.gy=q.y;q.perch=1;q.busy=Date.now()+9000+Math.random()*6000;catJump(pe,p,q,vv.x,py,Math.random()<.5?'lie':'sit34',Math.round(vv.y*4)+2)},2700)}
- if(exw&&vis&&/waterbowl|coolmat|warmmat/.test(vis.id)){const vid=vis.id,vx=vis.x;setTimeout(()=>{if(!pe.isConnected||(PL&&p===CP()))return;if(vid==='waterbowl'){const f=vx<nx;pe.querySelector('.flip').style.transform=f?'scaleX(-1)':'';q.fl=f;setPose(pe,'drink',3000,p)}else setPose(pe,'belly',4000,p)},3300)}q.fl=nx<q.x;pe.querySelector('.flip').style.transform=q.fl?'scaleX(-1)':'';q.x=nx;q.y=ny;pe.style.left=nx+'%';pe.style.top=ny+'%';pe.style.zIndex=Math.round(ny*4)+1})}
+ if(exw&&vis&&/waterbowl|coolmat|warmmat/.test(vis.id)&&!(vis.id==='waterbowl'&&wlv(CR())<=0)){const vid=vis.id,vx=vis.x;setTimeout(()=>{if(!pe.isConnected||(PL&&p===CP()))return;if(vid==='waterbowl'){const f=vx<nx;pe.querySelector('.flip').style.transform=f?'scaleX(-1)':'';q.fl=f;setPose(pe,'drink',3000,p)}else setPose(pe,'belly',4000,p)},3300)}q.fl=nx<q.x;pe.querySelector('.flip').style.transform=q.fl?'scaleX(-1)':'';q.x=nx;q.y=ny;pe.style.left=nx+'%';pe.style.top=ny+'%';pe.style.zIndex=Math.round(ny*4)+1})}
 setInterval(wander,4500);
 function fx(t,x,y){const e=document.createElement('div');e.className='fx';e.textContent=t;e.style.left=(x??petPos.x)+'%';e.style.top=((y??petPos.y)-22)+'%';STF().appendChild(e);setTimeout(()=>e.remove(),1300)}
 function hop(o){petVoice(o);const pe=$('#pet');if(!pe)return;pe.classList.remove('hop');void pe.offsetWidth;pe.classList.add('hop')}
@@ -981,6 +990,7 @@ room.addEventListener('click',e=>{
  const x=e.target.closest('.x');if(x){const u=+x.parentElement.dataset.u;const i=S.placed.findIndex(p=>p.u===u);if(i>=0){const id=S.placed[i].id;S.placed.splice(i,1);S.inv[id]=(S.inv[id]||0)+1;save();renderRoom();toast(ITM[id].name+' 收回背包了')}return}
  if(e.target.closest('[data-endplay]')){endPlay(true);return}
  if(PL)return;
+ const wb=e.target.closest('.it.wb');if(wb&&!deco){wbOv();return}
  const tp=e.target.closest('.pet');if(tp&&!deco&&tp.id!=='pet'){const i=S.pets.findIndex(p=>p.id===+tp.dataset.p);if(i>=0)selectPet(i);return}
  if(e.target.closest('#pet')&&!deco){if(Date.now()-lastPat<3000){fx('💕');petVoice({purr:true});return}lastPat=Date.now();S.f=cl(S.f+3);if(stageOf()===0)dN('play');save();fx('💕');hop({purr:true});renderTop()}
 });
@@ -990,6 +1000,9 @@ room.addEventListener('pointerdown',e=>{if(!deco||PL)return;const it=e.target.cl
 room.addEventListener('pointermove',e=>{if(!drag)return;const w=ITM[drag.p.id].cat==='wall',r=(w?STW():STF()).getBoundingClientRect();let x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100;
  x=Math.max(5,Math.min(95,x));y=w?Math.max(12,Math.min(55,y)):Math.max(62,Math.min(99,y));drag.p.x=x;drag.p.y=y;drag.el.style.left=x+'%';drag.el.style.top=y+'%';drag.el.style.zIndex=w?1:Math.round(y*4)});
 room.addEventListener('pointerup',()=>{if(drag){drag=null;save();renderRoom()}});
+function wbOv(){const r=CR(),w=Math.round(wlv(r));if(w>=95){toast('水碗是滿的，還不用加水 💧');return}
+ openOv(`<h2>💧 幫水碗加水</h2><p>水碗現在剩 <b class="num">${w}%</b>${w<=0?'，已經沒水了！沒水的時候水碗沒有作用，毛孩的飽足會掉得比較快':''}。</p><p>加滿水需要 <b class="num">1</b> 顆寶石（你有 ${S.gems} 顆）。加滿後大約可以撐 1 天。</p><div class="row"><button data-close>取消</button><button class="pri" data-refill ${S.gems<1?'disabled':''}>加滿水（-1 💎）</button></div>`)}
+document.addEventListener('click',e=>{if(!e.target.closest('[data-refill]'))return;if(S.gems<1){toast('寶石不夠，先去答題賺寶石吧！');return}S.gems--;CR().wl=100;save();closeOv();renderRoom();renderTop();fx('💧');toast('水碗加滿了！毛孩有乾淨的水喝 💧')});
 function selectPet(i){if(PL||W)return;S.cur=i;S.ri=CP().r||0;save();prevStage=stageOf();renderAll();if(tab!=='room'&&tab!=='quiz')setTab('room');hop();toast(`現在照顧 ${S.pet}（${CR().name}）`)}
 function renderRtabs(){const nx=HOUSE[(S.hl||0)+1];$('#rtabs').innerHTML=`<button class="hv" data-house>🏠 總覽</button>`+S.rooms.map((r,i)=>{const n=S.pets.filter(p=>(p.r||0)===i).length;return `<button data-room="${i}" class="${i===S.ri?'on':''}">${esc(r.name)}${n?` <span class="num">·${n}</span>`:''}</button>`}).join('')+(nx?`<button class="ex" data-expand>🏗️ 擴建</button>`:'')}
 const HG2=[[238,752,524,212],[785,752,516,212],[238,552,524,184],[785,552,516,184],[238,356,524,180],[785,356,516,180],[238,140,1060,196]];

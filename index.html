@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 溫暖、可愛、像一本養寵物手帳；給高中男生也不幼稚
-   IDEA: 一間空房間的剖面圖，答題換寶石把家一件件搬進來
+   IDEA: 一間空房間的剖面圖，答題換金幣把家一件件搬進來
    PICTURE: 房間場景本身（牆、木地板、會走動的奶貓／奶狗）
    COLOUR: 蜜桃牆 + 原木地板為主，珊瑚橘按鈕，寶石青藍點綴
    TYPE/LAYOUT: Fredoka 給英文與數字，中文用系統黑體；手機一欄，寬螢幕房間在左、面板在右 */
@@ -76,7 +76,7 @@ i.sp1{display:block;width:100%;transform:scale(1.45);transform-origin:50% 92%;as
 </style>
 <div id="app">
  <div class="top">
-  <h1 id="ttl">單字萌寵小屋<small>答題賺寶石，把空房間變成毛孩的家</small></h1>
+  <h1 id="ttl">單字萌寵小屋<small>答題賺金幣，把空房間變成毛孩的家</small></h1>
   <div class="topr"><button id="sndBtn" class="sndb" data-sndb aria-label="聲音設定">🔊</button><div class="gems"><span id="gemIco"></span><span class="num" id="gemN">0</span></div></div>
  </div>
  <div class="wrap">
@@ -444,7 +444,7 @@ const IT=[
 ['tcal','鈣粉','i_tcal',6,'health','tort',0,{f:2,g:3},'補鈣讓龜殼長得好：成長 +3'],
 ['tbrush','龜殼刷','i_tbrush',8,'clean','tort',0,{},'刷殼：清潔 +15、快樂 +8、親密度 +3，買一次永久使用'],
 ['tcut','墨魚骨','i_tcut',6,'toy','tort',0,{},'讓陸龜啃咬補鈣：快樂 +15'],
-['twdish','水盆','i_twdish',8,'furn','tort',14,{},'陸龜喝水的石盆，水會慢慢變少，點一下花 1 顆寶石加滿'],
+['twdish','水盆','i_twdish',8,'furn','tort',14,{},'陸龜喝水的石盆，水會慢慢變少，點一下花 1 枚金幣加滿'],
 ['tfdish','食盆','i_tfdish',6,'furn','tort',13,{},'陸龜的食物要放在食盆裡'],
 ['thide','石頭躲避屋','i_thide',20,'furn','tort',22,{},'陸龜會進去睡覺，比較不會不開心'],
 ['tlamp','保溫燈','i_tlamp',18,'furn','tort',14,{},'陸龜會在燈下曬暖，比較不會不開心'],
@@ -494,7 +494,7 @@ const IT=[
 ['sweater','毛衣','sweater',15,'wear','both',0,{},'穿搭：穿在身上'],
 ['tee','T恤','👕',10,'wear','both',0,{},'穿搭：穿在身上'],
 ['raincoat','狗狗雨衣','raincoat',12,'wear','dog',0,{},'穿搭：穿在身上'],
-['waterbowl','水碗','waterbowl',5,'furn','both',11,{},'同一間房的毛孩飽足下降變慢；水大約 1 天會喝完，點水碗花 1 顆寶石加滿'],
+['waterbowl','水碗','waterbowl',5,'furn','both',11,{},'同一間房的毛孩飽足下降變慢；水大約 1 天會喝完，點水碗花 1 枚金幣加滿'],
 ['fountain','飲水機','fountain',18,'furn','both',13,{},'飽足下降更慢，毛孩會自己去喝水'],
 ['feeder','自動餵食器','feeder',25,'furn','both',12,{},'同一間房的毛孩飽足不會掉到 40 以下'],
 ['box','紙箱','box',3,'furn','both',18,{},'貓咪最愛鑽進去，會自己去待著'],
@@ -574,7 +574,7 @@ const ITM=Object.fromEntries(IT.map(i=>[i.id,i]));['brush','toothbrush','clipper
 const SHOPTABS=[['food','食物'],['health','保健'],['clean','清潔'],['toy','玩具'],['gear','外出'],['collar','項圈'],['furn','寵物家具'],['deco','居家裝飾'],['wall','牆面']];
 const WEAR={cap:'head',bow:'head',bandana:'neck',tag:'neck',sweater:'body',tee:'body',raincoat:'body'};
 /* ===== 圖 ===== */
-const gemSVG=()=>`<svg viewBox="0 0 32 32"><path d="M8 4h16l6 8-14 17L2 12z" fill="#1fb5c9"/><path d="M8 4l4 8h8l4-8M2 12h28M12 12l4 17 4-17" fill="none" stroke="#bff3fa" stroke-width="1.4"/><path d="M8 4h16l-4 8h-8z" fill="#8be6f2"/></svg>`;
+const gemSVG=()=>`<svg viewBox="0 0 32 32"><circle cx="16" cy="17.2" r="13.5" fill="#c4860f"/><circle cx="16" cy="15.5" r="13.5" fill="#f5be3a"/><circle cx="16" cy="15.5" r="10.3" fill="#fcd462" stroke="#e2a326" stroke-width="1.4"/><g fill="#d18f17"><ellipse cx="16" cy="18.6" rx="4.2" ry="3.4"/><circle cx="11.6" cy="13.6" r="1.8"/><circle cx="14.4" cy="11.2" r="1.8"/><circle cx="17.6" cy="11.2" r="1.8"/><circle cx="20.4" cy="13.6" r="1.8"/></g><ellipse cx="10" cy="8.6" rx="3.2" ry="1.5" fill="#fff8" transform="rotate(-32 10 8.6)"/></svg>`;
 /* 毛孩外觀：每個品種的毛色、花紋、耳朵 */
 const LOOK={
  cat:{fur:'#f2a65a',dk:'#d77f33',bel:'#fde3c4',stripe:1},
@@ -1033,17 +1033,17 @@ room.addEventListener('pointermove',e=>{if(!drag)return;const w=ITM[drag.p.id].c
  x=Math.max(5,Math.min(95,x));y=w?Math.max(12,Math.min(55,y)):Math.max(62,Math.min(99,y));drag.p.x=x;drag.p.y=y;drag.el.style.left=x+'%';drag.el.style.top=y+'%';drag.el.style.zIndex=w?1:Math.round(y*4)});
 room.addEventListener('pointerup',()=>{if(drag){drag=null;save();renderRoom()}});
 function wbOv(){const r=CR(),w=Math.round(wlv(r));if(w>=95){toast(S.ri===7?'水盆是滿的，還不用加水 💧':'水碗是滿的，還不用加水 💧');return}
- openOv(`<h2>💧 幫水碗加水</h2><p>水碗現在剩 <b class="num">${w}%</b>${w<=0?'，已經沒水了！沒水的時候水碗沒有作用，毛孩的飽足會掉得比較快':''}。</p><p>加滿水需要 <b class="num">1</b> 顆寶石（你有 ${S.gems} 顆）。加滿後大約可以撐 1 天。</p><div class="row"><button data-close>取消</button><button class="pri" data-refill ${S.gems<1?'disabled':''}>加滿水（-1 💎）</button></div>`)}
-document.addEventListener('click',e=>{if(!e.target.closest('[data-refill]'))return;if(S.gems<1){toast('寶石不夠，先去答題賺寶石吧！');return}S.gems--;CR().wl=100;save();closeOv();renderRoom();renderTop();fx('💧');toast('水碗加滿了！毛孩有乾淨的水喝 💧')});
+ openOv(`<h2>💧 幫水碗加水</h2><p>水碗現在剩 <b class="num">${w}%</b>${w<=0?'，已經沒水了！沒水的時候水碗沒有作用，毛孩的飽足會掉得比較快':''}。</p><p>加滿水需要 <b class="num">1</b> 枚金幣（你有 ${S.gems} 顆）。加滿後大約可以撐 1 天。</p><div class="row"><button data-close>取消</button><button class="pri" data-refill ${S.gems<1?'disabled':''}>加滿水（-1 🪙）</button></div>`)}
+document.addEventListener('click',e=>{if(!e.target.closest('[data-refill]'))return;if(S.gems<1){toast('金幣不夠，先去答題賺金幣吧！');return}S.gems--;CR().wl=100;save();closeOv();renderRoom();renderTop();fx('💧');toast('水碗加滿了！毛孩有乾淨的水喝 💧')});
 function selectPet(i){if(PL||W)return;S.cur=i;S.ri=CP().r||0;save();prevStage=stageOf();renderAll();if(tab!=='room'&&tab!=='quiz')setTab('room');hop();toast(`現在照顧 ${S.pet}（${CR().name}）`)}
 function renderRtabs(){const nx=HOUSE[(S.hl||0)+1];$('#rtabs').innerHTML=`<button class="hv" data-house>🏠 總覽</button>`+S.rooms.map((r,i)=>{const n=S.pets.filter(p=>(p.r||0)===i).length;return `<button data-room="${i}" class="${i===S.ri?'on':''}">${esc(r.name)}${n?` <span class="num">·${n}</span>`:''}</button>`}).join('')+(S.yard?`<button data-room="7" class="${S.ri===7?'on':''}">🌿 後院${S.pets.some(p=>p.r===7)?` <span class="num">·${S.pets.filter(p=>p.r===7).length}</span>`:''}</button>`:HLV()>=YARDLV?`<button class="ex" data-yard>🌿 蓋後院</button>`:'')+(nx?`<button class="ex" data-expand>🏗️ 擴建</button>`:'')}
 const HG2=[[238,752,524,212],[785,752,516,212],[238,552,524,184],[785,552,516,184],[238,356,524,180],[785,356,516,180],[238,140,1060,196]];
 const HFL=[[900,962],[900,962],[690,736],[690,736],[506,536],[506,536],[300,336]];
 function houseSVG(lv,hi){const n=HOUSE[lv][1];
  return `<svg class="hs" viewBox="0 0 1536 1024"><image href="house/all2.webp" width="1536" height="1024"/>${HG2.map((g,i)=>{const [X,Y,W,H]=g;if(i>=n)return `<rect x="${X}" y="${Y}" width="${W}" height="${H}" fill="#3a2a1e" opacity=".62"/><text x="${X+W/2}" y="${Y+H/2+18}" text-anchor="middle" font-size="56">🔒</text>`;if(hi!=null&&i>=hi)return `<rect x="${X+6}" y="${Y+6}" width="${W-12}" height="${H-12}" fill="#ffe27a33" stroke="#ef7b5a" stroke-width="10" stroke-dasharray="26 16" rx="8"/><text x="${X+W/2}" y="${Y+H*.78}" text-anchor="middle" font-size="58" font-weight="700" fill="#ef7b5a" stroke="#fff" stroke-width="6" paint-order="stroke">NEW</text>`;return ''}).join('')}</svg>`}
-function yardOv(){if(S.yard){S.ri=7;save();setTab('room');renderAll();return}const L=HLV();openOv(`<h2>🌿 蓋後院</h2><p>後院是陸龜住的地方：大草地、水池、保溫燈、隧道和小石坡，陸龜會自己走去泡水、曬太陽、睡覺。</p><p class="sub">${L<YARDLV?`小屋 Lv.${YARDLV} 才能蓋（目前 Lv.${L}）。`:`費用 <b class="num">${YARDC}</b> 顆寶石（你有 ${S.gems} 顆）。`}</p><div class="row"><button data-close>取消</button>${L>=YARDLV?`<button class="pri" id="doYard" ${S.gems<YARDC?'disabled':''}>${S.gems<YARDC?'寶石不夠':'開始蓋'}</button>`:''}</div>`)}
+function yardOv(){if(S.yard){S.ri=7;save();setTab('room');renderAll();return}const L=HLV();openOv(`<h2>🌿 蓋後院</h2><p>後院是陸龜住的地方：大草地、水池、保溫燈、隧道和小石坡，陸龜會自己走去泡水、曬太陽、睡覺。</p><p class="sub">${L<YARDLV?`小屋 Lv.${YARDLV} 才能蓋（目前 Lv.${L}）。`:`費用 <b class="num">${YARDC}</b> 枚金幣（你有 ${S.gems} 顆）。`}</p><div class="row"><button data-close>取消</button>${L>=YARDLV?`<button class="pri" id="doYard" ${S.gems<YARDC?'disabled':''}>${S.gems<YARDC?'金幣不夠':'開始蓋'}</button>`:''}</div>`)}
 function expandOv(){const lv=S.hl||0,nx=HOUSE[lv+1];if(!nx){toast('已經是整棟透天厝了！');return}
- openOv(`<h2>🏗️ 擴建房子</h2><p>現在：<b>${HOUSE[lv][0]}</b>（${HOUSE[lv][1]} 間）→ 擴建成 <b>${nx[0]}</b>（${nx[1]} 間）</p>${houseSVG(lv+1,HOUSE[lv][1])}<p class="sub">虛線框是新蓋的房間。費用 <b class="num">${nx[2]}</b> 顆寶石（你有 ${S.gems} 顆）。${lv+2<HOUSE.length?`下一階段：${HOUSE[lv+2][0]}（${HOUSE[lv+2][2]} 顆寶石）`:'這是最後一階段！'}</p><div class="row"><button data-close>取消</button><button class="pri" id="doExpand" ${S.gems<nx[2]?'disabled':''}>${S.gems<nx[2]?'寶石不夠':'開始擴建'}</button></div>`)}
+ openOv(`<h2>🏗️ 擴建房子</h2><p>現在：<b>${HOUSE[lv][0]}</b>（${HOUSE[lv][1]} 間）→ 擴建成 <b>${nx[0]}</b>（${nx[1]} 間）</p>${houseSVG(lv+1,HOUSE[lv][1])}<p class="sub">虛線框是新蓋的房間。費用 <b class="num">${nx[2]}</b> 枚金幣（你有 ${S.gems} 顆）。${lv+2<HOUSE.length?`下一階段：${HOUSE[lv+2][0]}（${HOUSE[lv+2][2]} 枚金幣）`:'這是最後一階段！'}</p><div class="row"><button data-close>取消</button><button class="pri" id="doExpand" ${S.gems<nx[2]?'disabled':''}>${S.gems<nx[2]?'金幣不夠':'開始擴建'}</button></div>`)}
 document.addEventListener('click',e=>{
  const rm=e.target.closest('[data-room]');if(rm&&!PL&&!W){const k=+rm.dataset.room;S.ri=k;if(!inRoom()){const j=S.pets.findIndex(p=>(p.r||0)===k);if(j>=0){S.cur=j;prevStage=stageOf()}}deco=false;save();renderAll();return}
  if(e.target.closest('[data-expand]'))return expandOv();
@@ -1076,8 +1076,8 @@ function useItem(id){
  {const e=d.ef||{};if(e.h>0&&S.h>=90){closeOv();toast(`${S.pet}已經吃飽了（飽足 ${Math.round(S.h)}），現在吃不下，等牠餓一點再餵吧`);return}
   if(!(e.h>0)&&e.c>0&&S.c>=90&&!(e.hb&&CP().hb)){closeOv();toast(`${S.pet}現在很乾淨（清潔 ${Math.round(S.c)}），先不用${d.name}`);return}}
  if(id==='milk')return startPlay('milk','milk');
- if(d.cat==='food'&&isTort(CP())&&!S.placed.some(p=>p.id==='tfdish')){openOv(`<h2>需要食盆</h2><p>陸龜的食物要放進食盆裡。先到用品店買「食盆」（6 顆寶石），再到背包把它放進後院。</p><div class="row"><button data-close>關閉</button><button class="pri" data-go="shop">去商店</button></div>`);return}
- if(d.cat==='food'){if(!S.placed.some(p=>BOWLS.test(p.id))){openOv(`<h2>需要食物碗</h2><p>飼料、罐頭和零食要倒進碗裡，毛孩才會過來吃。先到商店買「食物碗」（5 顆寶石），再到背包把它放進房間。</p><div class="row"><button data-close>關閉</button><button class="pri" data-go="shop">去商店</button></div>`);return}return startPlay('feed',id)}
+ if(d.cat==='food'&&isTort(CP())&&!S.placed.some(p=>p.id==='tfdish')){openOv(`<h2>需要食盆</h2><p>陸龜的食物要放進食盆裡。先到用品店買「食盆」（6 枚金幣），再到背包把它放進後院。</p><div class="row"><button data-close>關閉</button><button class="pri" data-go="shop">去商店</button></div>`);return}
+ if(d.cat==='food'){if(!S.placed.some(p=>BOWLS.test(p.id))){openOv(`<h2>需要食物碗</h2><p>飼料、罐頭和零食要倒進碗裡，毛孩才會過來吃。先到商店買「食物碗」（5 枚金幣），再到背包把它放進房間。</p><div class="row"><button data-close>關閉</button><button class="pri" data-go="shop">去商店</button></div>`);return}return startPlay('feed',id)}
  if(id==='litter'&&!S.placed.some(p=>p.id==='litterbox')){toast('要先買貓砂盆並放進房間喔！');return}
  S.inv[id]--;const ef=Object.assign({},d.ef);
  if(id==='litter'&&S.own.scoop){ef.c+=10;useToy('scoop')}
@@ -1114,18 +1114,18 @@ function act(a){
  if(a!=='deco'&&!inRoom()){toast(`${S.pet}不在${CR().name}，先叫牠過來`);return}
  const dog=need()==='dog',typ=i=>need()==='tort'?ITM[i].for==='tort':ITM[i].for==='both'||ITM[i].for===need();
  if(need()==='tort'&&a!=='feed'&&a!=='care'&&a!=='deco')return tortAct(a);
- if(a==='feed')return chooser('要餵什麼？',IT.filter(i=>i.cat==='food'&&typ(i.id)).map(i=>i.id),'背包裡沒有食物，答題賺寶石去商店買吧！');
+ if(a==='feed')return chooser('要餵什麼？',IT.filter(i=>i.cat==='food'&&typ(i.id)).map(i=>i.id),'背包裡沒有食物，答題賺金幣去商店買吧！');
  if(a==='clean')return chooser(dog?'換尿布墊':'清貓砂',[dog?'pad':'litter'],dog?'沒有尿布墊了，去商店買吧！':'沒有貓砂了，去商店買吧！');
  if(a==='bath')return chooser('洗澡',['shampoo'],'沒有沐浴乳，去商店買吧！');
  if(a==='care')return chooser('保健用品',IT.filter(i=>i.cat==='health'&&typ(i.id)).map(i=>i.id),'還沒有保健用品，到商店的「保健」看看吧！');
  if(a==='dress')return dressOv();
  if(a==='collar')return colOv();
- if(a==='nails'){if(!S.own.clipper){openOv(`<h2>需要指甲剪</h2><p>到寵物用品店的「清潔」買指甲剪（6 顆寶石），買一次就能一直用。</p><div class="row"><button data-close>關閉</button><button class="pri" data-go="shop">去商店</button></div>`);return}
+ if(a==='nails'){if(!S.own.clipper){openOv(`<h2>需要指甲剪</h2><p>到寵物用品店的「清潔」買指甲剪（6 枚金幣），買一次就能一直用。</p><div class="row"><button data-close>關閉</button><button class="pri" data-go="shop">去商店</button></div>`);return}
   if(Date.now()-(cool['nails'+S.cur]||0)<300000){toast('指甲剛剪過，過幾分鐘再剪吧～');return}
   cool['nails'+S.cur]=Date.now();S.c=cl(S.c+5);S.f=cl(S.f-2);S.grow+=1;save();renderAll();fx('✂️');setTimeout(()=>fx('✨'),400);toast(`幫${S.pet}剪好指甲了（清潔 +5）`);return}
- if(a==='teeth'){if(!S.own.toothbrush){openOv(`<h2>需要牙刷牙膏</h2><p>到寵物用品店的「清潔」買牙刷牙膏（8 顆寶石），買一次就能一直用。</p><div class="row"><button data-close>關閉</button><button class="pri" data-go="shop">去商店</button></div>`);return}
+ if(a==='teeth'){if(!S.own.toothbrush){openOv(`<h2>需要牙刷牙膏</h2><p>到寵物用品店的「清潔」買牙刷牙膏（8 枚金幣），買一次就能一直用。</p><div class="row"><button data-close>關閉</button><button class="pri" data-go="shop">去商店</button></div>`);return}
   if(Date.now()-(cool['teeth'+S.cur]||0)<120000){toast(`${S.pet}剛刷過牙，等一下再刷吧～`);return}return startPlay('teeth','toothbrush')}
- if(a==='brush'){if(!S.own.brush){openOv(`<h2>需要除毛梳</h2><p>到寵物用品店的「清潔」買一把除毛梳（8 顆寶石），買一次就能一直用。</p><div class="row"><button data-close>關閉</button><button class="pri" data-go="shop">去商店</button></div>`);return}
+ if(a==='brush'){if(!S.own.brush){openOv(`<h2>需要除毛梳</h2><p>到寵物用品店的「清潔」買一把除毛梳（8 枚金幣），買一次就能一直用。</p><div class="row"><button data-close>關閉</button><button class="pri" data-go="shop">去商店</button></div>`);return}
   if(Date.now()-(cool['brush'+S.cur]||0)<120000){toast(`${S.pet}剛梳過毛，等一下再梳吧～`);return}return startPlay('brush','brush')}
  if(a==='play'){const toys=IT.filter(i=>i.cat==='toy'&&typ(i.id)&&S.own[i.id]);
   if(!toys.length){openOv(`<h2>玩耍</h2><p class="empty">還沒有玩具，先去商店買一個吧！</p><div class="row"><button data-close>關閉</button><button class="pri" data-go="shop">去商店</button></div>`);return}
@@ -1157,9 +1157,9 @@ function tortAct(a){const p=CP(),pe=$('#pet');if(!p)return;
  if(a==='soak'){if(S.ri!==7){toast('泡澡要在後院的水池');return}if(Date.now()-(cool['soak'+p.id]||0)<180000){toast(`${p.name}剛泡過澡，晚一點再泡吧～`);return}cool['soak'+p.id]=Date.now();
   const [x,y]=TSPOT.pond;toast(`${p.name}慢慢爬去水池泡澡…`);if(!pe){S.c=cl(S.c+25);S.f=cl(S.f+5);bondUp(3,'soak');save();renderAll();return}
   return tortGo(p,pe,x,y,'bath',6000,'🫧',()=>{S.c=cl(S.c+25);S.f=cl(S.f+5);S.grow+=1;bondUp(3,'soak');save();renderTop();toast(`${p.name}泡完澡好舒服！清潔 +25、快樂 +5`);growCheck()})}
- if(a==='shell'){if(!S.own.tbrush){openOv(`<h2>需要龜殼刷</h2><p>到寵物用品店的「清潔」買龜殼刷（8 顆寶石），買一次就能一直用。</p><div class="row"><button data-close>關閉</button><button class="pri" data-go="shop">去商店</button></div>`);return}
+ if(a==='shell'){if(!S.own.tbrush){openOv(`<h2>需要龜殼刷</h2><p>到寵物用品店的「清潔」買龜殼刷（8 枚金幣），買一次就能一直用。</p><div class="row"><button data-close>關閉</button><button class="pri" data-go="shop">去商店</button></div>`);return}
   if(Date.now()-(cool['shell'+p.id]||0)<120000){toast(`${p.name}的殼剛刷過，等一下再刷吧～`);return}cool['shell'+p.id]=Date.now();S.c=cl(S.c+15);S.f=cl(S.f+8);S.grow+=1;bondUp(3,'shell');save();renderAll();fx('🫧');setTimeout(()=>fx('✨'),500);if($('#pet'))setPose($('#pet'),stageOf(p)===2?'belly':'sit',3000,p);toast(`幫${p.name}刷好殼了，亮晶晶！清潔 +15、快樂 +8`);growCheck();return}
- if(a==='cut'){if(!S.own.tcut){openOv(`<h2>需要墨魚骨</h2><p>到寵物用品店的「玩具」買墨魚骨（6 顆寶石），可以讓陸龜啃很多次。</p><div class="row"><button data-close>關閉</button><button class="pri" data-go="shop">去商店</button></div>`);return}
+ if(a==='cut'){if(!S.own.tcut){openOv(`<h2>需要墨魚骨</h2><p>到寵物用品店的「玩具」買墨魚骨（6 枚金幣），可以讓陸龜啃很多次。</p><div class="row"><button data-close>關閉</button><button class="pri" data-go="shop">去商店</button></div>`);return}
   if(Date.now()-(cool['play'+S.cur]||0)<60000){toast(`${p.name}剛啃過，休息一下吧～`);return}cool['play'+S.cur]=Date.now();S.f=cl(S.f+15);S.grow+=1;dN('play');useToy('tcut');save();renderAll();fx('🦴');if($('#pet'))setPose($('#pet'),'eat',3500,p);toast(`${p.name}喀滋喀滋啃墨魚骨，快樂 +15`);growCheck();return}
  toast('陸龜不需要這個喔');}
 /* ===== 互動玩耍／餵奶 ===== */
@@ -1281,13 +1281,13 @@ function endPlay(early){
 /* ===== 小鎮與散步 ===== */
 const DOOR=`<svg viewBox="0 0 50 90"><rect x="2" y="2" width="46" height="88" rx="4" fill="#8a5a36"/><rect x="7" y="7" width="36" height="83" rx="3" fill="#b07a4a"/><rect x="11" y="12" width="28" height="30" rx="2" fill="#9c6a3f"/><rect x="11" y="50" width="28" height="32" rx="2" fill="#9c6a3f"/><circle cx="36" cy="48" r="3" fill="#f9c74f"/></svg>`;
 // id,名稱,icon,熱區[x1,y1,x2,y2]%,說明
-const PLACES=[['home','我的家','🏠',[6,5,22,32],'回家照顧毛孩、布置家具'],['train','狗狗訓練場','🥏',[29,3,52,25],'帶狗狗練習接飛盤、接球'],['school','學校','🏫',[54,3,77,34],'到單字區、文法區、對話區答題賺寶石'],['vet','醫院','🏥',[78,19,93,46],'10 顆寶石健康檢查；15 顆寶石打預防針'],['shop','用品店','🛒',[24,25,45,51],'用寶石買飼料、玩具和家具'],['park','公園','🌳',[8,52,37,76],'繫上牽繩，帶狗狗散步'],['salon','美容院','🫧',[44,57,66,78],'8 顆寶石：洗香香，清潔變 100'],['water','飲水站','🚰',[56,45,66,59],'讓狗狗喝水休息一下'],['free','狗狗放繩區','🐕',[67,47,98,76],'圍起來的草地，解開牽繩自由奔跑']];
+const PLACES=[['home','我的家','🏠',[6,5,22,32],'回家照顧毛孩、布置家具'],['train','狗狗訓練場','🥏',[29,3,52,25],'帶狗狗練習接飛盤、接球'],['school','學校','🏫',[54,3,77,34],'到單字區、文法區、對話區答題賺金幣'],['vet','醫院','🏥',[78,19,93,46],'10 枚金幣健康檢查；15 枚金幣打預防針'],['shop','用品店','🛒',[24,25,45,51],'用金幣買飼料、玩具和家具'],['park','公園','🌳',[8,52,37,76],'繫上牽繩，帶狗狗散步'],['salon','美容院','🫧',[44,57,66,78],'8 枚金幣：洗香香，清潔變 100'],['water','飲水站','🚰',[56,45,66,59],'讓狗狗喝水休息一下'],['free','狗狗放繩區','🐕',[67,47,98,76],'圍起來的草地，解開牽繩自由奔跑']];
 const PNAME=id=>(PLACES.find(p=>p[0]===id)||[])[1];
 function showScene(n){document.body.dataset.tab=n==='room'?(tab==='room'?'room':tab):n;if(n==='house')renderHouse();['room','town','park','house'].forEach(k=>$('#'+k).classList.toggle('hide',k!==n));const inRoom=n==='room';$('#acts').classList.toggle('hide',!inRoom);$('#roomHint').classList.toggle('hide',!inRoom);document.body.dataset.scene=n;cmHudLater()}
 let SCN=null;
 function renderTown(){SCN=null;T=null;const t=$('#town');t.className='room tmap';t.style.backgroundImage='url(town/map.webp)';t.innerHTML=(()=>{const pk=PLACES.find(p=>p[0]==='park');if(!pk||!placeOpen('park'))return '';const nb=nbToday(),d=npcDone(nb);return `<button class="npcm" data-npc="nb" style="left:${pk[3][0]}%;top:${Math.max(0,pk[3][1]-14)}%" aria-label="${NPCS[nb].name}">${PIC['npc_'+nb+(d?'_h':'_n')]}<span>${d?'謝謝你！':'💬 委託'}</span></button>`})()+PLACES.map(p=>{const [x1,y1,x2,y2]=p[3],lk=!placeOpen(p[0]);return `<button class="hot${lk?' lk':''}" data-place-go="${p[0]}" aria-label="${p[1]}${lk?'（未開放）':''}" title="${p[1]}" style="left:${x1}%;top:${y1}%;width:${x2-x1}%;height:${y2-y1}%">${lk?`<span>🔒<br>${p[1]}</span>`:''}</button>`}).join('')}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-place-go]');if(g)return goPlace(g.dataset.placeGo);if(e.target.closest('[data-town-back]')){renderTown();renderView()}});
-function needLeash(where){if(S.own.leash||S.own.harness)return false;openOv(`<h2>需要牽繩</h2><p>在小鎮和公園裡，狗狗一定要繫牽繩，沒有牽繩不能出門${where?'去'+where:''}。先到用品店買「牽繩」（10 顆寶石）或「胸背帶」。</p><div class="row"><button data-close>關閉</button><button class="pri" data-place-go="shop" data-close>去用品店</button></div>`);return true}
+function needLeash(where){if(S.own.leash||S.own.harness)return false;openOv(`<h2>需要牽繩</h2><p>在小鎮和公園裡，狗狗一定要繫牽繩，沒有牽繩不能出門${where?'去'+where:''}。先到用品店買「牽繩」（10 枚金幣）或「胸背帶」。</p><div class="row"><button data-close>關閉</button><button class="pri" data-place-go="shop" data-close>去用品店</button></div>`);return true}
 function dogOnly(where){if(need()==='dog')return false;toast(S.pets.some(p=>needOf(p)==='dog')?`${where}要帶狗狗，先在上方切換到狗狗`:`${where}是狗狗去的地方，${need()==='tort'?'陸龜去公園散步就好':'貓咪待在家就好'}`);return true}
 function goPlace(id){
  if(id==='home')return setTab('house');
@@ -1300,7 +1300,7 @@ function goPlace(id){
  if(id==='water'&&(dogOnly('飲水站')||needLeash('飲水站')))return;
  if(id==='salon'&&need()==='tort'){toast('陸龜不需要美容，在後院泡澡、刷殼就很乾淨了');return}
  if(id==='vet'&&need()==='tort'&&stageOf()<1){toast(`${S.pet}還是小寶寶，在後院好好長大吧`);return}
- if(id==='vet'||id==='salon'){if(need()==='cat'&&!S.own.carrier){openOv(`<h2>需要外出籠</h2><p>貓咪不能自己出門，要裝進外出籠才能帶去${PNAME(id)}。到用品店的「外出」買外出籠（15 顆寶石）。</p><div class="row"><button data-close>關閉</button><button class="pri" data-place-go="shop" data-close>去用品店</button></div>`);return}if(need()==='dog'&&needLeash(PNAME(id)))return}
+ if(id==='vet'||id==='salon'){if(need()==='cat'&&!S.own.carrier){openOv(`<h2>需要外出籠</h2><p>貓咪不能自己出門，要裝進外出籠才能帶去${PNAME(id)}。到用品店的「外出」買外出籠（15 枚金幣）。</p><div class="row"><button data-close>關閉</button><button class="pri" data-place-go="shop" data-close>去用品店</button></div>`);return}if(need()==='dog'&&needLeash(PNAME(id)))return}
  openScene(id);
 }
 const SPOS={vet:[70,73],salon:[74,77],water:[30,74],train:[50,84]};
@@ -1309,8 +1309,8 @@ function openScene(id){SCN=id;T=null;const t=$('#town');t.className='room tscn s
  const pl=PLACES.find(p=>p[0]===id),top=`<div class="stop"><button data-town-back>⬅ 小鎮地圖</button><b>${pl[2]} ${pl[1]}</b></div>`;let body='';
  if(id==='school')body=[['word','單字區',[15,17,34,64]],['gram','文法區',[37,13,63,66]],['dlg','對話區',[67,17,92,63]]].map(a=>`<button class="hot" data-school="${a[0]}" aria-label="${a[1]}" title="${a[1]}" style="left:${a[2][0]}%;top:${a[2][1]}%;width:${a[2][2]-a[2][0]}%;height:${a[2][3]-a[2][1]}%"></button>`).join('')+`<div class="spanel"><span>點牌子上的「單字區」「文法區」「對話區」開始測驗</span></div>`;
  if(id==='shop')body=`<div class="spanel"><span>飼料、玩具、牽繩、家具都在這裡買</span><button class="pri" data-tab-go="shop">🛒 開始購物</button></div>`;
- if(id==='vet'){const v=CP().vac&&Date.now()-CP().vac<6048e5;body=scenePet(id,'sit')+`<div class="spanel"><span>幫 <b>${esc(S.pet)}</b> 檢查：三項回到 60 以上${v?`；預防針 ${Math.ceil((6048e5-(Date.now()-CP().vac))/864e5)} 天後可再打`:''}</span><button class="pri" data-svc="vet" ${S.gems<10?'disabled':''}>看醫生 10💎</button><button class="pri" data-svc="vac" ${S.gems<15||v?'disabled':''}>打預防針 15💎</button></div>`}
- if(id==='salon')body=scenePet(id,'sit')+`<div class="spanel"><span>幫 <b>${esc(S.pet)}</b> 洗澡、吹乾、梳毛：清潔 100、快樂 +5</span><button class="pri" data-svc="salon" ${S.gems<8?'disabled':''}>洗香香 8💎</button></div>`;
+ if(id==='vet'){const v=CP().vac&&Date.now()-CP().vac<6048e5;body=scenePet(id,'sit')+`<div class="spanel"><span>幫 <b>${esc(S.pet)}</b> 檢查：三項回到 60 以上${v?`；預防針 ${Math.ceil((6048e5-(Date.now()-CP().vac))/864e5)} 天後可再打`:''}</span><button class="pri" data-svc="vet" ${S.gems<10?'disabled':''}>看醫生 10🪙</button><button class="pri" data-svc="vac" ${S.gems<15||v?'disabled':''}>打預防針 15🪙</button></div>`}
+ if(id==='salon')body=scenePet(id,'sit')+`<div class="spanel"><span>幫 <b>${esc(S.pet)}</b> 洗澡、吹乾、梳毛：清潔 100、快樂 +5</span><button class="pri" data-svc="salon" ${S.gems<8?'disabled':''}>洗香香 8🪙</button></div>`;
  if(id==='water'){const cd=Date.now()-(cool['water'+S.cur]||0)<120000;body=scenePet(id,'sitf')+`<div class="spanel"><span>${cd?`${esc(S.pet)}剛喝過水了`:`讓 <b>${esc(S.pet)}</b> 喝水休息：飽足 +5、快樂 +3`}</span><button class="pri" data-drink ${cd?'disabled':''}>🚰 喝水</button></div>`}
  if(id==='train')body=trainHTML();
  const nid=Object.keys(NPCS).find(k=>NPCS[k].place===id);
@@ -1398,7 +1398,7 @@ zmInit();setTimeout(rscFit,900);addEventListener('resize',()=>{clearTimeout(rscF
 document.addEventListener('click',e=>{if(!e.target.closest('[data-zoom]'))return;const z=!document.body.classList.contains('zm');document.body.classList.toggle('zm',z);try{localStorage.setItem('petvocab-zm',z?'1':'0')}catch(err){}cmHud();rscFit()});
 function cmHud(){const h=$('#cmhud');if(!h||!document.body.classList.contains('cm')||!S||!S.pets)return;const p=CP();const st=[['🍖',S.h],['😊',S.f],['🫧',S.c]];
  h.innerHTML=(p?`<button class="pc" data-sheet="pet">${petArt(p.type,mood(p),p.wear)}<b>${esc(p.name)}</b>${st.map(x=>`<span class="st${x[1]<25?' lo':''}">${x[0]}${x[1]}</span>`).join('')} ▾</button>`:`<button data-adopt>＋ 領養</button>`)+
- (tab==='room'?`<button data-sheet="room">🏠 ${esc(CR().name)} ▾</button><button class="care" data-sheet="acts">🐾 照顧</button><button class="zb" data-zoom aria-label="切換房間大小">🔍</button>`:'')+`<button class="gm" data-place-go="shop" aria-label="寶石（點一下去用品店）">${gemSVG()}<span class="num">${S.gems}</span></button><button class="sndc" data-sndb aria-label="聲音設定">${window.SNDOFF?'🔇':'🔊'}</button>`}
+ (tab==='room'?`<button data-sheet="room">🏠 ${esc(CR().name)} ▾</button><button class="care" data-sheet="acts">🐾 照顧</button><button class="zb" data-zoom aria-label="切換房間大小">🔍</button>`:'')+`<button class="gm" data-place-go="shop" aria-label="金幣（點一下去用品店）">${gemSVG()}<span class="num">${S.gems}</span></button><button class="sndc" data-sndb aria-label="聲音設定">${window.SNDOFF?'🔇':'🔊'}</button>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sheet]');if(b)return sheetOpen(b.dataset.sheet);if(e.target.closest('[data-sheet-close]'))return sheetClose();
  if(SHK&&e.target.closest('#shB [data-room],#shB [data-house],#shB [data-pick],#shB [data-adopt],#shB [data-expand]'))setTimeout(sheetClose,0);
  if(SHK==='acts'&&e.target.closest('#shB #acts button'))setTimeout(sheetClose,0)});
@@ -1451,7 +1451,7 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-house]'))return
 document.addEventListener('keydown',e=>{const h=e.target.closest&&e.target.closest('#house [data-hr]');if(h&&(e.key==='Enter'||e.key===' ')){e.preventDefault();h.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
 /* ===== 每日任務 ===== */
 const dkeyOf=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();const dkey=(o=0)=>{const d=new Date();d.setDate(d.getDate()+o);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
-// id,任務,說明,目標,寶石
+// id,任務,說明,目標,金幣
 const TASKS=[['pass','通過 1 個單元過關測驗','單元的 10 個字看中文全部拼對',1,15],['spell','拼對 3 個單字','在「拼單字」裡拼對',3,5],['review','標記 5 個「會了」','在「先複習單字」裡按「會了」',5,5],['care','餵毛孩吃 1 次','飼料、罐頭、零食或羊奶都可以',1,3],['play','陪毛孩玩或散步 1 次','逗貓棒、玩具或帶狗散步；奶貓奶狗摸摸牠也算',1,3]];
 function D(){if(!S.daily||S.daily.date!==dkey())S.daily={date:dkey(),words:[],n:{spell:0,review:0,care:0,play:0},got:{},box:false};return S.daily}
 const stk=()=>S.lastDone===dkey()||S.lastDone===dkey(-1)?S.streak||0:0;
@@ -1466,10 +1466,10 @@ function dailyCard(){const pn=dProg('pass'),all=TASKS.filter(t=>dDone(t[0])).len
  return `<button class="daily" data-daily><div><b>📅 每日任務</b><span>今日過關 <b class="num">${pn}</b> 個單元・完成 ${all}／${TASKS.length} 項${stk()?`・連續 ${stk()} 天`:''}</span><div class="bar"><i style="width:${w*10}%;background:var(--good)"></i></div></div><em>${dClaimable()?'🎁 領獎':'查看'}</em></button>${(()=>{const g=nextGoals();return g.length?`<div class="goals"><b>🎯 下一個目標</b>（小屋 Lv.${HLV()}）<br>${g.join('<br>')}</div>`:''})()}`}
 function dailyOv(){const d=D(),allGot=TASKS.every(t=>d.got[t[0]]);
  openOv(`<h2>📅 每日任務</h2><p class="sub">每天答對至少 10 個單字！任務每天午夜重新開始。${stk()?`已經連續完成 ${stk()} 天。`:''}</p><div class="tasks">${TASKS.map(t=>{const p=Math.min(t[3],dProg(t[0])),done=p>=t[3],got=d.got[t[0]];return `<div class="task ${got?'got':''}"><div><b>${t[1]}</b><span>${t[2]}</span><div class="bar"><i style="width:${p/t[3]*100}%;background:${done?'var(--good)':'var(--gem)'}"></i></div><small class="num">${p}／${t[3]}</small></div><button class="${done&&!got?'pri':''}" data-claim="${t[0]}" ${done&&!got?'':'disabled'}>${got?'已領取':`<span class="price">${gemSVG()}<span class="num">${t[4]}</span></span>`}</button></div>`}).join('')}</div>
- <div class="task box ${d.box?'got':''}"><div><b>🎁 全部完成禮物盒</b><span>五項任務都領完就能打開，可能是寶石、零食或限定家具</span></div><button class="${allGot&&!d.box?'pri':''}" data-claim="box" ${allGot&&!d.box?'':'disabled'}>${d.box?'已打開':'打開'}</button></div>
+ <div class="task box ${d.box?'got':''}"><div><b>🎁 全部完成禮物盒</b><span>五項任務都領完就能打開，可能是金幣、零食或限定家具</span></div><button class="${allGot&&!d.box?'pri':''}" data-claim="box" ${allGot&&!d.box?'':'disabled'}>${d.box?'已打開':'打開'}</button></div>
  <div class="row"><button data-close>關閉</button></div>`)}
 function giftRoll(){const dog=S.pets.some(p=>needOf(p)==='dog'),cat=S.pets.some(p=>needOf(p)==='cat'),r=Math.random();
- if(r<.35){const n=10+(Math.random()*11|0);S.gems+=n;S.gemTotal+=n;return [gemSVG(),`${n} 顆寶石`]}
+ if(r<.35){const n=10+(Math.random()*11|0);S.gems+=n;S.gemTotal+=n;return [gemSVG(),`${n} 枚金幣`]}
  if(r<.75){const pool=['milk'].concat(cat?['can','treat']:[],dog?['dcan','bone']:[]),id=pool[Math.random()*pool.length|0],n=id==='milk'?2:1;S.inv[id]=(S.inv[id]||0)+n;return [picHTML(ITM[id].pic),`${ITM[id].name} x${n}`]}
  const ds=['trophy','medal','star'],id=ds[Math.random()*ds.length|0];S.inv[id]=(S.inv[id]||0)+1;return [picHTML(ITM[id].pic),`限定家具：${ITM[id].name}（在背包放進房間）`]}
 document.addEventListener('click',e=>{
@@ -1479,7 +1479,7 @@ document.addEventListener('click',e=>{
   openOv(`<h2>🎁 打開禮物盒！</h2><div class="gift">${g[0]}</div><p style="text-align:center;font-size:18px"><b>${g[1]}</b></p><p class="sub" style="text-align:center">明天再來完成任務吧！</p><div class="row"><button class="pri" data-close>太棒了</button></div>`);return}
  const T=TASKS.find(t=>t[0]===k);if(!T||d.got[k]||!dDone(k))return;d.got[k]=1;award(T[4]);
  if(k==='pass'){S.streak=S.lastDone===dkey(-1)?(S.streak||0)+1:S.lastDone===dkey()?(S.streak||1):1;S.lastDone=dkey();S.bestStreak=Math.max(S.bestStreak||0,S.streak)}
- save();renderView();dBadge();dailyOv();toast(`領到 ${T[4]} 顆寶石！`)});
+ save();renderView();dBadge();dailyOv();toast(`領到 ${T[4]} 枚金幣！`)});
 
 
 /* ===== 解鎖系統（小屋等級） ===== */
@@ -1548,7 +1548,7 @@ function npcAns(i){if(!NQ||NQ.lock)return;NQ.lock=true;const q=NQ.qs[NQ.i],o=q.o
  setTimeout(()=>{if(!NQ)return;NQ.i++;NQ.lock=false;if(NQ.i>=NQ.qs.length)npcEnd();else npcQ()},ok?800:1600)}
 function npcEnd(){const id=NQ.id,n=NPCS[id],k=NQ.ok,N=NQ.qs.length,pass=k>=4;let gem=0;
  let gotR=[];if(pass){const st=npcSt(id);st.d=dkey();st.f=Math.round(((st.f||0)+.25)*100)/100;S.cnt=S.cnt||{};S.cnt.npc=(S.cnt.npc||0)+1;gem=5;award(gem);save();gotR=npcGrant(id)}
- openOv(`<div class="npcov"><div class="npcp">${PIC['npc_'+id+(pass?'_h':'_n')]}</div><div><h2>${pass?'委託完成！':'再加油！'}</h2><p class="sub">答對 ${k}／${N} 題</p><div class="bubble">${pass?n.ok:n.ng}</div>${pass?`<p>得到 <span class="gi">${gemSVG()}</span> ${gem} 顆寶石，好感度 +¼ 顆心！</p><p class="sub">好感度 ${heartsHTML(npcSt(id).f)}</p>${rwHTML(gotR)}`:'<p class="sub">答對 4 題以上才算完成，可以再試一次。</p>'}</div></div>
+ openOv(`<div class="npcov"><div class="npcp">${PIC['npc_'+id+(pass?'_h':'_n')]}</div><div><h2>${pass?'委託完成！':'再加油！'}</h2><p class="sub">答對 ${k}／${N} 題</p><div class="bubble">${pass?n.ok:n.ng}</div>${pass?`<p>得到 <span class="gi">${gemSVG()}</span> ${gem} 枚金幣，好感度 +¼ 顆心！</p><p class="sub">好感度 ${heartsHTML(npcSt(id).f)}</p>${rwHTML(gotR)}`:'<p class="sub">答對 4 題以上才算完成，可以再試一次。</p>'}</div></div>
  <div class="row">${pass?'':`<button data-npcgo="${id}">再試一次</button>`}<button class="pri" data-close>${pass?'太好了':'關閉'}</button></div>`);NQ=null;
  if(SCN&&$('#town').classList.contains('tscn'))openScene(SCN);else if(tab==='town')renderTown&&renderTown()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-npc]');if(b){const id=b.dataset.npc==='nb'?nbToday():b.dataset.npc;return npcOv(id)}
@@ -1567,14 +1567,14 @@ const HTTL=[
  {k:'h_love',n:'小鎮萬人迷',d:'所有 NPC 好感度都達到 5 顆心',ok:()=>{const L=['teacher','owner','vet','groomer','kid','girl','uncle','granny'].concat(S.pets.some(p=>SP[p.type]&&SP[p.type].needs==='dog')?['trainer']:[]);return L.every(k=>((S.npc||{})[k]||{}).f>=5)}},
  {k:'h_sum',n:'毛孩召喚師',d:'領養過 5 種不同品種的毛孩',ok:()=>(S.breeds||[]).length>=5},
  {k:'h_dex',n:'萌寵圖鑑師',d:'解鎖全部貓狗品種',ok:()=>Object.keys(SP).filter(k=>!SP[k].off).every(k=>breedLv(k)<=HLV())},
- {k:'h_rich',n:'寶石富翁',d:'身上同時擁有 500 顆寶石',ok:()=>S.gems>=500}];
+ {k:'h_rich',n:'金幣富翁',d:'身上同時擁有 500 枚金幣',ok:()=>S.gems>=500}];
 const ttlName=id=>{if(!id)return '';const h=HTTL.find(x=>x.k===id);if(h)return h.n;const [k,i]=id.split(':');const c=TTL.find(x=>x.k===k);return c&&c.t[+i]?c.t[+i][1]:''};
 let ttlBusy=false;
 function ttlCheck(){if(ttlBusy||!S||!S.student)return;ttlBusy=true;try{S.titles=S.titles||{};S.breeds=[...new Set((S.breeds||[]).concat(S.pets.map(p=>p.type)))];const got=[];let gem=0;
  TTL.forEach(c=>{const v=c.v();c.t.forEach((t,i)=>{const id=c.k+':'+i;if(v>=t[0]&&!S.titles[id]){S.titles[id]=Date.now();got.push(t[1]);gem+=t[2]}})});
  HTTL.forEach(h=>{if(!S.titles[h.k]&&h.ok()){S.titles[h.k]=Date.now();got.push('㊙️ '+h.n);gem+=20}});
  if(got.length){if(!S.title)S.title=Object.keys(S.titles).slice(-1)[0];S.gems+=gem;S.gemTotal=(S.gemTotal||0)+gem;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
-  setTimeout(()=>{toast(`🎖️ 獲得新稱號：${got.join('、')}！寶石 +${gem}`);try{renderAll()}catch(e){}},1400)}}finally{ttlBusy=false}}
+  setTimeout(()=>{toast(`🎖️ 獲得新稱號：${got.join('、')}！金幣 +${gem}`);try{renderAll()}catch(e){}},1400)}}finally{ttlBusy=false}}
 function ttlTable(){S.titles=S.titles||{};const row=c=>{const v=c.v();let lv=-1;c.t.forEach((t,i)=>{if(S.titles[c.k+':'+i])lv=i});const nx=c.t[lv+1];
   return `<tr><td>${c.n}</td><td>${lv>=0?c.t.slice(0,lv+1).map((t,i)=>`<button class="ttb${S.title===c.k+':'+i?' on':''}" data-tt="${c.k}:${i}">${t[1]}</button>`).join(''):'<span style="color:var(--mute)">尚未獲得</span>'}</td><td class="n num" style="white-space:nowrap">${nx?`${Math.min(v,nx[0])}／${nx[0]} ${c.u}<br><small style="color:var(--mute)">下一階：${nx[1]}</small>`:'🏆 已滿級'}</td></tr>`};
  const hid=HTTL.map(h=>S.titles[h.k]?`<button class="ttb${S.title===h.k?' on':''}" data-tt="${h.k}" title="${h.d}">㊙️ ${h.n}</button>`:'<span class="ttb lk">？？？</span>').join('');
@@ -1604,7 +1604,7 @@ document.addEventListener('click',async e=>{
  if(e.target.closest('[data-ld]'))return ldOv();
  if(e.target.closest('[data-bkcp]')){const t=$('#bkc');t.select();let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true}catch(err){try{ok=document.execCommand('copy')}catch(e2){}}if(ok){S.lastBk=Date.now();bkAct=0;save()}toast(ok?'已複製存檔代碼！':'請長按代碼，手動全選複製');return}
  if(e.target.closest('[data-ldgo]')){const f=$('#ldf');try{const o=await rdCode($('#ldc').value);const n=(o.pets||[]).length;
-   LDO=o;openOv(`<h2>📂 確認讀取</h2><p>找到「<b>${esc(o.student||'未命名')}</b>」的存檔：${n} 隻毛孩、${o.gems||0} 顆寶石、通過 ${Object.keys(o.pass||{}).length} 個單元。</p><p style="color:var(--bad)">讀取後，這台裝置目前的進度會被取代，確定嗎？</p><div class="row"><button data-close>取消</button><button class="pri" data-ldok>確定讀取</button></div>`)}catch(err){f.textContent='❌ '+err.message;f.style.color='var(--bad)'}return}
+   LDO=o;openOv(`<h2>📂 確認讀取</h2><p>找到「<b>${esc(o.student||'未命名')}</b>」的存檔：${n} 隻毛孩、${o.gems||0} 枚金幣、通過 ${Object.keys(o.pass||{}).length} 個單元。</p><p style="color:var(--bad)">讀取後，這台裝置目前的進度會被取代，確定嗎？</p><div class="row"><button data-close>取消</button><button class="pri" data-ldok>確定讀取</button></div>`)}catch(err){f.textContent='❌ '+err.message;f.style.color='var(--bad)'}return}
  if(e.target.closest('[data-ldok]')&&LDO){try{localStorage.setItem(KEY,JSON.stringify(LDO))}catch(err){toast('存檔失敗：'+err.message);return}location.reload()}
 });
 
@@ -1634,7 +1634,7 @@ function ptEnd(){const s0=stageOf(),n=PT.qs.length,k=PT.ok.length,pass=k===n,key
  if(!pass){S.pfail[key]=1;S.cnt.ftp=0}else{S.cnt.ftp=S.pfail[key]?0:(S.cnt.ftp||0)+1}
  if(pass){first=!S.pass[key];PT.ok.forEach(o=>{S.known[o.v.en]=1});S.pass[key]={t:Date.now(),s:k+'/'+n};gem=first?10:3;award(gem);S.plog.push({lv:PT.lv,u:PT.u,t:Date.now(),s:k+'/'+n});if(S.plog.length>60)S.plog=S.plog.slice(-60);dN('pass')}
  save();const unl=unlockCheck(),s1=stageOf(),grew=s1>s0;if(grew)prevStage=s1;const wt=stageWait();
- openOv(`<div class="pt"><h2>${pass?'🎉 過關成功！':'再加油一下！'}</h2><p class="sub">${LN(PT.lv)}・單元 ${PT.u+1}</p><p style="text-align:center;font-size:30px;margin:8px 0"><b class="num">${k}</b>／${n}</p>${pass?`<p style="text-align:center">${first?'第一次過關':'再次過關'}，得到 <span class="gi">${gemSVG()}</span> ${gem} 顆寶石！這個單元已標上 ⭐，成果卡也會記錄。</p>${grew?`<p style="text-align:center;font-size:18px">🎉 <b>${esc(S.pet)}長大了，變成「${stageName()}」！</b></p>`:wt?`<p style="text-align:center">再通過 ${wt} 個單元，${esc(S.pet)}就能長大！</p>`:''}${unl.length?`<div class="goals"><b>🔓 新開放！</b><br>${unl.join('<br>')}</div>`:''}`:`<p>要 ${n} 個字全部拼對才算過關。拼錯的字已改回「還不會」，先複習再考一次吧！</p><ul class="ptl">${PT.bad.map(b=>`<li><b>${esc(b.v.disp||b.v.en)}</b>　${esc(b.v.zh)}<br><small style="color:var(--mute)">你寫的：${esc(b.got)}</small></li>`).join('')}</ul>`}<div class="row">${pass?'':'<button data-review-close>📖 去複習</button><button data-ptagain>再考一次</button>'}<button class="pri" data-close>${pass?'太棒了':'關閉'}</button></div></div>`);
+ openOv(`<div class="pt"><h2>${pass?'🎉 過關成功！':'再加油一下！'}</h2><p class="sub">${LN(PT.lv)}・單元 ${PT.u+1}</p><p style="text-align:center;font-size:30px;margin:8px 0"><b class="num">${k}</b>／${n}</p>${pass?`<p style="text-align:center">${first?'第一次過關':'再次過關'}，得到 <span class="gi">${gemSVG()}</span> ${gem} 枚金幣！這個單元已標上 ⭐，成果卡也會記錄。</p>${grew?`<p style="text-align:center;font-size:18px">🎉 <b>${esc(S.pet)}長大了，變成「${stageName()}」！</b></p>`:wt?`<p style="text-align:center">再通過 ${wt} 個單元，${esc(S.pet)}就能長大！</p>`:''}${unl.length?`<div class="goals"><b>🔓 新開放！</b><br>${unl.join('<br>')}</div>`:''}`:`<p>要 ${n} 個字全部拼對才算過關。拼錯的字已改回「還不會」，先複習再考一次吧！</p><ul class="ptl">${PT.bad.map(b=>`<li><b>${esc(b.v.disp||b.v.en)}</b>　${esc(b.v.zh)}<br><small style="color:var(--mute)">你寫的：${esc(b.got)}</small></li>`).join('')}</ul>`}<div class="row">${pass?'':'<button data-review-close>📖 去複習</button><button data-ptagain>再考一次</button>'}<button class="pri" data-close>${pass?'太棒了':'關閉'}</button></div></div>`);
  PT=null;renderView()}
 document.addEventListener('submit',e=>{if(e.target.id==='ptf'){e.preventDefault();ptSubmit()}});
 document.addEventListener('click',e=>{const po=e.target.closest('[data-ptop]');if(po&&PT&&PT.sent&&!PT.lock){const v=PT.qs[PT.i],got=po.dataset.ptop,ok=got===v.en;PT.lock=true;(ok?PT.ok:PT.bad).push({v,got});$('#box').querySelectorAll('[data-ptop]').forEach(b=>{b.disabled=true;if(b.dataset.ptop===v.en)b.classList.add('ok')});if(!ok)po.classList.add('no');$('#ptr').innerHTML=ok?`<span style="color:var(--good)">✔ 正確！</span>`:`<span style="color:var(--bad)">✘ 正確答案：<b>${esc(v.en)}</b></span>`;$('#ptr').innerHTML+=zhBox(v,v.sq.e);const b=$('#ptb');b.disabled=false;b.textContent=PT.i+1>=PT.qs.length?'看結果':'下一題';return}if(e.target.closest('[data-ptgo]'))return ptSubmit();if(e.target.closest('[data-ptagain]'))return ptStart();if(e.target.closest('[data-review-close]')){closeOv();return reviewOv('list')}});
@@ -1695,14 +1695,14 @@ function renderView(){renderView0();const v=$('#view');if(tab==='quiz'||tab==='s
 function renderView0(){
  document.body.dataset.tab=tab;cmHudLater();
  const v=$('#view'),typ=i=>i.for==='both'||S.pets.some(p=>needOf(p)===i.for);
- if(tab==='house'){const lv=S.hl||0,nx=HOUSE[lv+1];v.innerHTML=`<h2>我的家：${HOUSE[lv][0]}</h2><p class="sub">已經蓋好 ${S.rooms.length}／7 間。點圖上的房間就能進去；灰色有鎖頭的是還沒蓋的房間。</p><div class="roomlist">${ROOMDEF.map((d,i)=>{const r=S.rooms[i];if(!r)return `<button data-expand><b>🔒 ${d[0]}</b><span>${HOUSE.find(h=>h[1]>i)[0]}解鎖</span></button>`;const ps=S.pets.filter(p=>(p.r||0)===i).map(p=>p.name);return `<button data-room="${i}" data-go-room><b>${esc(r.name)}</b><span>${ps.length?esc(ps.join('、')):'沒有毛孩'}・家具 ${r.placed.length} 件</span></button>`}).join('')}${S.yard?`<button data-room="7" data-go-room><b>🌿 後院</b><span>${S.pets.filter(p=>p.r===7).length?esc(S.pets.filter(p=>p.r===7).map(p=>p.name).join('、')):'沒有陸龜'}・家具 ${S.yard.placed.length} 件</span></button>`:`<button data-yard><b>🔒 🌿 後院</b><span>${HLV()>=YARDLV?`可以蓋了！${YARDC} 顆寶石`:`小屋 Lv.${YARDLV} 開放`}（陸龜住的地方）</span></button>`}</div>${nx?`<button class="pri" data-expand style="width:100%">🏗️ 擴建成${nx[0]}（${nx[2]} 顆寶石）</button>`:'<p class="hint">已經是整棟透天厝了！</p>'}`;return}
+ if(tab==='house'){const lv=S.hl||0,nx=HOUSE[lv+1];v.innerHTML=`<h2>我的家：${HOUSE[lv][0]}</h2><p class="sub">已經蓋好 ${S.rooms.length}／7 間。點圖上的房間就能進去；灰色有鎖頭的是還沒蓋的房間。</p><div class="roomlist">${ROOMDEF.map((d,i)=>{const r=S.rooms[i];if(!r)return `<button data-expand><b>🔒 ${d[0]}</b><span>${HOUSE.find(h=>h[1]>i)[0]}解鎖</span></button>`;const ps=S.pets.filter(p=>(p.r||0)===i).map(p=>p.name);return `<button data-room="${i}" data-go-room><b>${esc(r.name)}</b><span>${ps.length?esc(ps.join('、')):'沒有毛孩'}・家具 ${r.placed.length} 件</span></button>`}).join('')}${S.yard?`<button data-room="7" data-go-room><b>🌿 後院</b><span>${S.pets.filter(p=>p.r===7).length?esc(S.pets.filter(p=>p.r===7).map(p=>p.name).join('、')):'沒有陸龜'}・家具 ${S.yard.placed.length} 件</span></button>`:`<button data-yard><b>🔒 🌿 後院</b><span>${HLV()>=YARDLV?`可以蓋了！${YARDC} 枚金幣`:`小屋 Lv.${YARDLV} 開放`}（陸龜住的地方）</span></button>`}</div>${nx?`<button class="pri" data-expand style="width:100%">🏗️ 擴建成${nx[0]}（${nx[2]} 枚金幣）</button>`:'<p class="hint">已經是整棟透天厝了！</p>'}`;return}
  if(tab==='town'){v.innerHTML=`<h2>萌寵小鎮</h2><p class="sub">點地圖上的建築，或點下面的卡片前往。狗狗出門一定要繫牽繩，只有放繩區和訓練場裡可以解開。</p><div class="towncards">${PLACES.map(p=>{const lk=!placeOpen(p[0]);return `<button data-place-go="${p[0]}"${lk?' style="opacity:.6"':''}><i>${lk?'🔒':p[2]}</i><div><b>${p[1]}${lk?'（未開放）':''}</b><span>${lk?'開放條件：'+lockTxt(p[0]):p[4]+(YNG.includes(p[0])?'（狗狗要長成幼犬）':'')}</span></div></button>`}).join('')}</div>`;return}
- if(tab==='room'){v.innerHTML=`${dailyCard()}<h2>今天要做什麼？</h2><p class="sub">到小鎮的<b>學校</b>答題賺寶石，再到<b>用品店</b>幫毛孩買東西。</p><div class="towncards"><button data-place-go="school"><i>🏫</i><div><b>去學校答題</b><span>單字區、文法區、對話區</span></div></button><button data-place-go="shop"><i>🛒</i><div><b>去用品店</b><span>飼料、玩具、家具</span></div></button></div>`;return}
+ if(tab==='room'){v.innerHTML=`${dailyCard()}<h2>今天要做什麼？</h2><p class="sub">到小鎮的<b>學校</b>答題賺金幣，再到<b>用品店</b>幫毛孩買東西。</p><div class="towncards"><button data-place-go="school"><i>🏫</i><div><b>去學校答題</b><span>單字區、文法區、對話區</span></div></button><button data-place-go="shop"><i>🛒</i><div><b>去用品店</b><span>飼料、玩具、家具</span></div></button></div>`;return}
  if(tab==='quiz'&&S.area==='dlg'){const da=DLG[S.darea]?S.darea:'jh',G=DLG[da];S.ddone=S.ddone||{};
-  v.innerHTML=`${dailyCard()}<div class="areas a3"><button data-area="word">📚 單字區</button><button data-area="gram">✏️ 文法區</button><button data-area="dlg" class="on">💬 對話區</button></div><h2>對話區</h2><div class="areas gsub">${[['read','📖 簡短閱讀'],['fill','💬 對話區']].map(x=>`<button data-dsub="${x[0]}" class="${(S.dsub||'read')===x[0]?'on':''}">${x[1]}</button>`).join('')}</div><div class="areas gsub">${[['jh','🏫 國中'],['sh','🎓 高中']].map(x=>`<button data-darea="${x[0]}" class="${da===x[0]?'on':''}">${x[1]}</button>`).join('')}</div>${S.dsub==='fill'?`<p class="sub">依生活情境分單元。每題是一段對話，中間少了一句，選出最適合的句子。每回 5 題，答對 1 題 +4 顆寶石。對話為本遊戲自編。</p>${DFL[da].groups.map(([g,us])=>`<div class="grp">${esc(g)}</div><div class="gunits">${us.map(u=>{S.fdone=S.fdone||{};return `<button data-fu="${u.id}" class="${S.fdone[u.id]>=u.items.length?'done':''}"><b>開始練習（${u.items.length} 題）</b><small>${S.fdone[u.id]!=null?`最佳 ${S.fdone[u.id]}／${u.items.length}`:'還沒練習'}</small></button>`}).join('')}</div>`).join('')}`:`<p class="sub">依生活情境分單元。先讀一段簡短的對話（可切換中文翻譯），再回答 4 題閱讀理解，答對 1 題 +5 顆寶石。內容為本遊戲自編。</p>${G.groups.map(([g,us])=>`<div class="grp">${esc(g)}</div><div class="gunits">${us.map(u=>`<button data-du="${u.id}" class="${S.ddone[u.id]>=u.qs.length?'done':''}"><b>${esc(u.t)}</b><small>${S.ddone[u.id]!=null?`最佳 ${S.ddone[u.id]}／${u.qs.length}`:'還沒練習'}</small></button>`).join('')}</div>`).join('')}`}`;return}
+  v.innerHTML=`${dailyCard()}<div class="areas a3"><button data-area="word">📚 單字區</button><button data-area="gram">✏️ 文法區</button><button data-area="dlg" class="on">💬 對話區</button></div><h2>對話區</h2><div class="areas gsub">${[['read','📖 簡短閱讀'],['fill','💬 對話區']].map(x=>`<button data-dsub="${x[0]}" class="${(S.dsub||'read')===x[0]?'on':''}">${x[1]}</button>`).join('')}</div><div class="areas gsub">${[['jh','🏫 國中'],['sh','🎓 高中']].map(x=>`<button data-darea="${x[0]}" class="${da===x[0]?'on':''}">${x[1]}</button>`).join('')}</div>${S.dsub==='fill'?`<p class="sub">依生活情境分單元。每題是一段對話，中間少了一句，選出最適合的句子。每回 5 題，答對 1 題 +4 枚金幣。對話為本遊戲自編。</p>${DFL[da].groups.map(([g,us])=>`<div class="grp">${esc(g)}</div><div class="gunits">${us.map(u=>{S.fdone=S.fdone||{};return `<button data-fu="${u.id}" class="${S.fdone[u.id]>=u.items.length?'done':''}"><b>開始練習（${u.items.length} 題）</b><small>${S.fdone[u.id]!=null?`最佳 ${S.fdone[u.id]}／${u.items.length}`:'還沒練習'}</small></button>`}).join('')}</div>`).join('')}`:`<p class="sub">依生活情境分單元。先讀一段簡短的對話（可切換中文翻譯），再回答 4 題閱讀理解，答對 1 題 +5 枚金幣。內容為本遊戲自編。</p>${G.groups.map(([g,us])=>`<div class="grp">${esc(g)}</div><div class="gunits">${us.map(u=>`<button data-du="${u.id}" class="${S.ddone[u.id]>=u.qs.length?'done':''}"><b>${esc(u.t)}</b><small>${S.ddone[u.id]!=null?`最佳 ${S.ddone[u.id]}／${u.qs.length}`:'還沒練習'}</small></button>`).join('')}</div>`).join('')}`}`;return}
  if(tab==='quiz'&&S.area==='gram'){const ga=GD[S.garea]?S.garea:'jh',G=GD[ga];S.gdone=S.gdone||{};
-  v.innerHTML=`${dailyCard()}<div class="areas a3"><button data-area="word">📚 單字區</button><button data-area="gram" class="on">✏️ 文法區</button><button data-area="dlg">💬 對話區</button></div><h2>文法區</h2><div class="areas gsub g3">${[['jh','🏫 國中'],['sh','🎓 高中'],['vh','🔧 技高']].map(x=>`<button data-garea="${x[0]}" class="${ga===x[0]?'on':''}">${x[1]}</button>`).join('')}</div><p class="sub">單元分類參考${G.src}；重點說明和練習題為本遊戲自編。每回 5 題，答對 1 題 +4 顆寶石。</p><div class="gunits gmixrow"><button data-gmix class="gmixb"><b>🧩 綜合測驗</b><small>從不同單元隨機出題，混在一起練習${S.gmixd&&(S.gmixd[ga+10]!=null||S.gmixd[ga+20]!=null)?'・最佳 '+[10,20].filter(n=>S.gmixd[ga+n]!=null).map(n=>S.gmixd[ga+n]+'／'+n).join('、'):''}</small></button></div><div class="grp" style="font-size:16px;margin-top:12px">📘 單元練習</div>${G.groups.map(([g,us])=>`<div class="grp">${esc(g)}</div><div class="gunits">${us.map(u=>u.qs?`<button data-gu="${u.id}" class="${S.gdone[u.id]>=5?'done':''}"><b>${esc(u.t)}</b><small>${S.gdone[u.id]!=null?`最佳 ${S.gdone[u.id]}／5`:'還沒練習'}</small></button>`:`<button disabled class="wait"><b>${esc(u.t)}</b><small>🚧 準備中</small></button>`).join('')}</div>`).join('')}`;return}
- if(tab==='quiz'){v.innerHTML=`${dailyCard()}<div class="areas a3"><button data-area="word" class="on">📚 單字區</button><button data-area="gram">✏️ 文法區</button><button data-area="dlg">💬 對話區</button></div><h2>答題賺寶石</h2><p class="sub">每回合 5 題，答對就拿寶石，拿去商店幫毛孩們買東西，寶石夠了還能再領養新夥伴。</p><div class="grp">選擇級數</div><button class="plbtn" data-place-test>🧭 ${S.plc?`分級測驗建議：${LN(S.plc.lv)}（點這裡重測）`:'不知道從哪一級開始？先做分級測驗'}</button><div class="tabs" id="lvs">${LVS.map(l=>`<button data-lv="${l}" class="${curLv()===l?'on':''}">${LN(l)}<small>${l>=7?'教甄必備詞彙':`英檢${GTXT[LVG(l)]}為主`}</small></button>`).join('')}</div>
+  v.innerHTML=`${dailyCard()}<div class="areas a3"><button data-area="word">📚 單字區</button><button data-area="gram" class="on">✏️ 文法區</button><button data-area="dlg">💬 對話區</button></div><h2>文法區</h2><div class="areas gsub g3">${[['jh','🏫 國中'],['sh','🎓 高中'],['vh','🔧 技高']].map(x=>`<button data-garea="${x[0]}" class="${ga===x[0]?'on':''}">${x[1]}</button>`).join('')}</div><p class="sub">單元分類參考${G.src}；重點說明和練習題為本遊戲自編。每回 5 題，答對 1 題 +4 枚金幣。</p><div class="gunits gmixrow"><button data-gmix class="gmixb"><b>🧩 綜合測驗</b><small>從不同單元隨機出題，混在一起練習${S.gmixd&&(S.gmixd[ga+10]!=null||S.gmixd[ga+20]!=null)?'・最佳 '+[10,20].filter(n=>S.gmixd[ga+n]!=null).map(n=>S.gmixd[ga+n]+'／'+n).join('、'):''}</small></button></div><div class="grp" style="font-size:16px;margin-top:12px">📘 單元練習</div>${G.groups.map(([g,us])=>`<div class="grp">${esc(g)}</div><div class="gunits">${us.map(u=>u.qs?`<button data-gu="${u.id}" class="${S.gdone[u.id]>=5?'done':''}"><b>${esc(u.t)}</b><small>${S.gdone[u.id]!=null?`最佳 ${S.gdone[u.id]}／5`:'還沒練習'}</small></button>`:`<button disabled class="wait"><b>${esc(u.t)}</b><small>🚧 準備中</small></button>`).join('')}</div>`).join('')}`;return}
+ if(tab==='quiz'){v.innerHTML=`${dailyCard()}<div class="areas a3"><button data-area="word" class="on">📚 單字區</button><button data-area="gram">✏️ 文法區</button><button data-area="dlg">💬 對話區</button></div><h2>答題賺金幣</h2><p class="sub">每回合 5 題，答對就拿金幣，拿去商店幫毛孩們買東西，金幣夠了還能再領養新夥伴。</p><div class="grp">選擇級數</div><button class="plbtn" data-place-test>🧭 ${S.plc?`分級測驗建議：${LN(S.plc.lv)}（點這裡重測）`:'不知道從哪一級開始？先做分級測驗'}</button><div class="tabs" id="lvs">${LVS.map(l=>`<button data-lv="${l}" class="${curLv()===l?'on':''}">${LN(l)}<small>${l>=7?'教甄必備詞彙':`英檢${GTXT[LVG(l)]}為主`}</small></button>`).join('')}</div>
  <div class="grp">選擇單元（每單元 ${USIZE} 字，數字是已經會的字數，⭐ 是已通過過關測驗）</div><div class="units">${Array.from({length:nUnits(curLv())},(_,u)=>{const ws=unitWords(curLv(),u),k=knownN(ws);return `<button data-un="${u}" class="${curUn()===u?'on':''} ${k>=ws.length?'done':''} ${passed(curLv(),u)?'pass':''}"><b>${passed(curLv(),u)?'⭐':''}${u+1}</b><small class="num">${k}/${ws.length}</small></button>`}).join('')}</div>
  <div class="unitbar"><span>${unitLabel()}</span><span class="row" style="gap:6px"><button class="pri" data-review>📖 先複習單字</button><button class="pri" data-ptest style="background:var(--good);box-shadow:0 2px 0 #2e7d4f">🏁 單元過關測驗</button></span></div><div class="modes">${MODES.filter(m=>!(['listen','spell'].includes(m[0])&&curLv()>=7)).map(m=>{const ns=m[0]==='sent'?pool().filter(v=>v.ex&&findWord(v)!==null).length:-1;return `<button class="mode" data-m="${m[0]}"${ns===0?' disabled style="opacity:.45"':''}><b>${m[1]}</b><span>${ns===0?'這個單元還沒有例句':ns>0?m[2]+`（本單元 ${ns} 句）`:m[2]}</span><em class="price">${gemSVG()}${m[3]}</em></button>`}).join('')}</div><p class="hint">單字：${curLv()>=7?'《高中教甄必備詞彙》1962 字，順序同教甄單字閃卡（進階詞彙一＝閃卡第 1–33 回，進階詞彙二＝第 34–66 回）':WSRC}；測驗只從目前選的單元出題。句子選擇目前有 ${ALL.reduce((a,v)=>a+(v.ex?1:0)+v.x2.length,0)} 句例句，同一個字會輪流出不同的句子。</p>`;
   v.querySelectorAll('.mode svg').forEach(s=>{s.style.width='16px';s.style.height='16px'});return}
@@ -1714,7 +1714,7 @@ function renderView0(){
   v.querySelectorAll('.price svg').forEach(s=>{s.style.width='16px';s.style.height='16px'});return}
  if(tab==='bag'){const cons=Object.entries(S.inv).filter(([k,n])=>n>0&&ITM[k]);
   const toys=IT.filter(i=>S.own[i.id]&&i.cat!=='wear'&&(['toy','gear','collar'].includes(i.cat)||i.perm));
-  v.innerHTML=`<h2>背包</h2><p class="sub">食物和清潔用品可以直接使用；家具按「放進房間」。</p>${cons.length?`<div class="grid">${cons.map(([k,n])=>{const d=ITM[k],f=['furn','wall','deco'].includes(d.cat);return `<div class="card"><div class="pic">${picHTML(d.pic)}</div><b>${d.name}</b><small class="num">x${n}</small>${['poopbag'].includes(k)?'<small>散步時自動使用</small>':`<button class="pri" data-${f?'place':'use'}="${k}">${f?'放進房間':'使用'}</button>`}</div>`}).join('')}</div>`:'<p class="empty">背包空空的，去答題賺寶石吧！</p>'}
+  v.innerHTML=`<h2>背包</h2><p class="sub">食物和清潔用品可以直接使用；家具按「放進房間」。</p>${cons.length?`<div class="grid">${cons.map(([k,n])=>{const d=ITM[k],f=['furn','wall','deco'].includes(d.cat);return `<div class="card"><div class="pic">${picHTML(d.pic)}</div><b>${d.name}</b><small class="num">x${n}</small>${['poopbag'].includes(k)?'<small>散步時自動使用</small>':`<button class="pri" data-${f?'place':'use'}="${k}">${f?'放進房間':'使用'}</button>`}</div>`}).join('')}</div>`:'<p class="empty">背包空空的，去答題賺金幣吧！</p>'}
   <h2 style="margin-top:16px;font-size:17px">壁紙與地板（套用到：${esc(CR().name)}）</h2><div class="grid">${[['def','房間原色','wp:'+RD()[1],{wall:RD()[1],fl:RD()[2],fl2:RD()[3]}],...IT.filter(i=>i.cat==='theme'&&S.own[i.id]).map(i=>[i.id,i.name,i.pic,i.ef])].map(t=>`<div class="card"><div class="pic">${picHTML(t[2])}</div><b>${t[1]}</b><button data-theme="${t[0]}">套用</button></div>`).join('')}</div>
   ${toys.length?`<h2 style="margin-top:16px;font-size:17px">玩具與用品</h2><div class="grid">${toys.map(d=>{const L=durLeft(d.id);return `<div class="card"><div class="pic">${picHTML(d.pic)}</div><b>${d.name}</b>${L!==null?`<small class="num" style="color:${L<=3?'var(--bad)':'var(--mute)'}">還能${d.id==='scoop'?'用':'玩'} ${L}／${TDUR[d.id]} 次</small>`:''}</div>`}).join('')}</div>`:''}`;return}
  if(tab==='card'){const r=S.rec,tc=Object.values(r).reduce((s,x)=>s+x[0],0),tw=Object.values(r).reduce((s,x)=>s+x[1],0);
@@ -1722,7 +1722,7 @@ function renderView0(){
   v.innerHTML=`<h2>養育成果卡</h2><p class="sub">截圖這張卡片就能交作業。</p><div class="rc" id="rc"><div class="hd">${petArt(S.type,mood())}<div><h3>${esc(S.student)}${S.title?` <span class="ttc">${ttlName(S.title)}</span>`:''}</h3><div>養了 ${S.pets.length} 隻毛孩</div><div style="font-size:14px">${ds}</div></div></div>
   <table><tr><th>毛孩</th><th>階段</th><th class="n">成長</th></tr>${S.pets.map(p=>`<tr><td>${esc(p.name)}${p.wear&&Object.values(p.wear).length?`<br><small>${Object.values(p.wear).map(w=>ITM[w].name).join('、')}</small>`:''}</td><td>${(SP[p.type]||SP.cat).name}・${stageName(p)}</td><td class="n num">${p.grow}</td></tr>`).join('')}</table>
   <table><tr><th>題型</th><th class="n">答對</th><th class="n">答錯</th></tr>${MODES.map(m=>`<tr><td>${m[1]}</td><td class="n num">${(r[m[0]]||[0,0])[0]}</td><td class="n num">${(r[m[0]]||[0,0])[1]}</td></tr>`).join('')}<tr><th>合計</th><th class="n num">${tc}</th><th class="n num">${tw}</th></tr></table>
-  ${passCard()}<p style="margin:10px 0 0">今日過關 <b class="num">${dProg('pass')}</b> 個單元・連續完成每日任務 <b class="num">${stk()}</b> 天</p><p style="margin:4px 0 0">答對率 <b class="num">${tc+tw?Math.round(tc/(tc+tw)*100):0}%</b>・累積賺到寶石 <b class="num">${S.gemTotal}</b>・房子 <b>${HOUSE[S.hl||0][0]}</b>・家具 <b class="num">${S.rooms.reduce((n,r)=>n+r.placed.length,0)}</b> 件</p><div class="rcby">單字萌寵小屋・${AUTHOR}</div></div>
+  ${passCard()}<p style="margin:10px 0 0">今日過關 <b class="num">${dProg('pass')}</b> 個單元・連續完成每日任務 <b class="num">${stk()}</b> 天</p><p style="margin:4px 0 0">答對率 <b class="num">${tc+tw?Math.round(tc/(tc+tw)*100):0}%</b>・累積賺到金幣 <b class="num">${S.gemTotal}</b>・房子 <b>${HOUSE[S.hl||0][0]}</b>・家具 <b class="num">${S.rooms.reduce((n,r)=>n+r.placed.length,0)}</b> 件</p><div class="rcby">單字萌寵小屋・${AUTHOR}</div></div>
   ${ttlTable()}<div class="row"><button class="pri" data-bk>💾 備份存檔</button><button data-ld>📂 讀取存檔</button><button data-reset>重新領養（清除進度）</button></div><p class="hint">${LS_OK||lastSaved?`💾 自動存檔正常${lastSaved?`（最後存檔 ${new Date(lastSaved).toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'})}）`:''}`:'⚠️ 這個畫面無法自動存檔，請一定要用「備份存檔」'}。進度存在這台裝置的瀏覽器裡。換手機、換電腦或在電腦教室輪流用之前，先按「備份存檔」把代碼存起來。</p>`;}
 }
 $('#view').addEventListener('click',e=>{
@@ -1744,7 +1744,7 @@ $('#view').addEventListener('click',e=>{
   renderAll();if(document.body.classList.contains('cm'))setTab('room');
   toast(`${d.name}放進${CR().name}了！按「裝飾模式」可以移動`);
   setTimeout(()=>{const el=room.querySelector(`.it[data-u="${nu}"]`);if(el){el.classList.add('newit');room.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>el.classList.remove('newit'),2600)}},60)}catch(err){toast('放進房間時發生錯誤：'+err.message)}return}
- if(e.target.closest('[data-reset]'))openOv(`<h2>確定重新領養？</h2><p>所有寶石、物品、房間和答題紀錄都會清除，無法復原。</p><div class="row"><button data-close>取消</button><button class="pri" id="doReset">確定清除</button></div>`);
+ if(e.target.closest('[data-reset]'))openOv(`<h2>確定重新領養？</h2><p>所有金幣、物品、房間和答題紀錄都會清除，無法復原。</p><div class="row"><button data-close>取消</button><button class="pri" id="doReset">確定清除</button></div>`);
 });
 document.addEventListener('click',e=>{if(e.target.id==='doReset'){try{localStorage.removeItem(KEY)}catch(x){}S=blank();attach();closeOv();renderAll();welcome()}});
 /* ===== 答題 ===== */
@@ -1767,7 +1767,7 @@ window.ZHTX=window.ZHTX||{};const ZHL={};function zhLoad(lv){if(ZHL[lv])return;Z
 function zhOf(v,e){const t=window.ZHTX[v.lv];return t&&e?t[e]||'':''}
 function zhBox(v,e){if(!e)return'';const z=zhOf(v,e);const f=/⟦/.test(e)?null:findWord({...v,ex:e}),eh=f?esc(e).replace(new RegExp(f.re.source,'i'),'<b>$1</b>'):exHTML(e);return `<div class="zhtr"><span class="en">${eh}</span>${z?`<span class="zt">${esc(z)}</span>`:''}</div>`}
 function findWord(v){if(!v.ex)return null;{const mk=/⟦(.+?)⟧/.exec(v.ex);if(mk)return{re:new RegExp('⟦'+mk[1].replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'⟧'),w:mk[1]}}const cs=[v.en,...String(v.disp||'').split('/').map(x=>x.replace(/\(.*?\)/g,'').trim()).filter(x=>x&&x!==v.en)];for(const c of cs){const re=new RegExp('\\b('+c.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'[a-z]*)(?![a-z])','i');const r=v.ex.match(re);if(r)return{re,w:r[1]}}return null}
-const head=()=>`<div class="prog"><span>${Q.title?(Q.m==='dlg'?'📖 ':Q.m==='dfill'?'💬 ':'✏️ ')+esc(Q.title):MODES.find(x=>x[0]===Q.m)[1]}</span><span>${Q.m==='match'?'':`第 ${Q.i+1}／${Q.items.length} 題・`}賺到 <b class="num">${Q.earn}</b> 顆寶石</span></div>`;
+const head=()=>`<div class="prog"><span>${Q.title?(Q.m==='dlg'?'📖 ':Q.m==='dfill'?'💬 ':'✏️ ')+esc(Q.title):MODES.find(x=>x[0]===Q.m)[1]}</span><span>${Q.m==='match'?'':`第 ${Q.i+1}／${Q.items.length} 題・`}賺到 <b class="num">${Q.earn}</b> 枚金幣</span></div>`;
 function showQ(){
  if(Q.i>=Q.items.length)return endQ();
  const it=Q.items[Q.i];Q.locked=false;if(Q.m==='dfill')return showFill(it);
@@ -1796,7 +1796,7 @@ function quizClick(e){
  if(Q.m==='match'){if(t.dataset.me!=null){$('#box').querySelectorAll('[data-me]').forEach(b=>b.classList.remove('sel'));t.classList.add('sel');Q.sel=t.dataset.me;return}
   if(t.dataset.mz!=null){if(Q.sel==null){$('#fb').textContent='先點左邊的英文喔';return}
    const L=$('#box').querySelector('[data-me].sel');
-   if(t.dataset.mz===Q.sel){Q.miss=Q.miss||{};const late=Q.miss[Q.sel];L.classList.add('done');t.classList.add('done');if(late){L.classList.add('late');t.classList.add('late');$('#fb').innerHTML='<span style="color:#b07a1e">配對成功，但這組剛剛配錯過，不算答對、不給寶石</span>'}else{dWord(Q.sel);rec(1);award(1);Q.earn++;Q.ok++;$('#fb').innerHTML='<span style="color:var(--good)">配對成功 +1 寶石</span>'}Q.sel=null;Q.left--;$('#box').querySelector('.prog').outerHTML=head();if(!Q.left){Q.i=1;setTimeout(()=>{if(Q)endQ()},500)}}
+   if(t.dataset.mz===Q.sel){Q.miss=Q.miss||{};const late=Q.miss[Q.sel];L.classList.add('done');t.classList.add('done');if(late){L.classList.add('late');t.classList.add('late');$('#fb').innerHTML='<span style="color:#b07a1e">配對成功，但這組剛剛配錯過，不算答對、不給金幣</span>'}else{dWord(Q.sel);rec(1);award(1);Q.earn++;Q.ok++;$('#fb').innerHTML='<span style="color:var(--good)">配對成功 +1 金幣</span>'}Q.sel=null;Q.left--;$('#box').querySelector('.prog').outerHTML=head();if(!Q.left){Q.i=1;setTimeout(()=>{if(Q)endQ()},500)}}
    else{Q.miss=Q.miss||{};if(!Q.miss[Q.sel]){Q.miss[Q.sel]=1;rec(0)}t.classList.add('no');setTimeout(()=>t.classList.remove('no'),400);$('#fb').innerHTML='<span style="color:var(--bad)">不對喔，再試一次</span>'}}
   return}
  if(Q.m==='spell'){if(Q.locked)return;
@@ -1807,22 +1807,22 @@ function quizClick(e){
  if(t.dataset.op!=null&&!Q.locked){Q.locked=true;const ok=t.dataset.op===Q.ans;if(Q.gmix){const it=Q.items[Q.i];Q.ut=Q.ut||{};const r=Q.ut[it[4]]=Q.ut[it[4]]||{t:it[3],n:0,w:0};r.n++;if(!ok)r.w++}rec(ok);if(ok){if(Q.m==='sent')dWord(Q.ans);else if(['e2z','z2e','listen'].includes(Q.m))dWord(Q.wen);else dN('gram')}
   $('#box').querySelectorAll('[data-op]').forEach(b=>{if(b.dataset.op===Q.ans)b.classList.add('ok')});if(!ok)t.classList.add('no');
   if(ok){award(GV[Q.m]);Q.earn+=GV[Q.m];Q.ok++}
-  $('#fb').innerHTML=(ok?`<b style="color:var(--good)">答對了！+${GV[Q.m]} 寶石</b>`:`<b style="color:var(--bad)">答案是 ${esc(Q.ans)}</b>`)+(Q.note?`<br>${esc(Q.note)}`:'')+(Q.m==='sent'?zhBox(Q.items[Q.i],Q.items[Q.i].ex):'')+(Q.m==='gram'&&Q.gut?`<br><small style="color:var(--mute)">📘 這題考：${esc(Q.gut)}</small>`:'');if(Q.m==='dfill'){const b=$('#box .fillbox');if(b)b.outerHTML=fillBox(Q.items[Q.i],true)}
+  $('#fb').innerHTML=(ok?`<b style="color:var(--good)">答對了！+${GV[Q.m]} 金幣</b>`:`<b style="color:var(--bad)">答案是 ${esc(Q.ans)}</b>`)+(Q.note?`<br>${esc(Q.note)}`:'')+(Q.m==='sent'?zhBox(Q.items[Q.i],Q.items[Q.i].ex):'')+(Q.m==='gram'&&Q.gut?`<br><small style="color:var(--mute)">📘 這題考：${esc(Q.gut)}</small>`:'');if(Q.m==='dfill'){const b=$('#box .fillbox');if(b)b.outerHTML=fillBox(Q.items[Q.i],true)}
   $('#box').querySelector('.prog').outerHTML=head();$('#nx').classList.remove('hide')}
 }
 $('#box').addEventListener('click',e=>{const s=e.target.closest('[data-slot]');if(s&&Q&&Q.m==='spell'&&!Q.locked){Q.fill.splice(+s.dataset.slot);drawSlots()}});
 function checkSpell(){const got=Q.fill.map(f=>Q.letters[f].c).join(''),want=[...Q.ans].filter(c=>/[a-z]/.test(c)).join('');Q.locked=true;const ok=got===want;rec(ok);if(ok){dWord(Q.items[Q.i].en);dN('spell');award(3);Q.earn+=3;Q.ok++}spellDone(ok)}
-function spellDone(ok){$('#fb').innerHTML=ok?'<b style="color:var(--good)">拼對了！+3 寶石</b>':`<b style="color:var(--bad)">正確拼法：<span class="en">${esc(Q.items[Q.i].en)}</span></b>`;
+function spellDone(ok){$('#fb').innerHTML=ok?'<b style="color:var(--good)">拼對了！+3 金幣</b>':`<b style="color:var(--bad)">正確拼法：<span class="en">${esc(Q.items[Q.i].en)}</span></b>`;
  $('#box').querySelector('.prog').outerHTML=head();const r=$('#box').querySelector('.row');r.innerHTML='<button data-close>離開</button><button class="pri" data-next>下一題</button>'}
 function endQ(){const m=Q.m,earn=Q.earn,ok=Q.ok,n=m==='match'?Q.items[0].length:Q.items.length;const du=Q.du;if(du){S.ddone=S.ddone||{};S.ddone[du]=Math.max(S.ddone[du]||0,ok);save();renderView()}const gu=Q.gu;if(gu){S.gdone=S.gdone||{};S.gdone[gu]=Math.max(S.gdone[gu]||0,ok);save();renderView()}const gm=Q.gmix;let gmr='';if(gm){const ws=Object.entries(Q.ut||{}).filter(([,r])=>r.w>0).sort((x,y)=>y[1].w-x[1].w||y[1].w/y[1].n-x[1].w/x[1].n),pc=ok/n;gmr=`<div class="gmrep"><div class="grp">📊 成績分析</div><p>${pc>=0.9?'🌟 太厲害了！這個範圍你已經很熟了。':pc>=0.7?'👍 表現不錯！把下面答錯的單元再看一次，會更穩。':pc>=0.5?'💪 還有進步空間，建議先回去複習下面的單元，再來挑戰一次。':'📖 這個範圍還不太熟，建議先從下面的單元一個一個複習，再回來做綜合測驗。'}</p>${ws.length?`<p style="margin:6px 0 4px;font-weight:700">建議回去複習（點單元可以看重點、做練習）：</p><div class="gmlist">${ws.map(([id,r])=>`<button data-gu="${id}"><b>${esc(r.t)}</b><small>答錯 ${r.w}／${r.n} 題</small></button>`).join('')}</div>`:''}</div>`;GMR=gmr;S.gmixd=S.gmixd||{};S.gmixd[gm.a+gm.n]=Math.max(S.gmixd[gm.a+gm.n]||0,ok);GMX={a:gm.a,sel:gm.sel,n:gm.n};save();renderView()}const fu=Q.fu;if(fu){S.fdone=S.fdone||{};S.fdone[fu]=Math.max(S.fdone[fu]||0,ok);save();renderView()}
- openOv(`<h2>回合結束！</h2><p>答對 <b class="num">${ok}</b>／${n}，賺到 <b class="num">${earn}</b> 顆寶石。</p>${gmr||`<div class="big" style="width:140px;margin:0 auto">${petArt(S.type,'happy')}</div>`}<div class="row"><button data-close>回房間</button><button data-go="shop">去商店</button>${du?`<button class="pri" id="again" data-dagain="${du}">再來一回</button>`:fu?`<button class="pri" id="again" data-fagain="${fu}">再來一回</button>`:gu?`<button class="pri" id="again" data-gagain="${gu}">再來一回</button>`:gm?`<button class="pri" id="again" data-gmagain>再來一回</button>`:`<button class="pri" id="again" data-again="${m}">再來一回</button>`}</div>`);Q=null}
+ openOv(`<h2>回合結束！</h2><p>答對 <b class="num">${ok}</b>／${n}，賺到 <b class="num">${earn}</b> 枚金幣。</p>${gmr||`<div class="big" style="width:140px;margin:0 auto">${petArt(S.type,'happy')}</div>`}<div class="row"><button data-close>回房間</button><button data-go="shop">去商店</button>${du?`<button class="pri" id="again" data-dagain="${du}">再來一回</button>`:fu?`<button class="pri" id="again" data-fagain="${fu}">再來一回</button>`:gu?`<button class="pri" id="again" data-gagain="${gu}">再來一回</button>`:gm?`<button class="pri" id="again" data-gmagain>再來一回</button>`:`<button class="pri" id="again" data-again="${m}">再來一回</button>`}</div>`);Q=null}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-again]');if(a)startQuiz(a.dataset.again)});
 /* ===== 開始畫面 ===== */
 function adoptOv(first){
  if(!first&&S.pets.length>=MAXPET){toast(`最多養 ${MAXPET} 隻喔`);return}
- if(!first&&S.gems<ADOPT){openOv(`<h2>領養新夥伴</h2><p>領養需要 <b class="num">${ADOPT}</b> 顆寶石，你現在有 <b class="num">${S.gems}</b> 顆。再去答題賺一些吧！</p><div class="row"><button data-close>關閉</button><button class="pri" data-go="quiz">去答題</button></div>`);return}
+ if(!first&&S.gems<ADOPT){openOv(`<h2>領養新夥伴</h2><p>領養需要 <b class="num">${ADOPT}</b> 枚金幣，你現在有 <b class="num">${S.gems}</b> 顆。再去答題賺一些吧！</p><div class="row"><button data-close>關閉</button><button class="pri" data-go="quiz">去答題</button></div>`);return}
  const ks=Object.keys(SP).filter(k=>!SP[k].off).sort((a,b)=>breedLv(a)-breedLv(b)),HL=first?1:HLV();let t=ks.find(k=>breedLv(k)<=HL&&SP[k].needs!=='tort');
- openOv(`<h2>${first?'單字萌寵小屋':'領養新夥伴'}</h2>${first?`<div class="byline">${AUTHOR}</div>`:''}<p class="sub">${first?'領養一隻毛孩，答題賺寶石，買飼料、玩具和家具，把空房間布置成牠的家。之後還能用寶石領養更多隻。':`領養費 ${ADOPT} 顆寶石（你有 ${S.gems} 顆），最多可以養 ${MAXPET} 隻。目前小屋 Lv.${HL}，等級越高能領養的品種越多。`}</p>
+ openOv(`<h2>${first?'單字萌寵小屋':'領養新夥伴'}</h2>${first?`<div class="byline">${AUTHOR}</div>`:''}<p class="sub">${first?'領養一隻毛孩，答題賺金幣，買飼料、玩具和家具，把空房間布置成牠的家。之後還能用金幣領養更多隻。':`領養費 ${ADOPT} 枚金幣（你有 ${S.gems} 顆），最多可以養 ${MAXPET} 隻。目前小屋 Lv.${HL}，等級越高能領養的品種越多。`}</p>
  ${first?'<label>你的名字<input id="wn" maxlength="20" autocomplete="off"></label>':''}
  ${(first?['cat','dog']:['cat','dog','tort']).map(g=>`<div class="grp">${g==='cat'?'貓咪（住在家裡）':g==='dog'?'狗狗（可以出門散步）':'陸龜（住在後院，夠親才會跟你去散步）'}</div>${g==='tort'?`<p class="sub" style="margin:0 0 6px">${S.yard?'':`要先蓋好後院（小屋 Lv.${YARDLV}）才能領養陸龜。`}${RADNOTE}</p>`:''}<div class="choose">${ks.some(k=>SP[k].needs===g)?'':'<p class="sub">圖片準備中，之後開放領養</p>'}${ks.filter(k=>SP[k].needs===g).map(k=>breedLv(k)>HL||(g==='tort'&&!S.yard)?`<button class="lk" disabled>${petArt(k,'normal')}<b>${SP[k].name}</b><small>🔒 ${breedLv(k)>HL?'小屋 Lv.'+breedLv(k):'先蓋後院'}</small></button>`:`<button data-pt="${k}" class="${k===t?'sel':''}">${petArt(k,'normal')}<b>${SP[k].name}</b></button>`).join('')}</div>`).join('')}
  <label>幫牠取名字<input id="pn" maxlength="12" placeholder="例如：Mochi" autocomplete="off"></label><div class="fb" id="wf"></div>
@@ -1855,7 +1855,7 @@ function guOv(id){const u=GU(id);openOv(`<div class="gcard"><h2>✏️ ${esc(u.t
 function startGram(id){GMR='';const u=GU(id);Q={m:'gram',gu:id,title:u.t,items:deck('g'+id,u.qs,5),i:0,ok:0,earn:0,locked:false};showQ()}
 let GMX=null,GMR='';
 function gmixOv(){const ga=GD[S.garea]?S.garea:'jh',G=GD[ga];if(!GMX||GMX.a!==ga)GMX={a:ga,sel:G.groups.map((_,i)=>i),n:10};
- openOv(`<h2>🧩 綜合測驗</h2><p>從選好的範圍隨機出題，不同單元的題目會混在一起。答完一題會告訴你這題考的是哪個單元。答對 1 題 +4 顆寶石。</p><div class="grp">範圍（可以多選）</div><div class="gmsel"><button data-gmall class="${GMX.sel.length===G.groups.length?'on':''}">全部</button>${G.groups.map(([g],i)=>`<button data-gmg="${i}" class="${GMX.sel.includes(i)?'on':''}">${esc(g)}</button>`).join('')}</div><div class="grp">題數</div><div class="gmsel">${[10,20].map(n=>`<button data-gmn="${n}" class="${GMX.n===n?'on':''}">${n} 題</button>`).join('')}</div><div class="row"><button data-close>關閉</button><button class="pri" data-gmgo ${GMX.sel.length?'':'disabled'}>開始測驗</button></div>`)}
+ openOv(`<h2>🧩 綜合測驗</h2><p>從選好的範圍隨機出題，不同單元的題目會混在一起。答完一題會告訴你這題考的是哪個單元。答對 1 題 +4 枚金幣。</p><div class="grp">範圍（可以多選）</div><div class="gmsel"><button data-gmall class="${GMX.sel.length===G.groups.length?'on':''}">全部</button>${G.groups.map(([g],i)=>`<button data-gmg="${i}" class="${GMX.sel.includes(i)?'on':''}">${esc(g)}</button>`).join('')}</div><div class="grp">題數</div><div class="gmsel">${[10,20].map(n=>`<button data-gmn="${n}" class="${GMX.n===n?'on':''}">${n} 題</button>`).join('')}</div><div class="row"><button data-close>關閉</button><button class="pri" data-gmgo ${GMX.sel.length?'':'disabled'}>開始測驗</button></div>`)}
 function startGramMix(a,sel,n){const G=GD[a];const us=shuf(sel.flatMap(i=>G.groups[i]?G.groups[i][1]:[]).filter(u=>u.qs&&u.qs.length));if(!us.length)return;
  const items=[];let k=0;while(items.length<n&&k<n*3){const u=us[k%us.length];k++;const q=deck('g'+u.id,u.qs,1)[0];if(q&&!items.some(x=>x[0]===q[0]))items.push([q[0],q[1],q[2],u.t,u.id])}
  GMR='';Q={m:'gram',gmix:{a,sel:sel.slice(),n},title:'綜合測驗',items:shuf(items),i:0,ok:0,earn:0,locked:false};showQ()}
@@ -1883,7 +1883,7 @@ function plPick(t){if(PL2.lock)return;PL2.lock=true;const ok=t.dataset.plc===PL2
 function plResult(){const r=PL2.res,last=r[r.length-1],allPass=last[1]>=PLPASS,rec=allPass?last[0]:last[0];
  const first=!S.plc;S.plc={lv:rec,date:Date.now(),res:r};if(first)award(10);save();
  const msg=allPass?`六個級數都過關了，太厲害了！建議直接從${LN(rec)}開始。`:r.length===1?`建議從${LN(rec)}開始，先把基礎單字打穩。`:`${LN(r.slice(0,-1).map(x=>x[0]).join('、'))}都過關了，${LN(rec)}還有不少新字，建議從${LN(rec)}開始。`;
- openOv(`<h2>🧭 測驗結果</h2><table><tr><th>級數</th><th class="n">答對</th><th>結果</th></tr>${r.map(x=>`<tr><td>${LN(x[0])}</td><td class="n num">${x[1]}／${PLN}</td><td>${x[1]>=PLPASS?'✅ 過關':'📖 要加強'}</td></tr>`).join('')}</table><p style="margin-top:10px"><b>${msg}</b></p>${first?`<p>${gemSVG()} 第一次完成分級測驗，送你 10 顆寶石！</p>`:''}<div class="row"><button data-plagain>再測一次</button><button class="pri" data-pluse="${rec}">從${LN(rec)}開始</button></div>`);PL2=null}
+ openOv(`<h2>🧭 測驗結果</h2><table><tr><th>級數</th><th class="n">答對</th><th>結果</th></tr>${r.map(x=>`<tr><td>${LN(x[0])}</td><td class="n num">${x[1]}／${PLN}</td><td>${x[1]>=PLPASS?'✅ 過關':'📖 要加強'}</td></tr>`).join('')}</table><p style="margin-top:10px"><b>${msg}</b></p>${first?`<p>${gemSVG()} 第一次完成分級測驗，送你 10 枚金幣！</p>`:''}<div class="row"><button data-plagain>再測一次</button><button class="pri" data-pluse="${rec}">從${LN(rec)}開始</button></div>`);PL2=null}
 document.addEventListener('click',e=>{
  if(e.target.closest('[data-place-test]'))return placeOv();
  if(e.target.closest('[data-plgo]')||e.target.closest('[data-plagain]'))return plStart();

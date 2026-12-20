@@ -95,7 +95,7 @@ i.sp1{display:block;width:100%;transform:scale(1.45);transform-origin:50% 92%;as
 .room.deco .it{pointer-events:auto;cursor:grab;outline:2px dashed #fff9;outline-offset:3px;border-radius:8px}
 .it .x{position:absolute;top:-12px;right:-12px;width:28px;height:28px;min-height:0;padding:0;border-radius:50%;background:var(--bad);color:#fff;font-size:14px;display:none;box-shadow:none}
 .room.deco .it .x{display:block}
-.it.wb,.it.tm{pointer-events:auto;cursor:pointer}
+.hq{position:relative;display:inline-block}.hq>span{position:absolute;left:0;top:0;overflow:hidden;white-space:nowrap}.hqn{color:var(--mute);margin-left:4px}.it.wb,.it.tm{pointer-events:auto;cursor:pointer}
 .it .wlv{position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);white-space:nowrap;font:700 11px system-ui,sans-serif;background:#fffd;color:#3a7bbf;border-radius:10px;padding:1px 6px;box-shadow:0 1px 3px #0003}
 .it .wlv.low{color:#c47a1a}
 .it .wlv.emp{color:#fff;background:#d9534f;animation:wbp 1.4s infinite}
@@ -1525,7 +1525,8 @@ function npcWords(id){const n=NPCS[id];let L;
 function npcBtn(id){if(!npcOpen(id))return '';const d=npcDone(id);return `<button class="npcb" data-npc="${id}" aria-label="${NPCS[id].name}">${PIC['npc_'+id+(d?'_h':'_n')]}<span>${d?'謝謝你！':'💬 委託'}</span></button>`}
 let NQ=null;
 const rwHTML=L=>L.map(k=>`<div class="rwgot"><div class="pic">${picHTML(ITM[k].pic)}</div><div><b>🎁 得到專屬獎勵：${ITM[k].name}</b><br><small>${ITM[k].desc.split('：')[1]||'到背包把它放進房間吧！'}</small></div></div>`).join('');
-function npcOv(id){const gotR=npcGrant(id);const n=NPCS[id],st=npcSt(id),d=npcDone(id),hearts='❤️'.repeat(Math.min(st.f,10))+'🤍'.repeat(Math.max(0,10-Math.min(st.f,10)));
+function heartsHTML(f){f=Math.min(10,Math.max(0,f||0));let h='';for(let i=0;i<10;i++){const r=Math.max(0,Math.min(1,f-i));h+=r>=1?'❤️':r<=0?'🤍':`<span class="hq">🤍<span style="width:${r*100}%">❤️</span></span>`}return h+`<small class="hqn">（${Number.isInteger(f)?f:f.toFixed(2).replace(/0$/,'')}／10）</small>`}
+function npcOv(id){const gotR=npcGrant(id);const n=NPCS[id],st=npcSt(id),d=npcDone(id),hearts=heartsHTML(st.f);
  openOv(`<div class="npcov"><div class="npcp">${PIC['npc_'+id+(d?'_h':'_n')]}</div><div><h2>${n.name}</h2><p class="sub">好感度 ${hearts}</p>${NREW[id]?`<p class="rwp"><span class="pic">${picHTML(ITM[NREW[id]].pic)}</span>滿 5 顆心送：${ITM[NREW[id]].name}${(S.nrw||{})[id]?' ✅ 已獲得':''}</p>`:''}<p class="rwp"><span class="pic">${picHTML(ITM.r_frame.pic)}</span>滿 10 顆心送：${ITM.r_frame.name}${(S.nrw||{}).frame?' ✅ 已獲得':'（全鎮限一個）'}</p>${rwHTML(gotR)}<div class="bubble">${d?'今天的委託已經完成囉，謝謝你！明天再來找我吧！':n.hi}</div></div></div>
  <div class="row"><button data-close>${d?'關閉':'下次再說'}</button>${d?'':`<button class="pri" data-npcgo="${id}">接受委託（5 題）</button>`}</div>`)}
 function npcStart(id){const ws=npcWords(id);if(ws.length<4)return toast('題目不夠，先去學校學幾個單字吧！');NQ={id,qs:ws.map((w,i)=>({w,m:i%2?'z2e':'e2z'})),i:0,ok:0,lock:false};npcQ()}
@@ -1542,8 +1543,8 @@ function npcAns(i){if(!NQ||NQ.lock)return;NQ.lock=true;const q=NQ.qs[NQ.i],o=q.o
  $('#npr').innerHTML=ok?'<span style="color:var(--good)">✔ 答對了！</span>':`<span style="color:var(--bad)">✘ 正確答案：${esc(q.m==='e2z'?q.w.zh:(q.w.disp||q.w.en))}</span>`;
  setTimeout(()=>{if(!NQ)return;NQ.i++;NQ.lock=false;if(NQ.i>=NQ.qs.length)npcEnd();else npcQ()},ok?800:1600)}
 function npcEnd(){const id=NQ.id,n=NPCS[id],k=NQ.ok,N=NQ.qs.length,pass=k>=4;let gem=0;
- let gotR=[];if(pass){const st=npcSt(id);st.d=dkey();st.f++;S.cnt=S.cnt||{};S.cnt.npc=(S.cnt.npc||0)+1;gem=5;award(gem);save();gotR=npcGrant(id)}
- openOv(`<div class="npcov"><div class="npcp">${PIC['npc_'+id+(pass?'_h':'_n')]}</div><div><h2>${pass?'委託完成！':'再加油！'}</h2><p class="sub">答對 ${k}／${N} 題</p><div class="bubble">${pass?n.ok:n.ng}</div>${pass?`<p>得到 <span class="gi">${gemSVG()}</span> ${gem} 顆寶石，好感度 +1！</p>${rwHTML(gotR)}`:'<p class="sub">答對 4 題以上才算完成，可以再試一次。</p>'}</div></div>
+ let gotR=[];if(pass){const st=npcSt(id);st.d=dkey();st.f=Math.round(((st.f||0)+.25)*100)/100;S.cnt=S.cnt||{};S.cnt.npc=(S.cnt.npc||0)+1;gem=5;award(gem);save();gotR=npcGrant(id)}
+ openOv(`<div class="npcov"><div class="npcp">${PIC['npc_'+id+(pass?'_h':'_n')]}</div><div><h2>${pass?'委託完成！':'再加油！'}</h2><p class="sub">答對 ${k}／${N} 題</p><div class="bubble">${pass?n.ok:n.ng}</div>${pass?`<p>得到 <span class="gi">${gemSVG()}</span> ${gem} 顆寶石，好感度 +¼ 顆心！</p><p class="sub">好感度 ${heartsHTML(npcSt(id).f)}</p>${rwHTML(gotR)}`:'<p class="sub">答對 4 題以上才算完成，可以再試一次。</p>'}</div></div>
  <div class="row">${pass?'':`<button data-npcgo="${id}">再試一次</button>`}<button class="pri" data-close>${pass?'太好了':'關閉'}</button></div>`);NQ=null;
  if(SCN&&$('#town').classList.contains('tscn'))openScene(SCN);else if(tab==='town')renderTown&&renderTown()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-npc]');if(b){const id=b.dataset.npc==='nb'?nbToday():b.dataset.npc;return npcOv(id)}

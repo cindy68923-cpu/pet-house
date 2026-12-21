@@ -1,0 +1,97 @@
+/* ===== 農場（第一階段） ===== */
+// 作物：[id,中文,英文,季節0春1夏2秋3冬,天數,種子價,市價]
+const CROPS=[['cabbage','高麗菜','cabbage',0,3,6,12],['strawberry','草莓','strawberry',0,4,8,18],['corn','玉米','corn',1,4,8,18],['watermelon','西瓜','watermelon',1,5,12,28],['sweetpotato','地瓜','sweet potato',2,3,6,12],['pumpkin','南瓜','pumpkin',2,5,12,28],['radish','白蘿蔔','radish',3,3,6,12],['cauliflower','花椰菜','cauliflower',3,4,10,22]];
+const SEAS=[['春','spring'],['夏','summer'],['秋','autumn'],['冬','winter']];
+const FM_LV=3,FUP_MAX=3;
+var FQ=null,FWQ=null;
+const fDay=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+const fSeason=(d=fDay())=>Math.floor((d+3)/7)%4;
+const fSDay=(d=fDay())=>(d+3)%7+1;
+const fRain=(d=fDay())=>{if(fSeason(d)>1)return false;let x=(d*2654435761)>>>0;x^=x>>>13;x=Math.imul(x,1274126177)>>>0;return x%100<25};
+const fShip=c=>Math.round(CROPS[c][6]*.6);
+const fIco=k=>`<img class="fico" src="farm/i_${k}.webp" alt="">`;
+const cropPic=(c,col,cls='fcp')=>`<i class="${cls}" style="background-position:${col*20}% ${c*100/7}%"></i>`;
+function fmInit(){const c0=CROPS.findIndex(c=>c[3]===fSeason());return {plots:Array.from({length:12},(_,i)=>({s:i<2?1:0})),seeds:{[c0]:3},bag:{},qa:[0,0],up:{d:0,n:0},since:fDay()}}
+function fmCheck(){if(!S||!S.student||S.fm||HLV()<FM_LV)return;if(!$('#ov').classList.contains('hide'))return;S.fm=fmInit();save();fmNav();fmLetter()}
+function fmNav(){if(!S.fm||NAV.some(n=>n[0]==='farm'))return;NAV.splice(1,0,['farm','🌱','農場']);$('#nav').innerHTML=NAV.map(n=>`<button data-t="${n[0]}"><b>${n[1]}</b>${n[2]}</button>`).join('');$('#nav').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===(tab==='house'?'room':tab==='quiz'||tab==='shop'?'town':tab)))}
+function fmLetter(zh){const nm=esc(S.student||'friend');openOv(`<h2>✉️ 鎮公所寄來一封信</h2><div class="fletter">${zh?`<p>親愛的 ${nm}：</p><p>歡迎來到我們的小鎮！看到你把毛孩照顧得這麼好，大家都很開心。</p><p>你家旁邊有一塊老農地，已經好多年沒有人用了。你願意在那裡種種蔬菜嗎？從今天起，這塊農地就是你的了！</p><p>有需要幫忙的話，歡迎到鎮公所找我們。</p><p style="text-align:right">鎮公所 敬上</p>`:`<p>Dear ${nm},</p><p>Welcome to our town! Everyone is happy to see you take such good care of your pets.</p><p>There is an old farm next to your house. Nobody has used it for many years. Would you like to grow some vegetables there? From today, the farm is yours!</p><p>If you need any help, please come to the Town Hall.</p><p style="text-align:right">Best wishes,<br>The Town Hall</p>`}</div><p class="sub">🎁 隨信附上：${CROPS[Object.keys(S.fm.seeds)[0]][1]}種子 ×3。上方選單多了「🌱 農場」。</p><div class="row"><button data-fletter="${zh?0:1}">${zh?'看英文':'看不懂？看中文'}</button><button class="pri" data-fgo>去農場看看</button></div>`)}
+// ---- 題目 ----
+function fWords(lv){const L=byLv[lv]||byLv[curLv()];return L}
+function fMakeQ(lv){const L=fWords(lv),w=L[Math.random()*L.length|0],m=Math.random()<.5?'e2z':'z2e',zs=new Set([w.zh]),es=new Set([w.en]),o=[w];for(const v of shuf(L)){if(o.length===4)break;if(zs.has(v.zh)||es.has(v.en))continue;zs.add(v.zh);es.add(v.en);o.push(v)}return {w,m,ops:shuf(o)}}
+function fqStart(o){FQ=Object.assign({i:0,ok:0,lv:curLv()},o);fqShow()}
+function fqShow(){const q=FQ.cur=fMakeQ(FQ.lv);openOv(`<div class="fqh">${FQ.pic||''}<div><h2>${FQ.title}</h2><p class="sub">${FQ.sub?FQ.sub(FQ):''}</p></div></div>
+ <div class="q" style="text-align:center;font-size:${q.m==='e2z'?'30px':'26px'};margin:10px 0 4px">${q.m==='e2z'?esc(q.w.disp||q.w.en):esc(q.w.zh)}</div><p class="sub" style="text-align:center">${q.m==='e2z'?'這個字是什麼意思？':'英文是哪一個？'}</p>
+ <div class="opts">${q.ops.map((v,i)=>`<button data-fqa="${i}">${q.m==='e2z'?esc(v.zh):esc(v.disp||v.en)}</button>`).join('')}</div><div id="fqr" style="text-align:center;min-height:26px;margin-top:8px"></div><div class="row"><button data-fqstop>${FQ.stopTxt||'先不要了'}</button></div>`)}
+function fqAns(i){if(!FQ||FQ.lock)return;FQ.lock=true;const q=FQ.cur,ok=q.ops[i]===q.w;S.fm.qa[ok?0:1]++;if(ok)FQ.ok++;
+ $('#box').querySelectorAll('[data-fqa]').forEach((b,k)=>{if(q.ops[k]===q.w)b.classList.add('ok');else if(k===i)b.classList.add('bad');b.disabled=true});
+ $('#fqr').innerHTML=ok?`<span style="color:var(--good)">✔ 答對了！${FQ.okTxt||''}</span>`:`<span style="color:var(--bad)">✘ 正確答案：${esc(q.m==='e2z'?q.w.zh:(q.w.disp||q.w.en))}</span>`;
+ const more=FQ.each?FQ.each(ok,FQ):true;save();
+ setTimeout(()=>{if(!FQ)return;FQ.lock=false;FQ.i++;if(more===false||(FQ.n&&FQ.i>=FQ.n)){const f=FQ;FQ=null;f.end&&f.end(f)}else fqShow()},ok?750:1600)}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-fqa]');if(a)return fqAns(+a.dataset.fqa);
+ if(e.target.closest('[data-fqstop]')){const f=FQ;FQ=null;closeOv();if(f&&f.stop)f.stop(f);return}
+ const l=e.target.closest('[data-fletter]');if(l)return fmLetter(l.dataset.fletter==='1');
+ if(e.target.closest('[data-fgo]')){closeOv();return setTab('farm')}
+ const p=e.target.closest('[data-fp]');if(p)return fPlot(+p.dataset.fp);
+ const b=e.target.closest('[data-fb]');if(b){const k=b.dataset.fb;if(k==='water')return fWaterAll();if(k==='seed')return fSeedShop();if(k==='ship')return fShipOv();if(k==='up')return fUpOv();if(k==='help')return fHelp()}
+ const by=e.target.closest('[data-fbuy]');if(by)return fBuy(+by.dataset.fbuy,+by.dataset.n);
+ const pl=e.target.closest('[data-fplant]');if(pl)return fPlant(+pl.dataset.at,pl.dataset.fplant);
+ const sh=e.target.closest('[data-fsell]');if(sh)return fSell(sh.dataset.fsell,sh.dataset.n);
+ const u=e.target.closest('[data-fup]');if(u)return fUpGo(u.dataset.fup,u.dataset.hard==='1');
+});
+// ---- 每日更新：下雨自動澆水、枯萎 ----
+function fUpdate(){const F=S.fm,d=fDay(),rain=fRain(d);F.plots.forEach(p=>{if(p.s!==2)return;const C=CROPS[p.c];if(p.g>=C[4])return;if(rain&&p.lw<d){p.g++;p.lw=d;p.rain=d}if(p.g<C[4]&&d-p.lw>=3){p.s=3}})}
+// ---- 農場畫面 ----
+const FG={x0:13,dx:18.5,w:17,y0:35,dy:14.5};
+function fStage(p){const C=CROPS[p.c],f=p.g/C[4];return f>=1?3:f<.34?1:2}
+function fTileIdx(p,d){if(p.s===0)return 0;if(p.s===3)return 3;if(p.s===2&&p.lw===d)return 2;return 1}
+function renderFarm(){if(!S.fm)return;fUpdate();const F=S.fm,d=fDay(),rain=fRain(d),t=$('#town');SCN=null;T=null;t.className='room tscn s-farm';t.style.backgroundImage=`url(farm/${rain?'bg_rain':'bg'}.webp)`;
+ const thirsty=F.plots.filter(p=>p.s===2&&p.g<CROPS[p.c][4]&&p.lw<d).length;
+ let h=`<div class="stop"><b>${fIco(['spring','summer','autumn','winter'][fSeason()])} ${SEAS[fSeason()][0]}・第 ${fSDay()} 天 ${rain?fIco('rain')+' 下雨':fIco('sun')+' 晴'}</b>${fSDay()>=6?'<b>🧺 週末市集</b>':''}</div>`;
+ h+=`<button class="fobj fship" data-fb="ship" aria-label="出貨箱"><img src="farm/t_ship.webp" alt=""><span>出貨箱</span></button><button class="fobj fup" data-fb="up" aria-label="種子升級機"><img src="farm/m0.webp" alt=""><span>升級機</span></button>`;
+ F.plots.forEach((p,i)=>{const c=i%4,r=i/4|0,x=FG.x0+c*FG.dx,y=FG.y0+r*FG.dy;let crop='',tag='';
+  if(p.s===2){const st=fStage(p),ripe=st===3;crop=cropPic(p.c,st,'fcp'+(p.q&&ripe?' gold':''));if(ripe)tag='<em class="ftag ok">可以收成</em>';else if(p.lw<d)tag='<em class="ftag">💧</em>'}
+  if(p.s===3)tag='<em class="ftag bad">枯萎</em>';
+  h+=`<button class="fplot" data-fp="${i}" style="left:${x}%;top:${y}%;width:${FG.w}%;z-index:${10+r}" aria-label="第 ${i+1} 格"><i class="ftl" style="background-position:${fTileIdx(p,d)*100/3}% 0"></i>${crop}${tag}</button>`});
+ h+=`<div class="spanel fpanel"><span>${rain?'今天下雨，作物自動澆好水了！':thirsty?`還有 <b>${thirsty}</b> 格需要澆水（每格答對 1 題）`:'點田地格子：開墾、播種、澆水、收成'}</span>${thirsty&&!rain?`<button class="pri" data-fb="water">🚿 澆水</button>`:''}<button data-fb="seed">🌰 買種子</button><button data-fb="help">❓</button></div>`;
+ t.innerHTML=h}
+function fRefresh(){if(tab==='farm'){renderFarm();renderView()}}
+function fPlot(i){const F=S.fm,p=F.plots[i],d=fDay();
+ if(p.s===0)return fqStart({title:'🪓 開墾這塊地',sub:()=>'答對 1 題就能把草地翻成可以播種的土（答錯可以再答一題）',pic:'<img class="fqpic" src="farm/t_hoe.webp" alt="">',each:ok=>{if(ok){p.s=1}return !ok},stop:()=>fRefresh(),end:f=>{closeOv();if(f.ok)toast('翻好土了！可以播種了');fRefresh()}});
+ if(p.s===1)return fSeedPick(i);
+ if(p.s===3){p.s=1;delete p.c;save();toast('清掉枯萎的作物了，可以重新播種');return fRefresh()}
+ const C=CROPS[p.c];
+ if(p.g>=C[4])return fHarvest(i);
+ if(p.lw>=d)return toast(`今天已經澆過水了，${C[1]}還要再長 ${C[4]-p.g} 天`);
+ fqStart({title:`🚿 幫${C[1]}澆水`,sub:()=>`答對 1 題就能澆水（再 ${C[4]-p.g} 天成熟）`,pic:'<img class="fqpic" src="farm/t_can.webp" alt="">',each:ok=>{if(ok)fWater(p);return !ok},stop:()=>fRefresh(),end:f=>{closeOv();if(f.ok)toast('澆好水了！');fRefresh()}})}
+function fWater(p){const d=fDay();if(p.lw<d){p.g++;p.lw=d}}
+function fWaterAll(){const F=S.fm,d=fDay(),L=()=>F.plots.filter(p=>p.s===2&&p.g<CROPS[p.c][4]&&p.lw<d);if(!L().length)return toast('都澆好了！');
+ fqStart({title:'🚿 幫作物澆水',sub:()=>`每答對 1 題澆 1 格・還有 ${L().length} 格`,pic:'<img class="fqpic" src="farm/t_can.webp" alt="">',stopTxt:'先澆到這裡',each:ok=>{if(ok){const p=L()[0];if(p)fWater(p)}return L().length>0},end:()=>{closeOv();toast('全部澆好水了！');fRefresh()},stop:()=>fRefresh()})}
+function fSeedPick(i){const F=S.fm,ks=Object.keys(F.seeds).filter(k=>F.seeds[k]>0),se=fSeason();
+ if(!ks.length)return openOv(`<h2>🌰 沒有種子</h2><p>先去買種子吧！現在是${SEAS[se][0]}天，可以種${CROPS.filter(c=>c[3]===se).map(c=>c[1]).join('、')}。</p><div class="row"><button data-close>關閉</button><button class="pri" data-fb="seed">買種子</button></div>`);
+ openOv(`<h2>🌰 要種什麼？</h2><p class="sub">現在是${SEAS[se][0]}天，只能種${SEAS[se][0]}天的作物。</p><div class="grid">${ks.map(k=>{const c=parseInt(k),g=k.endsWith('g'),C=CROPS[c],ok=C[3]===se;return `<div class="card">${cropPic(c,g?5:0,'fcpi')}<b>${C[1]}${g?'（金）':''}</b><small class="num">x${F.seeds[k]}・${C[4]} 天成熟</small><button class="pri" data-fplant="${k}" data-at="${i}" ${ok?'':'disabled'}>${ok?'種下去':SEAS[C[3]][0]+'天才能種'}</button></div>`}).join('')}</div><div class="row"><button data-fb="seed">買種子</button><button data-close>關閉</button></div>`)}
+function fPlant(i,k){const F=S.fm,p=F.plots[i];if(!F.seeds[k]||p.s!==1)return;F.seeds[k]--;if(!F.seeds[k])delete F.seeds[k];Object.assign(p,{s:2,c:parseInt(k),q:k.endsWith('g')?1:0,g:0,lw:fDay()-1,pd:fDay()});save();closeOv();toast(`種下${CROPS[p.c][1]}了！記得每天澆水`);fRefresh()}
+function fHarvest(i){const F=S.fm,p=F.plots[i],k=p.c+(p.q?'g':''),C=CROPS[p.c];F.bag[k]=(F.bag[k]||0)+1;S.cnt=S.cnt||{};S.cnt.harvest=(S.cnt.harvest||0)+1;p.s=1;delete p.c;save();
+ openOv(`<div style="text-align:center"><h2>🧺 收成了！</h2>${cropPic(+k.replace('g',''),k.endsWith('g')?5:4,'fcpi big')}<p style="font-size:20px"><b>${C[1]}${k.endsWith('g')?'（金色高品質）':''}</b> <span class="en">${C[2]}</span></p><p class="sub">放進背包了。可以拿到出貨箱賣，或等週末市集賣更好的價錢。</p></div><div class="row"><button class="pri" data-close>太好了</button></div>`);fRefresh()}
+// ---- 種子店 ----
+function fSeedShop(){const se=fSeason(),F=S.fm;openOv(`<h2>🌰 種子店（阿福伯）</h2><p class="sub">現在是${SEAS[se][0]}天（${SEAS[se][1]}），每 7 天換一個季節。你有 ${gemSVG()} <b class="num">${S.gems}</b></p><div class="grid">${CROPS.map((C,c)=>C[3]!==se?'':`<div class="card">${cropPic(c,0,'fcpi')}<b>${C[1]} <span class="en">${C[2]}</span></b><small>${C[4]} 天成熟・市集約 ${C[6]} 枚</small><small class="num">已有 ${F.seeds[c]||0} 包</small><button class="pri" data-fbuy="${c}" data-n="1" ${S.gems<C[5]?'disabled':''}><span class="price">${gemSVG()}<span class="num">${C[5]}</span></span></button><button data-fbuy="${c}" data-n="5" ${S.gems<C[5]*5?'disabled':''}>買 5 包 <span class="num">${C[5]*5}</span></button></div>`).join('')}</div><p class="sub">其他季節的種子，等季節到了再來買喔。</p><div class="row"><button data-close>關閉</button></div>`)}
+function fBuy(c,n){const C=CROPS[c],cost=C[5]*n;if(S.gems<cost)return toast('金幣不夠，去學校答題賺金幣吧！');S.gems-=cost;S.fm.seeds[c]=(S.fm.seeds[c]||0)+n;save();renderTop();toast(`買了 ${n} 包${C[1]}種子`);fSeedShop();if(tab==='farm')renderView()}
+// ---- 出貨箱 ----
+function fShipOv(){const F=S.fm,ks=Object.keys(F.bag).filter(k=>F.bag[k]>0);openOv(`<div class="fqh"><img class="fqpic" src="farm/t_ship.webp" alt=""><div><h2>📦 出貨箱</h2><p class="sub">平日就能賣，價格是市集的 6 成。週末到市集擺攤可以賣更多。</p></div></div>${ks.length?`<div class="grid">${ks.map(k=>{const c=parseInt(k),g=k.endsWith('g'),pr=fShip(c)*(g?2:1);return `<div class="card">${cropPic(c,g?5:4,'fcpi')}<b>${CROPS[c][1]}${g?'（金）':''}</b><small class="num">x${F.bag[k]}・每個 ${pr} 枚</small><button class="pri" data-fsell="${k}" data-n="1">賣 1 個</button><button data-fsell="${k}" data-n="all">全部賣出</button></div>`}).join('')}</div>`:'<p class="empty">背包裡還沒有作物，先去收成吧！</p>'}<div class="row"><button data-close>關閉</button></div>`)}
+function fSell(k,n){const F=S.fm,have=F.bag[k]||0,q=n==='all'?have:Math.min(1,have);if(!q)return;const c=parseInt(k),pr=fShip(c)*(k.endsWith('g')?2:1)*q;F.bag[k]-=q;if(!F.bag[k])delete F.bag[k];award(pr);toast(`賣出 ${q} 個${CROPS[c][1]}，得到 ${pr} 枚金幣`);fShipOv();if(tab==='farm')renderView()}
+// ---- 種子升級機 ----
+function fUpLeft(){const F=S.fm,d=fDay();if(F.up.d!==d)F.up={d,n:0};return FUP_MAX-F.up.n}
+function fUpOv(){const F=S.fm,ks=Object.keys(F.seeds).filter(k=>!k.endsWith('g')&&F.seeds[k]>0),left=fUpLeft(),nx=LVS[LVS.indexOf(curLv())+1];
+ openOv(`<div class="fqh"><img class="fqpic" src="farm/m0.webp" alt=""><div><h2>⚙️ 種子升級機</h2><p class="sub">放一包普通種子，連續答 3 題。成功就變成金色種子，種出來的作物賣兩倍價錢！今天還能用 <b>${left}</b> 次。</p></div></div>
+ <table class="ftb"><tr><th></th><th>3 題全對</th><th>答對 2 題</th></tr><tr><td>一般題（第 ${curLv()} 級）</td><td>70% 成功</td><td>30% 成功</td></tr>${nx?`<tr><td>挑戰題（第 ${nx} 級）</td><td>100% 成功</td><td>60% 成功</td></tr>`:''}</table><p class="sub">失敗的話種子會還給你，不會不見。</p>
+ ${!left?'<p class="empty">今天的次數用完了，明天再來！</p>':ks.length?`<div class="grid">${ks.map(k=>`<div class="card">${cropPic(+k,0,'fcpi')}<b>${CROPS[+k][1]}</b><small class="num">x${F.seeds[k]}</small><button class="pri" data-fup="${k}" data-hard="0">一般題</button>${nx?`<button data-fup="${k}" data-hard="1">挑戰題</button>`:''}</div>`).join('')}</div>`:'<p class="empty">沒有普通種子可以升級，先去買種子吧！</p>'}<div class="row"><button data-close>關閉</button></div>`)}
+function fUpGo(k,hard){const F=S.fm;if(!F.seeds[k]||fUpLeft()<=0)return;const nx=LVS[LVS.indexOf(curLv())+1],lv=hard&&nx?nx:curLv();F.seeds[k]--;F.up.n++;save();
+ fqStart({n:3,lv,title:'⚙️ 種子升級中…',sub:f=>`第 ${f.i+1}／3 題・${hard?'挑戰題':'一般題'}`,pic:'<img class="fqpic spin" src="farm/m1.webp" alt="">',stopTxt:'停止（種子還給你）',
+  stop:()=>{F.seeds[k]=(F.seeds[k]||0)+1;save()},
+  end:f=>{const r=f.ok===3?(hard?1:.7):f.ok===2?(hard?.6:.3):0,win=Math.random()<r,c=+k;if(win)F.seeds[c+'g']=(F.seeds[c+'g']||0)+1;else F.seeds[k]=(F.seeds[k]||0)+1;save();
+   openOv(`<div style="text-align:center"><img class="fqpic big" src="farm/${win?'m2':'m0'}.webp" alt=""><h2>${win?'✨ 升級成功！':'這次沒有成功'}</h2><p>答對 ${f.ok}／3 題。${win?`得到一包 <b>金色${CROPS[c][1]}種子</b>！`:'種子還給你了，明天再試試看！'}</p></div><div class="row"><button class="pri" data-close>好</button></div>`);fRefresh()}})}
+// ---- 說明、側欄、背包 ----
+function fHelp(){openOv(`<h2>🌱 農場怎麼玩</h2><ul class="fhelp"><li>點<b>草地</b>：答對 1 題就能開墾。</li><li>點<b>翻好的土</b>：選種子種下去。</li><li>每天<b>澆水</b>：每格答對 1 題，澆過水才會長大。下雨天會自動澆好。</li><li>連續 3 天沒澆水，作物會枯萎。</li><li>成熟了就點它<b>收成</b>，拿到出貨箱賣，或等週末市集。</li><li>季節每 7 天換一次，每季能種的作物不一樣。</li><li><b>種子升級機</b>：答題把普通種子變成金色種子，價錢加倍。</li></ul><div class="row"><button class="pri" data-close>知道了</button></div>`)}
+function fmView(){const F=S.fm;if(!F)return '';const sd=Object.keys(F.seeds).filter(k=>F.seeds[k]>0),bg=Object.keys(F.bag).filter(k=>F.bag[k]>0);
+ return `<h2>🌱 我的農場</h2><p class="sub">${SEAS[fSeason()][0]}天第 ${fSDay()} 天・農場答題 <b class="num">${F.qa[0]}</b> 題答對</p><h3 class="fh3">種子</h3>${sd.length?`<div class="fchips">${sd.map(k=>`<span>${cropPic(parseInt(k),k.endsWith('g')?5:0,'fcpi sm')}${CROPS[parseInt(k)][1]}${k.endsWith('g')?'（金）':''} ×${F.seeds[k]}</span>`).join('')}</div>`:'<p class="empty">沒有種子</p>'}<h3 class="fh3">收成的作物</h3>${bg.length?`<div class="fchips">${bg.map(k=>`<span>${cropPic(parseInt(k),k.endsWith('g')?5:4,'fcpi sm')}${CROPS[parseInt(k)][1]}${k.endsWith('g')?'（金）':''} ×${F.bag[k]}</span>`).join('')}</div>`:'<p class="empty">還沒有收成</p>'}<div class="row" style="justify-content:flex-start"><button data-fb="seed">🌰 買種子</button><button data-fb="ship">📦 出貨箱</button><button data-fb="up">⚙️ 升級機</button><button data-fb="help">❓ 怎麼玩</button></div>`}
+function fmBagAppend(){if(!S.fm)return;const F=S.fm,bg=Object.keys(F.bag).filter(k=>F.bag[k]>0),sd=Object.keys(F.seeds).filter(k=>F.seeds[k]>0);if(!bg.length&&!sd.length)return;
+ $('#view').insertAdjacentHTML('beforeend',`<h2 style="margin-top:16px">🌱 農場</h2><div class="grid">${sd.map(k=>`<div class="card">${cropPic(parseInt(k),k.endsWith('g')?5:0,'fcpi')}<b>${CROPS[parseInt(k)][1]}種子${k.endsWith('g')?'（金）':''}</b><small class="num">x${F.seeds[k]}</small></div>`).join('')}${bg.map(k=>`<div class="card">${cropPic(parseInt(k),k.endsWith('g')?5:4,'fcpi')}<b>${CROPS[parseInt(k)][1]}${k.endsWith('g')?'（金）':''}</b><small class="num">x${F.bag[k]}</small><button data-fb="ship">拿去出貨箱</button></div>`).join('')}</div>`)}

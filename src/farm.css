@@ -22,3 +22,4 @@
 .fh3{font-size:16px;margin:12px 0 4px}.fhelp{line-height:1.8;padding-left:20px;margin:8px 0}
 .en{font-family:system-ui,sans-serif;color:#8a7262;font-weight:400}
 @container (max-width:560px){#town .fpanel span{display:none}#town .spanel.fpanel{left:auto!important;right:2%;top:3%;bottom:auto!important;padding:3px;gap:3px;background:#fffffff0}#town .fpanel button{min-height:30px;padding:2px 9px;font-size:12.5px}}
+#town .stop b .fleft{font-weight:400;margin-left:6px;font-size:.88em;color:#8a7262}#town .stop b .fleft.warn{color:#c4553a;font-weight:700}.fwarn{color:#c4553a}

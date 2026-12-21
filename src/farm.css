@@ -46,3 +46,5 @@
 .mkop button{font-size:15px;text-align:left;line-height:1.35}
 @media (orientation:landscape){body.cm #town.s-farm .stop{top:auto!important;bottom:2%!important;left:1.5%!important;right:auto!important}body.cm #town.s-farm .spanel.fpanel{left:auto!important;right:1%!important;top:22%!important;bottom:auto!important;flex-direction:column;align-items:stretch;padding:4px;gap:4px}body.cm #town.s-farm .fpanel span{display:none}body.cm #town.s-farm .fpanel button{min-height:30px;padding:2px 8px;font-size:12px}}
 #town .fship{top:15%!important}
+#town .spanel button:not(.pri),#town .mkbtns button{background:#fff;color:#3b2a20;border-color:#e8d9c8}#town .spanel button.pri{background:var(--coral);color:#fff}#town .stop button{background:#fff;color:#3b2a20}
+#town .fship{left:32%!important;top:17%!important;width:7%!important}

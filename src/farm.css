@@ -23,3 +23,4 @@
 .en{font-family:system-ui,sans-serif;color:#8a7262;font-weight:400}
 @container (max-width:560px){#town .fpanel span{display:none}#town .spanel.fpanel{left:auto!important;right:2%;top:3%;bottom:auto!important;padding:3px;gap:3px;background:#fffffff0}#town .fpanel button{min-height:30px;padding:2px 9px;font-size:12.5px}}
 #town .stop b .fleft{font-weight:400;margin-left:6px;font-size:.88em;color:#8a7262}#town .stop b .fleft.warn{color:#c4553a;font-weight:700}.fwarn{color:#c4553a}
+.fmach{display:flex;align-items:center;gap:12px;text-align:left;margin-top:10px;border:2px solid var(--line);border-radius:16px;padding:10px 12px;background:#fffaf2}.fmach button{flex:none}.fmach img{width:64px;flex:none}.fmach div{flex:1}.fmach small{display:block}

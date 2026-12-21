@@ -24,3 +24,5 @@
 @container (max-width:560px){#town .fpanel span{display:none}#town .spanel.fpanel{left:auto!important;right:2%;top:3%;bottom:auto!important;padding:3px;gap:3px;background:#fffffff0}#town .fpanel button{min-height:30px;padding:2px 9px;font-size:12.5px}}
 #town .stop b .fleft{font-weight:400;margin-left:6px;font-size:.88em;color:#8a7262}#town .stop b .fleft.warn{color:#c4553a;font-weight:700}.fwarn{color:#c4553a}
 .fmach{display:flex;align-items:center;gap:12px;text-align:left;margin-top:10px;border:2px solid var(--line);border-radius:16px;padding:10px 12px;background:#fffaf2}.fmach button{flex:none}.fmach img{width:64px;flex:none}.fmach div{flex:1}.fmach small{display:block}
+.ftier{display:inline-block;font-size:.78em;font-weight:700;border-radius:6px;padding:0 4px;margin-right:3px;vertical-align:.1em;background:#eee;color:#6b5a4c}.ftier.t2{background:#dbeafe;color:#1d4e89}.ftier.t3{background:#ede0ff;color:#5b2a9a}.ftier.tg{background:#ffe9a8;color:#8a5a00}.fcpi.gold{filter:drop-shadow(0 0 4px #ffcf3a) saturate(1.3)}
+.ftb td:first-child{white-space:nowrap}

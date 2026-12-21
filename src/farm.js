@@ -51,7 +51,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-fqa]');if(
 // ---- 每日更新：下雨自動澆水、枯萎 ----
 function fUpdate(){fMig(S.fm);const F=S.fm,d=fDay(),rain=fRain(d),se=fSeason(d);let dead=0;F.plots.forEach(p=>{if(p.s!==2)return;const C=CROPS[p.c];if(p.se==null)p.se=fSeason(p.pd??d);if(p.se!==se){p.s=3;p.why='season';dead++;return}if(p.g>=C[4])return;if(rain&&p.lw<d){p.g++;p.lw=d;p.rain=d}if(p.g<C[4]&&d-p.lw>=3){p.s=3;p.why='dry'}});if(dead){save();setTimeout(()=>openOv(`<h2>🍂 換季了</h2><p>現在是${SEAS[se][0]}天。上一季沒有收成的 <b>${dead}</b> 格作物都枯萎了。</p><p class="sub">農場主人要有責任心：季末記得算好天數，成熟了就趕快收成！點枯萎的格子可以清掉重種。</p><div class="row"><button class="pri" data-close>知道了</button></div>`),300)}}
 // ---- 農場畫面 ----
-const FG={x0:13,dx:18.5,w:17,y0:35,dy:14.5};
+const FG={x0:13,dx:18.5,w:17,y0:38,dy:14};
 function fStage(p){const C=CROPS[p.c],f=p.g/C[4];return f>=1?3:f<.34?1:2}
 function fTileIdx(p,d){if(p.s===0)return 0;if(p.s===3)return 3;if(p.s===2&&p.lw===d)return 2;return 1}
 function renderFarm(){if(!S.fm)return;fUpdate();const F=S.fm,d=fDay(),rain=fRain(d),t=$('#town');SCN=null;T=null;t.className='room tscn s-farm';t.style.backgroundImage=`url(farm/${rain?'bg_rain':'bg'}.webp)`;

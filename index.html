@@ -29,6 +29,8 @@ input{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius
 .fc .kk{font-family:system-ui,sans-serif;font-size:14px;color:#8a7262}.fc>.kk{font-size:18px;margin-top:-4px}.rvrow .kk{font-family:system-ui,sans-serif;font-size:13px;color:#8a7262;font-weight:400}.fc .mn{display:inline-block;background:#fff;border-radius:12px;padding:6px 12px;font-size:16px;color:#3b2a20;max-width:100%}.fc .mn i{font-style:normal;font-size:12px;font-weight:700;color:#fff;background:#c46a3a;border-radius:8px;padding:1px 6px;margin-right:6px}.fc .mn.mh i{background:#6a8fc4}.fc .mn.ma i{background:#5aa36a}.fc .ex{font-size:15px;line-height:1.5;color:#5a4636;margin-top:4px}.fc .ex b{color:#c4553a}
 .pt .ptq{font-size:19px;line-height:1.5;text-align:center;margin:10px 0}.pt .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pt .opts button{padding:10px;font-size:17px}.pt .opts button.ok{background:#d8f2e0;border-color:#3a9b5f}.pt .opts button.no{background:#fbdcd6;border-color:#c4553a}
 /*FARMCSS*/
+@media (orientation:landscape){body.cm #town.s-farm .stop{top:auto!important;bottom:2%!important;left:1.5%!important;right:auto!important}body.cm #town.s-farm .spanel.fpanel{left:auto!important;right:1%!important;top:22%!important;bottom:auto!important;flex-direction:column;align-items:stretch;padding:4px;gap:4px}body.cm #town.s-farm .fpanel span{display:none}body.cm #town.s-farm .fpanel button{min-height:30px;padding:2px 8px;font-size:12px}}
+#town .fship{top:15%!important}
 #town.s-farm .fplot{position:absolute;aspect-ratio:240/184;padding:0;margin:0;background:none;border:0;box-shadow:none;min-height:0;cursor:pointer;border-radius:12px}
 #town.s-farm .fplot:hover .ftl,#town.s-farm .fplot:focus-visible .ftl{filter:brightness(1.12)}
 #town .ftl{position:absolute;inset:0;background:url(farm/tiles.webp) 0 0/400% 100% no-repeat;pointer-events:none}
@@ -1993,7 +1995,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-fqa]');if(
 // ---- 每日更新：下雨自動澆水、枯萎 ----
 function fUpdate(){fMig(S.fm);const F=S.fm,d=fDay(),rain=fRain(d),se=fSeason(d);let dead=0;F.plots.forEach(p=>{if(p.s!==2)return;const C=CROPS[p.c];if(p.se==null)p.se=fSeason(p.pd??d);if(p.se!==se){p.s=3;p.why='season';dead++;return}if(p.g>=C[4])return;if(rain&&p.lw<d){p.g++;p.lw=d;p.rain=d}if(p.g<C[4]&&d-p.lw>=3){p.s=3;p.why='dry'}});if(dead){save();setTimeout(()=>openOv(`<h2>🍂 換季了</h2><p>現在是${SEAS[se][0]}天。上一季沒有收成的 <b>${dead}</b> 格作物都枯萎了。</p><p class="sub">農場主人要有責任心：季末記得算好天數，成熟了就趕快收成！點枯萎的格子可以清掉重種。</p><div class="row"><button class="pri" data-close>知道了</button></div>`),300)}}
 // ---- 農場畫面 ----
-const FG={x0:13,dx:18.5,w:17,y0:35,dy:14.5};
+const FG={x0:13,dx:18.5,w:17,y0:38,dy:14};
 function fStage(p){const C=CROPS[p.c],f=p.g/C[4];return f>=1?3:f<.34?1:2}
 function fTileIdx(p,d){if(p.s===0)return 0;if(p.s===3)return 3;if(p.s===2&&p.lw===d)return 2;return 1}
 function renderFarm(){if(!S.fm)return;fUpdate();const F=S.fm,d=fDay(),rain=fRain(d),t=$('#town');SCN=null;T=null;t.className='room tscn s-farm';t.style.backgroundImage=`url(farm/${rain?'bg_rain':'bg'}.webp)`;

@@ -63,7 +63,7 @@ function renderFarm(){if(!S.fm)return;fUpdate();const F=S.fm,d=fDay(),rain=fRain
   if(p.s===3)tag='<em class="ftag bad">枯萎</em>';
   h+=`<button class="fplot" data-fp="${i}" style="left:${x}%;top:${y}%;width:${FG.w}%;z-index:${10+r}" aria-label="第 ${i+1} 格"><i class="ftl" style="background-position:${fTileIdx(p,d)*100/3}% 0"></i>${crop}${tag}</button>`});
  const risk=F.plots.filter(p=>p.s===2&&p.g<CROPS[p.c][4]&&CROPS[p.c][4]-p.g>fLeft()-(p.lw<d?0:1)).length,ripeN=F.plots.filter(p=>p.s===2&&p.g>=CROPS[p.c][4]).length;
- h+=`<div class="spanel fpanel"><span>${fLeft()<=3&&(ripeN||risk)?`<b class="fwarn">⚠️ 還有 ${fLeft()} 天換季！${ripeN?`${ripeN} 格可以收成，`:''}${risk?`${risk} 格來不及成熟，`:''}換季時沒收成的會枯死</b>`:rain?'今天下雨，作物自動澆好水了！':thirsty?`還有 <b>${thirsty}</b> 格需要澆水（每格答對 1 題）`:'點田地格子：開墾、播種、澆水、收成'}</span>${thirsty&&!rain?`<button class="pri" data-fb="water">🚿 澆水</button>`:''}<button data-fb="seed">🌰 買種子</button><button data-fb="help">❓</button></div>`;
+ h+=`<div class="spanel fpanel"><span>${fLeft()<=3&&(ripeN||risk)?`<b class="fwarn">⚠️ 還有 ${fLeft()} 天換季！${ripeN?`${ripeN} 格可以收成，`:''}${risk?`${risk} 格來不及成熟，`:''}換季時沒收成的會枯死</b>`:rain?'今天下雨，作物自動澆好水了！':thirsty?`還有 <b>${thirsty}</b> 格需要澆水（每格答對 1 題）`:'點田地格子：開墾、播種、澆水、收成'}</span>${thirsty&&!rain?`<button class="pri" data-fb="water">🚿 澆水</button>`:''}${fWkend()?'<button class="pri" data-fplace="market">🧺 市集</button>':''}<button data-fb="seed">🌰 買種子</button><button data-fb="help">❓</button></div>`;
  t.innerHTML=h}
 function fRefresh(){if(tab==='farm'){renderFarm();renderView()}}
 function fPlot(i){const F=S.fm,p=F.plots[i],d=fDay();

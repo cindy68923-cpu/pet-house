@@ -26,3 +26,21 @@
 .fmach{display:flex;align-items:center;gap:12px;text-align:left;margin-top:10px;border:2px solid var(--line);border-radius:16px;padding:10px 12px;background:#fffaf2}.fmach button{flex:none}.fmach img{width:64px;flex:none}.fmach div{flex:1}.fmach small{display:block}
 .ftier{display:inline-block;font-size:.78em;font-weight:700;border-radius:6px;padding:0 4px;margin-right:3px;vertical-align:.1em;background:#eee;color:#6b5a4c}.ftier.t2{background:#dbeafe;color:#1d4e89}.ftier.t3{background:#ede0ff;color:#5b2a9a}.ftier.tg{background:#ffe9a8;color:#8a5a00}.fcpi.gold{filter:drop-shadow(0 0 4px #ffcf3a) saturate(1.3)}
 .ftb td:first-child{white-space:nowrap}
+#town .mkbtns{position:absolute;left:2%;bottom:3%;display:flex;gap:6px;z-index:20}
+#town .mkbtns button{min-height:34px;padding:3px 12px;font-size:max(13px,2.2cqw);background:#fffffff2;color:#3b2a20;box-shadow:0 2px 8px #0003;font-weight:700}
+#town .mkbtns em{font-style:normal;background:#3a9b5f;color:#fff;border-radius:999px;padding:0 6px;margin-left:4px;font-size:.8em}
+#town .fnpc{position:absolute;padding:0;margin:0;background:none;border:0;box-shadow:none;min-height:0;display:flex;flex-direction:column;align-items:center;cursor:pointer;z-index:8;animation:npcbob 2.4s ease-in-out infinite}
+#town .fnpc svg{width:100%;height:auto;display:block;filter:drop-shadow(0 3px 5px #0004)}
+#town .fnpc span{margin-top:-6%;background:#fffffff0;color:#3b2a20;border-radius:999px;padding:1px 10px;font-size:max(11px,1.7cqw);font-weight:700;box-shadow:0 1px 4px #0003}
+#town .mktable{position:absolute;left:18%;right:18%;top:45%;height:15%;display:flex;justify-content:center;align-items:flex-end;gap:1.2%;z-index:12;pointer-events:none}
+#town .mkit{position:relative;width:14%;display:flex;flex-direction:column;align-items:center}
+#town .mkit .fcpi{width:100%}
+#town .mkit em{font-style:normal;font-size:max(10px,1.4cqw);background:#fffffff0;color:#3b2a20;border-radius:999px;padding:0 6px;margin-top:-10%;font-weight:700;white-space:nowrap}
+#town .mkcust{position:absolute;left:43.5%;width:13%;bottom:46%;height:33%;overflow:hidden;z-index:9;pointer-events:none;animation:mkin .6s ease-out}
+@keyframes mkin{from{transform:translateX(-40%);opacity:0}to{transform:none;opacity:1}}
+#town .nfull{display:block;width:100%;aspect-ratio:240/420;background:url(farm/npcfull.webp) 0 0/900% 100% no-repeat}
+#town .mkbust{display:block;width:100%}#town .mkbust svg{width:100%;height:auto;display:block}
+#town .mkstall2{position:absolute;left:19%;width:62%;bottom:46%;z-index:8;pointer-events:none}
+.mkpick{cursor:pointer}.mkpick.on{box-shadow:0 0 0 3px var(--coral) inset;background:#fff3ea}
+.mkqp{width:60px;flex:none}.mkqp svg{width:100%;height:auto;display:block}
+.mkop button{font-size:15px;text-align:left;line-height:1.35}

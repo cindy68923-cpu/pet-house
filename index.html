@@ -114,6 +114,46 @@ input{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius
 #town .mktable.m8{left:16%;right:16%;gap:.6%}#town .mktable.m8 .mkit{width:11.6%}
 .wkbr{display:block;width:100%;max-width:520px;margin:12px auto}
 .wkcard.lkd{opacity:.75}
+/* 走路 */
+#town .hero{position:absolute;width:3.9%;min-width:26px;transform:translate(-50%,-95%);z-index:7;pointer-events:none}
+#town .hero svg{display:block;width:100%;height:auto;overflow:visible}#town .hero.fl svg{transform:scaleX(-1)}
+#town .hero.mv .bd{animation:hwb .3s ease-in-out infinite alternate}#town .hero.mv .lg.a{animation:hwl .3s ease-in-out infinite alternate}#town .hero.mv .lg.b{animation:hwl .3s ease-in-out infinite alternate-reverse}
+@keyframes hwb{to{transform:translateY(-2px)}}@keyframes hwl{from{transform:translateY(-4px)}to{transform:none}}
+#town .hwgo{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);z-index:955;min-height:40px;padding:6px 18px;font-size:16px;white-space:nowrap;background:var(--coral);color:#fff;box-shadow:0 3px 12px #0005}
+#town .hwpad{display:none;position:absolute;right:2.5%;bottom:4%;width:92px;height:92px;border-radius:50%;background:#fff9;border:2px solid #fffc;box-shadow:0 2px 10px #0004;z-index:954;touch-action:none;align-items:center;justify-content:center;-webkit-user-select:none;user-select:none}
+#town .hwpad i{width:42px;height:42px;border-radius:50%;background:var(--coral);box-shadow:0 2px 6px #0005;pointer-events:none}
+@media (pointer:coarse){#town .hwpad{display:flex}#town .hwgo{left:calc(50% - 26px)}}
+/* 礦坑 */
+#town.s-mine{background:#120c0a;overflow:hidden}
+#town .mnv{position:absolute;inset:0;overflow:hidden;border-radius:inherit}#town .mnw{position:absolute;left:0;top:0;width:calc(var(--ts)*var(--w));height:calc(var(--ts)*var(--h));will-change:transform}#town .mnw canvas{display:block;width:100%;height:100%}
+#town .mne{position:absolute;left:calc(var(--ts)*var(--x));top:calc(var(--ts)*var(--y));width:var(--ts);height:var(--ts);padding:0;margin:0;background:none;border:0;box-shadow:none;min-height:0;border-radius:8px;display:flex;align-items:flex-end;justify-content:center;cursor:pointer}
+#town .mne img{width:86%;max-height:100%;object-fit:contain;display:block;filter:drop-shadow(0 2px 3px #0008);pointer-events:none}
+#town .mne.ore img{width:74%;margin-bottom:4%}#town .mne.mon img{width:125%;max-width:none;max-height:none;flex:none;animation:npcbob 1.8s ease-in-out infinite}#town .mne.gone{display:none}
+#town .mnent{position:absolute;left:calc(var(--ts)*(var(--x) + .1));top:calc(var(--ts)*(var(--y) + .15));width:calc(var(--ts)*.8);height:calc(var(--ts)*.7);border-radius:50%;background:radial-gradient(#fff6c988,#fff6c900 70%)}
+#town .mnw .hero{width:calc(var(--ts)*.72);left:calc(var(--ts)*(var(--x) + .5));top:calc(var(--ts)*(var(--y) + .68))}
+#town .mndk{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--px) var(--py),#0000 24%,rgba(8,4,10,var(--dk)) 62%)}
+#town.s-mine .stop{flex-wrap:nowrap}#town .stop .mnhp{white-space:nowrap}
+#town .smnpc{left:44%;top:33%;width:17%}#town .smnpc span{margin-top:-4%}
+.mnic{width:72px;height:60px;object-fit:contain;margin:0 auto;display:block}.mnqp{object-fit:contain;max-height:90px}
+.mnlv{display:grid;gap:8px;margin:10px 0}.mnlv button{min-height:84px;background-size:cover;background-position:center 30%;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:3px;padding:10px 12px;border:0}.mnlv b,.mnlv small{background:#fffffff0;color:#3b2a20;border-radius:999px;padding:1px 10px}.mnlv button:disabled{filter:grayscale(.8);opacity:.75}
+.mnfo{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.mnfo span{display:flex;flex-direction:column;align-items:center;text-align:center}.mnfo img{width:100%;max-width:72px;height:60px;object-fit:contain}.mnfo .nof img{filter:brightness(0);opacity:.25}.mnfo small{font-size:11.5px;line-height:1.3}
+@media (prefers-reduced-motion:reduce){#town .hero *{animation:none!important}}
+/* 主角選擇、地點 */
+#town .hwtl{position:absolute;left:1.5%;top:2.5%;z-index:20;display:flex;gap:6px;align-items:flex-start}#town.tmap .fkm{max-width:62px}#town.tmap .npcm{max-width:78px}#town.tmap .fkm span{position:relative}
+body.cm #town .hwtl{top:auto;left:2%;bottom:calc(3% + 44px);flex-direction:column}
+#town .hwtl button{min-height:34px;padding:3px 12px;font-size:13px;font-weight:700;background:#fffffff2;color:#3b2a20;box-shadow:0 2px 8px #0003;display:flex;align-items:center;gap:5px}#town .hwtl i{width:19px;display:block}#town .hwtl svg{width:100%;height:auto;display:block}
+.hwpk{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}.hwpk button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px}.hwpk svg{width:96px;height:auto}.hwpk .on{box-shadow:0 0 0 3px var(--coral) inset}
+.hwpl{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin:10px 0}.hwpl button{padding:8px 6px;font-size:15px}
+/* 手機：小鎮地圖和礦坑全螢幕、選單收合 */
+#navt{display:none}
+body.cm #town.tmap,body.cm #town.s-mine{position:fixed;left:0;right:0;top:50px;bottom:calc(56px + env(safe-area-inset-bottom));width:auto;height:auto;margin:0;aspect-ratio:auto;border-radius:0;box-shadow:none}
+body.cm #town .tmw{overflow:auto}body.cm #town .tmi{height:max(100%,50cqw)}
+@media (orientation:landscape){
+body.cm #town.tmap,body.cm #town.s-mine{left:62px;top:0;bottom:0}
+body.cm #navt{display:flex;align-items:center;justify-content:center;position:fixed;left:62px;top:50%;transform:translateY(-50%);width:24px;min-height:58px;padding:0;border-radius:0 12px 12px 0;font-size:20px;background:#fffffff2;color:#3b2a20;box-shadow:2px 0 6px #0003;z-index:1500}
+body.cm.nc nav{display:none}body.cm.nc #navt{left:0}body.cm.nc #app{padding-left:4px}body.cm.nc #town.tmap,body.cm.nc #town.s-mine{left:0}body.cm.nc .sheet{left:0}
+body.cm #town.s-mine .stop{top:46px!important;bottom:auto!important;left:34px}
+body.cm #town .hwtl{left:132px;bottom:3%;flex-direction:row}body.cm #town.tmap .mkbtns{left:34px}}
 </style>
 <script src="kk.js?v=1" defer></script></head>
 <body>
@@ -1368,7 +1408,7 @@ const PLACES=[['home','我的家','🏠',[2,46,14,66],'回家照顧毛孩、布�
 const PNAME=id=>(PLACES.find(p=>p[0]===id)||[])[1];
 function showScene(n){document.body.dataset.tab=n==='room'?(tab==='room'?'room':tab):n;if(n==='house')renderHouse();['room','town','park','house'].forEach(k=>$('#'+k).classList.toggle('hide',k!==n));const inRoom=n==='room';$('#acts').classList.toggle('hide',!inRoom);$('#roomHint').classList.toggle('hide',!inRoom);document.body.dataset.scene=n;cmHudLater()}
 let SCN=null;
-const TSOON=[['library','圖書館',[39,9,53,25]],['flower','花店',[34.8,60,42.3,81]],['bakery','麵包店',[42.4,60,50,81]],['smith','鐵匠鋪',[50.2,60,57.6,81]],['rest','餐廳',[57.6,60,65.7,81]],['station','車站',[69,55,87,73]],['inn','民宿',[87,53,98,73]],['orchard','果園',[83,28,100,50]],['mine','礦坑',[91,6,98,18]],['river','河邊釣魚',[6,89,90,100]]];
+const TSOON=[['library','圖書館',[39,9,53,25]],['flower','花店',[34.8,60,42.3,81]],['bakery','麵包店',[42.4,60,50,81]],['rest','餐廳',[57.6,60,65.7,81]],['station','車站',[69,55,87,73]],['inn','民宿',[87,53,98,73]],['orchard','果園',[83,28,100,50]],['river','河邊釣魚',[6,89,90,100]]];
 const TFARM=[['farm','農場','data-tfarm',[1,28,17,46]],['hall','鎮公所','data-fplace="hall"',[29.5,23,44,42]],['market','市集','data-fplace="market"',[19,37,31,57]]];
 const tBox=b=>`left:${b[0]}%;top:${b[1]}%;width:${b[2]-b[0]}%;height:${b[3]-b[1]}%`;
 let TSX=null;
@@ -1377,9 +1417,9 @@ function renderTown(){SCN=null;T=null;const t=$('#town');t.className='room tmap'
  const pl=PLACES.map(p=>{const lk=!placeOpen(p[0]);return `<button class="hot${lk?' lk':''}" data-place-go="${p[0]}" aria-label="${p[1]}${lk?'（未開放）':''}" title="${p[1]}" style="${tBox(p[3])}"><span>${lk?'🔒 ':''}${p[1]}</span></button>`}).join('');
  const fm=TFARM.map(f=>S.fm?`<button class="hot" ${f[2]} aria-label="${f[1]}" title="${f[1]}" style="${tBox(f[3])}"><span>${f[1]}${f[0]==='market'&&fWkend()?' <em>開市中</em>':''}</span></button>`:`<button class="hot lk" data-tsoon="${f[1]}" data-tlv="1" aria-label="${f[1]}（未開放）" style="${tBox(f[3])}"><span>🔒 ${f[1]}</span></button>`).join('');
  const so=TSOON.map(s=>`<button class="hot lk soon" data-tsoon="${s[1]}" aria-label="${s[1]}（施工中）" title="${s[1]}（施工中）" style="${tBox(s[2])}"><span>🚧</span></button>`).join('');
- t.innerHTML=`<div class="tmw"><div class="tmi" style="background-image:url(town/map_${ss}.webp)">${pl}${fm}${wkTownHot()}${wkBridgeHot()}${so}${npc}${fkTownHTML()}</div></div>${fkTownBtn()}`;
- const w=t.querySelector('.tmw');requestAnimationFrame(()=>{w.scrollLeft=TSX??0});w.addEventListener('scroll',()=>{TSX=w.scrollLeft},{passive:true})}
-document.addEventListener('click',e=>{const s=e.target.closest('[data-tsoon]');if(s){return toast(s.dataset.tlv?`${s.dataset.tsoon}：通過 4 個單元、農場開放後就能來囉！`:s.dataset.tsoon==='礦坑'&&!S.br?'🚧 礦坑：Coming soon! 路上的吊橋斷了，可以先請大山師傅修好':`🚧 ${s.dataset.tsoon}：Coming soon! 還在施工中，敬請期待`)}if(e.target.closest('[data-tfarm]'))return setTab('farm')});
+ t.innerHTML=`<div class="tmw"><div class="tmi" style="background-image:url(town/map_${ss}.webp)">${pl}${fm}${wkTownHot()}${wkBridgeHot()}${mnTownHot()}${so}${npc}${fkTownHTML()}</div></div>${fkTownBtn()}`;
+ const w=t.querySelector('.tmw');requestAnimationFrame(()=>{if(TSX!=null)w.scrollLeft=TSX});w.addEventListener('scroll',()=>{TSX=w.scrollLeft},{passive:true});hwTown()}
+document.addEventListener('click',e=>{const s=e.target.closest('[data-tsoon]');if(s){return toast(s.dataset.tlv?`${s.dataset.tsoon}：通過 4 個單元、農場開放後就能來囉！`:`🚧 ${s.dataset.tsoon}：Coming soon! 還在施工中，敬請期待`)}if(e.target.closest('[data-tfarm]'))return setTab('farm')});
 document.addEventListener('click',e=>{const g=e.target.closest('[data-place-go]');if(g)return goPlace(g.dataset.placeGo);if(e.target.closest('[data-town-back]')){renderTown();renderView()}});
 function needLeash(where){if(S.own.leash||S.own.harness)return false;openOv(`<h2>需要牽繩</h2><p>在小鎮和公園裡，狗狗一定要繫牽繩，沒有牽繩不能出門${where?'去'+where:''}。先到用品店買「牽繩」（10 枚金幣）或「胸背帶」。</p><div class="row"><button data-close>關閉</button><button class="pri" data-place-go="shop" data-close>去用品店</button></div>`);return true}
 function dogOnly(where){if(need()==='dog')return false;toast(S.pets.some(p=>needOf(p)==='dog')?`${where}要帶狗狗，先在上方切換到狗狗`:`${where}是狗狗去的地方，${need()==='tort'?'陸龜去公園散步就好':'貓咪待在家就好'}`);return true}
@@ -1785,14 +1825,14 @@ let tab='room';
 const NAV=[['room','🏠','房間'],['town','🏘️','小鎮'],['bag','🎒','背包'],['card','📋','成果卡']];
 $('#nav').innerHTML=NAV.map(n=>`<button data-t="${n[0]}"><b>${n[1]}</b>${n[2]}</button>`).join('');
 $('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setTab(b.dataset.t)});
-function setTab(t){if(W)endWalk(true);if(PL&&t!=='room')endPlay(true);if(t==='town')renderTown();else{T=null;SCN=null}tab=t;if(t==='farm'){FGH=0;renderFarm()}showScene(t==='town'||t==='house'?t:t==='farm'?'town':'room');$('#nav').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===(t==='house'?'room':t==='quiz'||t==='shop'?'town':t)));renderView();if(t==='room'||t==='town'||t==='house'||t==='farm')$('#'+(t==='room'?'room':t==='farm'?'town':t)).scrollIntoView({behavior:'smooth',block:'center'}),t==='room'&&setTimeout(rscFit,400);else if(innerWidth<860)$('#view').scrollIntoView({behavior:'smooth',block:'start'})}
+function setTab(t){if(t==='town')tab=t;if(W)endWalk(true);if(PL&&t!=='room')endPlay(true);if(t==='town')renderTown();else{T=null;SCN=null}tab=t;if(t==='farm'){FGH=0;renderFarm()}showScene(t==='town'||t==='house'?t:t==='farm'?'town':'room');$('#nav').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===(t==='house'?'room':t==='quiz'||t==='shop'?'town':t)));renderView();if(t==='room'||t==='town'||t==='house'||t==='farm')$('#'+(t==='room'?'room':t==='farm'?'town':t)).scrollIntoView({behavior:'smooth',block:'center'}),t==='room'&&setTimeout(rscFit,400);else if(innerWidth<860)$('#view').scrollIntoView({behavior:'smooth',block:'start'})}
 const MODES=[['match','中英配對','把英文和中文配成一對','全對 +1'],['e2z','看英選中','看英文單字，選出中文意思','全對 +1'],['z2e','看中選英','看中文，選出英文單字','全對 +1'],['listen','聽音選字','聽發音，選出聽到的單字','全對 +1'],['spell','拼單字','看中文，排出英文字母','每題 +1'],['sent','句子選擇','選出句子空格的單字','每題 +1']];
-function renderView(){if(tab==='farm'){$('#view').innerHTML=fmView();document.body.dataset.tab='town';cmHudLater();return}renderView0();if(tab==='bag')fmBagAppend();if(tab==='town'){fmTownCards();wkTownCard()}const v=$('#view');if(tab==='quiz'||tab==='shop'){v.insertAdjacentHTML('afterbegin',`<button class="backbtn" data-place-go="${tab==='quiz'?'school':'shop'}">⬅ ${tab==='quiz'?'回學校':'回用品店'}</button>`)}}
+function renderView(){if(tab==='farm'){$('#view').innerHTML=fmView();document.body.dataset.tab='town';cmHudLater();return}renderView0();if(tab==='bag'){fmBagAppend();mnBagAppend()}if(tab==='town'){mnTownCards();fmTownCards();wkTownCard()}const v=$('#view');if(tab==='quiz'||tab==='shop'){v.insertAdjacentHTML('afterbegin',`<button class="backbtn" data-place-go="${tab==='quiz'?'school':'shop'}">⬅ ${tab==='quiz'?'回學校':'回用品店'}</button>`)}}
 function renderView0(){
  document.body.dataset.tab=tab;cmHudLater();
  const v=$('#view'),typ=i=>i.for==='both'||S.pets.some(p=>needOf(p)===i.for);
  if(tab==='house'){const lv=S.hl||0,nx=HOUSE[lv+1];v.innerHTML=`<h2>我的家：${HOUSE[lv][0]}</h2><p class="sub">已經蓋好 ${S.rooms.length}／7 間。點圖上的房間就能進去；灰色有鎖頭的是還沒蓋的房間。</p><div class="roomlist">${ROOMDEF.map((d,i)=>{const r=S.rooms[i];if(!r)return `<button data-expand><b>🔒 ${d[0]}</b><span>${HOUSE.find(h=>h[1]>i)[0]}解鎖</span></button>`;const ps=S.pets.filter(p=>(p.r||0)===i).map(p=>p.name);return `<button data-room="${i}" data-go-room><b>${esc(r.name)}</b><span>${ps.length?esc(ps.join('、')):'沒有毛孩'}・家具 ${r.placed.length} 件</span></button>`}).join('')}${S.yard?`<button data-room="7" data-go-room><b>🌿 後院</b><span>${S.pets.filter(p=>p.r===7).length?esc(S.pets.filter(p=>p.r===7).map(p=>p.name).join('、')):'沒有陸龜'}・家具 ${S.yard.placed.length} 件</span></button>`:`<button data-yard><b>🔒 🌿 後院</b><span>${HLV()>=YARDLV?((wkJob()||{}).k==='yard'?`施工中，還有 ${wkLeft()} 天`:'可以蓋了！找大山師傅'):`小屋 Lv.${YARDLV} 開放`}（陸龜住的地方）</span></button>`}</div>${nx?`<button class="pri" data-expand style="width:100%">${/^h/.test((wkJob()||{}).k)?`🔨 ${nx[0]}施工中，還有 ${wkLeft()} 天`:`🏗️ 找大山師傅擴建成${nx[0]}（共 ${nx[2]} 枚金幣）`}</button>`:'<p class="hint">已經是整棟透天厝了！</p>'}`;return}
- if(tab==='town'){v.innerHTML=`<h2>萌寵小鎮</h2><p class="sub">點地圖上的建築，或點下面的卡片前往（手機上地圖可以左右滑動）。狗狗出門一定要繫牽繩，只有放繩區和訓練場裡可以解開。</p><div class="towncards">${PLACES.map(p=>{const lk=!placeOpen(p[0]);return `<button data-place-go="${p[0]}"${lk?' style="opacity:.6"':''}><i>${lk?'🔒':p[2]}</i><div><b>${p[1]}${lk?'（未開放）':''}</b><span>${lk?'開放條件：'+lockTxt(p[0]):p[4]+(YNG.includes(p[0])?'（狗狗要長成幼犬）':'')}</span></div></button>`}).join('')}</div>`;return}
+ if(tab==='town'){v.innerHTML=`<h2>萌寵小鎮</h2><p class="sub">用方向鍵或點石板路走路，也可以直接點建築或下面的卡片前往。狗狗出門一定要繫牽繩，只有放繩區和訓練場裡可以解開。</p><div class="towncards">${PLACES.map(p=>{const lk=!placeOpen(p[0]);return `<button data-place-go="${p[0]}"${lk?' style="opacity:.6"':''}><i>${lk?'🔒':p[2]}</i><div><b>${p[1]}${lk?'（未開放）':''}</b><span>${lk?'開放條件：'+lockTxt(p[0]):p[4]+(YNG.includes(p[0])?'（狗狗要長成幼犬）':'')}</span></div></button>`}).join('')}</div>`;return}
  if(tab==='room'){v.innerHTML=`${dailyCard()}<h2>今天要做什麼？</h2><p class="sub">到小鎮的<b>學校</b>答題賺金幣，再到<b>用品店</b>幫毛孩買東西。</p><div class="towncards"><button data-place-go="school"><i>🏫</i><div><b>去學校答題</b><span>單字區、文法區、對話區</span></div></button><button data-place-go="shop"><i>🛒</i><div><b>去用品店</b><span>飼料、玩具、家具</span></div></button></div>`;return}
  if(tab==='quiz'&&S.area==='dlg'){const da=DLG[S.darea]?S.darea:'jh',G=DLG[da];S.ddone=S.ddone||{};
   v.innerHTML=`${dailyCard()}<div class="areas a3"><button data-area="word">📚 單字區</button><button data-area="gram">✏️ 文法區</button><button data-area="dlg" class="on">💬 對話區</button></div><h2>對話區</h2><div class="areas gsub">${[['read','📖 簡短閱讀'],['fill','💬 對話區']].map(x=>`<button data-dsub="${x[0]}" class="${(S.dsub||'read')===x[0]?'on':''}">${x[1]}</button>`).join('')}</div><div class="areas gsub">${[['jh','🏫 國中'],['sh','🎓 高中']].map(x=>`<button data-darea="${x[0]}" class="${da===x[0]?'on':''}">${x[1]}</button>`).join('')}</div>${S.dsub==='fill'?`<p class="sub">依生活情境分單元。每題是一段對話，中間少了一句，選出最適合的句子。每回 5 題，答對 1 題 +2 枚金幣。對話為本遊戲自編。</p>${DFL[da].groups.map(([g,us])=>`<div class="grp">${esc(g)}</div><div class="gunits">${us.map(u=>{S.fdone=S.fdone||{};return `<button data-fu="${u.id}" class="${S.fdone[u.id]>=u.items.length?'done':''}"><b>開始練習（${u.items.length} 題）</b><small>${S.fdone[u.id]!=null?`最佳 ${S.fdone[u.id]}／${u.items.length}`:'還沒練習'}</small></button>`}).join('')}</div>`).join('')}`:`<p class="sub">依生活情境分單元。先讀一段簡短的對話（可切換中文翻譯），再回答 4 題閱讀理解，答對 1 題 +2 枚金幣。內容為本遊戲自編。</p>${G.groups.map(([g,us])=>`<div class="grp">${esc(g)}</div><div class="gunits">${us.map(u=>`<button data-du="${u.id}" class="${S.ddone[u.id]>=u.qs.length?'done':''}"><b>${esc(u.t)}</b><small>${S.ddone[u.id]!=null?`最佳 ${S.ddone[u.id]}／${u.qs.length}`:'還沒練習'}</small></button>`).join('')}</div>`).join('')}`}`;return}
@@ -2314,7 +2354,7 @@ const WKX={
 field:{i:'🌾',t:'田地從 12 格變成 20 格',lock:()=>S.fm?'':'農場開放後才能蓋',done:()=>!!S.fm&&S.fm.plots.length>=20,fin:()=>{while(S.fm.plots.length<20)S.fm.plots.push({s:0})},msg:'田地變成 <b>20 格</b>了！新的 8 格是草地，要先開墾才能播種。'},
 gh:{i:'🏡',t:'4 格田地，四季的種子都能種，換季也不會枯死',lock:()=>S.fm?'':'農場開放後才能蓋',done:()=>!!(S.fm&&S.fm.gh),fin:()=>{S.fm.gh=S.fm.gh||Array.from({length:4},()=>({s:1}))},msg:'溫室蓋好了！在農場點<b>溫室</b>就能進去。裡面淋不到雨，記得每天澆水。',pic:'ghouse'},
 stall:{i:'🧺',t:'擺攤從 6 種作物變成 8 種，每場多 2 位客人',lock:()=>!S.fm?'農場開放後才能蓋':S.fm.lic?'':'要先到鎮公所申請攤位執照',done:()=>!!(S.fm&&S.fm.big),fin:()=>{S.fm.big=1},msg:'大攤位做好了！下次擺攤可以擺 <b>8 種</b>作物，客人也會多 2 位。',pic:'board'},
-bridge:{i:'🌉',t:'通往山上的路。礦坑還在準備中，修好後要等礦坑開放才能進去',lock:()=>S.fm?'':'農場開放後才能蓋',done:()=>!!S.br,fin:()=>{S.br=1},msg:'吊橋修好了，可以走到山上了！礦坑還在準備中，開放後就能直接進去。',pic:'br1'}};
+bridge:{i:'🌉',t:'通往山上的路，修好就能走到礦坑',lock:()=>S.fm?'':'農場開放後才能蓋',done:()=>!!S.br,fin:()=>{S.br=1},msg:'吊橋修好了，可以走到山上的礦坑了！挖礦需要十字鎬，可以到鐵匠鋪買。',pic:'br1'}};
 var WKQ=null;
 const wkS=()=>S.wk=S.wk||{w:0,s:0,job:null};
 const wkJob=()=>(S.wk||{}).job||null;
@@ -2346,7 +2386,7 @@ function wkList(){const h=wkHouse(),j=wkJob(),card=(k,ico,txt,lock)=>`<div class
  openOv(`<div class="fqh">${wkIco('board','fqpic')}<div><h2>📋 施工專案</h2><p class="sub">一次只能進行一個專案。${j?`正在蓋「${WKJ[j.k][0]}」，還有 ${wkLeft()} 天完工。`:''}</p></div></div>${L.length?`<div class="wkcards">${L.map(x=>card(...x)).join('')}</div>`:'<p class="empty">目前的專案都蓋好了！大山師傅正在設計新的專案。</p>'}<div class="row"><button data-wkshop>🪵 買材料</button><button data-close>關閉</button></div>`)}
 // ---- 吊橋 ----
 function wkBridgeHot(){return `<button class="hot" data-wkbr aria-label="吊橋" title="吊橋" style="${tBox([79,20,89,29])}"><span>${S.br?'吊橋':(wkJob()||{}).k==='bridge'?'🔨 吊橋':'⚠️ 吊橋'}</span></button>`}
-function wkBridge(){const j=wkJob(),on=j&&j.k==='bridge';openOv(`<h2>🌉 吊橋</h2><img class="wkbr" src="farm/br${S.br?1:0}.webp" alt=""><p>${S.br?'吊橋很堅固，可以放心走過去。前面的礦坑還在準備中，敬請期待！':on?`大山師傅正在修吊橋，還有 <b>${wkLeft()}</b> 天完工。`:'吊橋斷了，沒辦法走到山上。請木工坊的大山師傅來修吧！'}</p><div class="row"><button data-close>關閉</button>${S.br||on?'':'<button class="pri" data-wk>🔨 去木工坊</button>'}</div>`)}
+function wkBridge(){const j=wkJob(),on=j&&j.k==='bridge';openOv(`<h2>🌉 吊橋</h2><img class="wkbr" src="farm/br${S.br?1:0}.webp" alt=""><p>${S.br?'吊橋很堅固，可以放心走過去，前面就是礦坑。':on?`大山師傅正在修吊橋，還有 <b>${wkLeft()}</b> 天完工。`:'吊橋斷了，沒辦法走到山上。請木工坊的大山師傅來修吧！'}</p><div class="row"><button data-close>關閉</button>${S.br||on?'':'<button class="pri" data-wk>🔨 去木工坊</button>'}</div>`)}
 function wkShop(){const W=wkS();openOv(`<h2>🪵 買材料</h2><p class="sub">你有 <span class="gi">${gemSVG()}</span> <b class="num">${S.gems}</b> 枚</p><div class="grid">${[['w','wood','木材'],['s','stone','石材']].map(([k,i,n])=>`<div class="card">${wkIco(i,'wkbig')}<b>${n} <span class="en">${i}</span></b><small class="num">你有 ${W[k]} 份</small><button class="pri" data-wkbuy="${k}" data-n="1" ${S.gems<WKP[k]?'disabled':''}>${wkCoin(WKP[k])}</button><button data-wkbuy="${k}" data-n="5" ${S.gems<WKP[k]*5?'disabled':''}>買 5 份 ${WKP[k]*5}</button></div>`).join('')}</div><div class="row"><button data-close>關閉</button><button class="pri" data-wklist>📋 施工專案</button></div>`)}
 function wkBuy(k,n){const c=WKP[k]*n;if(S.gems<c)return toast('金幣不夠，去學校答題賺金幣吧！');S.gems-=c;wkS()[k]+=n;save();renderTop();wkSync();toast(`買了 ${n} 份${k==='w'?'木材':'石材'}`);wkShop()}
 function wkSync(){if(tab==='town'&&$('#town').classList.contains('s-wood'))wkScene()}
@@ -2373,6 +2413,178 @@ document.addEventListener('click',e=>{if(!S)return;const g=s=>e.target.closest(s
  if(b=g('[data-wkbuy]'))return wkBuy(b.dataset.wkbuy,+b.dataset.n);if(b=g('[data-wkorder]'))return wkOrder(b.dataset.wkorder);if(b=g('[data-wkfill]'))return wkFill(b.dataset.wkfill);
  if(b=g('[data-wkquiz]'))return wkQuiz(b.dataset.wkquiz);if(b=g('[data-wka]'))return wkAns(+b.dataset.wka);if(g('[data-wknext]'))return wkNext();
  if(b=g('[data-wksee]')){closeOv();const k=b.dataset.wksee;if(k==='bridge')return wkBridge();if(k==='stall')return mkScene('market');if(k==='field'||k==='gh'){setTab('farm');if(k==='gh'){FGH=1;fRefresh()}return}if(b.dataset.wksee==='yard'){S.ri=7;save();setTab('room')}else setTab('house');renderAll()}});
+/* ===== 走路：操控主角（小鎮地圖、礦坑共用） =====
+   HW＝目前場景 {el,can(x,y),sp,size:[w,h],step,x,y,pois(),place(),mine}。單位：小鎮 x 0–200、y 0–100；礦坑＝格。
+   操作：方向鍵／WASD、右下搖桿、點地面自動走。之後有 G75 走路圖時，只要改 heroSVG。主角性別 S.hero＝'m'／'f'，玩家自己選。 */
+var HW=null,HJ=null,TP=null,HNEAR=null;const HK={};
+function heroSVG(d,hat,g=S.hero){const fem=g==='f',F='#f6cfa8',H='#5a3b28',O='#5b3a26',G='#4f7f5a',R='#e8735a';
+ const cap=hat?`<path d="M14 25Q14 6 30 6Q46 6 46 25Z" fill="#f2b632" stroke="${O}" stroke-width="1.6"/><path d="M10 26Q30 19 50 26Q48 30 30 28Q12 30 10 26Z" fill="#dd9a22" stroke="${O}" stroke-width="1.4"/>${d==='u'?'':`<circle cx="${d==='s'?40:30}" cy="15" r="5" fill="#fff6c9" stroke="${O}" stroke-width="1.5"/>`}`
+  :`<path d="M17 21Q18 5 30 6Q42 5 43 21Z" fill="#a8713f" stroke="${O}" stroke-width="1.6"/><path d="M17 17Q30 21 43 17L43 21Q30 25 17 21Z" fill="${R}"/><ellipse cx="30" cy="22.5" rx="22" ry="4.6" fill="#b98049" stroke="${O}" stroke-width="1.6"/>`;
+ const leg=(x,c)=>`<g class="lg ${c}"><rect x="${x}" y="64" width="8" height="12" rx="3" fill="#c9a56b" stroke="${O}" stroke-width="1.3"/><rect x="${x-1}" y="73" width="10" height="7" rx="3" fill="#7a4a2b" stroke="${O}" stroke-width="1.3"/></g>`;
+ const legs=d==='s'?leg(23,'a')+leg(29,'b'):leg(20,'a')+leg(32,'b');
+ const body=`<path d="M19 46Q30 40 41 46L45 67Q30 72 15 67Z" fill="${G}" stroke="${O}" stroke-width="1.6"/>`;
+ const scarf=`<path d="M18 45Q30 52 42 45L42 50Q30 57 18 50Z" fill="${R}" stroke="${O}" stroke-width="1.3"/>`;
+ const head=d==='u'?`<ellipse cx="30" cy="31" rx="17" ry="15.5" fill="${H}" stroke="${O}" stroke-width="1.6"/>`
+  :d==='s'?`<ellipse cx="31" cy="32" rx="16.5" ry="15" fill="${F}" stroke="${O}" stroke-width="1.6"/><path d="M14 33Q13 20 30 19Q35 21 32 27Q26 29 26 36Q23 44 19 42Q14 39 14 33Z" fill="${H}"/><ellipse cx="40" cy="33" rx="1.9" ry="2.8" fill="#3b2a20"/><ellipse cx="37" cy="39" rx="3.2" ry="1.8" fill="#f2a08a" opacity=".7"/><path d="M41 40Q43 41 45 39.500" stroke="${O}" fill="none" stroke-width="1.300"/>`
+  :`<ellipse cx="30" cy="32" rx="17" ry="15" fill="${F}" stroke="${O}" stroke-width="1.6"/><path d="M13 33Q12 20 30 20Q48 20 47 33Q45 29 42 27Q36 29 31 26Q24 30 18 27Q15 29 13 33Z" fill="${H}"/><ellipse cx="23.500" cy="34" rx="2" ry="2.900" fill="#3b2a20"/><ellipse cx="36.500" cy="34" rx="2" ry="2.900" fill="#3b2a20"/><ellipse cx="19.500" cy="39" rx="3.200" ry="1.800" fill="#f2a08a" opacity=".7"/><ellipse cx="40.500" cy="39" rx="3.200" ry="1.800" fill="#f2a08a" opacity=".7"/><path d="M27.500 40Q30 42.500 32.500 40" stroke="${O}" fill="none" stroke-width="1.300"/>`;
+ const pack=d==='u'?`<rect x="20" y="48" width="20" height="17" rx="5" fill="#b5793f" stroke="${O}" stroke-width="1.500"/><rect x="24" y="55" width="12" height="7" rx="2.500" fill="#d39a5b" stroke="${O}" stroke-width="1.200"/>`:d==='s'?`<rect x="9" y="47" width="11" height="16" rx="4" fill="#b5793f" stroke="${O}" stroke-width="1.500"/>`:'';
+ const back=fem&&d==='d'?`<path d="M13 30Q8 50 15 57Q30 60 45 57Q52 50 47 30Z" fill="${H}" stroke="${O}" stroke-width="1.5"/>`:'',tail=!fem?'':d==='u'?`<path d="M13 31Q10 52 17 57Q30 61 43 57Q50 52 47 31Z" fill="${H}" stroke="${O}" stroke-width="1.5"/>`:d==='s'?`<path d="M15 30Q7 48 13 57Q22 59 25 51Q26 42 24 34Z" fill="${H}" stroke="${O}" stroke-width="1.4"/>`:`<path d="M13 32Q11 44 15 50Q19 47 17 36ZM47 32Q49 44 45 50Q41 47 43 36Z" fill="${H}"/>`;
+ return `<svg viewBox="0 0 60 82" xmlns="http://www.w3.org/2000/svg"><ellipse cx="30" cy="78.500" rx="16" ry="3.500" fill="#0003"/>${legs}<g class="bd">${back}${d==='s'?pack:''}${body}${d==='u'?scarf+pack:scarf}${head}${tail}${cap}</g></svg>`}
+const heroHTML=()=>`<div class="hero" data-d="d">${heroSVG('d',hwHat())}</div>`,hwHat=()=>!!(S.mn&&S.mn.hat);
+const hwUI=()=>`<button class="hwgo pri hide" data-hwgo></button><div class="hwpad" aria-hidden="true"><i></i></div>`;
+const hwTownUI=()=>`<div class="hwtl"><button data-hwpick aria-label="換主角"><i>${heroSVG('d',hwHat())}</i>主角</button><button data-hwmap>🗺️ 地點</button></div>`;
+function hwPick(){openOv(`<h2>選擇你的主角</h2><p class="sub">之後在小鎮按「主角」，隨時可以換。</p><div class="hwpk">${[['m','男生'],['f','女生']].map(([k,n])=>`<button data-hwset="${k}" class="${S.hero===k?'on':''}">${heroSVG('d',hwHat(),k)}<b>${n}</b></button>`).join('')}</div>`)}
+function hwPlaces(){const L=[...document.querySelectorAll('#town .tmi .hot')].filter(b=>!b.classList.contains('soon'));openOv(`<h2>🗺️ 要去哪裡？</h2><div class="hwpl">${L.map(b=>`<button data-hwjump="${b.title||b.getAttribute('aria-label').replace(/（.*/,'')}">${esc(b.textContent)}</button>`).join('')}</div><div class="row"><button data-close>關閉</button></div>`)}
+document.addEventListener('click',e=>{let b;if(e.target.closest('[data-hwpick]'))return hwPick();if(e.target.closest('[data-hwmap]'))return hwPlaces();
+ if(b=e.target.closest('[data-hwset]')){S.hero=b.dataset.hwset;save();closeOv();if($('#town').classList.contains('tmap'))renderTown();return}
+ if(b=e.target.closest('[data-hwjump]')){const n=b.dataset.hwjump;closeOv();const h=[...document.querySelectorAll('#town .tmi .hot')].find(x=>(x.title||x.getAttribute('aria-label').replace(/（.*/,''))===n);if(h)h.click()}});
+// ---- 手機橫放：左側選單收合 ----
+(()=>{const b=document.createElement('button');b.id='navt';const set=c=>{document.body.classList.toggle('nc',c);b.textContent=c?'›':'‹';b.setAttribute('aria-label',c?'打開選單':'收起選單')};let c=false;try{c=localStorage.getItem('pethouse-nav')==='1'}catch(e){}set(c);b.addEventListener('click',()=>{c=!c;set(c);try{localStorage.setItem('pethouse-nav',c?'1':'0')}catch(e){}window.dispatchEvent(new Event('resize'))});document.body.appendChild(b)})();
+function hwStop(){if(HW)cancelAnimationFrame(HW.raf);HW=null;HJ=null;HNEAR=null}
+function hwStart(o){hwStop();HW=Object.assign({mv:0,d:'d',fx:1,path:null,goal:null,last:0},o);const p=$('#town .hwpad');if(p)hwPad(p);hwDraw();hwNear();HW.raf=requestAnimationFrame(hwTick)}
+function hwPad(p){const k=p.firstChild,mv=e=>{const r=p.getBoundingClientRect(),R=r.width/2;let x=(e.clientX-r.left-R)/R,y=(e.clientY-r.top-R)/R;const m=Math.hypot(x,y);if(m>1){x/=m;y/=m}HJ={x,y};k.style.transform=`translate(${x*R*.6}px,${y*R*.6}px)`},end=()=>{HJ=null;k.style.transform=''};
+ p.addEventListener('pointerdown',e=>{e.preventDefault();try{p.setPointerCapture(e.pointerId)}catch(x){}mv(e)});p.addEventListener('pointermove',e=>{if(HJ)mv(e)});['pointerup','pointercancel','lostpointercapture'].forEach(t=>p.addEventListener(t,end))}
+const HKEY={arrowup:[0,-1],w:[0,-1],arrowdown:[0,1],s:[0,1],arrowleft:[-1,0],a:[-1,0],arrowright:[1,0],d:[1,0]};
+const hwLive=()=>HW&&HW.el.isConnected&&tab==='town'&&$('#ov').classList.contains('hide')&&!$('#town').classList.contains('hide');
+document.addEventListener('keydown',e=>{if(!hwLive()||e.metaKey||e.ctrlKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const k=e.key.toLowerCase();if(HKEY[k]){HK[k]=1;e.preventDefault()}else if((k==='enter'||k===' ')&&HNEAR&&(e.target===document.body||e.target.closest('[data-hwgo]'))){e.preventDefault();hwGo()}});
+document.addEventListener('keyup',e=>{delete HK[e.key.toLowerCase()]});window.addEventListener('blur',()=>{for(const k in HK)delete HK[k]});
+function hwTick(t){const o=HW;if(!o)return;if(!o.el.isConnected||tab!=='town')return hwStop();o.raf=requestAnimationFrame(hwTick);
+ const dt=Math.min(.05,(t-(o.last||t))/1000);o.last=t;let x=0,y=0,mv=0;
+ if(!hwLive()){for(const k in HK)delete HK[k];HJ=null}
+ else{for(const k in HK)if(HKEY[k]){x+=HKEY[k][0];y+=HKEY[k][1]}if(HJ&&Math.hypot(HJ.x,HJ.y)>.2){x=HJ.x;y=HJ.y}
+  if(x||y){o.path=null;o.goal=null;const m=Math.hypot(x,y),s=o.sp*dt*Math.min(1,m);mv=hwMove(x/m,y/m,s)}
+  else if(o.path){let s=o.sp*dt;while(s>0&&o.path.length){const [px,py]=o.path[0],dx=px-o.x,dy=py-o.y,m=Math.hypot(dx,dy);if(m<=s){o.x=px;o.y=py;o.path.shift();s-=m}else{o.x+=dx/m*s;o.y+=dy/m*s;s=0}if(m>.01){hwFace(dx,dy);mv=1}}
+   if(!o.path.length){o.path=null;const g=o.goal;o.goal=null;if(g){hwNear();if(HNEAR&&HNEAR.id===g){o.mv=0;hwDraw();return hwGo()}}}}}
+ if(mv||o.mv!==mv||o.dirty){o.mv=mv;o.dirty=0;hwDraw();hwNear()}if(o.tick)o.tick(dt)}
+function hwFace(x,y){const o=HW;if(Math.abs(x)>=Math.abs(y)*.8){o.d='s';o.fx=x<0?-1:1}else{o.d=y<0?'u':'d';o.fx=1}}
+function hwMove(x,y,s){const o=HW;hwFace(x,y);const go=(a,b)=>{if((a||b)&&o.can(o.x+a,o.y+b)){o.x+=a;o.y+=b;return 1}return 0};if(go(x*s,y*s))return 1;
+ if(o.mine){ // 迷宮：貼牆滑動，靠近轉角時自動對準通道
+  if(go(x*s,0)||go(0,y*s))return 1;const cx=Math.floor(o.x)+.5,cy=Math.floor(o.y)+.5,al=(d,v)=>Math.sign(d)*Math.min(Math.abs(d),v);
+  if(Math.abs(y)>=Math.abs(x)&&o.can(cx,o.y+Math.sign(y)*.5))return go(al(cx-o.x,s),0);if(Math.abs(x)>Math.abs(y)&&o.can(o.x+Math.sign(x)*.5,cy))return go(0,al(cy-o.y,s));return 0}
+ for(const a of [.4,-.4,.8,-.8,1.15,-1.15]){const c=Math.cos(a),n=Math.sin(a);if(go((x*c-y*n)*s,(x*n+y*c)*s))return 1}return 0}
+function hwDraw(){const o=HW,h=o.el.querySelector('.hero');if(!h)return;if(h.dataset.d!==o.d){h.dataset.d=o.d;h.innerHTML=heroSVG(o.d,hwHat())}h.classList.toggle('mv',!!o.mv);h.classList.toggle('fl',o.fx<0);o.place(h)}
+function hwNear(){const o=HW;let b=null,bd=9e9;for(const p of o.pois()){const d=Math.hypot(p.x-o.x,p.y-o.y);if(d<=p.r&&d<bd){bd=d;b=p}}
+ const g=$('#town .hwgo');if((b&&b.id)!==(HNEAR&&HNEAR.id)||(b&&b.t!==(HNEAR||{}).t)){if(g){g.classList.toggle('hide',!b);if(b)g.textContent=b.t}}HNEAR=b}
+function hwGo(){const p=HNEAR;if(p){for(const k in HK)delete HK[k];HJ=null;p.go()}}
+// 點地面：找得到路就自動走過去（廣度優先＋拉直）
+function hwTo(tx,ty,goal,max=1e9){const o=HW;if(!o)return false;const [W,H]=o.size,s=o.step,X=i=>(i+.5)*s,I=v=>Math.floor(v/s),key=(a,b)=>b*W+a,from=new Int32Array(W*H).fill(-2);
+ let a=I(o.x),b=I(o.y);if(!o.can(X(a),X(b))){let f=null;for(let r=1;r<4&&!f;r++)for(let i=-r;i<=r&&!f;i++)for(let j=-r;j<=r&&!f;j++)if(o.can(X(a+i),X(b+j)))f=[a+i,b+j];if(!f)return false;[a,b]=f}
+ const q=[key(a,b)];from[q[0]]=-1;let best=q[0],bd=1e9;
+ for(let h=0;h<q.length;h++){const k=q[h],i=k%W,j=k/W|0,d=Math.hypot(X(i)-tx,X(j)-ty);if(d<bd-1e-9){bd=d;best=k}
+  for(const [u,v] of o.mine?[[1,0],[-1,0],[0,1],[0,-1]]:[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]){const m=i+u,n=j+v;if(m<0||n<0||m>=W||n>=H)continue;const kk=key(m,n);if(from[kk]===-2&&o.can(X(m),X(n))){from[kk]=k;q.push(kk)}}}
+ if(bd>max)return false;let P=[];for(let k=best;k>=0;k=from[k])P.unshift([X(k%W),X(k/W|0)]);
+ const see=(p,r)=>{const n=Math.ceil(Math.hypot(r[0]-p[0],r[1]-p[1])/(s*.3));for(let i=1;i<n;i++)if(!o.can(p[0]+(r[0]-p[0])*i/n,p[1]+(r[1]-p[1])*i/n))return false;return true};
+ const out=[];let c=[o.x,o.y],i=0;while(i<P.length){let j=Math.min(P.length-1,i+24);while(j>i&&!see(c,P[j]))j--;out.push(P[j]);c=P[j];i=j+1}
+ o.path=out;o.goal=goal||null;return true}
+document.addEventListener('click',e=>{if(e.target.closest('[data-hwgo]'))return hwGo()});
+
+// ---- 小鎮：石板路（線段＋半寬），座標是地圖百分比 ----
+const TROAD=[[15,83,68,83,2.4],[16,81,17,68,3],[17,68,18,56,2.6],[18,56,18.5,42,2],[18.5,42,19.5,30,1.8],[10,76.8,15.5,80,1.6],[19.5,29.8,31,29,1.2],[25,29.5,25,24.3,1.8],
+[18,58,45,58.6,1.8],[30.5,47,29.6,58,2],[31.5,45.6,43,45.6,1.6],[43,46,44.8,52,2.6],[44.8,52,44,58.5,2.6],[43.4,46,46,40,1.8],[46,40,47.2,33,1.6],[47.2,33,45.6,28,1.6],[45.6,28,45.6,25.6,1.6],
+[45,48,47.5,49.4,1.2],[47.5,49.4,64,49.4,1],[64,49.4,67.4,50.5,1.4],[66.6,46,68.8,54,1.8],[68.8,54,68.4,60,2],[44,60.6,68,61.2,1.1],[68,60,67.6,72,2.2],[67.6,72,68.4,78,2.4],[68.4,78,67,83,2.4],
+[46.4,28.6,51,30.6,1],[51,30.6,57,33,1],[57,33,65,34,1.1],[57.2,33,57.4,28,1.2],[57.4,28,60,23.6,1],[60,23.6,66,21.4,1],[66,21.4,71,22.2,1],[71,22.2,74.6,25.6,1],[74.6,25.6,77.6,30,1],[65,34,67.5,34.4,1],[67.5,34.4,70,32,1],[70,32,72.8,34.6,1],
+[79,26.4,77.8,30,1.4],[77.8,30,79.6,34,1.4],[79.6,34,77.4,39,1.4],[77.4,39,76.6,43,1.6],[76.6,43,79,47.4,1.6],[79,47.4,83,51.4,1.6],[83,51.4,86.4,57,1.6],[86.4,57,86.6,60,1.4],
+[69,75.4,72,74.6,1.4],[72,74.6,93.5,74.6,1],[20.6,83,20.6,89.5,1.8],[46.6,83,46.6,89.5,1.8]];
+const TBRG=[[79,26.4,81.2,28,1],[81.2,28,84.4,28.2,1],[84.4,28.2,88.4,25.6,1],[88.4,25.6,90.4,21.8,1.2],[90.4,21.8,93.6,17.6,1.4]];
+const TPOI=[['[data-place-go=home]',10,76.8],['[data-place-go=school]',25,24.6],['[data-tsoon="圖書館"]',45.6,25.8],['[data-fplace=hall],[data-tsoon="鎮公所"]',36.5,45.6],['[data-tfarm],[data-tsoon="農場"]',18.4,43],['[data-fplace=market],[data-tsoon="市集"]',25,58],['[data-place-go=water]',37.5,58.6],
+['[data-place-go=vet]',52.4,49.4],['[data-place-go=salon]',59.4,49.4],['[data-place-go=free]',67.2,50.4],['[data-place-go=train]',57,61],['[data-place-go=park]',58.6,33.2],['[data-place-go=shop]',22.7,82.4],['[data-wk]',31,82.4],['[data-tsoon="花店"]',38.5,82.4],['[data-tsoon="麵包店"]',46.2,82.4],['[data-smith]',54,82.4],['[data-tsoon="餐廳"]',61.7,82.4],
+['[data-tsoon="車站"]',79,74.6],['[data-tsoon="民宿"]',93.2,74.6],['[data-tsoon="果園"]',84,52.5],['[data-wkbr]',79,26.6],['[data-minego]',93.4,17.8],['[data-tsoon="河邊釣魚"]',20.6,89]];
+let TCAN=null;
+function hwRoad(x,y){for(const L of TCAN.L){const ax=L[0]*2,ay=L[1],dx=L[2]*2-ax,dy=L[3]-ay,t=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy)));if(Math.hypot(ax+dx*t-x,ay+dy*t-y)<=L[4])return true}return false}
+function hwTown(){const t=$('#town'),w=t.querySelector('.tmw'),m=t.querySelector('.tmi');if(!m)return;TCAN={L:S.br?TROAD.concat(TBRG):TROAD};m.insertAdjacentHTML('beforeend',heroHTML());t.insertAdjacentHTML('beforeend',hwUI()+hwTownUI());if(!S.hero&&tab==='town')setTimeout(()=>{if(!S.hero&&tab==='town'&&$('#ov').classList.contains('hide'))hwPick()},350);
+ if(!TP||!hwRoad(TP[0],TP[1]))TP=[20,76.8];
+ const P=TPOI.map(([q,x,y])=>{const b=m.querySelector(q);if(!b)return null;const n=b.title||b.getAttribute('aria-label').replace(/（.*/,''),lk=b.classList.contains('lk'),sn=b.classList.contains('soon');return {id:q,x:x*2,y,r:6,t:sn?`🚧 ${n}`:lk?`🔒 ${n}`:n==='吊橋'?'👀 看看吊橋':`🚪 去${n}`,go:()=>b.click()}}).filter(Boolean);
+ m.querySelectorAll('.fkm,.npcm').forEach((b,i)=>{const n=b.getAttribute('aria-label'),mw=m.clientWidth||1,mh=m.clientHeight||1;P.push({id:'npc'+i,x:(b.offsetLeft+b.offsetWidth/2)/mw*200,y:(b.offsetTop+b.offsetHeight)/mh*100,r:9,t:`💬 跟${n}說話`,go:()=>b.click()})});
+ const cam=()=>{w.scrollLeft=HW.x/200*m.clientWidth-w.clientWidth/2;w.scrollTop=HW.y/100*m.clientHeight-w.clientHeight*.55};
+ hwStart({el:m,can:hwRoad,sp:21,size:[200,100],step:1,x:TP[0],y:TP[1],pois:()=>P,place:h=>{h.style.left=HW.x/2+'%';h.style.top=HW.y+'%';TP=[HW.x,HW.y];if(HW.mv)cam()}});
+ if(TSX==null)requestAnimationFrame(()=>HW&&HW.el===m&&cam());
+ m.addEventListener('click',e=>{if(e.target!==m||!HW)return;const r=m.getBoundingClientRect();if(!hwTo((e.clientX-r.left)/r.width*200,(e.clientY-r.top)/r.height*100,null,14))toast('那裡沒有路，點石板路試試看')})}
+/* ===== 鐵匠鋪、礦坑（可以走路的迷宮） =====
+   存檔 S.mn={pk:十字鎬,lv:最深可進樓層,ore:{cu,ag,au,gm},fo:[化石數量×4],hat:礦工帽,d:日期,got:[今天做過的事]}
+   迷宮每天換一次（同一位玩家同一天固定）。要先修好吊橋（S.br）＋買十字鎬。 */
+const MN_PK=60,MN_HP=3,ORE={cu:['銅礦','copper ore',2],ag:['銀礦','silver ore',4],au:['金礦','gold ore',7],gm:['寶石原石','gemstone',12]},FOS=[['菊石化石','ammonite'],['三葉蟲化石','trilobite'],['葉子化石','leaf fossil'],['小恐龍化石','dinosaur fossil']];
+const MNL=[null,{n:'淺層',w:13,h:9,ore:['cu','cu','cu','cu','ag'],boss:['golem','小石頭人',3],fo:[0,2],dk:.35,wall:'#8a5a2c',top:'#b9803f'},{n:'水晶洞',w:15,h:11,ore:['cu','cu','ag','ag','ag','au'],boss:['bat','水晶蝙蝠',3],fo:[1,0,2],dk:.5,wall:'#2f2a52',top:'#4a4378'},{n:'熔岩深處',w:17,h:11,ore:['ag','ag','au','au','au','gm'],boss:['mole','鼴鼠大王',5],mini:['lizard','熔岩蜥蜴',3],fo:[1,3],dk:.55,wall:'#2b1210',top:'#4e231b'}];
+var MN=null,MNQ=null;
+const mnS=()=>{const m=S.mn=S.mn||{pk:0,lv:1,ore:{},fo:[0,0,0,0],d:0,got:[]};if(m.d!==fDay()){m.d=fDay();m.got=[]}return m};
+const mnDid=k=>mnS().got.includes(k),mnImg=(n,c='')=>`<img class="${c}" src="mine/${n}.webp" alt="">`;
+const mnWhy=()=>!S.fm?'農場開放後才能去礦坑':!S.br?'吊橋斷了，過不去！先請木工坊的大山師傅修好吊橋':!(S.mn||{}).pk?'挖礦需要十字鎬，先到鐵匠鋪找可欣買一把':'';
+function mnTownHot(){const o=S.fm?'':' lk';return `<button class="hot${o}" data-smith aria-label="鐵匠鋪" title="鐵匠鋪" style="${tBox([50.2,60,57.6,81])}"><span>${S.fm?'':'🔒 '}鐵匠鋪</span></button><button class="hot${mnWhy()?' lk':''}" data-minego aria-label="礦坑" title="礦坑" style="${tBox([91,6,98,18])}"><span>${mnWhy()?'🔒 ':'⛏️ '}礦坑</span></button>`}
+function mnTownCards(){if(!S.fm)return;const c=$('#view .towncards');if(c)c.insertAdjacentHTML('afterbegin',`<button data-minego><i>⛏️</i><div><b>礦坑${mnWhy()?'（未開放）':''}</b><span>${mnWhy()||'在迷宮裡挖礦、打怪、找化石'}</span></div></button><button data-smith><i>⚒️</i><div><b>鐵匠鋪</b><span>找可欣買十字鎬、賣礦石</span></div></button>`)}
+function mnBagAppend(){const m=S.mn;if(!m)return;const L=Object.keys(ORE).filter(k=>m.ore[k]>0);if(!L.length&&!m.fo.some(n=>n))return;
+ $('#view').insertAdjacentHTML('beforeend',`<h2 style="margin-top:16px">⛏️ 礦石和化石</h2><div class="grid">${L.map(k=>`<div class="card">${mnImg(k,'mnic')}<b>${ORE[k][0]}</b><small class="en">${ORE[k][1]}</small><small class="num">x${m.ore[k]}</small></div>`).join('')}${FOS.map((f,i)=>m.fo[i]?`<div class="card">${mnImg('f'+i,'mnic')}<b>${f[0]}</b><small class="en">${f[1]}</small><small class="num">x${m.fo[i]}</small></div>`:'').join('')}</div>`)}
+// ---- 鐵匠鋪 ----
+function smScene(){if(!S.fm)return toast('鐵匠鋪：通過 4 個單元、農場開放後就能來囉！');if(tab!=='town'){tab='town';$('#nav').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t==='town'));showScene('town')}
+ hwStop();const t=$('#town'),m=mnS();SCN=null;T=null;t.className='room tscn s-smith';t.style.backgroundImage='url(farm/smith.webp)';
+ t.innerHTML=`<div class="stop"><button data-town-back>⬅ 小鎮地圖</button><b>⚒️ 鐵匠鋪</b></div><button class="fnpc smnpc" data-smtalk aria-label="可欣">${npc2Full('kexin')}<span>可欣</span></button><div class="spanel"><span>${m.pk?'把礦石賣給可欣換金幣':'去礦坑之前，要先買一把十字鎬'}</span>${m.pk?'':'<button class="pri" data-smbuy>⛏️ 買十字鎬</button>'}<button ${m.pk?'class="pri"':''} data-smsell>💎 賣礦石</button></div>`;renderView()}
+function smTalk(){openOv(`<div class="npcov"><div class="npcp">${npc2Pic('kexin','h')}</div><div><h2>可欣</h2><div class="bubble fken">${mnS().pk?'Welcome back! Did you find anything shiny in the mine today?':'Hi! The mine is dark and full of hard rocks. You will need a strong pickaxe.'}</div></div></div><div class="row"><button data-close>關閉</button><button data-fk="kexin">💬 聊天、送禮</button>${mnS().pk?'<button class="pri" data-smsell>💎 賣礦石</button>':'<button class="pri" data-smbuy>⛏️ 買十字鎬</button>'}</div>`)}
+function smBuy(ok){const m=mnS();if(m.pk)return smScene();if(!ok)return openOv(`<div class="fqh">${mnImg('pick','fqpic')}<div><h2>⛏️ 十字鎬 <span class="en">pickaxe</span></h2><p class="sub">有了它，就能在礦坑裡敲開礦石。買一次就好。</p><p class="sub">你有 <span class="gi">${gemSVG()}</span> <b class="num">${S.gems}</b> 枚</p></div></div>${S.br?'':'<p class="fwarn">提醒：吊橋還沒修好，修好之後才走得到礦坑。</p>'}<div class="row"><button data-close>先不要</button><button class="pri" data-smbuy="1" ${S.gems<MN_PK?'disabled':''}>買下來 ${wkCoin(MN_PK)}</button></div>`);
+ if(S.gems<MN_PK)return;S.gems-=MN_PK;m.pk=1;save();renderTop();smScene();openOv(`<div style="text-align:center">${mnImg('pick','fqpic big')}<h2>拿到十字鎬了！</h2><p>${S.br?'沿著小鎮右上方的山路，走過吊橋就是礦坑。':'等吊橋修好，就能去礦坑挖礦了。'}</p></div><div class="row"><button class="pri" data-close>太好了</button></div>`)}
+function smSell(k){const m=mnS();if(k){const L=k==='all'?Object.keys(ORE):[k];let c=0;L.forEach(o=>{c+=(m.ore[o]||0)*ORE[o][2];delete m.ore[o]});if(c){award(c);toast(`賣掉礦石，得到 ${c} 枚金幣`)}}
+ const L=Object.keys(ORE).filter(o=>m.ore[o]>0);openOv(`<h2>💎 賣礦石</h2>${L.length?`<div class="grid">${L.map(o=>`<div class="card">${mnImg(o,'mnic')}<b>${ORE[o][0]}</b><small class="en">${ORE[o][1]}</small><small class="num">x${m.ore[o]}・每個 ${ORE[o][2]} 枚</small><button data-smsell="${o}">賣掉 ${m.ore[o]*ORE[o][2]} 枚</button></div>`).join('')}</div>`:'<p class="empty">身上沒有礦石，去礦坑挖挖看吧！</p>'}<div class="row"><button data-close>關閉</button>${L.length?'<button class="pri" data-smsell="all">全部賣掉</button>':''}</div>`)}
+// ---- 礦坑入口 ----
+function mnGate(){const w=mnWhy();if(w)return toast('🔒 '+w);const m=mnS();openOv(`<h2>⛏️ 礦坑</h2><p class="sub">迷宮和礦石每天都會更新。</p><div class="mnlv">${[1,2,3].map(L=>{const o=L<=m.lv,n=MNL[L].ore.filter((_,i)=>!mnDid(L+'o'+i)).length;return `<button data-mnin="${L}" ${o?'':'disabled'} style="background-image:url(mine/lv${L}.webp)"><b>${o?'':'🔒 '}第 ${L} 層　${MNL[L].n}</b><small>${o?`今天還有 ${n} 個礦石`:`打敗第 ${L-1} 層的守關怪物就能下去`}</small></button>`}).join('')}</div>${mnFos()}<div class="row"><button data-close>關閉</button></div>`)}
+const mnFos=()=>{const m=mnS();return `<h3 class="fh3">化石收藏</h3><div class="mnfo">${FOS.map((f,i)=>`<span class="${m.fo[i]?'':'nof'}">${mnImg('f'+i)}<small>${m.fo[i]?`${f[0]} ×${m.fo[i]}`:'？？？'}</small></span>`).join('')}</div><p class="sub">${m.hat?'🎉 集滿 4 種化石，已經戴上礦工帽！':'集滿 4 種化石，就能得到特別的帽子。'}</p>`};
+// ---- 迷宮產生 ----
+function mnGen(L){const C=MNL[L],W=C.w,H=C.h;let sd=(fDay()*131+L*7919+((S.born||0)%99991)+String(S.student).length*37)>>>0;const R=()=>{sd=sd+0x6D2B79F5|0;let t=Math.imul(sd^sd>>>15,1|sd);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296},D=[[1,0],[-1,0],[0,1],[0,-1]],mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=R()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+ for(let tr=0;;tr++){const g=Array.from({length:H},()=>Array(W).fill(1)),st=[[1,1]];g[1][1]=0;
+  while(st.length){const [x,y]=st[st.length-1],n=mix(D).find(([a,b])=>{const u=x+a*2,v=y+b*2;return u>0&&v>0&&u<W-1&&v<H-1&&g[v][u]});if(!n){st.pop();continue}g[y+n[1]][x+n[0]]=0;g[y+n[1]*2][x+n[0]*2]=0;st.push([x+n[0]*2,y+n[1]*2])}
+  const nb=(x,y)=>D.map(([a,b])=>[x+a,y+b]).filter(([u,v])=>!g[v][u]);
+  const dist=()=>{const d={'1,1':0},q=[[1,1]];for(const [x,y] of q)for(const [u,v] of nb(x,y))if(d[u+','+v]==null){d[u+','+v]=d[x+','+y]+1;q.push([u,v])}return d};
+  const d=dist(),leaf=[];for(let y=1;y<H;y+=2)for(let x=1;x<W;x+=2)if((x>1||y>1)&&nb(x,y).length===1)leaf.push([x,y]);leaf.sort((a,b)=>d[b]-d[a]);
+  const end=leaf[0],eb=end&&nb(...end)[0],ch=leaf.slice(1).filter(l=>{const n=nb(...l)[0];return n[0]!==eb[0]||n[1]!==eb[1]})[0];if((!end||!ch)&&tr<40)continue;const cb=nb(...ch)[0],safe=[end,ch];
+  for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++)if(g[y][x]&&(x+y)%2&&R()<.12&&!safe.some(s=>Math.abs(s[0]-x)+Math.abs(s[1]-y)<2)&&((!g[y][x-1]&&!g[y][x+1])||(!g[y-1][x]&&!g[y+1][x])))g[y][x]=0;
+  const ws=mix(Array.from({length:W*H},(_,i)=>[i%W,i/W|0]).filter(([x,y])=>y<H-1&&x>0&&x<W-1&&g[y][x]&&!g[y+1][x]&&!(x===1&&y===0)&&!safe.some(s=>s[0]===x&&s[1]===y+1))),or=[];
+  for(const gap of [3,2,1]){for(const p of ws)if(or.length<C.ore.length&&or.every(q=>Math.abs(q[0]-p[0])+Math.abs(q[1]-p[1])>=gap))or.push(p)}
+  if(or.length<C.ore.length&&tr<40)continue;return {g,W,H,end,eb,ch,cb,or}}}
+// ---- 迷宮畫面 ----
+function mnScene(L){if(mnWhy())return;closeOv();if(tab!=='town'){tab='town';showScene('town')}hwStop();const C=MNL[L],G=mnGen(L),t=$('#town');SCN=null;T=null;MN={L,G,hp:MN_HP};t.className='room tscn s-mine mine'+L;t.style.backgroundImage='';
+ const at=(x,y,id,cls,img)=>`<button class="mne ${cls}" data-mne="${id}" style="--x:${x};--y:${y};z-index:${10+y*2}" aria-label="${mnName(id)}">${img}</button>`;
+ t.innerHTML=`<div class="stop"><button data-mnout>⬅ 離開礦坑</button><b>第 ${L} 層 ${C.n}</b><b class="mnhp"></b></div><div class="mnv"><div class="mnw" style="--w:${G.W};--h:${G.H}"><canvas width="${G.W*64}" height="${G.H*64}"></canvas><i class="mnent" style="--x:1;--y:1"></i>${G.or.map((p,i)=>at(p[0],p[1],'o'+i,'ore',mnImg(C.ore[i]))).join('')}${at(G.end[0],G.end[1],'e','end',mnImg(L<3?'hatch':'c0'))}${at(G.ch[0],G.ch[1],'c','chest',mnImg('c0'))}${at(G.eb[0],G.eb[1],'b','mon',mnImg(C.boss[0]+'0'))}${C.mini?at(G.cb[0],G.cb[1],'m','mon',mnImg(C.mini[0]+'0')):''}${heroHTML()}</div><div class="mndk" style="--dk:${C.dk}"></div></div>${hwUI()}`;
+ mnPaint(t.querySelector('canvas'),L,G);mnState();
+ const v=t.querySelector('.mnv'),w=t.querySelector('.mnw'),dk=t.querySelector('.mndk');let ts=0,cw=0,ch=0;
+ const fit=()=>{cw=v.clientWidth;ch=v.clientHeight;ts=cw<560?Math.max(cw/7.5,Math.min(ch/G.H,cw/5.2)):Math.max(cw/11.5,cw/G.W);w.style.setProperty('--ts',ts+'px')};fit();
+ const mon=(x,y)=>(x===G.eb[0]&&y===G.eb[1]&&!mnDid(L+'b'))||(C.mini&&x===G.cb[0]&&y===G.cb[1]&&!mnDid(L+'m')),sol=(x,y)=>{x=Math.floor(x);y=Math.floor(y);return !G.g[y]||G.g[y][x]!==0||mon(x,y)};
+ hwStart({el:w,mine:1,can:(x,y)=>!sol(x-.24,y-.12)&&!sol(x+.24,y-.12)&&!sol(x-.24,y+.2)&&!sol(x+.24,y+.2),sp:3.6,size:[G.W,G.H],step:1,x:1.5,y:1.5,pois:mnPois,
+  tick:()=>{if(v.clientWidth!==cw||v.clientHeight!==ch){fit();HW.dirty=1}},
+  place:h=>{h.style.setProperty('--x',HW.x-.5);h.style.setProperty('--y',HW.y-.5);h.style.zIndex=11+Math.floor(HW.y)*2;const mw=G.W*ts,mh=G.H*ts,ax=(c,m,p,a,b)=>m+a+b<=c?a+(c-m-a-b)/2:Math.max(c-m-b,Math.min(a,c/2-p*ts)),x=ax(cw,mw,HW.x,0,0),y=ax(ch,mh,HW.y,ch<430&&cw>560?84:56,56);w.style.transform=`translate(${x}px,${y}px)`;dk.style.setProperty('--px',x+HW.x*ts+'px');dk.style.setProperty('--py',y+(HW.y-.3)*ts+'px')}});
+ v.addEventListener('click',e=>{if(!HW)return;const m=e.target.closest('[data-mne]'),r=w.getBoundingClientRect();if(m){const p=mnPois().find(p=>p.id===m.dataset.mne);if(p){if(HNEAR&&HNEAR.id===p.id)return hwGo();hwTo(p.x,p.y,p.id)}return}hwTo((e.clientX-r.left)/ts,(e.clientY-r.top)/ts)});
+ $('#view').innerHTML=`<h2>⛏️ 第 ${L} 層　${C.n}</h2><p class="sub">推右下角的搖桿，或點地面走路；電腦也可以用方向鍵。走到礦石、寶箱或怪物旁邊，就會出現按鈕。</p><ul class="fhelp"><li>答對題目就能挖到礦石。</li><li>答錯會少一顆愛心，愛心用完會回到入口，挖到的東西不會不見。</li><li>打敗守關怪物，就能打開後面的路。</li></ul>${mnFos()}`}
+const mnName=id=>{const C=MNL[MN.L];return id==='b'?C.boss[1]:id==='m'?C.mini[1]:id==='c'?'寶箱':id==='e'?(MN.L<3?'往下的梯子':'大寶箱'):ORE[C.ore[+id.slice(1)]][0]};
+function mnPois(){const {L,G}=MN,C=MNL[L],P=[{id:'x',x:1.5,y:1.5,r:.6,t:'⬆ 離開礦坑',go:mnLeave}];G.or.forEach((p,i)=>{if(!mnDid(L+'o'+i))P.push({id:'o'+i,x:p[0]+.5,y:p[1]+1.5,r:.7,t:`⛏️ 挖${ORE[C.ore[i]][0]}`,go:()=>mnDo('o'+i)})});
+ if(!mnDid(L+'b'))P.push({id:'b',x:G.eb[0]+.5,y:G.eb[1]+.5,r:1.3,t:`⚔️ 挑戰${C.boss[1]}`,go:()=>mnDo('b')});else if(L<3||!mnDid(L+'e'))P.push({id:'e',x:G.end[0]+.5,y:G.end[1]+.5,r:.75,t:L<3?`⬇ 下到第 ${L+1} 層`:'🎁 打開大寶箱',go:()=>L<3?mnScene(L+1):mnLoot('e')});
+ if(C.mini&&!mnDid(L+'m'))P.push({id:'m',x:G.cb[0]+.5,y:G.cb[1]+.5,r:1.3,t:`⚔️ 挑戰${C.mini[1]}`,go:()=>mnDo('m')});else if(!mnDid(L+'c'))P.push({id:'c',x:G.ch[0]+.5,y:G.ch[1]+.5,r:.75,t:'🎁 打開寶箱',go:()=>mnDo('c')});return P}
+function mnState(){const t=$('#town'),{L}=MN;t.querySelector('.mnhp').textContent='❤️'.repeat(MN.hp)+'🤍'.repeat(MN_HP-MN.hp);t.querySelectorAll('[data-mne]').forEach(b=>{const id=b.dataset.mne,d=mnDid(L+id);if(id[0]==='o')b.classList.toggle('gone',d);if(id==='b'||id==='m')b.classList.toggle('gone',d);if(id==='c'||(id==='e'&&L===3))b.firstChild.src=`mine/c${d?1:0}.webp`})}
+function mnPaint(cv,L,G){const c=cv.getContext('2d'),C=MNL[L],Z=64,fl=new Image(),wl=new Image();let n=0;const go=()=>{if(++n<2)return;c.drawImage(fl,0,0,cv.width,cv.height);
+  const mc=document.createElement('canvas'),k=.75,pw=wl.width*k,ph=wl.height*k;mc.width=pw*2;mc.height=ph*2;const mx=mc.getContext('2d');[[1,1],[-1,1],[1,-1],[-1,-1]].forEach(([a,b])=>{mx.setTransform(a,0,0,b,a<0?pw*2:0,b<0?ph*2:0);mx.drawImage(wl,0,0,pw,ph)});const pt=c.createPattern(mc,'repeat'); // 鏡射拼接，岩壁沒有接縫
+  const W=(x,y)=>!G.g[y]||G.g[y][x]!==0&&G.g[y][x]!==undefined||G.g[y][x]===undefined;
+  for(let y=0;y<G.H;y++)for(let x=0;x<G.W;x++){if(!G.g[y][x]){if(W(x,y-1)){const s=c.createLinearGradient(0,y*Z,0,y*Z+22);s.addColorStop(0,'#0006');s.addColorStop(1,'#0000');c.fillStyle=s;c.fillRect(x*Z,y*Z,Z,22)}continue}
+   const f=y<G.H-1&&!W(x,y+1),hh=f?26:Z;c.fillStyle=C.top;c.fillRect(x*Z,y*Z,Z+.5,Z+.5);c.globalAlpha=.5;c.fillStyle=pt;c.fillRect(x*Z,y*Z,Z,Z);c.globalAlpha=1;c.fillStyle='#0004';c.fillRect(x*Z,y*Z,Z,hh);
+   if(f){c.fillStyle=pt;c.fillRect(x*Z,y*Z+26,Z,Z-26);c.fillStyle='#ffffff30';c.fillRect(x*Z,y*Z+24,Z,3);c.fillStyle='#0005';c.fillRect(x*Z,y*Z+Z-4,Z,4)}
+   c.fillStyle='#0007';if(!W(x-1,y))c.fillRect(x*Z,y*Z,3,Z);if(!W(x+1,y))c.fillRect(x*Z+Z-3,y*Z,3,Z);if(!W(x,y-1))c.fillRect(x*Z,y*Z,Z,3)}};fl.onload=wl.onload=go;fl.src=`mine/fl${L}.webp`;wl.src=`mine/wl${L}.webp`}
+// ---- 答題 ----
+function mnDo(id){const {L}=MN,C=MNL[L],o=id[0]==='o'?C.ore[+id.slice(1)]:null,mon=id==='b'?C.boss:id==='m'?C.mini:null;MNQ={id,n:mon?mon[2]:1,ok:0,mon,o,pic:mon?mon[0]+'0':o||'c0',t:mon?`⚔️ ${mon[1]}擋住去路！`:o?`⛏️ 挖${ORE[o][0]}`:'🎁 寶箱上了鎖'};mnAsk()}
+function mnAsk(){const M=MNQ,v=()=>{const q=fMakeQ(curLv());return {type:'word',v:q,ans:q.w,ops:q.ops}},q=M.q=M.mon||(MN.L>1&&Math.random()<.3)?mkMakeQ():v();M.lock=false;let b='';
+ if(q.type==='fill')b=fillBox(q.it,false)+`<div class="q" style="font-size:16px">選出最適合填入空格的那句話：</div><div class="opts mkop">${q.ops.map((o,i)=>`<button class="en" data-mna="${i}">${esc(o)}</button>`).join('')}</div>`;
+ else if(q.type==='dlg')b=dlgBox(q.u.id,false)+`<div class="q en" style="font-size:18px">${esc(q.q)}</div><div class="opts mkop">${q.ops.map((o,i)=>`<button class="en" data-mna="${i}">${esc(o)}</button>`).join('')}</div>`;
+ else b=`<div class="q" style="text-align:center;font-size:${q.v.m==='e2z'?'30px':'26px'}">${q.v.m==='e2z'?esc(q.v.w.disp||q.v.w.en):esc(q.v.w.zh)}</div><div class="opts">${q.ops.map((o,i)=>`<button data-mna="${i}">${q.v.m==='e2z'?esc(o.zh):esc(o.disp||o.en)}</button>`).join('')}</div>`;
+ openOv(`<div class="fqh">${mnImg(M.pic,'fqpic mnqp')}<div><h2>${M.t}</h2><p class="sub">${M.mon?`答對 ${M.n} 題就能打敗牠（${M.ok}／${M.n}）　`:''}<span id="mnhq">${'❤️'.repeat(MN.hp)+'🤍'.repeat(MN_HP-MN.hp)}</span></p></div></div>${b}<div id="mnr" style="min-height:24px;margin-top:8px"></div><div class="row" id="mnb"><button data-close>先離開</button></div>`)}
+function mnAns(i){const M=MNQ;if(!M||M.lock||!MN)return;M.lock=true;const q=M.q,ok=q.ops[i]===q.ans,F=S.fm,{L}=MN;F.qa[ok?0:1]++;
+ $('#box').querySelectorAll('[data-mna]').forEach((b,j)=>{if(q.ops[j]===q.ans)b.classList.add('ok');else if(j===i)b.classList.add('bad');b.disabled=true});
+ let h,btn='<button class="pri" data-mnnext>下一題</button>';if(ok){M.ok++;h='<span style="color:var(--good)">✔ 答對了！</span>'}else{MN.hp--;h=`<span style="color:var(--bad)">✘ 正確答案：<span class="en">${esc(q.type==='word'?(q.v.m==='e2z'?q.ans.zh:(q.ans.disp||q.ans.en)):q.ans)}</span></span>`;$('#mnhq').textContent='❤️'.repeat(MN.hp)+'🤍'.repeat(MN_HP-MN.hp)}
+ if(q.x)h+=`<div class="sub" style="margin-top:4px">💡 ${esc(q.x)}</div>`;
+ if(ok&&M.ok>=M.n){M.win=1;const m=mnS();if(M.o){if(!mnDid(L+M.id)){m.got.push(L+M.id);m.ore[M.o]=(m.ore[M.o]||0)+1;S.cnt=S.cnt||{};S.cnt.ore=(S.cnt.ore||0)+1}h+=` 挖到 <b>${ORE[M.o][0]}</b> <span class="en">${ORE[M.o][1]}</span> ×1`;btn='<button class="pri" data-close>繼續探險</button>'}else btn=`<button class="pri" data-mnnext>${M.mon?'看結果':'打開寶箱'}</button>`}
+ else if(MN.hp<=0){M.out=1;btn='<button class="pri" data-mnnext>回到入口</button>'}
+ save();mnState();hwNear();$('#mnr').innerHTML=h;$('#mnb').innerHTML=(M.win||M.out?'':'<button data-close>先離開</button>')+btn}
+function mnNext(){const M=MNQ;if(!M||!M.lock||!MN)return;if(M.out){const L=MN.L;MNQ=null;mnScene(L);return openOv(`<h2>💫 愛心用完了</h2><p>你被送回這一層的入口休息，愛心補滿了！挖到的礦石都還在。</p><div class="row"><button class="pri" data-close>再出發</button></div>`)}
+ if(!M.win)return mnAsk();MNQ=null;if(!M.mon)return mnLoot(M.id);const m=mnS(),{L}=MN,k=L+M.id;if(!mnDid(k)){m.got.push(k);S.gems+=5;S.gemTotal+=5}const nw=M.id==='b'&&L<3&&m.lv<=L;if(nw)m.lv=L+1;save();renderTop();mnState();hwNear();
+ openOv(`<div style="text-align:center">${mnImg(M.mon[0]+'1','fqpic big')}<h2>🎉 打敗${M.mon[1]}了！</h2><p>得到 <b>5</b> 枚金幣。${nw?`<br>第 ${L+1} 層「${MNL[L+1].n}」開放了！以後可以從入口直接下去。`:M.id==='b'&&L===3?'<br>後面的大寶箱可以打開了！':M.id==='m'?'<br>後面有一個寶箱！':''}</p></div><div class="row"><button class="pri" data-close>繼續探險</button></div>`)}
+function mnLoot(id){const m=mnS(),{L}=MN,k=L+id;if(mnDid(k))return;m.got.push(k);let f=-1,c=0,hat=0;
+ if(id==='e'){if(!m.fo[3]||Math.random()<.4)f=3;else c=10}else if(Math.random()<.5){const P=MNL[L].fo.filter(i=>i!==3),nw=P.filter(i=>!m.fo[i]);const A=nw.length?nw:P;f=A[Math.random()*A.length|0]}else c=4;
+ if(f>=0)m.fo[f]++;else{S.gems+=c;S.gemTotal+=c}if(!m.hat&&m.fo.every(n=>n>0))hat=m.hat=1;save();renderTop();mnState();hwNear();if(hat&&HW){HW.el.querySelector('.hero').dataset.d='';HW.dirty=1}
+ openOv(`<div style="text-align:center">${mnImg(f>=0?'f'+f:'c1','fqpic big')}<h2>${f>=0?`找到${FOS[f][0]}！`:'🎁 打開寶箱了！'}</h2><p>${f>=0?`<span class="en" style="font-size:18px">${FOS[f][1]}</span>`:`得到 <b>${c}</b> 枚金幣。`}</p>${hat?`<p>${mnImg('hat','mnic')}<br>🎉 集滿 4 種化石了！送你一頂<b>礦工帽</b>，走路時會一直戴著。</p>`:''}</div><div class="row"><button class="pri" data-close>太好了</button></div>`)}
+function mnLeave(){closeOv();MN=null;MNQ=null;hwStop();TP=[186.8,17.8];TSX=null;renderTown();renderView()}
+document.addEventListener('click',e=>{if(!S)return;const g=s=>e.target.closest(s);let b;if(g('[data-smith]')){closeOv();return smScene()}if(g('[data-smtalk]'))return smTalk();if(b=g('[data-smbuy]'))return smBuy(b.dataset.smbuy==='1');if(b=g('[data-smsell]'))return smSell(b.dataset.smsell);
+ if(g('[data-minego]'))return mnGate();if(b=g('[data-mnin]'))return mnScene(+b.dataset.mnin);if(g('[data-mnout]'))return mnLeave();if(b=g('[data-mna]'))return mnAns(+b.dataset.mna);if(g('[data-mnnext]'))return mnNext()});
 /*FARM_END*/
 function welcome(){adoptOv(true)}
 function renderAll(){dBadge();fmNav();setTimeout(fmCheck,1200);if(!$('#town').innerHTML)renderTown();if(!$('#house').classList.contains('hide'))renderHouse();renderTop();renderRoom();renderActs();renderView()}

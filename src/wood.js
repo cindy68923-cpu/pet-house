@@ -25,7 +25,7 @@ const WKX={
 field:{i:'🌾',t:'田地從 12 格變成 20 格',lock:()=>S.fm?'':'農場開放後才能蓋',done:()=>!!S.fm&&S.fm.plots.length>=20,fin:()=>{while(S.fm.plots.length<20)S.fm.plots.push({s:0})},msg:'田地變成 <b>20 格</b>了！新的 8 格是草地，要先開墾才能播種。'},
 gh:{i:'🏡',t:'4 格田地，四季的種子都能種，換季也不會枯死',lock:()=>S.fm?'':'農場開放後才能蓋',done:()=>!!(S.fm&&S.fm.gh),fin:()=>{S.fm.gh=S.fm.gh||Array.from({length:4},()=>({s:1}))},msg:'溫室蓋好了！在農場點<b>溫室</b>就能進去。裡面淋不到雨，記得每天澆水。',pic:'ghouse'},
 stall:{i:'🧺',t:'擺攤從 6 種作物變成 8 種，每場多 2 位客人',lock:()=>!S.fm?'農場開放後才能蓋':S.fm.lic?'':'要先到鎮公所申請攤位執照',done:()=>!!(S.fm&&S.fm.big),fin:()=>{S.fm.big=1},msg:'大攤位做好了！下次擺攤可以擺 <b>8 種</b>作物，客人也會多 2 位。',pic:'board'},
-bridge:{i:'🌉',t:'通往山上的路。礦坑還在準備中，修好後要等礦坑開放才能進去',lock:()=>S.fm?'':'農場開放後才能蓋',done:()=>!!S.br,fin:()=>{S.br=1},msg:'吊橋修好了，可以走到山上了！礦坑還在準備中，開放後就能直接進去。',pic:'br1'}};
+bridge:{i:'🌉',t:'通往山上的路，修好就能走到礦坑',lock:()=>S.fm?'':'農場開放後才能蓋',done:()=>!!S.br,fin:()=>{S.br=1},msg:'吊橋修好了，可以走到山上的礦坑了！挖礦需要十字鎬，可以到鐵匠鋪買。',pic:'br1'}};
 var WKQ=null;
 const wkS=()=>S.wk=S.wk||{w:0,s:0,job:null};
 const wkJob=()=>(S.wk||{}).job||null;
@@ -57,7 +57,7 @@ function wkList(){const h=wkHouse(),j=wkJob(),card=(k,ico,txt,lock)=>`<div class
  openOv(`<div class="fqh">${wkIco('board','fqpic')}<div><h2>📋 施工專案</h2><p class="sub">一次只能進行一個專案。${j?`正在蓋「${WKJ[j.k][0]}」，還有 ${wkLeft()} 天完工。`:''}</p></div></div>${L.length?`<div class="wkcards">${L.map(x=>card(...x)).join('')}</div>`:'<p class="empty">目前的專案都蓋好了！大山師傅正在設計新的專案。</p>'}<div class="row"><button data-wkshop>🪵 買材料</button><button data-close>關閉</button></div>`)}
 // ---- 吊橋 ----
 function wkBridgeHot(){return `<button class="hot" data-wkbr aria-label="吊橋" title="吊橋" style="${tBox([79,20,89,29])}"><span>${S.br?'吊橋':(wkJob()||{}).k==='bridge'?'🔨 吊橋':'⚠️ 吊橋'}</span></button>`}
-function wkBridge(){const j=wkJob(),on=j&&j.k==='bridge';openOv(`<h2>🌉 吊橋</h2><img class="wkbr" src="farm/br${S.br?1:0}.webp" alt=""><p>${S.br?'吊橋很堅固，可以放心走過去。前面的礦坑還在準備中，敬請期待！':on?`大山師傅正在修吊橋，還有 <b>${wkLeft()}</b> 天完工。`:'吊橋斷了，沒辦法走到山上。請木工坊的大山師傅來修吧！'}</p><div class="row"><button data-close>關閉</button>${S.br||on?'':'<button class="pri" data-wk>🔨 去木工坊</button>'}</div>`)}
+function wkBridge(){const j=wkJob(),on=j&&j.k==='bridge';openOv(`<h2>🌉 吊橋</h2><img class="wkbr" src="farm/br${S.br?1:0}.webp" alt=""><p>${S.br?'吊橋很堅固，可以放心走過去，前面就是礦坑。':on?`大山師傅正在修吊橋，還有 <b>${wkLeft()}</b> 天完工。`:'吊橋斷了，沒辦法走到山上。請木工坊的大山師傅來修吧！'}</p><div class="row"><button data-close>關閉</button>${S.br||on?'':'<button class="pri" data-wk>🔨 去木工坊</button>'}</div>`)}
 function wkShop(){const W=wkS();openOv(`<h2>🪵 買材料</h2><p class="sub">你有 <span class="gi">${gemSVG()}</span> <b class="num">${S.gems}</b> 枚</p><div class="grid">${[['w','wood','木材'],['s','stone','石材']].map(([k,i,n])=>`<div class="card">${wkIco(i,'wkbig')}<b>${n} <span class="en">${i}</span></b><small class="num">你有 ${W[k]} 份</small><button class="pri" data-wkbuy="${k}" data-n="1" ${S.gems<WKP[k]?'disabled':''}>${wkCoin(WKP[k])}</button><button data-wkbuy="${k}" data-n="5" ${S.gems<WKP[k]*5?'disabled':''}>買 5 份 ${WKP[k]*5}</button></div>`).join('')}</div><div class="row"><button data-close>關閉</button><button class="pri" data-wklist>📋 施工專案</button></div>`)}
 function wkBuy(k,n){const c=WKP[k]*n;if(S.gems<c)return toast('金幣不夠，去學校答題賺金幣吧！');S.gems-=c;wkS()[k]+=n;save();renderTop();wkSync();toast(`買了 ${n} 份${k==='w'?'木材':'石材'}`);wkShop()}
 function wkSync(){if(tab==='town'&&$('#town').classList.contains('s-wood'))wkScene()}

@@ -76,3 +76,10 @@
 .wkneed{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.wkneed>span{background:#fff8ec;color:#3b2a20;border-radius:10px;padding:4px 9px;font-size:14px;display:inline-flex;align-items:center;gap:3px}.wkneed small,.wkcard .wkneed small{color:#8a7262;margin:0 0 0 4px;min-height:0;flex:none}.wkneed .gi svg{width:18px;height:18px}
 .wkcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:10px 0}.wkcard{text-align:left}.wkcard .wkneed{justify-content:flex-start}
 .wkpaper>b{letter-spacing:.12em;font-family:system-ui,sans-serif;font-size:13px;color:#a0622d}
+
+/* 溫室、大攤位、吊橋 */
+#town .fgh{left:43.5%;top:13.5%;width:10%}#town .fship.lf span{left:auto;right:92%}#town .fgh span{margin-top:-14%;z-index:1}
+#town .mksgn{position:absolute;left:3%;bottom:19%;width:13%;z-index:11;pointer-events:none}#town .mksgn img{width:100%;display:block}#town .mksgn b{position:absolute;left:20%;right:20%;top:11%;height:60%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff8e8;font-size:1.9cqw;line-height:1.1}#town .mksgn .fcpi{width:5cqw}#town .mksgn br{display:none}
+#town .mktable.m8{left:16%;right:16%;gap:.6%}#town .mktable.m8 .mkit{width:11.6%}
+.wkbr{display:block;width:100%;max-width:520px;margin:12px auto}
+.wkcard.lkd{opacity:.75}

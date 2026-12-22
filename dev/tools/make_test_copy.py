@@ -7,5 +7,5 @@ s=s.replace('const fDay=()=>{','const fDay=()=>{if(window.FDAY)return window.FDA
 sc=max(re.finditer(r'<script>(.*?)</script>',s,re.S),key=lambda m:len(m.group(1)))
 e=sc.end(1)-1
 while s[e]!='}': e-=1
-t=s[:e]+';window._T={S:()=>S,renderAll,setTab,fmCheck,renderFarm,fDay,fRain,fSeason,HLV,mkScene,closeOv,FTALK,FOLK,N2,fkSt,WKJ,wkCheck,save};'+s[e:]
+t=s[:e]+';window._T={S:()=>S,renderAll,setTab,fmCheck,renderFarm,fDay,fRain,fSeason,HLV,mkScene,closeOv,FTALK,FOLK,N2,fkSt,WKJ,WKX,wkCheck,fUpdate,CROPS,mkMax,save};'+s[e:]
 open(R/'_t.html','w',encoding='utf8').write(t)

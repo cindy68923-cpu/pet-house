@@ -31,7 +31,8 @@ Cindy（高中／高職英文老師）做給學生背單字的養寵＋農場網
 ## 測試與發佈
 - 用 Playwright 測：建 `_t.html` → 填 `#wn`、`#pn` → 按 `#go` → 關 `#box [data-close]`；農場解鎖：`S.pass` ≥ 4 筆後呼叫 `fmCheck()`，信件按「去農場看看」。確認 `pageerror` 為空，並截圖手機（390×844）和電腦（1280×860）。
 - **commit 前刪掉 `_t.html`**。另一個工作階段也會推這個 repo，改之前先 `git pull --rebase`。
-- 推到 main 就會更新 GitHub Pages。
+- **GitHub Pages 只看 main**。改好、測好之後，要把變更合併進 main（`git push origin HEAD:main`，或建立 PR 後合併），學生的網址才會更新。如果推不上 main，請告訴 Cindy 要按「Create PR」再合併。
+- 測試需要 Playwright：`pip install playwright && python -m playwright install chromium`。
 
 ## 遊戲重點設定（已實作）
 - 農場 **Lv3（通過 4 個單元）** 解鎖，鎮公所寄英文信。季節 14 天一換，換季時沒收成的作物全部枯死（有警告、倒數、換季彈窗）。

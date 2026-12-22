@@ -61,3 +61,10 @@
 #town.tmap .hot.lk:hover{box-shadow:0 0 0 3px #fff8 inset}
 #town.tmap .npcm{z-index:5}
 #town.tmap .hot.soon>span{background:#fff8e0f0;padding:0 4px;font-size:12px}
+/* 新居民 */
+#town.tmap .fkm{position:absolute;width:5.4%;min-width:34px;padding:0;margin:0;background:none;border:0;box-shadow:none;min-height:0;display:flex;flex-direction:column;align-items:center;cursor:pointer;z-index:6;animation:npcbob 2.4s ease-in-out infinite}
+#town .fkm svg{width:100%;height:auto;display:block;filter:drop-shadow(0 2px 4px #0005)}
+#town .fkm span{margin-top:-6%;background:#fffffff0;color:#3b2a20;border-radius:999px;padding:0 7px;font-size:11px;line-height:1.5;font-weight:700;white-space:nowrap;box-shadow:0 1px 4px #0004}
+.fkgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.fkc{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;min-width:0}.fkc i{width:64px}.fkc svg{width:100%;height:auto;display:block}.fkc small{white-space:nowrap;font-size:12px}@media (max-width:430px){.fkc small{font-size:10.5px}}
+.fken{font-family:system-ui,sans-serif;font-size:17px;line-height:1.5}

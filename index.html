@@ -29,9 +29,6 @@ input{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius
 .fc .kk{font-family:system-ui,sans-serif;font-size:14px;color:#8a7262}.fc>.kk{font-size:18px;margin-top:-4px}.rvrow .kk{font-family:system-ui,sans-serif;font-size:13px;color:#8a7262;font-weight:400}.fc .mn{display:inline-block;background:#fff;border-radius:12px;padding:6px 12px;font-size:16px;color:#3b2a20;max-width:100%}.fc .mn i{font-style:normal;font-size:12px;font-weight:700;color:#fff;background:#c46a3a;border-radius:8px;padding:1px 6px;margin-right:6px}.fc .mn.mh i{background:#6a8fc4}.fc .mn.ma i{background:#5aa36a}.fc .ex{font-size:15px;line-height:1.5;color:#5a4636;margin-top:4px}.fc .ex b{color:#c4553a}
 .pt .ptq{font-size:19px;line-height:1.5;text-align:center;margin:10px 0}.pt .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pt .opts button{padding:10px;font-size:17px}.pt .opts button.ok{background:#d8f2e0;border-color:#3a9b5f}.pt .opts button.no{background:#fbdcd6;border-color:#c4553a}
 /*FARMCSS*/
-#town .fship{left:31.5%!important;top:25.5%!important;width:6.5%!important}#town .fship span{position:absolute;left:92%;top:38%;margin:0}
-#town .spanel button:not(.pri),#town .mkbtns button{background:#fff;color:#3b2a20;border-color:#e8d9c8}#town .spanel button.pri{background:var(--coral);color:#fff}#town .stop button{background:#fff;color:#3b2a20}
-@media (orientation:landscape){body.cm #town.s-farm .stop{top:auto!important;bottom:2%!important;left:1.5%!important;right:auto!important}body.cm #town.s-farm .spanel.fpanel{left:auto!important;right:1%!important;top:22%!important;bottom:auto!important;flex-direction:column;align-items:stretch;padding:4px;gap:4px}body.cm #town.s-farm .fpanel span{display:none}body.cm #town.s-farm .fpanel button{min-height:30px;padding:2px 8px;font-size:12px}}
 #town.s-farm .fplot{position:absolute;aspect-ratio:240/184;padding:0;margin:0;background:none;border:0;box-shadow:none;min-height:0;cursor:pointer;border-radius:12px}
 #town.s-farm .fplot:hover .ftl,#town.s-farm .fplot:focus-visible .ftl{filter:brightness(1.12)}
 #town .ftl{position:absolute;inset:0;background:url(farm/tiles.webp) 0 0/400% 100% no-repeat;pointer-events:none}
@@ -78,6 +75,10 @@ input{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius
 .mkpick{cursor:pointer}.mkpick.on{box-shadow:0 0 0 3px var(--coral) inset;background:#fff3ea}
 .mkqp{width:60px;flex:none}.mkqp svg{width:100%;height:auto;display:block}
 .mkop button{font-size:15px;text-align:left;line-height:1.35}
+@media (orientation:landscape){body.cm #town.s-farm .stop{top:auto!important;bottom:2%!important;left:1.5%!important;right:auto!important}body.cm #town.s-farm .spanel.fpanel{left:auto!important;right:1%!important;top:22%!important;bottom:auto!important;flex-direction:column;align-items:stretch;padding:4px;gap:4px}body.cm #town.s-farm .fpanel span{display:none}body.cm #town.s-farm .fpanel button{min-height:30px;padding:2px 8px;font-size:12px}}
+#town .spanel button:not(.pri),#town .mkbtns button{background:#fff;color:#3b2a20;border-color:#e8d9c8}#town .spanel button.pri{background:var(--coral);color:#fff}#town .stop button{background:#fff;color:#3b2a20}
+#town .fship{left:31.5%!important;top:25.5%!important;width:6.5%!important}#town .fship span{position:absolute;left:92%;top:38%;margin:0}
+
 #town.tmap{aspect-ratio:2;background:#cfe3b0}
 #town .tmw{position:absolute;inset:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
 #town .tmi{position:relative;height:100%;aspect-ratio:2;min-width:100%;background-size:100% 100%}
@@ -91,6 +92,13 @@ input{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius
 #town.tmap .hot.lk:hover{box-shadow:0 0 0 3px #fff8 inset}
 #town.tmap .npcm{z-index:5}
 #town.tmap .hot.soon>span{background:#fff8e0f0;padding:0 4px;font-size:12px}
+/* 新居民 */
+#town.tmap .fkm{position:absolute;width:5.4%;min-width:34px;padding:0;margin:0;background:none;border:0;box-shadow:none;min-height:0;display:flex;flex-direction:column;align-items:center;cursor:pointer;z-index:6;animation:npcbob 2.4s ease-in-out infinite}
+#town .fkm svg{width:100%;height:auto;display:block;filter:drop-shadow(0 2px 4px #0005)}
+#town .fkm span{margin-top:-6%;background:#fffffff0;color:#3b2a20;border-radius:999px;padding:0 7px;font-size:11px;line-height:1.5;font-weight:700;white-space:nowrap;box-shadow:0 1px 4px #0004}
+.fkgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.fkc{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;min-width:0}.fkc i{width:64px}.fkc svg{width:100%;height:auto;display:block}.fkc small{white-space:nowrap;font-size:12px}@media (max-width:430px){.fkc small{font-size:10.5px}}
+.fken{font-family:system-ui,sans-serif;font-size:17px;line-height:1.5}
 </style>
 <script src="kk.js?v=1" defer></script></head>
 <body>
@@ -1358,7 +1366,7 @@ function renderTown(){SCN=null;T=null;const t=$('#town');t.className='room tmap'
  const pl=PLACES.map(p=>{const lk=!placeOpen(p[0]);return `<button class="hot${lk?' lk':''}" data-place-go="${p[0]}" aria-label="${p[1]}${lk?'（未開放）':''}" title="${p[1]}" style="${tBox(p[3])}"><span>${lk?'🔒 ':''}${p[1]}</span></button>`}).join('');
  const fm=TFARM.map(f=>S.fm?`<button class="hot" ${f[2]} aria-label="${f[1]}" title="${f[1]}" style="${tBox(f[3])}"><span>${f[1]}${f[0]==='market'&&fWkend()?' <em>開市中</em>':''}</span></button>`:`<button class="hot lk" data-tsoon="${f[1]}" data-tlv="1" aria-label="${f[1]}（未開放）" style="${tBox(f[3])}"><span>🔒 ${f[1]}</span></button>`).join('');
  const so=TSOON.map(s=>`<button class="hot lk soon" data-tsoon="${s[1]}" aria-label="${s[1]}（施工中）" title="${s[1]}（施工中）" style="${tBox(s[2])}"><span>🚧</span></button>`).join('');
- t.innerHTML=`<div class="tmw"><div class="tmi" style="background-image:url(town/map_${ss}.webp)">${pl}${fm}${so}${npc}</div></div>`;
+ t.innerHTML=`<div class="tmw"><div class="tmi" style="background-image:url(town/map_${ss}.webp)">${pl}${fm}${so}${npc}${fkTownHTML()}</div></div>${fkTownBtn()}`;
  const w=t.querySelector('.tmw');requestAnimationFrame(()=>{w.scrollLeft=TSX??0});w.addEventListener('scroll',()=>{TSX=w.scrollLeft},{passive:true})}
 document.addEventListener('click',e=>{const s=e.target.closest('[data-tsoon]');if(s){return toast(s.dataset.tlv?`${s.dataset.tsoon}：通過 4 個單元、農場開放後就能來囉！`:`🚧 ${s.dataset.tsoon}：Coming soon! 還在施工中，敬請期待`)}if(e.target.closest('[data-tfarm]'))return setTab('farm')});
 document.addEventListener('click',e=>{const g=e.target.closest('[data-place-go]');if(g)return goPlace(g.dataset.placeGo);if(e.target.closest('[data-town-back]')){renderTown();renderView()}});
@@ -2052,7 +2060,7 @@ function fSeedPick(i){const F=S.fm,ks=fSort(F.seeds),se=fSeason();
  openOv(`<h2>🌰 要種什麼？</h2><p class="sub">現在是${SEAS[se][0]}天，只能種${SEAS[se][0]}天的作物。種子是幾星，長出來的作物就是幾星。</p><div class="grid">${ks.map(k=>{const c=fKc(k),C=CROPS[c],ok=C[3]===se,late=ok&&C[4]>fLeft();return `<div class="card">${seedPic(k)}<b>${fName(k)}</b><small class="num">x${F.seeds[k]}・${C[4]} 天成熟</small>${late?`<small class="fwarn">⚠️ 這季只剩 ${fLeft()} 天，來不及成熟，換季時會枯死</small>`:''}<button class="pri" data-fplant="${k}" data-at="${i}" ${ok?'':'disabled'}>${ok?'種下去':SEAS[C[3]][0]+'天才能種'}</button></div>`}).join('')}</div><div class="row"><button data-fb="seed">買種子</button><button data-close>關閉</button></div>`)}
 function fPlant(i,k){const F=S.fm,p=F.plots[i];if(!F.seeds[k]||p.s!==1)return;F.seeds[k]--;if(!F.seeds[k])delete F.seeds[k];Object.assign(p,{s:2,c:fKc(k),t:fKt(k),g:0,lw:fDay()-1,pd:fDay(),se:fSeason()});delete p.why;save();closeOv();toast(`種下${CROPS[p.c][1]}了！記得每天澆水`);fRefresh()}
 function fHarvest(i){const F=S.fm,p=F.plots[i],k=fK(p.c,p.t||'1'),C=CROPS[p.c],t=fKt(k);F.bag[k]=(F.bag[k]||0)+1;S.cnt=S.cnt||{};S.cnt.harvest=(S.cnt.harvest||0)+1;p.s=1;delete p.c;delete p.t;save();
- openOv(`<div style="text-align:center"><h2>🧺 收成了！</h2>${itemPic(k,'fcpi big')}<p style="font-size:20px"><b>${fName(k)}</b> <span class="en">${C[2]}</span></p><p class="sub">放進背包了。${t==='g'?'🌟金色作物可以賣高價（之後也能送人），但不能放進種子升級機。':`可以拿到出貨箱賣、等週末市集賣更好的價錢，或放進種子升級機做出${t==='3'?'★3 種子（有機會出現 🌟金色種子）':'★'+(+t+1)+' 種子'}。`}</p></div><div class="row"><button class="pri" data-close>太好了</button></div>`);fRefresh()}
+ openOv(`<div style="text-align:center"><h2>🧺 收成了！</h2>${itemPic(k,'fcpi big')}<p style="font-size:20px"><b>${fName(k)}</b> <span class="en">${C[2]}</span></p><p class="sub">放進背包了。${t==='g'?'🌟金色作物可以賣高價，也能送給居民，但不能放進種子升級機。':`可以拿到出貨箱賣、等週末市集賣更好的價錢，或放進種子升級機做出${t==='3'?'★3 種子（有機會出現 🌟金色種子）':'★'+(+t+1)+' 種子'}。`}</p></div><div class="row"><button class="pri" data-close>太好了</button></div>`);fRefresh()}
 // ---- 種子店 ----
 function fSeedShop(){const se=fSeason(),F=S.fm;openOv(`<h2>🌰 種子店（阿福伯）</h2><p class="sub">現在是${SEAS[se][0]}天（${SEAS[se][1]}），還有 ${fLeft()} 天換季。你有 <span class="gi">${gemSVG()}</span> <b class="num">${S.gems}</b></p><div class="grid">${CROPS.map((C,c)=>C[3]!==se?'':`<div class="card">${cropPic(c,0,'fcpi')}<b>${C[1]} <span class="en">${C[2]}</span></b><small>${C[4]} 天成熟・市集約 ${C[6]} 枚</small>${C[4]>fLeft()?`<small class="fwarn">⚠️ 這季只剩 ${fLeft()} 天，現在種會來不及成熟</small>`:''}<small>${(()=>{const own=Object.keys(F.seeds).filter(k=>fKc(k)===c&&F.seeds[k]>0);return own.length?'你有：'+own.map(k=>`${tLbl(fKt(k))} ${F.seeds[k]} 包`).join('、'):'你還沒有這種種子'})()}</small><button class="pri" data-fbuy="${c}" data-n="1" ${S.gems<C[5]?'disabled':''}><span class="price">${gemSVG()}<span class="num">${C[5]}</span></span></button><button data-fbuy="${c}" data-n="5" ${S.gems<C[5]*5?'disabled':''}>買 5 包 <span class="num">${C[5]*5}</span></button></div>`).join('')}</div><p class="sub">其他季節的種子，等季節到了再來買喔。</p>${F.mach?'':`<div class="fmach"><img src="farm/m0.webp" alt=""><div><b>⚙️ 種子升級機</b><small>買了會裝在農場。把收成的作物放進去答 3 題，做出高一星的種子；★3 作物還有機會做出金色種子！</small></div><button class="pri" data-fbuym ${S.gems<FM_MACH?'disabled':''}><span class="price">${gemSVG()}<span class="num">${FM_MACH}</span></span></button></div>`}<div class="row"><button data-close>關閉</button></div>`)}
 function fBuy(c,n){const C=CROPS[c],cost=C[5]*n;if(S.gems<cost)return toast('金幣不夠，去學校答題賺金幣吧！');S.gems-=cost;S.fm.seeds[fK(c,1)]=(S.fm.seeds[fK(c,1)]||0)+n;save();renderTop();toast(`買了 ${n} 包${C[1]}種子`);fSeedShop();if(tab==='farm')renderView()}
@@ -2075,12 +2083,11 @@ function fUpGo(k,hard){const F=S.fm,t=fKt(k);if(!F.bag[k]||t==='g'||fUpLeft()<=0
    const nk=ok?fK(c,nt):null;
    openOv(`<div style="text-align:center"><img class="fqpic big" src="farm/${ok?'m2':'m0'}.webp" alt=""><h2>${nt==='g'?'✨ 出現金色種子了！':ok?'🌰 做出種子了！':'這次沒有成功'}</h2>${ok?seedPic(nk,'fcpi big'):''}<p>答對 ${f.ok}／3 題。${ok?`得到 <b>${fName(nk)}種子 ×${cnt}</b>！${cnt===2?'（挑戰題加倍）':''}${t==='3'&&nt==='3'?'這次沒抽到金色，種出 ★3 作物再來試試看！':''}`:`${tLbl(t)} ${CROPS[c][1]}還給你了，3 題全對才會成功喔！`}</p></div><div class="row"><button class="pri" data-close>好</button></div>`);fRefresh()}})}
 // ---- 說明、側欄、背包 ----
-function fHelp(){openOv(`<h2>🌱 農場怎麼玩</h2><ul class="fhelp"><li>點<b>草地</b>：答對 1 題就能開墾。</li><li>點<b>翻好的土</b>：選種子種下去。</li><li>每天<b>澆水</b>：每格答對 1 題，澆過水才會長大。下雨天會自動澆好。</li><li>連續 3 天沒澆水，作物會枯萎。</li><li>成熟了就點它<b>收成</b>，拿到出貨箱賣，或等週末市集。</li><li>季節每 14 天換一次（每季有 2 次週末市集），每季能種的作物不一樣。</li><li><b>換季時，沒收成的作物（包括已經成熟的）全部會枯死！</b>季末要算好天數，成熟了就趕快收成。</li><li><b>種子升級機</b>：在種子店花 ${FM_MACH} 枚金幣買。放進 1 個作物答 3 題，全對就做出高一星的種子（選挑戰題可以做出 2 包）：★1 作物 → ★2 種子 → ★2 作物 → ★3 種子 → ★3 作物 → 有機會做出 🌟金色種子。星等越高賣越貴。🌟金色作物不能放進升級機。</li></ul><div class="row"><button class="pri" data-close>知道了</button></div>`)}
+function fHelp(){openOv(`<h2>🌱 農場怎麼玩</h2><ul class="fhelp"><li>點<b>草地</b>：答對 1 題就能開墾。</li><li>點<b>翻好的土</b>：選種子種下去。</li><li>每天<b>澆水</b>：每格答對 1 題，澆過水才會長大。下雨天會自動澆好。</li><li>連續 3 天沒澆水，作物會枯萎。</li><li>成熟了就點它<b>收成</b>，拿到出貨箱賣、等週末市集，或送給鎮上的居民。</li><li>季節每 14 天換一次（每季有 2 次週末市集），每季能種的作物不一樣。</li><li><b>換季時，沒收成的作物（包括已經成熟的）全部會枯死！</b>季末要算好天數，成熟了就趕快收成。</li><li><b>種子升級機</b>：在種子店花 ${FM_MACH} 枚金幣買。放進 1 個作物答 3 題，全對就做出高一星的種子（選挑戰題可以做出 2 包）：★1 作物 → ★2 種子 → ★2 作物 → ★3 種子 → ★3 作物 → 有機會做出 🌟金色種子。星等越高賣越貴。🌟金色作物不能放進升級機。</li></ul><div class="row"><button class="pri" data-close>知道了</button></div>`)}
 function fmView(){const F=S.fm;if(!F)return '';fMig(F);const sd=fSort(F.seeds),bg=fSort(F.bag);
  return `<h2>🌱 我的農場</h2><p class="sub">${SEAS[fSeason()][0]}天第 ${fSDay()}／14 天・農場答題 <b class="num">${F.qa[0]}</b> 題答對</p><h3 class="fh3">種子</h3>${sd.length?`<div class="fchips">${sd.map(k=>`<span>${seedPic(k,'fcpi sm')}${fName(k)} ×${F.seeds[k]}</span>`).join('')}</div>`:'<p class="empty">沒有種子</p>'}<h3 class="fh3">收成的作物</h3>${bg.length?`<div class="fchips">${bg.map(k=>`<span>${itemPic(k,'fcpi sm')}${fName(k)} ×${F.bag[k]}</span>`).join('')}</div>`:'<p class="empty">還沒有收成</p>'}<div class="row" style="justify-content:flex-start"><button data-fb="seed">🌰 買種子</button><button data-fb="ship">📦 出貨箱</button>${F.mach?'<button data-fb="up">⚙️ 種子升級機</button>':''}<button data-fb="help">❓ 怎麼玩</button></div>`}
 function fmBagAppend(){if(!S.fm)return;const F=S.fm;fMig(F);const bg=fSort(F.bag),sd=fSort(F.seeds);if(!bg.length&&!sd.length)return;
  $('#view').insertAdjacentHTML('beforeend',`<h2 style="margin-top:16px">🌱 農場</h2><div class="grid">${sd.map(k=>`<div class="card">${seedPic(k)}<b>${fName(k)}種子</b><small class="num">x${F.seeds[k]}</small></div>`).join('')}${bg.map(k=>`<div class="card">${itemPic(k)}<b>${fName(k)}</b><small class="num">x${F.bag[k]}</small><button data-fb="ship">拿去出貨箱</button></div>`).join('')}</div>`)}
-
 /* ===== 週末市集、鎮公所 ===== */
 const N2=['chen','li','su','xiang','kexin','hai','annie','tom','dashan'],N2NAME={chen:'陳大哥',li:'李爺爺',su:'蘇阿姨',xiang:'阿翔',kexin:'可欣',hai:'阿海',annie:'安妮',tom:'Tom',dashan:'大山師傅'};
 const npc2Pic=(id,m='n')=>{const r=N2.indexOf(id),c={n:0,h:1,a:2}[m];return `<svg viewBox="${c*210} ${r*245} 210 245" xmlns="http://www.w3.org/2000/svg"><image href="farm/npc2.webp" width="630" height="2205"/></svg>`};
@@ -2154,8 +2161,110 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-mka]');if(
  M.cur=null;save();$('#mkr').innerHTML=msg;const nx=$('#mknx');nx.classList.remove('hide');nx.classList.add('pri');nx.textContent=M.n>=M.max||!Object.values(M.items).some(v=>v>0)?'收攤看成績':'回到攤位';MKF=null});
 function mkClose(){const F=S.fm,M=F.mk;if(!M)return;for(const k in M.items)if(M.items[k]>0)F.bag[k]=(F.bag[k]||0)+M.items[k];M.items={};M.closed=1;M.cur=null;save();const G=mkGoal();
  openOv(`<div class="npcov"><div class="npcp">${npc2Pic('chen','h')}</div><div><h2>🧺 收攤了！</h2><p>今天來了 ${M.n} 位客人，賣出 <b>${M.sold}</b> 份作物，賺了 <b class="num">${M.coins}</b> 枚金幣。</p><p>本季業績：<b class="num">${G.v}</b>／${MK_GOAL} 枚${F.stall===2?'（遮陽棚攤位 ✅）':''}</p><p class="sub">沒賣完的作物已經放回背包。</p></div></div><div class="row"><button class="pri" data-close>好</button></div>`);mkScene('market')}
-function fmTownCards(){if(!S.fm)return;const c=$('#view .towncards');if(!c)return;c.insertAdjacentHTML('afterbegin',`<button data-fplace="market"><i>🧺</i><div><b>週末市集${fWkend()?'（開市中）':''}</b><span>週六、週日擺攤，跟客人聊天把作物賣掉</span></div></button><button data-fplace="hall"><i>🏛️</i><div><b>鎮公所</b><span>看市集公告、申請攤位執照</span></div></button>`)}
-
+function fmTownCards(){if(!S.fm)return;const c=$('#view .towncards');if(!c)return;c.insertAdjacentHTML('afterbegin',`<button data-fplace="market"><i>🧺</i><div><b>週末市集${fWkend()?'（開市中）':''}</b><span>週六、週日擺攤，跟客人聊天把作物賣掉</span></div></button><button data-fplace="hall"><i>🏛️</i><div><b>鎮公所</b><span>看市集公告、申請攤位執照</span></div></button><button data-fklist><i>👥</i><div><b>鎮上的居民</b><span>每天聊天、送作物，提升好感度</span></div></button>`)}
+/* ===== 新居民：聊天、送禮、好感度 =====
+   存檔：S.fm.fr[id]={f:好感度(0–10),t:上次聊天日,g:上次送禮日,lk:已發現的最愛[作物],r5,r10:獎勵已領} */
+// id:[介紹,[最愛的作物],收到禮物的反應{普通,最愛,金色}]
+const FOLK={
+ chen:['市集管理員',[2,0],["Thanks! I'll share this with the market team.","Wow, this is my favorite! You know me so well!","A golden one? I have never seen anything like it!"]],
+ li:['老農夫',[6,4],["Hmm, not bad. You are learning fast.","Ah, my favorite! It tastes like the old days.","Golden! In fifty years of farming, I never grew one of these."]],
+ su:['花店老闆',[1,7],["How kind of you! Thank you, dear.","Oh, I love this! You made my day.","It shines like the morning sun. I will treasure it!"]],
+ xiang:['麵包店學徒',[5,1],["Th-thank you! I'll use it in the kitchen.","My favorite! I can bake something great with this!","Golden?! My hands are shaking. Thank you so much!"]],
+ kexin:['鐵匠鋪學徒',[3,4],["Nice! I was getting hungry.","Yes! This is exactly what I wanted!","It shines brighter than any metal in our shop!"]],
+ hai:['民宿家的孩子、冒險家',[3,2],["Cool! This will go in my backpack.","Awesome! This is my favorite snack on a trip!","A real treasure! This beats everything I have found!"]],
+ annie:['餐廳家的孩子',[1,5],["That's so sweet of you. Thank you!","I love it! Let's make a dessert together someday.","It's golden! It's too beautiful to eat!"]],
+ tom:['背包客',[4,3],["Thanks, mate! Local food is the best.","Brilliant! I could eat this every day!","Golden! My friends back home will never believe this!"]],
+ dashan:['木工師傅',[0,6],["Ha! Thanks. Good food makes strong arms.","Ha ha! My favorite! I'll work twice as hard today!","Golden! I should build a special box for this!"]]};
+// 每則：[居民說的話,問題,[正解,錯,錯],中文翻譯]
+const FTALK={
+chen:[
+ ["Good morning! The market opens at eight, but I get here at six. I have to check every stall before the customers come.","Why does Mr. Chen arrive early?",["To check the stalls","To buy breakfast","To meet his family"],"早安！市集八點開始，但我六點就到了。客人來之前，我得檢查每一個攤位。"],
+ ["My voice is loud because I talk to people all day. My wife says she can hear me from our house!","What does his wife say about him?",["She can hear him from home","He should speak louder","He never talks to her"],"我嗓門很大，因為我整天都在跟人說話。我太太說她在家裡就聽得到我的聲音！"],
+ ["You know what I love? Hot corn with a little butter. I eat it every summer, and I never get tired of it.","What food does Mr. Chen love?",["Corn","Bread","Fish"],"你知道我最愛什麼嗎？加一點奶油的熱玉米。我每年夏天都吃，從來吃不膩。"],
+ ["A new seller asked me for advice yesterday. I told her to smile first and talk about prices later.","What advice did Mr. Chen give?",["Smile before talking about prices","Lower the prices first","Arrive before six o'clock"],"昨天有位新攤主請我給建議。我告訴她先微笑，之後再談價錢。"],
+ ["It may rain this weekend, so I'm going to put up some big tents. The market will stay open even if it rains.","What will happen if it rains?",["The market will still be open","The market will close early","The tents will be taken down"],"這個週末可能會下雨，所以我要搭幾頂大帳篷。就算下雨，市集還是會開。"]],
+li:[
+ ["I have worked on this land since I was ten. My father taught me how to read the sky and guess the weather.","Who taught Mr. Li about the weather?",["His father","His teacher","His neighbor"],"我從十歲就在這塊地上工作。我父親教我怎麼看天空、猜天氣。"],
+ ["Young people want everything to be fast. But a plant grows at its own speed. You must learn to wait.","What does Mr. Li want young people to learn?",["To be patient","To work faster","To buy more land"],"年輕人什麼都想要快。但是植物有自己的生長速度，你要學會等待。"],
+ ["On cold days, I make soup with white radishes. It is simple, but nothing makes me happier.","What does Mr. Li put in his soup?",["Radishes","Tomatoes","Mushrooms"],"天冷的時候，我會用白蘿蔔煮湯。很簡單，但沒有什麼比這更讓我開心。"],
+ ["My knees hurt this morning. That usually means rain is coming. The weather report is not always right, but my knees are!","How does Mr. Li know it will rain?",["His knees hurt","He watches the news","He sees dark clouds"],"今天早上我的膝蓋在痛，通常表示快下雨了。天氣預報不一定準，但我的膝蓋很準！"],
+ ["Don't water your plants at noon. The sun is too strong then. Early morning is the best time.","When should people water their plants?",["Early in the morning","In the middle of the day","Right after lunch"],"不要在中午澆水，那時候太陽太大了。清晨才是最好的時間。"]],
+su:[
+ ["Every flower has a meaning. When someone is sad, I give them a sunflower because it always looks toward the light.","What does Ms. Su give to sad people?",["A sunflower","A red rose","A cup of tea"],"每一種花都有意義。有人難過的時候，我會送一朵向日葵，因為它總是朝著光。"],
+ ["I talk to my flowers every morning. My customers laugh at me, but I think the flowers grow better this way.","Why does Ms. Su talk to her flowers?",["She thinks it helps them grow","She has no customers","She is practicing a speech"],"我每天早上都跟我的花說話。客人會笑我，但我覺得這樣花會長得更好。"],
+ ["In spring, I always put fresh strawberries on my table. They are as pretty as flowers, and I can eat them, too!","Why does Ms. Su like strawberries?",["They are pretty and good to eat","They are cheaper than flowers","They grow in winter"],"春天時，我總會在桌上擺新鮮的草莓。它們跟花一樣漂亮，而且還可以吃！"],
+ ["A boy came in to buy flowers for his grandmother. He only had a few coins, so I gave him some for free.","What did Ms. Su do for the boy?",["She gave him some free flowers","She sent him home","She lent him some money"],"有個男孩來買花送奶奶。他只有幾枚硬幣，所以我免費送了他一些。"],
+ ["I used to work in an office in the city. The pay was good, but I was always tired. I'm much happier here.","How does Ms. Su feel about her life now?",["Happier than before","More tired than before","Worried about money"],"我以前在城市的辦公室上班。薪水不錯，但我總是很累。在這裡我快樂多了。"]],
+xiang:[
+ ["I wake up at three every morning to make bread. It's hard, but the smell of fresh bread makes it worth it.","What makes the hard work worth it for Xiang?",["The smell of fresh bread","The long holidays","The quiet streets"],"我每天早上三點起床做麵包。很辛苦，但新鮮麵包的香味讓一切都值得。"],
+ ["Yesterday I used salt instead of sugar. The cake was terrible! My boss laughed and told me to try again.","What mistake did Xiang make?",["He used salt instead of sugar","He forgot to turn on the oven","He dropped the cake"],"昨天我把鹽當成糖用了。蛋糕超難吃！老闆笑了，叫我再試一次。"],
+ ["I'm working on a new recipe. It's pumpkin bread! I love pumpkins because they are naturally sweet.","What is Xiang trying to make?",["Pumpkin bread","Lemon cake","Apple pie"],"我正在研究新食譜，是南瓜麵包！我很喜歡南瓜，因為它有天然的甜味。"],
+ ["I'm a little shy, so talking to customers is not easy for me. But when they say my bread is good, I feel brave.","When does Xiang feel brave?",["When customers like his bread","When the shop is empty","When he works alone"],"我有點害羞，所以跟客人說話對我來說不容易。但是當他們說我的麵包好吃，我就變勇敢了。"],
+ ["One day I want to open my own bakery. It doesn't have to be big. I just want people to leave with a smile.","What is Xiang's dream?",["To have his own bakery","To become a famous singer","To move to a big city"],"有一天我想開自己的麵包店。不用很大，我只希望大家帶著笑容離開。"]],
+kexin:[
+ ["People are often surprised that I work with hot metal. I don't mind. I just let my work speak for itself.","How does Kexin answer people's surprise?",["She lets her work show her skill","She gets angry with them","She thinks about quitting"],"大家常常很驚訝我在做打鐵的工作。我不在意，我讓作品自己說話。"],
+ ["Always wear gloves and goggles in this shop. A small piece of hot metal can hurt your eyes in a second.","Why should people wear goggles in the shop?",["To protect their eyes","To look cool","To read small words"],"在這間店裡一定要戴手套和護目鏡。一小塊熱金屬一秒鐘就能傷到眼睛。"],
+ ["This shop feels like an oven in summer. After work, I eat a big piece of cold watermelon. It's the best!","What does Kexin eat after work in summer?",["Watermelon","Ice cream","Hot soup"],"夏天時這間店熱得像烤箱。下班後，我會吃一大塊冰西瓜，超棒的！"],
+ ["I broke three hammers before I made my first good one. If you are afraid of failing, you will never learn.","What does Kexin believe?",["Failing is part of learning","Hammers are easy to make","Beginners should give up early"],"我弄壞了三把鎚子，才做出第一把好的。如果害怕失敗，你就永遠學不會。"],
+ ["Mr. Li brought me his old hoe today. It is older than I am! I'm going to fix it instead of making a new one.","What will Kexin do with the old hoe?",["Repair it","Throw it away","Sell it at the market"],"李爺爺今天拿他的舊鋤頭來給我。那把鋤頭年紀比我還大！我要把它修好，不做新的。"]],
+hai:[
+ ["I walked along the river until sunset yesterday. I got lost, but I found a beautiful waterfall!","What did Hai find when he got lost?",["A waterfall","A gold ring","An old house"],"我昨天沿著河一直走到日落。我迷路了，卻發現一座美麗的瀑布！"],
+ ["This compass belonged to my grandfather. He was a sailor. I never go anywhere without it.","Who owned the compass before Hai?",["His grandfather","His best friend","A shop owner"],"這個指南針以前是我爺爺的。他是水手。我去哪裡都會帶著它。"],
+ ["Before you climb a mountain, tell someone where you are going. It's a simple rule, but it can save your life.","What should you do before climbing a mountain?",["Tell someone your plan","Eat a big meal","Buy a new jacket"],"爬山之前，要告訴別人你要去哪裡。這是很簡單的規則，卻能救你一命。"],
+ ["Mom wants me to help at the inn, but I want to explore the world. So we made a deal: I work first and travel later.","What did Hai and his mom agree on?",["He will work before he travels","He will never leave the town","She will travel with him"],"媽媽希望我在民宿幫忙，但我想探索世界。所以我們約好：我先工作，之後再去旅行。"],
+ ["The best part of summer is swimming in the river and then sharing a watermelon with friends.","What does Hai like to do after swimming?",["Share a watermelon","Take a long nap","Go shopping"],"夏天最棒的就是在河裡游泳，然後跟朋友一起分著吃西瓜。"]],
+annie:[
+ ["My mom speaks English to me, and my dad speaks Chinese. Sometimes I mix the two languages in one sentence!","What does Annie sometimes do?",["Mix two languages","Forget her mom's name","Refuse to speak"],"我媽媽跟我說英文，爸爸跟我說中文。有時候我會在一句話裡混用兩種語言！"],
+ ["I'm making a strawberry cake for a friend's birthday. The strawberries must be fresh, or it won't taste right.","What is important for the cake?",["Fresh strawberries","A lot of chocolate","A large plate"],"我正在幫朋友做草莓生日蛋糕。草莓一定要新鮮，不然味道就不對了。"],
+ ["I like to draw when the restaurant is quiet. This is a picture of you. I hope you don't mind!","When does Annie draw?",["When the restaurant isn't busy","When she is in class","When she is cooking"],"餐廳安靜的時候，我喜歡畫畫。這張畫的是你，希望你不介意！"],
+ ["A customer left her umbrella here last night. I ran after her in the rain, and we both got wet. We laughed so hard!","Why did Annie run after the customer?",["To return her umbrella","To ask for money","To say sorry"],"昨晚有位客人把雨傘忘在這裡。我在雨中追上去，結果我們兩個都淋濕了，笑得好開心！"],
+ ["People ask me if I want to leave this small town. Maybe someday. But right now, everything I love is here.","How does Annie feel about the town?",["She loves it","She is bored with it","She is afraid of it"],"有人問我想不想離開這個小鎮。也許有一天吧。但是現在，我愛的一切都在這裡。"]],
+tom:[
+ ["I planned to stay here for three days. That was two months ago! This town is too nice to leave.","How long has Tom been in the town?",["About two months","Only three days","Almost two years"],"我原本打算在這裡待三天，那已經是兩個月前的事了！這個小鎮好到讓人離不開。"],
+ ["I tried to order noodles in Chinese, but the owner brought me a pillow. I need to practice more!","What happened to Tom?",["He got the wrong thing","He lost his money","He slept in a restaurant"],"我試著用中文點麵，但老闆拿了一個枕頭給我。我得多練習了！"],
+ ["Have you tried a hot sweet potato on a cool autumn night? I eat one almost every day. It warms my hands, too!","What does Tom often eat in autumn?",["Sweet potatoes","Cold noodles","Fried eggs"],"你試過在涼涼的秋夜吃熱地瓜嗎？我幾乎每天吃一個，還可以暖手！"],
+ ["My backpack weighs fifteen kilos. I carry a tent, some clothes, and too many books. I just can't stop buying them!","What can't Tom stop buying?",["Books","Shoes","Tents"],"我的背包有十五公斤重。裡面有帳篷、幾件衣服，還有太多的書。我就是忍不住一直買書！"],
+ ["I send my mom a postcard from every town I visit. She puts them all on the kitchen wall.","What does Tom's mom do with the postcards?",["She puts them on the wall","She sends them back","She keeps them in a box"],"我每到一個小鎮，都會寄明信片給我媽媽。她把它們全部貼在廚房的牆上。"]],
+dashan:[
+ ["Measure twice, cut once. If you cut the wood too short, you can't make it longer again!","What should you do before cutting wood?",["Measure it carefully","Paint it first","Put it in water"],"量兩次，切一次。木頭要是切太短，就沒辦法再變長了！"],
+ ["See this pencil behind my ear? I looked for it for an hour this morning. It was there the whole time!","Where was the pencil?",["Behind his ear","Under the table","In his pocket"],"看到我耳朵後面這支鉛筆了嗎？我今天早上找了它一個小時，結果它一直都在那裡！"],
+ ["I built the first bench in the park thirty years ago. People still sit on it. That makes me proud.","Why is Dashan proud?",["People still use his bench","He won a big prize","He bought the park"],"三十年前，我做了公園裡的第一張長椅。到現在還有人坐在上面，這讓我很驕傲。"],
+ ["My lunch is always the same: rice, eggs, and fried cabbage. Without cabbage, I have no energy to work!","What gives Dashan energy to work?",["Cabbage","Coffee","Candy"],"我的午餐永遠一樣：白飯、蛋和炒高麗菜。沒有高麗菜，我就沒力氣工作！"],
+ ["The old bridge near the mine is not safe now. Please stay away from it until I can repair it.","What does Dashan ask people to do?",["Keep away from the bridge","Help him cross the bridge","Meet him at the mine"],"礦坑附近的舊橋現在不安全。在我修好之前，請不要靠近那裡。"]]};
+const FKG={1:.25,2:.5,3:.75,g:1.5},FKTALK=.25,FKFAV=.25;
+const fkSpots=[[29.5,77],[59.5,77],[54.5,3]];
+var FKQ=null;
+const fkSt=id=>{const F=S.fm;F.fr=F.fr||{};return F.fr[id]=F.fr[id]||{f:0,t:0,g:0,lk:[]}};
+const fkAdd=(id,n)=>{const s=fkSt(id);s.f=Math.min(10,Math.round((s.f+n)*100)/100)};
+const fkTxt=n=>({.25:'¼',.5:'½',.75:'¾'})[n%1]?(Math.floor(n)||'')+({.25:'¼',.5:'½',.75:'¾'})[n%1]:String(n);
+const fkToday=()=>{const d=fDay();return [0,1,2].map(i=>N2[(d+i*3)%9])};
+// 5 顆心、10 顆心的謝禮：當季種子
+function fkReward(id){const s=fkSt(id),F=S.fm,cs=CROPS.map((c,i)=>i).filter(i=>CROPS[i][3]===fSeason()),out=[];
+ const give=(t,n)=>{const c=cs.find(i=>FOLK[id][1].includes(i))??cs[Math.random()*cs.length|0],k=fK(c,t);F.seeds[k]=(F.seeds[k]||0)+n;out.push(`<div class="rwgot"><div class="pic">${seedPic(k)}</div><div><b>🎁 ${N2NAME[id]}送你：${fName(k)}種子 ×${n}</b><br><small>已經放進背包了</small></div></div>`)};
+ if(s.f>=5&&!s.r5){s.r5=1;give('2',3)}if(s.f>=10&&!s.r10){s.r10=1;give('g',1)}return out.join('')}
+function fkTownHTML(){if(!S.fm)return '';const d=fDay();return fkToday().map((id,i)=>{const s=fkSt(id);return `<button class="fkm" data-fk="${id}" style="left:${fkSpots[i][0]}%;top:${fkSpots[i][1]}%" aria-label="${N2NAME[id]}">${npc2Pic(id,s.t===d?'h':'n')}<span>${s.t===d?'':'💬 '}${N2NAME[id]}</span></button>`}).join('')}
+function fkTownBtn(){return S.fm?'<div class="mkbtns fkbtn"><button data-fklist>👥 居民</button></div>':''}
+function fkRefresh(){if(tab==='town'&&$('#town').classList.contains('tmap')){renderTown();renderView()}}
+function fkList(){const d=fDay();openOv(`<h2>👥 鎮上的居民</h2><p class="sub">每天可以跟每位居民聊天 1 次、送禮 1 次。</p><div class="fkgrid">${N2.map(id=>{const s=fkSt(id);return `<button class="fkc" data-fk="${id}"><i>${npc2Pic(id)}</i><b>${N2NAME[id]}</b><small>❤️ ${fkTxt(s.f)}／10</small><small>${s.t===d?'✅':'💬'} 聊天 ${s.g===d?'✅':'🎁'} 送禮</small></button>`}).join('')}</div><div class="row"><button data-close>關閉</button></div>`)}
+function fkOv(id,mood,line,extra=''){FKQ=null;const s=fkSt(id),d=fDay(),lk=FOLK[id][1].map(c=>s.lk.includes(c)?CROPS[c][1]:'？？？').join('、');
+ openOv(`<div class="npcov"><div class="npcp">${npc2Pic(id,mood||'n')}</div><div><h2>${N2NAME[id]}</h2><p class="sub">${FOLK[id][0]}</p><p class="sub">好感度 ${heartsHTML(s.f)}</p><p class="sub">最愛的作物：${lk}</p><p class="sub">5 顆心：★2 當季種子 ×3${s.r5?' ✅':''}<br>10 顆心：🌟金色當季種子 ×1${s.r10?' ✅':''}</p>${line?`<div class="bubble">${line}</div>`:''}${extra}</div></div>
+ <div class="row"><button data-fklist>👥 其他居民</button><button data-fkgift="${id}" ${s.g===d?'disabled':''}>${s.g===d?'今天送過禮了':'🎁 送禮'}</button><button class="pri" data-fktalk="${id}" ${s.t===d?'disabled':''}>${s.t===d?'今天聊過了':'💬 聊天'}</button><button data-close>關閉</button></div>`)}
+function fkTalk(id){const s=fkSt(id);if(s.t===fDay())return;const q=deck('fk_'+id,FTALK[id],1)[0];FKQ={id,q,ops:shuf(q[2].slice()),lock:false};
+ openOv(`<div class="npcov"><div class="npcp">${npc2Pic(id)}</div><div><h2>${N2NAME[id]}</h2><div class="bubble fken">${esc(q[0])}</div></div></div><div class="q fken" style="margin:12px 0 6px">${esc(q[1])}</div><div class="opts mkop">${FKQ.ops.map((o,i)=>`<button data-fka="${i}">${esc(o)}</button>`).join('')}</div><div id="fkr" style="min-height:24px;margin-top:8px"></div><div class="row" id="fkb"><button data-fk="${id}">等一下再聊</button></div>`)}
+function fkAns(i){if(!FKQ||FKQ.lock)return;FKQ.lock=true;const {id,q,ops}=FKQ,ok=ops[i]===q[2][0];S.fm.qa[ok?0:1]++;
+ $('#box').querySelectorAll('[data-fka]').forEach((b,j)=>{if(ops[j]===q[2][0])b.classList.add('ok');else if(j===i)b.classList.add('bad');b.disabled=true});
+ let rw='';if(ok){fkSt(id).t=fDay();fkAdd(id,FKTALK);S.cnt=S.cnt||{};S.cnt.fktalk=(S.cnt.fktalk||0)+1;rw=fkReward(id);$('#box .npcp').innerHTML=npc2Pic(id,'h')}save();
+ $('#fkr').innerHTML=(ok?`<span style="color:var(--good)">✔ 答對了！好感度 +${fkTxt(FKTALK)} 顆心</span>`:`<span style="color:var(--bad)">✘ 正確答案：${esc(q[2][0])}</span>`)+`<div class="sub" style="margin-top:4px">💡 ${esc(q[3])}</div>${rw}`;
+ $('#fkb').innerHTML=ok?`<button class="pri" data-fk="${id}">好</button>`:`<button data-fk="${id}">先不聊了</button><button class="pri" data-fktalk="${id}">再聊一次</button>`;fkRefresh()}
+function fkGift(id){const s=fkSt(id),F=S.fm;if(s.g===fDay())return;fMig(F);const ks=fSort(F.bag);
+ openOv(`<div class="fqh"><span class="mkqp">${npc2Pic(id)}</span><div><h2>🎁 送什麼給${N2NAME[id]}？</h2><p class="sub">星等越高，好感度加越多；送到最愛的作物，再多加 ${fkTxt(FKFAV)} 顆心。</p></div></div>${ks.length?`<div class="grid">${ks.map(k=>`<div class="card">${itemPic(k)}<b>${fName(k)}</b><small class="num">x${F.bag[k]}・好感度 +${fkTxt(FKG[fKt(k)])}</small><button class="pri" data-fkgive="${k}" data-to="${id}">送 1 個</button></div>`).join('')}</div>`:'<p class="empty">背包裡沒有作物，先去農場收成吧！</p>'}<div class="row"><button data-fk="${id}">返回</button>${ks.length?'':'<button class="pri" data-fgo>去農場</button>'}</div>`)}
+function fkGive(id,k){const s=fkSt(id),F=S.fm;if(s.g===fDay()||!(F.bag[k]>0))return;const c=fKc(k),t=fKt(k),fav=FOLK[id][1].includes(c),n=FKG[t]+(fav?FKFAV:0);
+ F.bag[k]--;if(!F.bag[k])delete F.bag[k];s.g=fDay();if(fav&&!s.lk.includes(c))s.lk.push(c);fkAdd(id,n);S.cnt=S.cnt||{};S.cnt.fkgift=(S.cnt.fkgift||0)+1;const rw=fkReward(id);save();fkRefresh();
+ fkOv(id,t==='g'||fav?'h':'n',`<span class="fken">${esc(FOLK[id][2][t==='g'?2:fav?1:0])}</span>`,`<p><b>送出 ${fName(k)}，好感度 +${fkTxt(n)} 顆心！</b>${fav?'<br>💖 這是最愛的作物！':''}</p>${rw}`)}
+document.addEventListener('click',e=>{if(!S||!S.fm)return;let b;if(e.target.closest('[data-fklist]'))return fkList();
+ if(b=e.target.closest('[data-fka]'))return fkAns(+b.dataset.fka);if(b=e.target.closest('[data-fktalk]'))return fkTalk(b.dataset.fktalk);
+ if(b=e.target.closest('[data-fkgift]'))return fkGift(b.dataset.fkgift);if(b=e.target.closest('[data-fkgive]'))return fkGive(b.dataset.to,b.dataset.fkgive);
+ if(b=e.target.closest('[data-fk]'))return fkOv(b.dataset.fk)});
 /*FARM_END*/
 function welcome(){adoptOv(true)}
 function renderAll(){dBadge();fmNav();setTimeout(fmCheck,1200);if(!$('#town').innerHTML)renderTown();if(!$('#house').classList.contains('hide'))renderHouse();renderTop();renderRoom();renderActs();renderView()}

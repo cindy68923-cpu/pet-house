@@ -3,8 +3,9 @@ from pathlib import Path
 R=Path(__file__).resolve().parents[2]
 s=open(R/'index.html',encoding='utf8').read()
 s=s.replace("const fWkend=(d=fDay())=>(d+3)%7>=5;","const fWkend=(d=fDay())=>window.WKEND??((d+3)%7>=5);")
+s=s.replace('const fDay=()=>{','const fDay=()=>{if(window.FDAY)return window.FDAY;')
 sc=max(re.finditer(r'<script>(.*?)</script>',s,re.S),key=lambda m:len(m.group(1)))
 e=sc.end(1)-1
 while s[e]!='}': e-=1
-t=s[:e]+';window._T={S:()=>S,renderAll,setTab,fmCheck,renderFarm,fDay,fRain,fSeason,HLV,mkScene,closeOv,FTALK,FOLK,N2,fkSt};'+s[e:]
+t=s[:e]+';window._T={S:()=>S,renderAll,setTab,fmCheck,renderFarm,fDay,fRain,fSeason,HLV,mkScene,closeOv,FTALK,FOLK,N2,fkSt,WKJ,wkCheck,save};'+s[e:]
 open(R/'_t.html','w',encoding='utf8').write(t)

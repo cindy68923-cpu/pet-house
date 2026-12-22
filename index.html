@@ -99,6 +99,14 @@ input{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius
 .fkgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
 .fkc{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;min-width:0}.fkc i{width:64px}.fkc svg{width:100%;height:auto;display:block}.fkc small{white-space:nowrap;font-size:12px}@media (max-width:430px){.fkc small{font-size:10.5px}}
 .fken{font-family:system-ui,sans-serif;font-size:17px;line-height:1.5}
+/* 木工坊 */
+.wkico{width:1.7em;height:1.5em;object-fit:contain;vertical-align:-.35em;margin-right:2px}.wkbig{width:96px;margin:0 auto;display:block}
+#town .stop .wkst{white-space:nowrap}
+#town .wknpc{left:17%;top:35%;width:17%}#town .wknpc span{margin-top:-4%}
+#town .wksign{position:absolute;right:5%;top:52%;width:17%;z-index:7;pointer-events:none}#town .wksign img{width:100%;display:block}
+.wkneed{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.wkneed>span{background:#fff8ec;color:#3b2a20;border-radius:10px;padding:4px 9px;font-size:14px;display:inline-flex;align-items:center;gap:3px}.wkneed small,.wkcard .wkneed small{color:#8a7262;margin:0 0 0 4px;min-height:0;flex:none}.wkneed .gi svg{width:18px;height:18px}
+.wkcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:10px 0}.wkcard{text-align:left}.wkcard .wkneed{justify-content:flex-start}
+.wkpaper>b{letter-spacing:.12em;font-family:system-ui,sans-serif;font-size:13px;color:#a0622d}
 </style>
 <script src="kk.js?v=1" defer></script></head>
 <body>
@@ -947,7 +955,7 @@ const WLR=100/24,WB=/^(waterbowl|twdish)$/;function wlv(r){return r&&r.wl!=null?
 function tick(){const now=Date.now(),hr=(now-S.last)/3600000;if(hr>0){S.rooms.concat(S.yard||[]).forEach(r=>{if((r.placed||[]).some(q=>WB.test(q.id)))r.wl=Math.max(0,wlv(r)-hr*WLR)});S.pets.forEach(p=>{const rm=RM(p.r||0)||{placed:[]},pl=rm.placed,has=id=>pl.some(q=>q.id===id),hf=has('fountain')?.55:pl.some(q=>WB.test(q.id))&&wlv(rm)>0?.75:1;p.h=cl(p.h-5*hr*hf);if(has('feeder')&&p.h<40)p.h=40;p.f=cl(p.f-4*hr*(isTort(p)&&(has('tlamp')||has('thide'))?.8:1));if(isTort(p)&&(p.h<30||p.f<30))p.bond=Math.max(0,(p.bond??20)-hr*.5);p.c=cl(p.c-3*hr);if((LOOK[p.type]||{}).lh&&!p.hb&&Math.random()<Math.min(.6,hr*.08))p.hb=1});S.last=now;save()}}
 /* ===== 介面：頂部、數值 ===== */
 function cmHudLater(){setTimeout(cmHud,0)}
-function renderTop(){setTimeout(fmCheck,900);
+function renderTop(){setTimeout(fmCheck,900);setTimeout(wkCheck,1000);
  $('#gemIco').innerHTML=gemSVG();$('#gemN').textContent=S.gems;
  $('#ttl').innerHTML=`${esc(S.student||'我')}的萌寵小屋<small>正在照顧：${esc(S.pet||'—')}・${CP()?(SP[S.type]||SP.cat).name+'・':''}${stageName()}・成長 ${S.grow}</small>`;
  $('#pets').innerHTML=S.pets.map((p,i)=>`<button data-pick="${i}" class="${i===S.cur?'on':''}">${petArt(p.type,mood(p),p.wear)}${esc(p.name)}</button>`).join('')+(S.pets.length<MAXPET?`<button class="adopt" data-adopt>＋ 領養</button>`:'');
@@ -1108,21 +1116,17 @@ function wbOv(){const r=CR(),w=Math.round(wlv(r));if(w>=95){toast(S.ri===7?'水�
  openOv(`<h2>💧 幫水碗加水</h2><p>水碗現在剩 <b class="num">${w}%</b>${w<=0?'，已經沒水了！沒水的時候水碗沒有作用，毛孩的飽足會掉得比較快':''}。</p><p>加滿水需要 <b class="num">1</b> 枚金幣（你有 ${S.gems} 顆）。加滿後大約可以撐 1 天。</p><div class="row"><button data-close>取消</button><button class="pri" data-refill ${S.gems<1?'disabled':''}>加滿水（-1 🪙）</button></div>`)}
 document.addEventListener('click',e=>{if(!e.target.closest('[data-refill]'))return;if(S.gems<1){toast('金幣不夠，先去答題賺金幣吧！');return}S.gems--;CR().wl=100;save();closeOv();renderRoom();renderTop();fx('💧');toast('水碗加滿了！毛孩有乾淨的水喝 💧')});
 function selectPet(i){if(PL||W)return;S.cur=i;S.ri=CP().r||0;save();prevStage=stageOf();renderAll();if(tab!=='room'&&tab!=='quiz')setTab('room');hop();toast(`現在照顧 ${S.pet}（${CR().name}）`)}
-function renderRtabs(){const nx=HOUSE[(S.hl||0)+1];$('#rtabs').innerHTML=`<button class="hv" data-house>🏠 總覽</button>`+S.rooms.map((r,i)=>{const n=S.pets.filter(p=>(p.r||0)===i).length;return `<button data-room="${i}" class="${i===S.ri?'on':''}">${esc(r.name)}${n?` <span class="num">·${n}</span>`:''}</button>`}).join('')+(S.yard?`<button data-room="7" class="${S.ri===7?'on':''}">🌿 後院${S.pets.some(p=>p.r===7)?` <span class="num">·${S.pets.filter(p=>p.r===7).length}</span>`:''}</button>`:HLV()>=YARDLV?`<button class="ex" data-yard>🌿 蓋後院</button>`:'')+(nx?`<button class="ex" data-expand>🏗️ 擴建</button>`:'')}
+function renderRtabs(){const nx=HOUSE[(S.hl||0)+1];$('#rtabs').innerHTML=`<button class="hv" data-house>🏠 總覽</button>`+S.rooms.map((r,i)=>{const n=S.pets.filter(p=>(p.r||0)===i).length;return `<button data-room="${i}" class="${i===S.ri?'on':''}">${esc(r.name)}${n?` <span class="num">·${n}</span>`:''}</button>`}).join('')+(S.yard?`<button data-room="7" class="${S.ri===7?'on':''}">🌿 後院${S.pets.some(p=>p.r===7)?` <span class="num">·${S.pets.filter(p=>p.r===7).length}</span>`:''}</button>`:HLV()>=YARDLV?`<button class="ex" data-yard>${(wkJob()||{}).k==='yard'?'🔨 後院施工中':'🌿 蓋後院'}</button>`:'')+(nx?`<button class="ex" data-expand>${/^h/.test((wkJob()||{}).k)?'🔨 施工中':'🏗️ 擴建'}</button>`:'')}
 const HG2=[[238,752,524,212],[785,752,516,212],[238,552,524,184],[785,552,516,184],[238,356,524,180],[785,356,516,180],[238,140,1060,196]];
 const HFL=[[900,962],[900,962],[690,736],[690,736],[506,536],[506,536],[300,336]];
 function houseSVG(lv,hi){const n=HOUSE[lv][1];
  return `<svg class="hs" viewBox="0 0 1536 1024"><image href="house/all2.webp" width="1536" height="1024"/>${HG2.map((g,i)=>{const [X,Y,W,H]=g;if(i>=n)return `<rect x="${X}" y="${Y}" width="${W}" height="${H}" fill="#3a2a1e" opacity=".62"/><text x="${X+W/2}" y="${Y+H/2+18}" text-anchor="middle" font-size="56">🔒</text>`;if(hi!=null&&i>=hi)return `<rect x="${X+6}" y="${Y+6}" width="${W-12}" height="${H-12}" fill="#ffe27a33" stroke="#ef7b5a" stroke-width="10" stroke-dasharray="26 16" rx="8"/><text x="${X+W/2}" y="${Y+H*.78}" text-anchor="middle" font-size="58" font-weight="700" fill="#ef7b5a" stroke="#fff" stroke-width="6" paint-order="stroke">NEW</text>`;return ''}).join('')}</svg>`}
-function yardOv(){if(S.yard){S.ri=7;save();setTab('room');renderAll();return}const L=HLV();openOv(`<h2>🌿 蓋後院</h2><p>後院是陸龜住的地方：大草地、水池、保溫燈、隧道和小石坡，陸龜會自己走去泡水、曬太陽、睡覺。</p><p class="sub">${L<YARDLV?`小屋 Lv.${YARDLV} 才能蓋（目前 Lv.${L}）。`:`費用 <b class="num">${YARDC}</b> 枚金幣（你有 ${S.gems} 顆）。`}</p><div class="row"><button data-close>取消</button>${L>=YARDLV?`<button class="pri" id="doYard" ${S.gems<YARDC?'disabled':''}>${S.gems<YARDC?'金幣不夠':'開始蓋'}</button>`:''}</div>`)}
-function expandOv(){const lv=S.hl||0,nx=HOUSE[lv+1];if(!nx){toast('已經是整棟透天厝了！');return}
- openOv(`<h2>🏗️ 擴建房子</h2><p>現在：<b>${HOUSE[lv][0]}</b>（${HOUSE[lv][1]} 間）→ 擴建成 <b>${nx[0]}</b>（${nx[1]} 間）</p>${houseSVG(lv+1,HOUSE[lv][1])}<p class="sub">虛線框是新蓋的房間。費用 <b class="num">${nx[2]}</b> 枚金幣（你有 ${S.gems} 顆）。${lv+2<HOUSE.length?`下一階段：${HOUSE[lv+2][0]}（${HOUSE[lv+2][2]} 枚金幣）`:'這是最後一階段！'}</p><div class="row"><button data-close>取消</button><button class="pri" id="doExpand" ${S.gems<nx[2]?'disabled':''}>${S.gems<nx[2]?'金幣不夠':'開始擴建'}</button></div>`)}
+function yardOv(){if(S.yard){S.ri=7;save();setTab('room');renderAll();return}wkScene();wkOrder('yard')}
+function expandOv(){const k=wkHouse();if(!k){toast('已經是整棟透天厝了！');return}wkScene();wkOrder(k)}
 document.addEventListener('click',e=>{
  const rm=e.target.closest('[data-room]');if(rm&&!PL&&!W){const k=+rm.dataset.room;S.ri=k;if(!inRoom()){const j=S.pets.findIndex(p=>(p.r||0)===k);if(j>=0){S.cur=j;prevStage=stageOf()}}deco=false;save();renderAll();return}
  if(e.target.closest('[data-expand]'))return expandOv();
- if(e.target.id==='doExpand'){const lv=S.hl||0,nx=HOUSE[lv+1];if(!nx||S.gems<nx[2])return;S.gems-=nx[2];for(let i=S.rooms.length;i<nx[1];i++)S.rooms.push(mkRoom(i));S.hl=lv+1;save();
-  openOv(`<h2>🎉 擴建完成！</h2><p>你的家變成了<b>${nx[0]}</b>！新房間可以放家具，也可以把毛孩叫過去住。</p>${houseSVG(lv+1,0)}<div class="row"><button class="pri" data-close>去看看</button></div>`);renderAll()}
  if(e.target.closest('[data-yard]'))return yardOv();
- if(e.target.id==='doYard'){if(S.yard||S.gems<YARDC||HLV()<YARDLV)return;S.gems-=YARDC;S.yard=mkYard();S.ri=7;save();openOv(`<h2>🎉 後院蓋好了！</h2><p>有草地、水池、曬太陽的保溫燈、可以睡覺的隧道和小石坡。現在可以去「領養」陸龜了！</p><div class="row"><button class="pri" data-close>去看看</button></div>`);setTab('room');renderAll();return}
  if(e.target.closest('[data-call]')){const p=CP();if(!p)return;if(isTort(p)!==(S.ri===7)){toast(isTort(p)?`${p.name}是陸龜，要住在後院喔`:'後院是陸龜的家，貓狗住在屋子裡就好');return}p.r=S.ri;const q=pos(p);q.x=88;q.y=72;save();renderAll();hop();toast(`${p.name}搬到${CR().name}了！`)}
 });
 document.addEventListener('click',e=>{const pk=e.target.closest('[data-pick]');if(pk){selectPet(+pk.dataset.pick);return}if(e.target.closest('[data-adopt]'))adoptOv(false)});
@@ -1357,7 +1361,7 @@ const PLACES=[['home','我的家','🏠',[2,46,14,66],'回家照顧毛孩、布�
 const PNAME=id=>(PLACES.find(p=>p[0]===id)||[])[1];
 function showScene(n){document.body.dataset.tab=n==='room'?(tab==='room'?'room':tab):n;if(n==='house')renderHouse();['room','town','park','house'].forEach(k=>$('#'+k).classList.toggle('hide',k!==n));const inRoom=n==='room';$('#acts').classList.toggle('hide',!inRoom);$('#roomHint').classList.toggle('hide',!inRoom);document.body.dataset.scene=n;cmHudLater()}
 let SCN=null;
-const TSOON=[['library','圖書館',[39,9,53,25]],['carp','木工坊',[27,60,34.7,81]],['flower','花店',[34.8,60,42.3,81]],['bakery','麵包店',[42.4,60,50,81]],['smith','鐵匠鋪',[50.2,60,57.6,81]],['rest','餐廳',[57.6,60,65.7,81]],['station','車站',[69,55,87,73]],['inn','民宿',[87,53,98,73]],['orchard','果園',[83,28,100,50]],['bridge','吊橋',[79,20,89,29]],['mine','礦坑',[91,6,98,18]],['river','河邊釣魚',[6,89,90,100]]];
+const TSOON=[['library','圖書館',[39,9,53,25]],['flower','花店',[34.8,60,42.3,81]],['bakery','麵包店',[42.4,60,50,81]],['smith','鐵匠鋪',[50.2,60,57.6,81]],['rest','餐廳',[57.6,60,65.7,81]],['station','車站',[69,55,87,73]],['inn','民宿',[87,53,98,73]],['orchard','果園',[83,28,100,50]],['bridge','吊橋',[79,20,89,29]],['mine','礦坑',[91,6,98,18]],['river','河邊釣魚',[6,89,90,100]]];
 const TFARM=[['farm','農場','data-tfarm',[1,28,17,46]],['hall','鎮公所','data-fplace="hall"',[29.5,23,44,42]],['market','市集','data-fplace="market"',[19,37,31,57]]];
 const tBox=b=>`left:${b[0]}%;top:${b[1]}%;width:${b[2]-b[0]}%;height:${b[3]-b[1]}%`;
 let TSX=null;
@@ -1366,7 +1370,7 @@ function renderTown(){SCN=null;T=null;const t=$('#town');t.className='room tmap'
  const pl=PLACES.map(p=>{const lk=!placeOpen(p[0]);return `<button class="hot${lk?' lk':''}" data-place-go="${p[0]}" aria-label="${p[1]}${lk?'（未開放）':''}" title="${p[1]}" style="${tBox(p[3])}"><span>${lk?'🔒 ':''}${p[1]}</span></button>`}).join('');
  const fm=TFARM.map(f=>S.fm?`<button class="hot" ${f[2]} aria-label="${f[1]}" title="${f[1]}" style="${tBox(f[3])}"><span>${f[1]}${f[0]==='market'&&fWkend()?' <em>開市中</em>':''}</span></button>`:`<button class="hot lk" data-tsoon="${f[1]}" data-tlv="1" aria-label="${f[1]}（未開放）" style="${tBox(f[3])}"><span>🔒 ${f[1]}</span></button>`).join('');
  const so=TSOON.map(s=>`<button class="hot lk soon" data-tsoon="${s[1]}" aria-label="${s[1]}（施工中）" title="${s[1]}（施工中）" style="${tBox(s[2])}"><span>🚧</span></button>`).join('');
- t.innerHTML=`<div class="tmw"><div class="tmi" style="background-image:url(town/map_${ss}.webp)">${pl}${fm}${so}${npc}${fkTownHTML()}</div></div>${fkTownBtn()}`;
+ t.innerHTML=`<div class="tmw"><div class="tmi" style="background-image:url(town/map_${ss}.webp)">${pl}${fm}${wkTownHot()}${so}${npc}${fkTownHTML()}</div></div>${fkTownBtn()}`;
  const w=t.querySelector('.tmw');requestAnimationFrame(()=>{w.scrollLeft=TSX??0});w.addEventListener('scroll',()=>{TSX=w.scrollLeft},{passive:true})}
 document.addEventListener('click',e=>{const s=e.target.closest('[data-tsoon]');if(s){return toast(s.dataset.tlv?`${s.dataset.tsoon}：通過 4 個單元、農場開放後就能來囉！`:`🚧 ${s.dataset.tsoon}：Coming soon! 還在施工中，敬請期待`)}if(e.target.closest('[data-tfarm]'))return setTab('farm')});
 document.addEventListener('click',e=>{const g=e.target.closest('[data-place-go]');if(g)return goPlace(g.dataset.placeGo);if(e.target.closest('[data-town-back]')){renderTown();renderView()}});
@@ -1776,11 +1780,11 @@ $('#nav').innerHTML=NAV.map(n=>`<button data-t="${n[0]}"><b>${n[1]}</b>${n[2]}</
 $('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setTab(b.dataset.t)});
 function setTab(t){if(W)endWalk(true);if(PL&&t!=='room')endPlay(true);if(t==='town')renderTown();else{T=null;SCN=null}tab=t;if(t==='farm')renderFarm();showScene(t==='town'||t==='house'?t:t==='farm'?'town':'room');$('#nav').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===(t==='house'?'room':t==='quiz'||t==='shop'?'town':t)));renderView();if(t==='room'||t==='town'||t==='house'||t==='farm')$('#'+(t==='room'?'room':t==='farm'?'town':t)).scrollIntoView({behavior:'smooth',block:'center'}),t==='room'&&setTimeout(rscFit,400);else if(innerWidth<860)$('#view').scrollIntoView({behavior:'smooth',block:'start'})}
 const MODES=[['match','中英配對','把英文和中文配成一對','全對 +1'],['e2z','看英選中','看英文單字，選出中文意思','全對 +1'],['z2e','看中選英','看中文，選出英文單字','全對 +1'],['listen','聽音選字','聽發音，選出聽到的單字','全對 +1'],['spell','拼單字','看中文，排出英文字母','每題 +1'],['sent','句子選擇','選出句子空格的單字','每題 +1']];
-function renderView(){if(tab==='farm'){$('#view').innerHTML=fmView();document.body.dataset.tab='town';cmHudLater();return}renderView0();if(tab==='bag')fmBagAppend();if(tab==='town')fmTownCards();const v=$('#view');if(tab==='quiz'||tab==='shop'){v.insertAdjacentHTML('afterbegin',`<button class="backbtn" data-place-go="${tab==='quiz'?'school':'shop'}">⬅ ${tab==='quiz'?'回學校':'回用品店'}</button>`)}}
+function renderView(){if(tab==='farm'){$('#view').innerHTML=fmView();document.body.dataset.tab='town';cmHudLater();return}renderView0();if(tab==='bag')fmBagAppend();if(tab==='town'){fmTownCards();wkTownCard()}const v=$('#view');if(tab==='quiz'||tab==='shop'){v.insertAdjacentHTML('afterbegin',`<button class="backbtn" data-place-go="${tab==='quiz'?'school':'shop'}">⬅ ${tab==='quiz'?'回學校':'回用品店'}</button>`)}}
 function renderView0(){
  document.body.dataset.tab=tab;cmHudLater();
  const v=$('#view'),typ=i=>i.for==='both'||S.pets.some(p=>needOf(p)===i.for);
- if(tab==='house'){const lv=S.hl||0,nx=HOUSE[lv+1];v.innerHTML=`<h2>我的家：${HOUSE[lv][0]}</h2><p class="sub">已經蓋好 ${S.rooms.length}／7 間。點圖上的房間就能進去；灰色有鎖頭的是還沒蓋的房間。</p><div class="roomlist">${ROOMDEF.map((d,i)=>{const r=S.rooms[i];if(!r)return `<button data-expand><b>🔒 ${d[0]}</b><span>${HOUSE.find(h=>h[1]>i)[0]}解鎖</span></button>`;const ps=S.pets.filter(p=>(p.r||0)===i).map(p=>p.name);return `<button data-room="${i}" data-go-room><b>${esc(r.name)}</b><span>${ps.length?esc(ps.join('、')):'沒有毛孩'}・家具 ${r.placed.length} 件</span></button>`}).join('')}${S.yard?`<button data-room="7" data-go-room><b>🌿 後院</b><span>${S.pets.filter(p=>p.r===7).length?esc(S.pets.filter(p=>p.r===7).map(p=>p.name).join('、')):'沒有陸龜'}・家具 ${S.yard.placed.length} 件</span></button>`:`<button data-yard><b>🔒 🌿 後院</b><span>${HLV()>=YARDLV?`可以蓋了！${YARDC} 枚金幣`:`小屋 Lv.${YARDLV} 開放`}（陸龜住的地方）</span></button>`}</div>${nx?`<button class="pri" data-expand style="width:100%">🏗️ 擴建成${nx[0]}（${nx[2]} 枚金幣）</button>`:'<p class="hint">已經是整棟透天厝了！</p>'}`;return}
+ if(tab==='house'){const lv=S.hl||0,nx=HOUSE[lv+1];v.innerHTML=`<h2>我的家：${HOUSE[lv][0]}</h2><p class="sub">已經蓋好 ${S.rooms.length}／7 間。點圖上的房間就能進去；灰色有鎖頭的是還沒蓋的房間。</p><div class="roomlist">${ROOMDEF.map((d,i)=>{const r=S.rooms[i];if(!r)return `<button data-expand><b>🔒 ${d[0]}</b><span>${HOUSE.find(h=>h[1]>i)[0]}解鎖</span></button>`;const ps=S.pets.filter(p=>(p.r||0)===i).map(p=>p.name);return `<button data-room="${i}" data-go-room><b>${esc(r.name)}</b><span>${ps.length?esc(ps.join('、')):'沒有毛孩'}・家具 ${r.placed.length} 件</span></button>`}).join('')}${S.yard?`<button data-room="7" data-go-room><b>🌿 後院</b><span>${S.pets.filter(p=>p.r===7).length?esc(S.pets.filter(p=>p.r===7).map(p=>p.name).join('、')):'沒有陸龜'}・家具 ${S.yard.placed.length} 件</span></button>`:`<button data-yard><b>🔒 🌿 後院</b><span>${HLV()>=YARDLV?((wkJob()||{}).k==='yard'?`施工中，還有 ${wkLeft()} 天`:'可以蓋了！找大山師傅'):`小屋 Lv.${YARDLV} 開放`}（陸龜住的地方）</span></button>`}</div>${nx?`<button class="pri" data-expand style="width:100%">${/^h/.test((wkJob()||{}).k)?`🔨 ${nx[0]}施工中，還有 ${wkLeft()} 天`:`🏗️ 找大山師傅擴建成${nx[0]}（共 ${nx[2]} 枚金幣）`}</button>`:'<p class="hint">已經是整棟透天厝了！</p>'}`;return}
  if(tab==='town'){v.innerHTML=`<h2>萌寵小鎮</h2><p class="sub">點地圖上的建築，或點下面的卡片前往（手機上地圖可以左右滑動）。狗狗出門一定要繫牽繩，只有放繩區和訓練場裡可以解開。</p><div class="towncards">${PLACES.map(p=>{const lk=!placeOpen(p[0]);return `<button data-place-go="${p[0]}"${lk?' style="opacity:.6"':''}><i>${lk?'🔒':p[2]}</i><div><b>${p[1]}${lk?'（未開放）':''}</b><span>${lk?'開放條件：'+lockTxt(p[0]):p[4]+(YNG.includes(p[0])?'（狗狗要長成幼犬）':'')}</span></div></button>`}).join('')}</div>`;return}
  if(tab==='room'){v.innerHTML=`${dailyCard()}<h2>今天要做什麼？</h2><p class="sub">到小鎮的<b>學校</b>答題賺金幣，再到<b>用品店</b>幫毛孩買東西。</p><div class="towncards"><button data-place-go="school"><i>🏫</i><div><b>去學校答題</b><span>單字區、文法區、對話區</span></div></button><button data-place-go="shop"><i>🛒</i><div><b>去用品店</b><span>飼料、玩具、家具</span></div></button></div>`;return}
  if(tab==='quiz'&&S.area==='dlg'){const da=DLG[S.darea]?S.darea:'jh',G=DLG[da];S.ddone=S.ddone||{};
@@ -2265,6 +2269,71 @@ document.addEventListener('click',e=>{if(!S||!S.fm)return;let b;if(e.target.clos
  if(b=e.target.closest('[data-fka]'))return fkAns(+b.dataset.fka);if(b=e.target.closest('[data-fktalk]'))return fkTalk(b.dataset.fktalk);
  if(b=e.target.closest('[data-fkgift]'))return fkGift(b.dataset.fkgift);if(b=e.target.closest('[data-fkgive]'))return fkGive(b.dataset.to,b.dataset.fkgive);
  if(b=e.target.closest('[data-fk]'))return fkOv(b.dataset.fk)});
+/* ===== 木工坊（大山師傅）：材料、施工單、多日施工 =====
+   存檔：S.wk={w:木材,s:石材,job:{k:專案,d:開工日,n:天數}}。不需要農場也能用。 */
+const WKP={w:3,s:5};
+// id:[名稱,木材,石材,工錢,天數,英文施工單,中文,[問題,[正解,錯,錯]]…]；材料＋工錢＝原本的擴建費用
+const WKJ={
+h1:['兩房小屋',5,3,20,1,"I will build a bedroom next to your living room. Please move small things away from the wall before I start. It will be noisy in the morning, but I will stop working at four so your pets can rest.","我會在客廳旁邊蓋一間臥室。開工前，請把牆邊的小東西移開。早上會有點吵，不過我四點就會收工，讓你的毛孩可以休息。",[
+ ["What is Dashan going to build?",["A bedroom","A kitchen","A garage"]],["Where will the new room be?",["Next to the living room","Behind the garden","On the roof"]],["What should you do before the work starts?",["Move small things away from the wall","Paint the wall white","Buy a new bed"]],["When will it be noisy?",["In the morning","Late at night","After dinner"]],["Why will Dashan stop working at four?",["So the pets can rest","Because it gets dark","Because the shop closes"]]]],
+h2:['四房公寓',12,8,44,2,"Your house will get a second floor with two new rooms: a playroom and a dining room. First, I must make the walls downstairs stronger. Do not use the stairs until I tell you they are safe. When the paint is dry, you can move in your furniture.","你的房子會多一層二樓，有兩個新房間：遊戲室和餐廳。首先，我必須把樓下的牆加強。在我說安全之前，請不要使用樓梯。等油漆乾了，你就可以把家具搬進去。",[
+ ["Which rooms will be built?",["A playroom and a dining room","A bathroom and a kitchen","A garage and a bedroom"]],["What will Dashan do first?",["Make the downstairs walls stronger","Paint the new rooms","Carry the furniture upstairs"]],["When can you use the stairs?",["After Dashan says they are safe","Before the work starts","At any time you like"]],["When can you move in your furniture?",["When the paint is dry","When the walls are wet","When the stairs are gone"]],["Where will the new rooms be?",["On the second floor","Under the ground","Behind the house"]]]],
+h3:['整棟透天厝',25,17,90,3,"This is my biggest job of the year! I will add a study and a sunroom on the third floor, and a garden on the roof. The roof work depends on the weather. If the wind is too strong, I will work inside instead. Please wear a helmet if you come to see me.","這是我今年最大的工程！我會在三樓加蓋書房和陽光房，屋頂再做一座花園。屋頂的工作要看天氣，如果風太大，我就改在室內工作。如果你要來看我，請戴安全帽。",[
+ ["Where will the garden be?",["On the roof","Next to the river","In the living room"]],["What will Dashan do if the wind is too strong?",["Work inside","Go home early","Stop the whole job"]],["What should visitors wear?",["A helmet","A raincoat","A pair of gloves"]],["Which room will be on the third floor?",["A study","A kitchen","A garage"]],["What does Dashan say about this job?",["It is his biggest job this year","It is too easy for him","It is his first job"]]]],
+yard:['後院',6,4,22,2,"I will turn the empty land behind your house into a yard for tortoises. There will be soft grass, a small pond, and a warm lamp. Tortoises cannot swim well, so I will keep the water shallow. I will also build a low fence to keep them safe.","我會把你家後面的空地變成陸龜的後院。裡面會有柔軟的草地、小水池和保溫燈。陸龜不太會游泳，所以我會讓水淺一點。我也會做一道矮圍籬，保護牠們的安全。",[
+ ["Which animals is the yard for?",["Tortoises","Rabbits","Birds"]],["Why will the water be shallow?",["Tortoises cannot swim well","Water is very expensive","The pond is for plants"]],["What is the fence for?",["Keeping the tortoises safe","Growing flowers","Drying clothes"]],["Where will the yard be?",["Behind the house","In front of the school","On the roof"]],["Which of these will NOT be in the yard?",["A swing","A small pond","A warm lamp"]]]]};
+var WKQ=null;
+const wkS=()=>S.wk=S.wk||{w:0,s:0,job:null};
+const wkJob=()=>(S.wk||{}).job||null;
+const wkLeft=()=>{const j=wkJob();return j?Math.max(0,Math.min(j.n,j.d+j.n-fDay())):0};
+const wkHouse=()=>HOUSE[(S.hl||0)+1]?'h'+((S.hl||0)+1):null;
+const wkIco=(k,c='wkico')=>`<img class="${c}" src="farm/b_${k}.webp" alt="">`;
+const wkCoin=n=>`<span class="price">${gemSVG()}<span class="num">${n}</span></span>`;
+const wkMiss=k=>{const J=WKJ[k],W=wkS();return Math.max(0,J[1]-W.w)*WKP.w+Math.max(0,J[2]-W.s)*WKP.s};
+const wkOK=k=>k==='yard'?!S.yard&&HLV()>=YARDLV:k===wkHouse();
+function wkTownHot(){return `<button class="hot" data-wk aria-label="木工坊" title="木工坊" style="${tBox([27,60,34.7,81])}"><span>${wkJob()?'🔨 ':''}木工坊</span></button>`}
+function wkTownCard(){const c=$('#view .towncards');if(c)c.insertAdjacentHTML('afterbegin',`<button data-wk><i>🔨</i><div><b>木工坊${wkJob()?`（施工中，還有 ${wkLeft()} 天）`:''}</b><span>找大山師傅擴建房子、蓋後院</span></div></button>`)}
+// ---- 完工檢查：天數到了就交屋 ----
+function wkCheck(){const j=wkJob();if(!j||!S.student||fDay()<j.d+j.n||!$('#ov').classList.contains('hide'))return;
+ S.wk.job=null;let h='';
+ if(j.k==='yard'){if(!S.yard)S.yard=mkYard();h=`<p>有草地、水池、曬太陽的保溫燈、可以睡覺的隧道和小石坡。現在可以去「領養」陸龜了！</p>`}
+ else{const lv=+j.k[1],nx=HOUSE[lv];for(let i=S.rooms.length;i<nx[1];i++)S.rooms.push(mkRoom(i));S.hl=Math.max(S.hl||0,lv);h=`<p>你的家變成了<b>${nx[0]}</b>！新房間可以放家具，也可以把毛孩叫過去住。</p>${houseSVG(lv,0)}`}
+ save();renderAll();if(tab==='house')renderHouse();if($('#town').classList.contains('tmap'))renderTown();else if($('#town').classList.contains('s-wood')&&tab==='town')wkScene();
+ openOv(`<div class="npcov"><div class="npcp">${npc2Pic('dashan','h')}</div><div><h2>🎉 ${WKJ[j.k][0]}完工了！</h2><div class="bubble fken">The work is done! Come and take a look!</div></div></div>${h}<div class="row"><button data-close>等一下再看</button><button class="pri" data-wksee="${j.k}">去看看</button></div>`)}
+// ---- 木工坊場景 ----
+function wkScene(){if(tab!=='town'){tab='town';$('#nav').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t==='town'));showScene('town')}
+ const t=$('#town'),W=wkS(),j=W.job;SCN=null;T=null;t.className='room tscn s-wood';t.style.backgroundImage='url(farm/wood.webp)';
+ t.innerHTML=`<div class="stop"><button data-town-back>⬅ 小鎮地圖</button><b>🔨 木工坊</b><b class="wkst">${wkIco('wood')}${W.w} ${wkIco('stone')}${W.s}</b></div><button class="fnpc wknpc" data-wktalk aria-label="大山師傅">${npc2Full('dashan')}<span>大山師傅</span></button>${j?`<div class="wksign">${wkIco('sign','')}</div>`:''}<div class="spanel"><span>${j?`正在蓋<b>${WKJ[j.k][0]}</b>，還有 <b>${wkLeft()}</b> 天完工`:'選一個施工專案，看懂施工單就能開工'}</span><button class="pri" data-wklist>📋 施工專案</button><button data-wkshop>🪵 買材料</button></div>`;renderView()}
+function wkTalk(){const j=wkJob();openOv(`<div class="npcov"><div class="npcp">${npc2Pic('dashan',j?'n':'h')}</div><div><h2>大山師傅</h2><div class="bubble fken">${j?'I am busy with your project now. Good work takes time!':'Welcome to my workshop! Tell me what you want to build.'}</div></div></div><div class="row"><button data-close>關閉</button>${S.fm?'<button data-fk="dashan">💬 聊天、送禮</button>':''}<button class="pri" data-wklist>📋 施工專案</button></div>`)}
+function wkNeed(k){const J=WKJ[k],W=wkS();return `<div class="wkneed"><span>${wkIco('wood')}木材 ${J[1]}<small>有 ${W.w}</small></span><span>${wkIco('stone')}石材 ${J[2]}<small>有 ${W.s}</small></span><span><i class="gi">${gemSVG()}</i>工錢 ${J[3]}<small>有 ${S.gems}</small></span><span>📅 ${J[4]} 天</span></div>`}
+function wkList(){const h=wkHouse(),j=wkJob(),card=(k,ico,txt,lock)=>`<div class="card wkcard"><b>${ico} ${WKJ[k][0]}</b><small>${txt}</small>${wkNeed(k)}${lock?`<small class="fwarn">${lock}</small>`:`<button class="pri" data-wkorder="${k}">${j&&j.k===k?'施工中':'看施工單'}</button>`}</div>`;
+ openOv(`<div class="fqh">${wkIco('board','fqpic')}<div><h2>📋 施工專案</h2><p class="sub">一次只能進行一個專案。${j?`正在蓋「${WKJ[j.k][0]}」，還有 ${wkLeft()} 天完工。`:''}</p></div></div>${h||!S.yard?`<div class="wkcards">${h?card(h,'🏗️ 擴建成',`${HOUSE[(S.hl||0)][1]} 間房 → ${HOUSE[(S.hl||0)+1][1]} 間房`):''}${!S.yard?card('yard','🌿',"陸龜住的地方",HLV()<YARDLV?`小屋 Lv.${YARDLV} 才能蓋（目前 Lv.${HLV()}）`:''):''}</div>`:'<p class="empty">目前的專案都蓋好了！大山師傅正在設計新的專案。</p>'}<div class="row"><button data-wkshop>🪵 買材料</button><button data-close>關閉</button></div>`)}
+function wkShop(){const W=wkS();openOv(`<h2>🪵 買材料</h2><p class="sub">你有 <span class="gi">${gemSVG()}</span> <b class="num">${S.gems}</b> 枚</p><div class="grid">${[['w','wood','木材'],['s','stone','石材']].map(([k,i,n])=>`<div class="card">${wkIco(i,'wkbig')}<b>${n} <span class="en">${i}</span></b><small class="num">你有 ${W[k]} 份</small><button class="pri" data-wkbuy="${k}" data-n="1" ${S.gems<WKP[k]?'disabled':''}>${wkCoin(WKP[k])}</button><button data-wkbuy="${k}" data-n="5" ${S.gems<WKP[k]*5?'disabled':''}>買 5 份 ${WKP[k]*5}</button></div>`).join('')}</div><div class="row"><button data-close>關閉</button><button class="pri" data-wklist>📋 施工專案</button></div>`)}
+function wkBuy(k,n){const c=WKP[k]*n;if(S.gems<c)return toast('金幣不夠，去學校答題賺金幣吧！');S.gems-=c;wkS()[k]+=n;save();renderTop();wkSync();toast(`買了 ${n} 份${k==='w'?'木材':'石材'}`);wkShop()}
+function wkSync(){if(tab==='town'&&$('#town').classList.contains('s-wood'))wkScene()}
+const wkPaper=k=>`<div class="fletter wkpaper"><b>WORK ORDER</b><p>${esc(WKJ[k][5])}</p></div>`;
+function wkOrder(k){WKQ=null;const J=WKJ[k],j=wkJob(),m=wkMiss(k),lv=k==='yard'?0:+k[1];if(!j&&!wkOK(k))return wkList();
+ let b='';if(j)b=`<button class="pri" disabled>${j.k===k?`施工中，還有 ${wkLeft()} 天`:'大山師傅正在忙別的專案'}</button>`;
+ else if(m)b=`<button class="pri" data-wkfill="${k}" ${S.gems<m?'disabled':''}>${S.gems<m?`材料還差 ${m} 枚金幣`:`買齊缺的材料（${m} 枚）`}</button>`;
+ else b=`<button class="pri" data-wkquiz="${k}" ${S.gems<J[3]?'disabled':''}>${S.gems<J[3]?'工錢不夠':'我看懂了，確認施工單'}</button>`;
+ openOv(`<h2>📋 施工單：${J[0]}</h2>${wkPaper(k)}${lv?houseSVG(lv,HOUSE[lv-1][1]):''}${wkNeed(k)}<p class="sub">讀懂英文施工單，答對 3 題就能簽名開工。材料和工錢會在開工時扣除。</p><div class="row"><button data-wklist>返回</button>${b}</div>`)}
+function wkFill(k){const J=WKJ[k],W=wkS(),m=wkMiss(k);if(!m||S.gems<m)return;S.gems-=m;W.w=Math.max(W.w,J[1]);W.s=Math.max(W.s,J[2]);save();renderTop();wkSync();wkOrder(k)}
+function wkQuiz(k){if(wkJob()||!wkOK(k)||wkMiss(k)||S.gems<WKJ[k][3])return;WKQ={k,qs:shuf(WKJ[k][7].slice()).slice(0,3),i:0,ok:0};wkAsk()}
+function wkAsk(){const q=WKQ.qs[WKQ.i];WKQ.ops=shuf(q[1].slice());WKQ.lock=false;openOv(`<h2>📋 確認施工單</h2><p class="sub">第 ${WKQ.i+1}／3 題</p>${wkPaper(WKQ.k)}<div class="q" style="font-size:19px;margin:12px 0 6px">${esc(q[0])}</div><div class="opts mkop">${WKQ.ops.map((o,i)=>`<button data-wka="${i}">${esc(o)}</button>`).join('')}</div><div id="wkr" style="min-height:24px;margin-top:8px"></div><div class="row" id="wkb"><button data-wkorder="${WKQ.k}">先不簽</button></div>`)}
+function wkAns(i){if(!WKQ||WKQ.lock)return;WKQ.lock=true;const q=WKQ.qs[WKQ.i],a=q[1][0],ok=WKQ.ops[i]===a;if(ok)WKQ.ok++;
+ $('#box').querySelectorAll('[data-wka]').forEach((b,j)=>{if(WKQ.ops[j]===a)b.classList.add('ok');else if(j===i)b.classList.add('bad');b.disabled=true});
+ $('#wkr').innerHTML=ok?'<span style="color:var(--good)">✔ 答對了！</span>':`<span style="color:var(--bad)">✘ 正確答案：${esc(a)}</span>`;
+ $('#wkb').innerHTML=`<button class="pri" data-wknext>${WKQ.i<2?'下一題':'看結果'}</button>`}
+function wkNext(){if(!WKQ||!WKQ.lock)return;WKQ.i++;if(WKQ.i<3)return wkAsk();const {k,ok}=WKQ,J=WKJ[k],W=wkS();WKQ=null;
+ if(ok<3)return openOv(`<div class="npcov"><div class="npcp">${npc2Pic('dashan','n')}</div><div><h2>再看一次施工單吧</h2><p class="sub">答對 ${ok}／3 題，3 題全對才能簽名。材料和金幣都還在，可以馬上再試。</p><div class="bubble fken">Take your time. Read it once more!</div></div></div><div class="row"><button data-close>關閉</button><button class="pri" data-wkorder="${k}">再看施工單</button></div>`);
+ if(W.job||!wkOK(k)||wkMiss(k)||S.gems<J[3])return wkOrder(k);
+ S.gems-=J[3];W.w-=J[1];W.s-=J[2];W.job={k,d:fDay(),n:J[4]};S.cnt=S.cnt||{};S.cnt.wk=(S.cnt.wk||0)+1;save();renderTop();renderRtabs();wkSync();
+ openOv(`<div class="npcov"><div class="npcp">${npc2Pic('dashan','h')}</div><div><h2>🔨 開工了！</h2><div class="bubble fken">Leave it to me!</div><p><b>${J[0]}</b>會在 <b>${J[4]}</b> 天後完工，到時候打開遊戲就會通知你。</p><p class="sub">💡 施工單翻譯：${esc(J[6])}</p></div></div><div class="row"><button class="pri" data-close>太好了</button></div>`)}
+document.addEventListener('click',e=>{if(!S)return;const g=s=>e.target.closest(s);let b;
+ if(g('[data-wk]')){closeOv();return wkScene()}if(g('[data-wktalk]'))return wkTalk();if(g('[data-wklist]'))return wkList();if(g('[data-wkshop]'))return wkShop();
+ if(b=g('[data-wkbuy]'))return wkBuy(b.dataset.wkbuy,+b.dataset.n);if(b=g('[data-wkorder]'))return wkOrder(b.dataset.wkorder);if(b=g('[data-wkfill]'))return wkFill(b.dataset.wkfill);
+ if(b=g('[data-wkquiz]'))return wkQuiz(b.dataset.wkquiz);if(b=g('[data-wka]'))return wkAns(+b.dataset.wka);if(g('[data-wknext]'))return wkNext();
+ if(b=g('[data-wksee]')){closeOv();if(b.dataset.wksee==='yard'){S.ri=7;save();setTab('room')}else setTab('house');renderAll()}});
 /*FARM_END*/
 function welcome(){adoptOv(true)}
 function renderAll(){dBadge();fmNav();setTimeout(fmCheck,1200);if(!$('#town').innerHTML)renderTown();if(!$('#house').classList.contains('hide'))renderHouse();renderTop();renderRoom();renderActs();renderView()}

@@ -2058,6 +2058,7 @@ document.addEventListener('click',e=>{
 /* ===== 農場（第一階段） ===== */
 // 作物：[id,中文,英文,季節0春1夏2秋3冬,天數,種子價,市價]
 const CROPS=[['cabbage','高麗菜','cabbage',0,3,6,12],['strawberry','草莓','strawberry',0,4,8,18],['corn','玉米','corn',1,4,8,18],['watermelon','西瓜','watermelon',1,5,12,28],['sweetpotato','地瓜','sweet potato',2,3,6,12],['pumpkin','南瓜','pumpkin',2,5,12,28],['radish','白蘿蔔','radish',3,3,6,12],['cauliflower','花椰菜','cauliflower',3,4,10,22]];
+const FBG=['bg','bg_summer','bg','bg']; // 春夏秋冬的農場背景；收到 G63、G64 後換後兩個
 const SEAS=[['春','spring'],['夏','summer'],['秋','autumn'],['冬','winter']];
 const FM_LV=1,FUP_MAX=5,FM_MACH=100,FGOLD=[.1,.2];
 var FQ=null,FWQ=null,FGH=0; // FGH=1：目前在溫室裡
@@ -2124,7 +2125,7 @@ function fPlotsHTML(P,g,off,d){return P.map((p,i)=>{const [c,r]=fPos(i,P.length)
 const fThirst=(P,d=fDay())=>P.filter(p=>p.s===2&&p.g<CROPS[p.c][4]&&p.lw<d).length,fRipe=P=>P.filter(p=>p.s===2&&p.g>=CROPS[p.c][4]).length;
 function renderGh(){const F=S.fm,d=fDay(),t=$('#town'),n=fThirst(F.gh);SCN=null;T=null;t.className='room tscn s-farm s-gh';t.style.backgroundImage='url(farm/bg_gh.webp)';
  t.innerHTML=`<div class="stop"><button data-fb="field">⬅ 農場</button><b>🏡 溫室</b></div>${fPlotsHTML(F.gh,FGG,GHI,d)}<div class="spanel fpanel"><span>${n?`還有 <b>${n}</b> 格需要澆水（每格答對 1 題）`:'四季的種子都能種，換季也不會枯死'}</span>${n?'<button class="pri" data-fb="water">🚿 澆水</button>':''}<button data-fb="seed">🌰 買種子</button><button data-fb="help">❓</button></div>`}
-function renderFarm(){if(!S.fm)return;fUpdate();if(FGH&&S.fm.gh)return renderGh();FGH=0;const F=S.fm,d=fDay(),rain=fRain(d),t=$('#town');SCN=null;T=null;t.className='room tscn s-farm';t.style.backgroundImage=`url(farm/${rain?'bg_rain':'bg'}.webp)`;
+function renderFarm(){if(!S.fm)return;fUpdate();if(FGH&&S.fm.gh)return renderGh();FGH=0;const F=S.fm,d=fDay(),rain=fRain(d),t=$('#town');SCN=null;T=null;t.className='room tscn s-farm';t.style.backgroundImage=`url(farm/${rain?'bg_rain':FBG[fSeason(d)]}.webp)`;
  const thirsty=F.plots.filter(p=>p.s===2&&p.g<CROPS[p.c][4]&&p.lw<d).length;
  let h=`<div class="stop"><b>${fIco(['spring','summer','autumn','winter'][fSeason()])} ${SEAS[fSeason()][0]}・第 ${fSDay()}／14 天<small class="fleft${fLeft()<=3?' warn':''}">${fLeft()===1?'今天換季前最後一天':'還有 '+fLeft()+' 天換季'}</small> ${rain?fIco('rain')+' 下雨':fIco('sun')+' 晴'}</b>${fWkend()?'<b>🧺 週末市集</b>':''}</div>`;
  h+=`<button class="fobj fship${F.gh?' lf':''}" data-fb="ship" aria-label="出貨箱"><img src="farm/t_ship.webp" alt=""><span>出貨箱</span></button>`+(F.mach?`<button class="fobj fup" data-fb="up" aria-label="種子升級機"><img src="farm/m0.webp" alt=""><span>種子升級機</span></button>`:'')+(F.gh?`<button class="fobj fgh" data-fb="gh" aria-label="溫室"><img src="farm/ghouse.webp" alt=""><span>溫室${fRipe(F.gh)?' 🧺':fThirst(F.gh)?' 💧':''}</span></button>`:'');

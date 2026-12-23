@@ -246,3 +246,5 @@ body.cm.dk #town .fnpc span,body.cm.dk #town.s-farm button>span:not([class]){fon
 body.cm.dk #park .phud{top:62px}@media (orientation:landscape) and (max-height:520px){body.cm #park .phud{top:54px}}
 @media (max-width:1180px){#cmhud .dlb{display:none}}#toast{pointer-events:none}
 @media (max-width:430px){body.cm #cmhud{gap:4px}body.cm #cmhud button{padding:3px 7px;font-size:13px;gap:3px}body.cm #cmhud .pc svg,body.cm #cmhud .pc img,body.cm #cmhud .pc i.sp1{width:24px}body.cm #cmhud .sndc{padding:3px 6px}}
+/* 公園的貓狗：坐著的圖比走路大，縮到一致 */
+#park .pcat .sprs{transform-origin:50% 100%}#park .pcat[data-pose=sit] .sprs,#park .pcat[data-pose=sitf] .sprs{transform:scale(.78)}

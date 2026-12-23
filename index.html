@@ -282,6 +282,8 @@ body.cm.dk #town .fnpc span,body.cm.dk #town.s-farm button>span:not([class]){fon
 body.cm.dk #park .phud{top:62px}@media (orientation:landscape) and (max-height:520px){body.cm #park .phud{top:54px}}
 @media (max-width:1180px){#cmhud .dlb{display:none}}#toast{pointer-events:none}
 @media (max-width:430px){body.cm #cmhud{gap:4px}body.cm #cmhud button{padding:3px 7px;font-size:13px;gap:3px}body.cm #cmhud .pc svg,body.cm #cmhud .pc img,body.cm #cmhud .pc i.sp1{width:24px}body.cm #cmhud .sndc{padding:3px 6px}}
+/* 公園的貓狗：坐著的圖比走路大，縮到一致 */
+#park .pcat .sprs{transform-origin:50% 100%}#park .pcat[data-pose=sit] .sprs,#park .pcat[data-pose=sitf] .sprs{transform:scale(.78)}
 </style>
 <script src="kk.js?v=1" defer></script></head>
 <body>
@@ -1619,9 +1621,9 @@ function enterPark(){
  W={x:fr?50:8,y:fr?88:86,px:fr?50:20,py:fr?70:80,hx:18,hy:84,hd:'s',hf:1,go:null,dist:0,spots:sp,poo:null,poo2:false,gain:0,face:1,last:0,lastFx:0};
  const H=petH();
  $('#park').innerHTML=`
- ${sp.map((o,i)=>o.pal?`<div class="pet live spr" id="sp${i}" data-pose="walk" style="width:${38.4*(fr?.7:need()==='cat'?.5:.66)}cqw;left:${o.x}%;top:${o.y}%"><div class="flip">${sprHTML(o.p)}</div></div>`:`<div class="spot" id="sp${i}" style="left:${o.x}%;top:${o.y}%">${o.e}<small>${o.n}</small></div>`).join('')}
+ ${sp.map((o,i)=>o.pal?`<div class="pet live spr${fr?'':' pcat'}" id="sp${i}" data-pose="walk" style="width:${38.4*(fr?.7:need()==='cat'?.36:.58)}cqw;left:${o.x}%;top:${o.y}%"><div class="flip">${sprHTML(o.p)}</div></div>`:`<div class="spot" id="sp${i}" style="left:${o.x}%;top:${o.y}%">${o.e}<small>${o.n}</small></div>`).join('')}
  ${fr?'':`<div class="hero" id="whero" data-d="s">${heroSVG('s',hwHat())}</div>`}
- ${isSpr(CP())?`<div class="pet live spr" id="wdog" data-pose="sit" style="width:${24*STM(CP())*1.6*(WM==='free'?.75:fr?1:need()==='cat'?.5:.66)}cqw;left:${W.x}%;top:${W.y}%"><div class="flip">${sprHTML(CP())}</div></div>`:`<div class="pet live" id="wdog" style="width:${24*STM(CP())*(fr?1:.62)}cqw;left:${W.x}%;top:${W.y}%"><div class="flip">${petArt(S.type,'happy',CP().wear)}</div></div>`}
+ ${isSpr(CP())?`<div class="pet live spr${!fr&&stageOf()===2?' pcat':''}" id="wdog" data-pose="sit" style="width:${24*STM(CP())*1.6*(WM==='free'?.75:fr?1:need()==='cat'?(stageOf()===2?.36:.46):stageOf()===2?.58:.66)}cqw;left:${W.x}%;top:${W.y}%"><div class="flip">${sprHTML(CP())}</div></div>`:`<div class="pet live" id="wdog" style="width:${24*STM(CP())*(fr?1:.62)}cqw;left:${W.x}%;top:${W.y}%"><div class="flip">${petArt(S.type,'happy',CP().wear)}</div></div>`}
  <div class="phud"><span id="wtx">${WM==='tort'?`點草地上的地方，${esc(S.pet)}會慢慢爬過去`:fr?`點草地上的地方，${esc(S.pet)}會自己跑過去`:`點地面走路，${esc(S.pet)}會跟著你`}</span><div class="bar"><i id="wbar" style="width:0%;background:var(--good)"></i></div><button data-endwalk>回家</button></div>`;
  $('#park').scrollIntoView({behavior:'smooth',block:'center'});requestAnimationFrame(walkLoop);
 }

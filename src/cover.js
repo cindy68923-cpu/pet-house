@@ -1,6 +1,6 @@
 /* ===== 封面 =====
    第一次玩：輸入名字 → 領養貓狗並取名字；已有存檔：歡迎回來 → 開始遊戲。
-   收到 G73（橫式）、G74（直式）後，換掉 farm.css 裡 .cvbg 的背景圖即可。 */
+   橫式背景＝cover/bg_wide.webp（G73）。收到 G74（直式）後，在 farm.css 最後加直式的 .cvbg 並隱藏 .cvpets。 */
 let CVN='';
 function coverOff(){const c=$('#cover');if(c)c.remove()}
 function coverShow(old,go){coverOff();const c=document.createElement('div');c.id='cover';

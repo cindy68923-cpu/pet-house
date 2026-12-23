@@ -202,6 +202,16 @@ body.cm #town .hwtl{left:132px;bottom:3%;flex-direction:row}body.cm #town.tmap .
 #town .hero:has(.hwim)::before{content:"";position:absolute;left:18%;right:18%;bottom:-2%;height:9%;border-radius:50%;background:#0004}
 @keyframes hwsp{0%,50%{background-position-x:0}25%{background-position-x:50%}75%{background-position-x:100%}}
 #town .hero:has(.hwim){width:4.7%;min-width:34px}#town .mnw .hero:has(.hwim){width:calc(var(--ts)*.8);min-width:0}#town .hero:has(.hwim)::before{bottom:-1%;height:7%}
+/* 封面：橫式用 G73（標題在天空、名字列在草地、製作人在右下角）；直式等 G74 */
+@media(orientation:landscape){#cover .cvbg{background:url(cover/bg_wide.webp) center 62%/cover no-repeat}#cover .cvpets{display:none}
+#cover .cvtop{position:static;margin-top:clamp(6px,4.5dvh,60px)}#cover .cvt{font-size:clamp(40px,min(9.6vw,13.5dvh),150px)}
+#cover .cvf{position:absolute;z-index:1;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));width:max-content;max-width:calc(100vw - 28px);padding:8px 12px;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;border-radius:18px}
+#cover .cvf input{flex:1;width:190px;min-width:120px;min-height:44px}#cover .cvf label{white-space:nowrap}#cover .cvf .pri{min-height:44px}#cover .cvf .fb{order:-1;width:100%}#cover .cvhi{margin:0 8px;max-width:40vw}
+#cover .cvby{right:calc(14px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));font-size:14px}}
+@media(orientation:landscape) and (max-width:1120px){#cover .cvf{left:calc(12px + env(safe-area-inset-left));transform:none;max-width:calc(100vw - 236px)}#cover .cvf input{width:140px}#cover .cvby{right:calc(10px + env(safe-area-inset-right));font-size:12px;padding:3px 10px}}
+@media(orientation:landscape) and (max-height:520px){#cover .cvtop{margin-top:6px}#cover .cvt{font-size:min(8vw,17dvh)}#cover .cvf{padding:5px 9px;bottom:calc(6px + env(safe-area-inset-bottom))}#cover .cvf input,#cover .cvf .pri{min-height:40px}#cover .cvf .fb{order:-1}#cover .cvby{bottom:calc(8px + env(safe-area-inset-bottom))}}
+@media(orientation:landscape){#cover .cven,#cover .cvt{position:relative;z-index:1}}
+@media(orientation:landscape) and (max-width:780px){#cover .cvf label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#cover .cvf input{width:120px;font-size:16px}#cover .cvf .cvld{padding:4px 6px}}
 </style>
 <script src="kk.js?v=1" defer></script></head>
 <body>
@@ -2694,7 +2704,7 @@ const wxCovOn=(d=fDay())=>S.fm.cov>=d?wxBad(S.fm.cov):'';
 document.addEventListener('click',e=>{const g=q=>e.target.closest(q);let b;if(g('[data-wxtv]'))return wxTv();if(g('[data-wxsay]'))return ttsSpeak(wxNews().en);if(b=g('[data-wxa]'))return wxAns(+b.dataset.wxa);if(g('[data-wxcov]'))return wxCover();if(g('[data-wxfix]'))return wxFix()});
 /* ===== 封面 =====
    第一次玩：輸入名字 → 領養貓狗並取名字；已有存檔：歡迎回來 → 開始遊戲。
-   收到 G73（橫式）、G74（直式）後，換掉 farm.css 裡 .cvbg 的背景圖即可。 */
+   橫式背景＝cover/bg_wide.webp（G73）。收到 G74（直式）後，在 farm.css 最後加直式的 .cvbg 並隱藏 .cvpets。 */
 let CVN='';
 function coverOff(){const c=$('#cover');if(c)c.remove()}
 function coverShow(old,go){coverOff();const c=document.createElement('div');c.id='cover';

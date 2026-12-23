@@ -2,15 +2,15 @@
    存檔：S.fm.fr[id]={f:好感度(0–10),t:上次聊天日,g:上次送禮日,lk:已發現的最愛[作物],r5,r10:獎勵已領} */
 // id:[介紹,[最愛的作物],收到禮物的反應{普通,最愛,金色}]
 const FOLK={
- chen:['市集管理員',[2,0],["Thanks! I'll share this with the market team.","Wow, this is my favorite! You know me so well!","A golden one? I have never seen anything like it!"]],
- li:['老農夫',[6,4],["Hmm, not bad. You are learning fast.","Ah, my favorite! It tastes like the old days.","Golden! In fifty years of farming, I never grew one of these."]],
- su:['花店老闆',[1,7],["How kind of you! Thank you, dear.","Oh, I love this! You made my day.","It shines like the morning sun. I will treasure it!"]],
- xiang:['麵包店學徒',[5,1],["Th-thank you! I'll use it in the kitchen.","My favorite! I can bake something great with this!","Golden?! My hands are shaking. Thank you so much!"]],
- kexin:['鐵匠鋪學徒',[3,4],["Nice! I was getting hungry.","Yes! This is exactly what I wanted!","It shines brighter than any metal in our shop!"]],
- hai:['民宿家的孩子、冒險家',[3,2],["Cool! This will go in my backpack.","Awesome! This is my favorite snack on a trip!","A real treasure! This beats everything I have found!"]],
- annie:['餐廳家的孩子',[1,5],["That's so sweet of you. Thank you!","I love it! Let's make a dessert together someday.","It's golden! It's too beautiful to eat!"]],
- tom:['背包客',[4,3],["Thanks, mate! Local food is the best.","Brilliant! I could eat this every day!","Golden! My friends back home will never believe this!"]],
- dashan:['木工師傅',[0,6],["Ha! Thanks. Good food makes strong arms.","Ha ha! My favorite! I'll work twice as hard today!","Golden! I should build a special box for this!"]]};
+ chen:['市集管理員',[2,0,10],["Thanks! I'll share this with the market team.","Wow, this is my favorite! You know me so well!","A golden one? I have never seen anything like it!"]],
+ li:['老農夫',[6,4,11],["Hmm, not bad. You are learning fast.","Ah, my favorite! It tastes like the old days.","Golden! In fifty years of farming, I never grew one of these."]],
+ su:['花店老闆',[1,7,8],["How kind of you! Thank you, dear.","Oh, I love this! You made my day.","It shines like the morning sun. I will treasure it!"]],
+ xiang:['麵包店學徒',[5,1,10],["Th-thank you! I'll use it in the kitchen.","My favorite! I can bake something great with this!","Golden?! My hands are shaking. Thank you so much!"]],
+ kexin:['鐵匠鋪學徒',[3,4,9],["Nice! I was getting hungry.","Yes! This is exactly what I wanted!","It shines brighter than any metal in our shop!"]],
+ hai:['民宿家的孩子、冒險家',[3,2,11],["Cool! This will go in my backpack.","Awesome! This is my favorite snack on a trip!","A real treasure! This beats everything I have found!"]],
+ annie:['餐廳家的孩子',[1,5,8],["That's so sweet of you. Thank you!","I love it! Let's make a dessert together someday.","It's golden! It's too beautiful to eat!"]],
+ tom:['背包客',[4,3,9],["Thanks, mate! Local food is the best.","Brilliant! I could eat this every day!","Golden! My friends back home will never believe this!"]],
+ dashan:['木工師傅',[0,6,10],["Ha! Thanks. Good food makes strong arms.","Ha ha! My favorite! I'll work twice as hard today!","Golden! I should build a special box for this!"]]};
 // 每則：[居民說的話,問題,[正解,錯,錯],中文翻譯]
 const FTALK={
 chen:[
@@ -83,7 +83,7 @@ function fkTownBtn(){return S.fm?'<div class="mkbtns fkbtn"><button data-fklist>
 function fkRefresh(){if(tab==='town'&&$('#town').classList.contains('tmap')){renderTown();renderView()}}
 function fkList(){const d=fDay();openOv(`<h2>👥 鎮上的居民</h2><p class="sub">每天可以跟每位居民聊天 1 次、送禮 1 次。</p><div class="fkgrid">${N2.map(id=>{const s=fkSt(id);return `<button class="fkc" data-fk="${id}"><i>${npc2Pic(id)}</i><b>${N2NAME[id]}</b><small>❤️ ${fkTxt(s.f)}／10</small><small>${s.t===d?'✅':'💬'} 聊天 ${s.g===d?'✅':'🎁'} 送禮</small></button>`}).join('')}</div><div class="row"><button data-close>關閉</button></div>`)}
 function fkOv(id,mood,line,extra=''){FKQ=null;const s=fkSt(id),d=fDay(),lk=FOLK[id][1].map(c=>s.lk.includes(c)?CROPS[c][1]:'？？？').join('、');
- openOv(`<div class="npcov"><div class="npcp">${npc2Pic(id,mood||'n')}</div><div><h2>${N2NAME[id]}</h2><p class="sub">${FOLK[id][0]}</p><p class="sub">好感度 ${heartsHTML(s.f)}</p><p class="sub">最愛的作物：${lk}</p><p class="sub">5 顆心：★2 當季種子 ×3${s.r5?' ✅':''}<br>10 顆心：🌟金色當季種子 ×1${s.r10?' ✅':''}</p>${line?`<div class="bubble">${line}</div>`:''}${extra}</div></div>
+ openOv(`<div class="npcov"><div class="npcp">${npc2Pic(id,mood||'n')}</div><div><h2>${N2NAME[id]}</h2><p class="sub">${FOLK[id][0]}</p><p class="sub">好感度 ${heartsHTML(s.f)}</p><p class="sub">最愛：${lk}</p><p class="sub">5 顆心：★2 當季種子 ×3${s.r5?' ✅':''}<br>10 顆心：🌟金色當季種子 ×1${s.r10?' ✅':''}</p>${line?`<div class="bubble">${line}</div>`:''}${extra}</div></div>
  <div class="row"><button data-fklist>👥 其他居民</button><button data-fkgift="${id}" ${s.g===d?'disabled':''}>${s.g===d?'今天送過禮了':'🎁 送禮'}</button><button class="pri" data-fktalk="${id}" ${s.t===d?'disabled':''}>${s.t===d?'今天聊過了':'💬 聊天'}</button><button data-close>關閉</button></div>`)}
 function fkTalk(id){const s=fkSt(id);if(s.t===fDay())return;const q=deck('fk_'+id,FTALK[id],1)[0];FKQ={id,q,ops:shuf(q[2].slice()),lock:false};
  openOv(`<div class="npcov"><div class="npcp">${npc2Pic(id)}</div><div><h2>${N2NAME[id]}</h2><div class="bubble fken">${esc(q[0])}</div></div></div><div class="q fken" style="margin:12px 0 6px">${esc(q[1])}</div><div class="opts mkop">${FKQ.ops.map((o,i)=>`<button data-fka="${i}">${esc(o)}</button>`).join('')}</div><div id="fkr" style="min-height:24px;margin-top:8px"></div><div class="row" id="fkb"><button data-fk="${id}">等一下再聊</button></div>`)}

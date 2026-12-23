@@ -36,7 +36,7 @@ function fqStart(o){FQ=Object.assign({i:0,ok:0,lv:curLv()},o);fqShow()}
 function fqShow(){const q=FQ.cur=fMakeQ(FQ.lv);openOv(`<div class="fqh">${FQ.pic||''}<div><h2>${FQ.title}</h2><p class="sub">${FQ.sub?FQ.sub(FQ):''}</p></div></div>
  <div class="q" style="text-align:center;font-size:${q.m==='e2z'?'30px':'26px'};margin:10px 0 4px">${q.m==='e2z'?esc(q.w.disp||q.w.en):esc(q.w.zh)}</div><p class="sub" style="text-align:center">${q.m==='e2z'?'這個字是什麼意思？':'英文是哪一個？'}</p>
  <div class="opts">${q.ops.map((v,i)=>`<button data-fqa="${i}">${q.m==='e2z'?esc(v.zh):esc(v.disp||v.en)}</button>`).join('')}</div><div id="fqr" style="text-align:center;min-height:26px;margin-top:8px"></div><div class="row"><button data-fqstop>${FQ.stopTxt||'先不要了'}</button></div>`)}
-function fqAns(i){if(!FQ||FQ.lock)return;FQ.lock=true;const q=FQ.cur,ok=q.ops[i]===q.w;S.fm.qa[ok?0:1]++;if(ok)FQ.ok++;
+function fqAns(i){if(!FQ||FQ.lock)return;FQ.lock=true;const q=FQ.cur,ok=q.ops[i]===q.w;S.fm.qa[ok?0:1]++;if(ok){FQ.ok++;wcAdd(q.w.en)}
  $('#box').querySelectorAll('[data-fqa]').forEach((b,k)=>{if(q.ops[k]===q.w)b.classList.add('ok');else if(k===i)b.classList.add('bad');b.disabled=true});
  $('#fqr').innerHTML=ok?`<span style="color:var(--good)">✔ 答對了！${FQ.okTxt||''}</span>`:`<span style="color:var(--bad)">✘ 正確答案：${esc(q.m==='e2z'?q.w.zh:(q.w.disp||q.w.en))}</span>`;
  const more=FQ.each?FQ.each(ok,FQ):true;save();
@@ -74,7 +74,7 @@ function renderFarm(){if(!S.fm)return;fUpdate();if(FGH&&S.fm.gh)return renderGh(
  const wx=fWx(d),wp=wxPanel(),thirsty=F.plots.filter(p=>p.s===2&&!p.hurt&&p.g<CROPS[p.c][4]&&p.lw<d).length;
  let h=`<div class="stop"><b>${fIco(['spring','summer','autumn','winter'][fSeason()])} ${SEAS[fSeason()][0]}・第 ${fSDay()}／14 天 ${fIco(wx)} ${WXN[wx]}<small class="fleft${fLeft()<=3?' warn':''}">${fLeft()===1?'今天換季前最後一天':'還有 '+fLeft()+' 天換季'}</small></b>${fWkend()?'<b>🧺 週末市集</b>':''}</div>`;
  h+=`<button class="fobj fship${F.gh?' lf':''}" data-fb="ship" aria-label="出貨箱"><img src="farm/t_ship.webp" alt=""><span>出貨箱</span></button>`+(F.mach?`<button class="fobj fup" data-fb="up" aria-label="種子升級機"><img src="farm/m0.webp" alt=""><span>種子升級機</span></button>`:'')+(F.gh?`<button class="fobj fgh" data-fb="gh" aria-label="溫室"><img src="farm/ghouse.webp" alt=""><span>溫室${fRipe(F.gh)?' 🧺':fThirst(F.gh)?' 💧':''}</span></button>`:'');
- h+=wxTvObj();h+=fPlotsHTML(F.plots,F.plots.length>12?FG2:FG,0,d);
+ h+=wxTvObj()+hpObj();h+=fPlotsHTML(F.plots,F.plots.length>12?FG2:FG,0,d);
  const risk=F.plots.filter(p=>p.s===2&&p.g<CROPS[p.c][4]&&CROPS[p.c][4]-p.g>fLeft()-(p.lw<d?0:1)).length,ripeN=F.plots.filter(p=>p.s===2&&p.g>=CROPS[p.c][4]).length;
  h+=`<div class="spanel fpanel"><span>${wp?wp[0]:fLeft()<=3&&(ripeN||risk)?`<b class="fwarn">⚠️ 還有 ${fLeft()} 天換季！${ripeN?`${ripeN} 格可以收成，`:''}${risk?`${risk} 格來不及成熟，`:''}換季時沒收成的會枯死</b>`:rain?'今天下雨，作物自動澆好水了！':thirsty?`還有 <b>${thirsty}</b> 格需要澆水（答對 1 題澆 ${fCan()} 格）`:'點田地格子：開墾、播種、澆水、收成'}</span>${wp?wp[1]:''}${thirsty&&!rain?`<button class="pri" data-fb="water">🚿 澆水</button>`:''}${fWkend()?'<button class="pri" data-fplace="market">🧺 市集</button>':''}<button data-fb="seed">🌰 買種子</button><button data-fb="help">❓</button></div>`;
  t.innerHTML=h}

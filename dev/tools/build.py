@@ -4,6 +4,6 @@ R=Path(__file__).resolve().parents[2];rd=lambda p:(R/p).read_text(encoding='utf8
 h=(R/'index.html').read_text(encoding='utf8')
 def put(h,a,b,body):
     i=h.index(a);j=h.index(b,i);return h[:i]+a+'\n'+body+h[j:]
-h=put(h,'/*FARM_START*/','/*FARM_END*/',rd('src/farm.js')+rd('src/market.js')+rd('src/folk.js')+rd('src/wood.js')+rd('src/walk.js')+rd('src/mine.js'))
+h=put(h,'/*FARM_START*/','/*FARM_END*/',rd('src/farm.js')+rd('src/market.js')+rd('src/folk.js')+rd('src/wood.js')+rd('src/walk.js')+rd('src/mine.js')+rd('src/cover.js'))
 h=put(h,'/*FARMCSS*/','</style>',rd('src/farm.css'))
 (R/'index.html').write_text(h,encoding='utf8')

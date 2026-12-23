@@ -15,7 +15,7 @@ Cindy（高中／高職英文老師）做給學生背單字的養寵＋農場網
 
 ## 檔案結構
 - `index.html`：整個遊戲（單一檔案）。主程式在一個 `{...}` 區塊裡。
-- `src/farm.js`、`src/market.js`、`src/folk.js`、`src/wood.js`、`src/walk.js`、`src/mine.js`：農場、市集、新居民、木工坊、走路、鐵匠鋪＋礦坑模組，**注入**到 index.html 的 `/*FARM_START*/` 與 `/*FARM_END*/` 之間（位置在 `function welcome(){adoptOv(true)}` 之前），內容 = farm.js + market.js + folk.js + wood.js + walk.js + mine.js。
+- `src/farm.js`、`src/market.js`、`src/folk.js`、`src/wood.js`、`src/walk.js`、`src/mine.js`、`src/cover.js`：農場、市集、新居民、木工坊、走路、鐵匠鋪＋礦坑、封面模組，**注入**到 index.html 的 `/*FARM_START*/` 與 `/*FARM_END*/` 之間（位置在 `function welcome(){adoptOv(true)}` 之前），內容 = farm.js + market.js + folk.js + wood.js + walk.js + mine.js + cover.js。
 - `src/farm.css`：注入在 `/*FARMCSS*/` 之後、`</style>` 之前。新 CSS 規則請**加在最後面**（早期曾把新規則加在前面，結果被舊規則蓋掉）。
 - 改完 src 後重建：`python3 dev/tools/build.py`（JS 和 CSS 一起注入）。原理：
   ```python
@@ -31,13 +31,14 @@ Cindy（高中／高職英文老師）做給學生背單字的養寵＋農場網
   - `dev/plan/`：生圖清單第一～四批、農場準備清單 PDF、參考圖
 
 ## 測試與發佈
-- 用 Playwright 測：建 `_t.html` → 填 `#wn`、`#pn` → 按 `#go` → 關 `#box [data-close]`；農場解鎖：`S.pass` ≥ 4 筆後呼叫 `fmCheck()`，信件按「去農場看看」。確認 `pageerror` 為空，並截圖手機（390×844）和電腦（1280×860）。
+- 用 Playwright 測：建 `_t.html` → 封面填 `#wn` → 按 `#cvgo` → 填 `#pn` → 按 `#go` → 關 `#box [data-close]` → 農場信自動出現，按「去農場看看」（`[data-fgo]`）。重新整理後要在封面再按一次 `#cvgo`。確認 `pageerror` 為空，並截圖手機（390×844）和電腦（1280×860）。
 - **commit 前刪掉 `_t.html`**。另一個工作階段也會推這個 repo，改之前先 `git pull --rebase`。
 - **GitHub Pages 只看 main**。改好、測好之後，要把變更合併進 main（`git push origin HEAD:main`，或建立 PR 後合併），學生的網址才會更新。如果推不上 main，請告訴 Cindy 要按「Create PR」再合併。
 - 測試需要 Playwright：`pip install playwright && python -m playwright install chromium`。
 
 ## 遊戲重點設定（已實作）
-- 農場 **Lv3（通過 4 個單元）** 解鎖，鎮公所寄英文信。季節 14 天一換，換季時沒收成的作物全部枯死（有警告、倒數、換季彈窗）。
+- **封面**（`src/cover.js`，貓狗圖在 `cover/`）：每次打開都先看到。新玩家輸入名字 → 領養貓狗並取名字；有存檔的顯示「歡迎回來」，按了才進遊戲。名字只是稱呼，**不是帳號**，換裝置要用備份代碼。收到 G73／G74 後換 `.cvbg` 背景圖。
+- 農場**一開始就開放**（`FM_LV=1`，Cindy 決定），領養完、關掉分級測驗後，鎮公所寄英文信；居民、市集、鐵匠鋪也跟著開放。季節 14 天一換，換季時沒收成的作物全部枯死（有警告、倒數、換季彈窗）。
 - 種子升級機（阿福伯種子店 100 枚）：答 3 題全對 → ★1→★2→★3→10%（挑戰題 20%）金色；挑戰題在 ★1/★2 給 2 包；每天 5 次；金色作物不能放入。價格倍率 ★1×1、★2×1.3、★3×1.6、金×2.5。
 - 市集：執照 50 枚（陳大哥）、攤位費 10、最多 6 種作物、每場 8 位客人（棚子升級後 10 位，需單季賣 300）。客人說英文需求，答一題才賣出（40% 對話填空、30% 對話理解、30% 單字）。
 - 答題金幣已調低：配對／英選中／中選英／聽音只有全對 1 枚；拼字、句子每題 1；文法、對話每題 2。每日任務、禮物盒 5–10 枚。

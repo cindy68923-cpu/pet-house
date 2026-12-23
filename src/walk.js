@@ -39,7 +39,7 @@ function hwTick(t){const o=HW;if(!o)return;if(!o.el.isConnected||tab!=='town')re
  else{for(const k in HK)if(HKEY[k]){x+=HKEY[k][0];y+=HKEY[k][1]}if(HJ&&Math.hypot(HJ.x,HJ.y)>.2){x=HJ.x;y=HJ.y}
   if(x||y){o.path=null;o.goal=null;const m=Math.hypot(x,y),s=o.sp*dt*Math.min(1,m);mv=hwMove(x/m,y/m,s)}
   else if(o.path){let s=o.sp*dt;while(s>0&&o.path.length){const [px,py]=o.path[0],dx=px-o.x,dy=py-o.y,m=Math.hypot(dx,dy);if(m<=s){o.x=px;o.y=py;o.path.shift();s-=m}else{o.x+=dx/m*s;o.y+=dy/m*s;s=0}if(m>.01){hwFace(dx,dy);mv=1}}
-   if(!o.path.length){o.path=null;const g=o.goal;o.goal=null;if(g){hwNear();if(HNEAR&&HNEAR.id===g){o.mv=0;hwDraw();return hwGo()}}}}}
+   if(!o.path.length){o.path=null;const g=o.goal;o.goal=null;if(g){hwNear(g);if(HNEAR&&HNEAR.id===g){o.mv=0;hwDraw();return hwGo()}}}}}
  if(mv||o.mv!==mv||o.dirty){o.mv=mv;o.dirty=0;hwDraw();hwNear()}if(o.tick)o.tick(dt)}
 function hwFace(x,y){const o=HW;if(Math.abs(x)>=Math.abs(y)*.8){o.d='s';o.fx=x<0?-1:1}else{o.d=y<0?'u':'d';o.fx=1}}
 function hwMove(x,y,s){const o=HW;hwFace(x,y);const go=(a,b)=>{if((a||b)&&o.can(o.x+a,o.y+b)){o.x+=a;o.y+=b;return 1}return 0};if(go(x*s,y*s))return 1;
@@ -48,7 +48,7 @@ function hwMove(x,y,s){const o=HW;hwFace(x,y);const go=(a,b)=>{if((a||b)&&o.can(
   if(Math.abs(y)>=Math.abs(x)&&o.can(cx,o.y+Math.sign(y)*.5))return go(al(cx-o.x,s),0);if(Math.abs(x)>Math.abs(y)&&o.can(o.x+Math.sign(x)*.5,cy))return go(0,al(cy-o.y,s));return 0}
  for(const a of [.4,-.4,.8,-.8,1.15,-1.15]){const c=Math.cos(a),n=Math.sin(a);if(go((x*c-y*n)*s,(x*n+y*c)*s))return 1}return 0}
 function hwDraw(){const o=HW,h=o.el.querySelector('.hero');if(!h)return;if(h.dataset.d!==o.d){h.dataset.d=o.d;h.innerHTML=heroSVG(o.d,hwHat())}h.classList.toggle('mv',!!o.mv);h.classList.toggle('fl',o.fx<0);o.place(h)}
-function hwNear(){const o=HW;let b=null,bd=9e9;for(const p of o.pois()){const d=Math.hypot(p.x-o.x,p.y-o.y);if(d<=p.r&&d<bd){bd=d;b=p}}
+function hwNear(want){const o=HW;let b=null,bd=9e9;for(const p of o.pois()){const d=Math.hypot(p.x-o.x,p.y-o.y);if(d<=p.r&&(p.id===want||d<bd)){bd=p.id===want?-1:d;b=p}}
  const g=$('#town .hwgo');if((b&&b.id)!==(HNEAR&&HNEAR.id)||(b&&b.t!==(HNEAR||{}).t)){if(g){g.classList.toggle('hide',!b);if(b)g.textContent=b.t}}HNEAR=b}
 function hwGo(){const p=HNEAR;if(p){for(const k in HK)delete HK[k];HJ=null;p.go()}}
 // 點地面：找得到路就自動走過去（廣度優先＋拉直）

@@ -7,5 +7,5 @@ s=s.replace('const fDay=()=>{','const fDay=()=>{if(window.FDAY)return window.FDA
 sc=max(re.finditer(r'<script>(.*?)</script>',s,re.S),key=lambda m:len(m.group(1)))
 e=sc.end(1)-1
 while s[e]!='}': e-=1
-t=s[:e]+';window._T={GF,GFV,RCP,SHQ,POT,shScene,poNow,ckList,ckHave,mnEat,CPL,RQ:()=>RQ,FISH,JUNK,fiScene,fiS,fiGet,fiRoll,FI:()=>FI,ORJ,orScene,orEnter,fkOv,ORQ:()=>ORQ,TLJ,tlLv,tlList,smScene,fCan,mnHP,fWx,wxBad,wxNews,wxNext,fUpdate_:fUpdate,FQ:()=>FQ,S:()=>S,renderAll,setTab,fmCheck,renderFarm,fDay,fRain,fSeason,HLV,mkScene,closeOv,FTALK,FOLK,N2,fkSt,WKJ,WKX,wkCheck,fUpdate,CROPS,mkMax,save,HW:()=>HW,MN:()=>MN,MNQ:()=>MNQ,hwTo,hwGo,HNEAR:()=>HNEAR,TPOI,mnScene,mnGen,MNL,renderTown,mnS};'+s[e:]
+t=s[:e]+';window._T={PCD,LBR,MUQ,MUK,trMake,trQs,trScene,lbScene,muScene,muList,GF,GFV,RCP,SHQ,POT,shScene,poNow,ckList,ckHave,mnEat,CPL,RQ:()=>RQ,FISH,JUNK,fiScene,fiS,fiGet,fiRoll,FI:()=>FI,ORJ,orScene,orEnter,fkOv,ORQ:()=>ORQ,TLJ,tlLv,tlList,smScene,fCan,mnHP,fWx,wxBad,wxNews,wxNext,fUpdate_:fUpdate,FQ:()=>FQ,S:()=>S,renderAll,setTab,fmCheck,renderFarm,fDay,fRain,fSeason,HLV,mkScene,closeOv,FTALK,FOLK,N2,fkSt,WKJ,WKX,wkCheck,fUpdate,CROPS,mkMax,save,HW:()=>HW,MN:()=>MN,MNQ:()=>MNQ,hwTo,hwGo,HNEAR:()=>HNEAR,TPOI,mnScene,mnGen,MNL,renderTown,mnS};'+s[e:]
 open(R/'_t.html','w',encoding='utf8').write(t)

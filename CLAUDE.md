@@ -15,7 +15,7 @@ Cindy（高中／高職英文老師）做給學生背單字的養寵＋農場網
 
 ## 檔案結構
 - `index.html`：整個遊戲（單一檔案）。主程式在一個 `{...}` 區塊裡。
-- `src/farm.js`、`src/market.js`、`src/folk.js`、`src/wood.js`、`src/walk.js`、`src/mine.js`、`src/orchard.js`、`src/fish.js`、`src/weather.js`、`src/cover.js`：農場、市集、新居民、木工坊、走路、鐵匠鋪＋礦坑、果園、釣魚、天氣、封面模組，**注入**到 index.html 的 `/*FARM_START*/` 與 `/*FARM_END*/` 之間（位置在 `function welcome(){adoptOv(true)}` 之前），內容 = farm.js + market.js + folk.js + wood.js + walk.js + mine.js + orchard.js + fish.js + weather.js + cover.js（順序以 `dev/tools/build.py` 為準）。
+- `src/farm.js`、`src/market.js`、`src/folk.js`、`src/wood.js`、`src/walk.js`、`src/mine.js`、`src/orchard.js`、`src/fish.js`、`src/shops.js`、`src/weather.js`、`src/cover.js`：農場、市集、新居民、木工坊、走路、鐵匠鋪＋礦坑、果園、釣魚、商店街、天氣、封面模組，**注入**到 index.html 的 `/*FARM_START*/` 與 `/*FARM_END*/` 之間（位置在 `function welcome(){adoptOv(true)}` 之前），內容 = farm.js + market.js + folk.js + wood.js + walk.js + mine.js + orchard.js + fish.js + weather.js + cover.js（順序以 `dev/tools/build.py` 為準）。
 - `src/farm.css`：注入在 `/*FARMCSS*/` 之後、`</style>` 之前。新 CSS 規則請**加在最後面**（早期曾把新規則加在前面，結果被舊規則蓋掉）。
 - 改完 src 後重建：`python3 dev/tools/build.py`（JS 和 CSS 一起注入）。原理：
   ```python
@@ -56,6 +56,8 @@ Cindy（高中／高職英文老師）做給學生背單字的養寵＋農場網
 - **工具升級**（`src/mine.js` 的 `TLJ`，鐵匠鋪「🔨 升級工具」，買了十字鎬才有）：十字鎬 `S.mn.tp`、澆水壺 `S.mn.tc`＝0–3（原本／銅／銀／金）。費用：銅礦 6＋20 枚、銀礦 8＋40 枚、金礦 8＋寶石（鎬 2、壺 1）＋80 枚。讀英文訂單答對 3 題全對就升級（馬上完成），翻譯在升級後顯示。效果：十字鎬愛心 3／4／4／5、多挖 1 個的機率 0／0／25%／50%；澆水壺答對 1 題澆 1／2／3／4 格（`fCan`、`fWaterN`）。
 - **果園**（`src/orchard.js`，圖在 `orchard/`，用 `dev/tools/cut_orchard.py` 切）：農場解鎖後就能去，6 個位置，李爺爺送 1 棵免費樹苗，之後每棵 60 枚。讀英文種植說明、答 3 題全對才種下。小樹澆水 6 次長大（1 題澆 `fCan()` 棵，忘記澆水不會枯），長大後不用澆水。櫻桃春、桃子夏、蘋果秋、橘子冬；結果季每 3 天採 1 次、每次 2 個，答 3 題決定星等（3 對 ★3、2 對 ★2、其他 ★1）。水果＝`CROPS` 第 8–11 種（季節欄填 9），放在 `S.fm.bag`，出貨箱、市集、送禮共用，不能放升級機；每位居民的最愛多 1 種水果。存在 `S.fm.or`。
 - **釣魚**（`src/fish.js`，圖在 `fish/`，用 `dev/tools/cut_fish.py` 切）：地圖左下角河邊。用品店買釣竿 40 枚、香香魚餌 10 枚 5 份。每天 8 次；浮標出現 ❗ 後 3.5 秒內拉竿，太慢不扣次數。稀有度 1／2／3 要答對 1／2／2 題（稀有用高一級的字），答錯 2 題就跑掉；15% 是垃圾（+1 枚）。每季 3 種魚（冬天 2 種＋傳說魚），雨天、魚餌提高稀有機率。金鱗鯉王只在冬天，每次 3%（魚餌 8%），答對 5 題，放生 +60 枚，每個冬天 1 次。颱風天不能釣。每種魚有英文介紹。存在 `S.fs`（`got`＝[次數,最大公分]，給圖鑑用）。
+- **商店街**（`src/shops.js`，圖在 `shops/`，用 `dev/tools/cut_shops.py` 切）：花店（蘇阿姨）、麵包店（阿翔）每樣 10 枚，用英文回答店員 1 題才買得到（`SHQ`）。餐廳：跟傑克叔做 8 道料理（`RCP`，英文食譜，第一次答 3 題、之後 1 題，工本費 5），可賣、送禮、帶去礦坑補滿愛心（麵包補 1 顆，礦坑上方 🍞）。民宿（淑芬姐）、餐廳每週一有**英文採購單**（`POT`，`poNow`）：學生自己讀懂要什麼、幾個、哪天以前，從背包裝箱送出，全對才有獎金，錯了可重裝。送禮多了花、麵包、料理、魚；每位居民最愛的 3 樣禮物在 `GFV`，附英文線索。存在 `S.gb`、`S.rc`、`S.fm.po`、`S.fm.fr[id].lx`。共用的「閱讀＋選擇題」元件是 `rqStart`。
+- **攻略沒有性別限制**：主角男女只影響外觀；之後做告白、約會劇情也一樣（6 位：阿哲、阿翔、阿海、曉晴、可欣、安妮）。完整的原始規劃在 `dev/plan/農場準備清單.pdf`。
 - 測試時可設 `window.FDAY` 指定日期（只在 `_t.html` 有效）。
 
 ## 待辦（依順序）

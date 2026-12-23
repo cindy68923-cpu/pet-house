@@ -58,7 +58,8 @@ function fUpdate(){fMig(S.fm);wxApply();const F=S.fm,d=fDay(),rain=fRain(d),se=f
  (F.gh||[]).forEach(p=>{if(p.s===2&&p.g<CROPS[p.c][4]&&d-p.lw>=3){p.s=3;p.why='dry'}}); // 溫室：不受換季影響，也淋不到雨
  if(dead){save();setTimeout(()=>openOv(`<h2>🍂 換季了</h2><p>現在是${SEAS[se][0]}天。上一季沒有收成的 <b>${dead}</b> 格作物都枯萎了。</p><p class="sub">農場主人要有責任心：季末記得算好天數，成熟了就趕快收成！點枯萎的格子可以清掉重種。</p><div class="row"><button class="pri" data-close>知道了</button></div>`),300)}}
 // ---- 農場畫面 ----
-const FG={x0:13,dx:18.5,w:17,y0:38,dy:14},FG2={x0:12,dx:15.2,w:14,y0:36,dy:11.3},FGG={x0:27,dx:24,w:22,y0:40,dy:20};
+// h＝格子高度，一定要比 dy（上下間距）小，田地才不會疊在一起
+const FG={x0:13,dx:18.7,w:17,y0:37,dy:16.4,h:15.2},FG2={x0:12,dx:15.4,w:14,y0:36,dy:12.6,h:11.6},FGG={x0:27,dx:24,w:22,y0:40,dy:23.5,h:21.8};
 // 格子位置：擴大後的田地（20 格）保留原本 12 格的排列，新的格子加在右邊和下面
 const fPos=(i,n)=>n<=4?[i%2,i/2|0]:n<=12||i<12?[i%4,i/4|0]:i<15?[4,i-12]:[i-15,3];
 function fStage(p){const C=CROPS[p.c],f=p.g/C[4];return f>=1?3:f<.34?1:2}
@@ -66,7 +67,7 @@ function fTileIdx(p,d){if(p.s===0)return 0;if(p.s===3)return 3;if(p.s===2&&p.lw=
 function fPlotsHTML(P,g,off,d){const cv=wxCovOn(d);return P.map((p,i)=>{const [c,r]=fPos(i,P.length),x=g.x0+c*g.dx,y=g.y0+r*g.dy;let crop='',tag='';
   if(p.s===2){const st=fStage(p),ripe=st===3;crop=cropPic(p.c,st,'fcp'+(p.t==='g'?' gold':'')+(p.hurt?' hu-'+p.hurt:''));if(p.hurt)tag=`<em class="ftag bad">${P.length>12?(p.hurt==='typhoon'?'🌀':'🥶'):p.hurt==='typhoon'?'🌀 倒了':'🥶 凍傷'}</em>`;else if(ripe)tag=`<em class="ftag ok">${p.t&&p.t!=='1'?tLbl(p.t)+(P.length>12?'':' 收成'):P.length>12?'🧺':'可以收成'}</em>`;else if(p.lw<d)tag='<em class="ftag">💧</em>'}
   if(p.s===3)tag='<em class="ftag bad">枯萎</em>';
-  return `<button class="fplot" data-fp="${i+off}" style="left:${x}%;top:${y}%;width:${g.w}%;z-index:${10+r}" aria-label="${off?'溫室':''}第 ${i+1} 格"><i class="ftl" style="background-position:${fTileIdx(p,d)*100/3}% 0"></i>${crop}${!off&&p.s===2&&cv?`<i class="fcov ${cv}"></i>`:''}${tag}</button>`}).join('')}
+  return `<button class="fplot" data-fp="${i+off}" style="left:${x}%;top:${y}%;width:${g.w}%;height:${g.h}%;z-index:${10+r}" aria-label="${off?'溫室':''}第 ${i+1} 格"><i class="ftl" style="background-position:${fTileIdx(p,d)*100/3}% 0"></i>${crop}${!off&&p.s===2&&cv?`<i class="fcov ${cv}"></i>`:''}${tag}</button>`}).join('')}
 const fThirst=(P,d=fDay())=>P.filter(p=>p.s===2&&!p.hurt&&p.g<CROPS[p.c][4]&&p.lw<d).length,fRipe=P=>P.filter(p=>p.s===2&&p.g>=CROPS[p.c][4]).length;
 function renderGh(){const F=S.fm,d=fDay(),t=$('#town'),n=fThirst(F.gh);SCN=null;T=null;t.className='room tscn s-farm s-gh';t.style.backgroundImage='url(farm/bg_gh.webp)';
  t.innerHTML=`<div class="stop"><button data-fb="field">⬅ 農場</button><b>🏡 溫室</b></div>${fPlotsHTML(F.gh,FGG,GHI,d)}<div class="spanel fpanel"><span>${n?`還有 <b>${n}</b> 格需要澆水（答對 1 題澆 ${fCan()} 格）`:'四季的種子都能種，換季也不會枯死'}</span>${n?'<button class="pri" data-fb="water">🚿 澆水</button>':''}<button data-fb="seed">🌰 買種子</button><button data-fb="help">❓</button></div>`}

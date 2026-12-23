@@ -1,4 +1,4 @@
-#town.s-farm .fplot{position:absolute;aspect-ratio:240/184;padding:0;margin:0;background:none;border:0;box-shadow:none;min-height:0;cursor:pointer;border-radius:12px}
+#town.s-farm .fplot{position:absolute;padding:0;margin:0;background:none;border:0;box-shadow:none;min-height:0;cursor:pointer;border-radius:12px}
 #town.s-farm .fplot:hover .ftl,#town.s-farm .fplot:focus-visible .ftl{filter:brightness(1.12)}
 #town .ftl{position:absolute;inset:0;background:url(farm/tiles.webp) 0 0/400% 100% no-repeat;pointer-events:none}
 #town .fcp{position:absolute;left:5%;width:90%;aspect-ratio:200/230;bottom:28%;background:url(farm/crops.webp) 0 0/600% 800% no-repeat;pointer-events:none}
@@ -248,3 +248,5 @@ body.cm.dk #park .phud{top:62px}@media (orientation:landscape) and (max-height:5
 @media (max-width:430px){body.cm #cmhud{gap:4px}body.cm #cmhud button{padding:3px 7px;font-size:13px;gap:3px}body.cm #cmhud .pc svg,body.cm #cmhud .pc img,body.cm #cmhud .pc i.sp1{width:24px}body.cm #cmhud .sndc{padding:3px 6px}}
 /* 公園的貓狗：坐著的圖比走路大，縮到一致 */
 #park .pcat .sprs{transform-origin:50% 100%}#park .pcat[data-pose=sit] .sprs,#park .pcat[data-pose=sitf] .sprs{transform:scale(.78)}
+/* 農田：作物稍小、標籤置中 */
+#town .fplot .fcp{left:10%;width:80%}#town .fplot .ftag.ok{animation-name:ftbob}@keyframes ftbob{50%{transform:translate(-50%,-3px)}}

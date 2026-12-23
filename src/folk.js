@@ -70,8 +70,9 @@ dashan:[
 const FKG={1:.25,2:.5,3:.75,g:1.5},FKTALK=.25,FKFAV=.25;
 const fkSpots=[[29.5,77],[59.5,77],[54.5,3]];
 var FKQ=null;
-const fkSt=id=>{const F=S.fm;F.fr=F.fr||{};return F.fr[id]=F.fr[id]||{f:0,t:0,g:0,lk:[]}};
-const fkAdd=(id,n)=>{const s=fkSt(id);s.f=Math.min(10,Math.round((s.f+n)*100)/100)};
+const FKNP={zhe:'trainer',qing:'girl'}; // 這兩位的好感度和小鎮委託共用
+const fkSt=id=>{const F=S.fm;F.fr=F.fr||{};const s=F.fr[id]=F.fr[id]||{f:0,t:0,g:0,lk:[]};if(FKNP[id])s.f=Math.min(10,npcSt(FKNP[id]).f||0);return s};
+const fkAdd=(id,n)=>{const s=fkSt(id);s.f=Math.min(10,Math.round((s.f+n)*100)/100);if(FKNP[id])npcSt(FKNP[id]).f=s.f};
 const fkTxt=n=>({.25:'¼',.5:'½',.75:'¾'})[n%1]?(Math.floor(n)||'')+({.25:'¼',.5:'½',.75:'¾'})[n%1]:String(n);
 const fkToday=()=>{const d=fDay();return [0,1,2].map(i=>N2[(d+i*3)%9])};
 // 5 顆心、10 顆心的謝禮：當季種子
@@ -81,9 +82,9 @@ function fkReward(id){const s=fkSt(id),F=S.fm,cs=CROPS.map((c,i)=>i).filter(i=>C
 function fkTownHTML(){if(!S.fm)return '';const d=fDay();return fkToday().map((id,i)=>{const s=fkSt(id);return `<button class="fkm" data-fk="${id}" style="left:${fkSpots[i][0]}%;top:${fkSpots[i][1]}%" aria-label="${N2NAME[id]}">${npc2Pic(id,s.t===d?'h':'n')}<span>${s.t===d?'':'💬 '}${N2NAME[id]}</span></button>`}).join('')}
 function fkTownBtn(){return S.fm?'<div class="mkbtns fkbtn"><button data-fklist>👥 居民</button></div>':''}
 function fkRefresh(){if(tab==='town'&&$('#town').classList.contains('tmap')){renderTown();renderView()}}
-function fkList(){const d=fDay();openOv(`<h2>👥 鎮上的居民</h2><p class="sub">每天可以跟每位居民聊天 1 次、送禮 1 次。</p><div class="fkgrid">${N2.map(id=>{const s=fkSt(id);return `<button class="fkc" data-fk="${id}"><i>${npc2Pic(id)}</i><b>${N2NAME[id]}</b><small>❤️ ${fkTxt(s.f)}／10</small><small>${s.t===d?'✅':'💬'} 聊天 ${s.g===d?'✅':'🎁'} 送禮</small></button>`}).join('')}</div><div class="row"><button data-close>關閉</button></div>`)}
+function fkList(){const d=fDay();openOv(`<h2>👥 鎮上的居民</h2><p class="sub">每天可以跟每位居民聊天 1 次、送禮 1 次。💗＝有專屬故事的人，❗＝有新的劇情或信件。</p><div class="fkgrid">${N2.concat(N3).map(id=>{const s=fkSt(id);return `<button class="fkc" data-fk="${id}"><i>${npc2Pic(id)}</i><b>${N2NAME[id]} ${loRdy(id)||loNew(id)>0?'❗':loMark(id)}</b><small>❤️ ${fkTxt(s.f)}／10</small><small>${s.t===d?'✅':'💬'} 聊天 ${s.g===d?'✅':'🎁'} 送禮</small></button>`}).join('')}</div><div class="row"><button data-close>關閉</button></div>`)}
 function fkOv(id,mood,line,extra=''){FKQ=null;const s=fkSt(id),d=fDay(),lk=FOLK[id][1].map(c=>s.lk.includes(c)?CROPS[c][1]:'？？？').join('、');
- openOv(`<div class="npcov"><div class="npcp">${npc2Pic(id,mood||'n')}</div><div><h2>${N2NAME[id]}</h2><p class="sub">${FOLK[id][0]}</p><p class="sub">好感度 ${heartsHTML(s.f)}</p><p class="sub">最愛的作物和水果：${lk}<br>最愛的禮物：${gfLk(id)}</p>${gfHint(id)}<p class="sub">5 顆心：★2 當季種子 ×3${s.r5?' ✅':''}<br>10 顆心：🌟金色當季種子 ×1${s.r10?' ✅':''}</p>${line?`<div class="bubble">${line}</div>`:''}${extra}</div></div>
+ openOv(`<div class="npcov"><div class="npcp">${npc2Pic(id,mood||'n')}</div><div><h2>${N2NAME[id]} ${loMark(id)}</h2><p class="sub">${FOLK[id][0]}</p><p class="sub">好感度 ${heartsHTML(s.f)}</p><p class="sub">最愛的作物和水果：${lk}<br>最愛的禮物：${gfLk(id)}</p>${gfHint(id)}<p class="sub">5 顆心：★2 當季種子 ×3${s.r5?' ✅':''}<br>10 顆心：🌟金色當季種子 ×1${s.r10?' ✅':''}</p>${line?`<div class="bubble">${line}</div>`:''}${extra}</div></div>${loBox(id)}
  <div class="row"><button data-fklist>👥 其他居民</button><button data-fkgift="${id}" ${s.g===d?'disabled':''}>${s.g===d?'今天送過禮了':'🎁 送禮'}</button><button class="pri" data-fktalk="${id}" ${s.t===d?'disabled':''}>${s.t===d?'今天聊過了':'💬 聊天'}</button><button data-close>關閉</button></div>`)}
 function fkTalk(id){const s=fkSt(id);if(s.t===fDay())return;const q=deck('fk_'+id,FTALK[id],1)[0];FKQ={id,q,ops:shuf(q[2].slice()),lock:false};
  openOv(`<div class="npcov"><div class="npcp">${npc2Pic(id)}</div><div><h2>${N2NAME[id]}</h2><div class="bubble fken">${esc(q[0])}</div></div></div><div class="q fken" style="margin:12px 0 6px">${esc(q[1])}</div><div class="opts mkop">${FKQ.ops.map((o,i)=>`<button data-fka="${i}">${esc(o)}</button>`).join('')}</div><div id="fkr" style="min-height:24px;margin-top:8px"></div><div class="row" id="fkb"><button data-fk="${id}">等一下再聊</button></div>`)}

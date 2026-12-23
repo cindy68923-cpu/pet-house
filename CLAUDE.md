@@ -15,7 +15,7 @@ Cindy（高中／高職英文老師）做給學生背單字的養寵＋農場網
 
 ## 檔案結構
 - `index.html`：整個遊戲（單一檔案）。主程式在一個 `{...}` 區塊裡。
-- `src/farm.js`、`src/market.js`、`src/folk.js`、`src/wood.js`、`src/walk.js`、`src/mine.js`、`src/orchard.js`、`src/fish.js`、`src/shops.js`、`src/places.js`、`src/helper.js`、`src/book.js`、`src/code.js`、`src/weather.js`、`src/cover.js`：農場、市集、新居民、木工坊、走路、鐵匠鋪＋礦坑、果園、釣魚、商店街、車站和圖書館、寵物小幫手、圖鑑、天氣、封面模組，**注入**到 index.html 的 `/*FARM_START*/` 與 `/*FARM_END*/` 之間（位置在 `function welcome(){adoptOv(true)}` 之前），內容 = farm.js + market.js + folk.js + wood.js + walk.js + mine.js + orchard.js + fish.js + weather.js + cover.js（順序以 `dev/tools/build.py` 為準）。
+- `src/farm.js`、`src/market.js`、`src/folk.js`、`src/wood.js`、`src/walk.js`、`src/mine.js`、`src/orchard.js`、`src/fish.js`、`src/shops.js`、`src/places.js`、`src/helper.js`、`src/book.js`、`src/love.js`、`src/music.js`、`src/code.js`、`src/weather.js`、`src/cover.js`：農場、市集、新居民、木工坊、走路、鐵匠鋪＋礦坑、果園、釣魚、商店街、車站和圖書館、寵物小幫手、圖鑑、天氣、封面模組，**注入**到 index.html 的 `/*FARM_START*/` 與 `/*FARM_END*/` 之間（位置在 `function welcome(){adoptOv(true)}` 之前），內容 = farm.js + market.js + folk.js + wood.js + walk.js + mine.js + orchard.js + fish.js + weather.js + cover.js（順序以 `dev/tools/build.py` 為準）。
 - `src/farm.css`：注入在 `/*FARMCSS*/` 之後、`</style>` 之前。新 CSS 規則請**加在最後面**（早期曾把新規則加在前面，結果被舊規則蓋掉）。
 - 改完 src 後重建：`python3 dev/tools/build.py`（JS 和 CSS 一起注入）。原理：
   ```python
@@ -61,8 +61,11 @@ Cindy（高中／高職英文老師）做給學生背單字的養寵＋農場網
 - **寵物小幫手**（`src/helper.js`，圖在 `help/`，用 `dev/tools/cut_book.py` 切）：成年而且快樂 60 以上（陸龜親密度 60 以上）的寵物，每隻每天幫忙 1 次、每種工作每天 1 次。看英文情況選出正確的英文口令，2 題全對才出動（`HPJ`）。狗：顧田 +6 枚、嗅寶（種子或金幣）、叼籃子（市集多擺 1 種）；貓：抓老鼠（種子 ×2）、招財貓（客人 +2）；陸龜：吃雜草（3 格免澆水）、吉祥物（每筆 +1 枚）。存在 `S.hp`。
 - **圖鑑與稱號**（`src/book.js`，圖在 `book/`）：入口在背包、成果卡、小鎮卡片。單字答對 1／3／5 次＝★／★★／★★★（`wcAdd`，存在 `S.wc`）。分頁：單字、作物、食譜、礦石、魚、寵物、居民日記（3、8 顆心各一篇，`DIA`）、稱號。`BTTL` 有 21 個徽章稱號（條件照規劃書；礦坑改為打敗鼴鼠大王、市集改為單季 300 枚），每個 +10 枚，和舊稱號共用 `S.titles`、`S.title`。收集紀錄 `S.dx`。
 - **小鎮委託**：5 題**全對才算完成**（+5 枚、好感度 +¼）；沒全對給小獎勵（答對 3 題以上 2 枚、1–2 題 1 枚，每位居民每天 1 次），列出答錯的字，可以再挑戰（Cindy 決定）。之後的新任務也照這個原則。
+- **心形劇情、約會、告白**（`src/love.js`）：阿哲、曉晴、阿翔、可欣、阿海、安妮。2／4／6／8 顆心各一段劇情（6、8 是約會；3 題全對才往下，+5 枚；沒全對給小獎勵、每位每天 1 次），10 顆心可以說出心意：**告白**要一束告白花束（`fl_vow`，花店 150 枚，有人到 10 顆心且看完 4 段劇情才會上架，不能送禮），5 題較難的英文全對才成功，成功才扣花束，不會被拒絕、不扣好感度；**特別的人只能一位**（`S.lov.sp`），選了不能改。也可以選「最好的朋友」（3 題、不用花束、不限人數、獎勵一樣）。結局送羈絆稱號（`l_角色`）、+20 枚、3 封信（每 7 天 1 封，讀懂 +3）。劇情維持清新，不寫結婚、不寫肢體親密。存在 `S.lov`。阿哲、曉晴＝委託的 trainer、girl，好感度共用 `S.npc`（`FKNP`），也能聊天、送禮。
+- **配樂**（`src/music.js`）：全部是程式即時演奏的原創曲，不用音檔。`MUS`＝和弦＋旋律、`MUP`＝伴奏、`MUL`＝主奏樂器，`muScn()` 決定哪個畫面放哪首（農場、市集、木工坊／鐵匠鋪、礦坑、果園、河邊、商店街、車站、圖書館／博物館、約會告白）；家裡、學校、小鎮地圖沿用原本兩首。
+- **電腦版全螢幕**：電腦和手機共用同一套版面（`body.cm` 永遠開啟），大畫面再加 `body.dk`（寬 860、高 521 以上）把字放大；選單在左邊。小鎮地圖整張顯示不裁切。右上「⛶ 全螢幕」用瀏覽器的 Fullscreen API。舊的右側清單不再顯示，新功能的入口要放在畫面上或「🗺️ 地點」裡。
 - **短存檔代碼 PV2**（`src/code.js`）：單字只記編號＋預先讀過範本的壓縮器＋每個中文字裝 14 位元，長度約為舊代碼的十分之一以下（舊的 PV1 仍可讀取；產生時會立刻讀回來核對，不對就自動改用 PV1）。⚠️ **不能改**：`WORDS` 的英文和順序、`byLvU`／`USIZE`、`CM_PRE`、`cmRun`、`pkSave`／`upSave`，改了學生存的舊代碼就會讀錯；中文解釋可以改。要新增單字或改格式，請另外做 PV3 並保留 PV2 讀取（含當時的單字順序）。
-- **攻略沒有性別限制**：主角男女只影響外觀；之後做告白、約會劇情也一樣（6 位：阿哲、阿翔、阿海、曉晴、可欣、安妮）。完整的原始規劃在 `dev/plan/農場準備清單.pdf`。
+- **攻略沒有性別限制**：主角男女只影響外觀，告白、約會劇情也一樣（6 位：阿哲、阿翔、阿海、曉晴、可欣、安妮）。完整的原始規劃在 `dev/plan/農場準備清單.pdf`。
 - 測試時可設 `window.FDAY` 指定日期（只在 `_t.html` 有效）。
 
 ## 待辦（依順序）

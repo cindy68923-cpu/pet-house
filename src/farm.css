@@ -160,3 +160,9 @@ body.cm #town .hwtl{left:132px;bottom:3%;flex-direction:row}body.cm #town.tmap .
 @media(orientation:landscape) and (max-height:520px){.hwpk img{width:auto;height:38dvh}.hwpk button{padding:6px}}
 #town .fwtv{z-index:12}#town .fwtv .wxdot{position:absolute;right:-28%;top:-190%;font-size:13px;width:18px;line-height:18px}#town .fwtv span{position:relative}
 @container (max-width:560px){#town .fwtv{left:5.5%}#town .fwtv .wxdot{right:-4px;top:-32px}}
+/* 主角走路圖 */
+.hwim{display:block;width:100%;aspect-ratio:280/412;background-size:300% 300%;background-repeat:no-repeat;background-position:0 0;position:relative}.hwim-s{background-position-y:50%}.hwim-u{background-position-y:100%}
+#town .hero .hwim{filter:drop-shadow(0 1px 1px #0005)}#town .hero.fl .hwim{transform:scaleX(-1)}#town .hero.mv .hwim{animation:hwsp .56s step-end infinite}
+#town .hero:has(.hwim)::before{content:"";position:absolute;left:18%;right:18%;bottom:-2%;height:9%;border-radius:50%;background:#0004}
+@keyframes hwsp{0%,50%{background-position-x:0}25%{background-position-x:50%}75%{background-position-x:100%}}
+#town .hero:has(.hwim){width:4.7%;min-width:34px}#town .mnw .hero:has(.hwim){width:calc(var(--ts)*.8);min-width:0}#town .hero:has(.hwim)::before{bottom:-1%;height:7%}

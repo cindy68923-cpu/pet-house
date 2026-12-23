@@ -1,8 +1,10 @@
 /* ===== 走路：操控主角（小鎮地圖、礦坑共用） =====
    HW＝目前場景 {el,can(x,y),sp,size:[w,h],step,x,y,pois(),place(),mine}。單位：小鎮 x 0–200、y 0–100；礦坑＝格。
-   操作：方向鍵／WASD、右下搖桿、點地面自動走。之後有 G75 走路圖時，只要改 heroSVG。主角性別 S.hero＝'m'／'f'，玩家自己選。 */
+   操作：方向鍵／WASD、右下搖桿、點地面自動走。走路圖＝hero/{m,f}_walk.webp（礦工帽 _walkh），由 dev/tools/walk_sheet.py 產生；HSPR 有列的才用圖，其餘用 heroSVG 畫。主角性別 S.hero＝'m'／'f'，玩家自己選。 */
 var HW=null,HJ=null,TP=null,HNEAR=null;const HK={};
-function heroSVG(d,hat,g=S.hero){const fem=g==='f',F='#f6cfa8',H='#5a3b28',O='#5b3a26',G='#4f7f5a',R='#e8735a';
+const HSPR={m:1};
+function heroSVG(d,hat,g=S.hero){if(HSPR[g])return `<span class="hwim hwim-${d}" style="background-image:url(hero/${g}_walk${hat?'h':''}.webp)"></span>`;
+ const fem=g==='f',F='#f6cfa8',H='#5a3b28',O='#5b3a26',G='#4f7f5a',R='#e8735a';
  const cap=hat?`<path d="M14 25Q14 6 30 6Q46 6 46 25Z" fill="#f2b632" stroke="${O}" stroke-width="1.6"/><path d="M10 26Q30 19 50 26Q48 30 30 28Q12 30 10 26Z" fill="#dd9a22" stroke="${O}" stroke-width="1.4"/>${d==='u'?'':`<circle cx="${d==='s'?40:30}" cy="15" r="5" fill="#fff6c9" stroke="${O}" stroke-width="1.5"/>`}`
   :`<path d="M17 21Q18 5 30 6Q42 5 43 21Z" fill="#a8713f" stroke="${O}" stroke-width="1.6"/><path d="M17 17Q30 21 43 17L43 21Q30 25 17 21Z" fill="${R}"/><ellipse cx="30" cy="22.5" rx="22" ry="4.6" fill="#b98049" stroke="${O}" stroke-width="1.6"/>`;
  const leg=(x,c)=>`<g class="lg ${c}"><rect x="${x}" y="64" width="8" height="12" rx="3" fill="#c9a56b" stroke="${O}" stroke-width="1.3"/><rect x="${x-1}" y="73" width="10" height="7" rx="3" fill="#7a4a2b" stroke="${O}" stroke-width="1.3"/></g>`;

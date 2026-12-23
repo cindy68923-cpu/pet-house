@@ -250,3 +250,5 @@ body.cm.dk #park .phud{top:62px}@media (orientation:landscape) and (max-height:5
 #park .pcat .sprs{transform-origin:50% 100%}#park .pcat[data-pose=sit] .sprs,#park .pcat[data-pose=sitf] .sprs{transform:scale(.78)}
 /* 農田：作物稍小、標籤置中 */
 #town .fplot .fcp{left:10%;width:80%}#town .fplot .ftag.ok{animation-name:ftbob}@keyframes ftbob{50%{transform:translate(-50%,-3px)}}
+.fileft{text-align:center;margin:10px 0 0;font-size:15px}
+@media (orientation:landscape) and (max-height:520px){#box .fipic.big{height:84px;width:auto;max-width:200px;object-fit:contain;margin:0 auto}#box .fipic.big~h2{margin:4px 0}#box .fipic.big~p{margin:4px 0}#box .fipic.big~.fileft{margin-top:6px}}

@@ -241,3 +241,8 @@ body.cm.dk.zm #room,body.cm.dk #room,body.cm.dk #park{width:min(100%,calc((100dv
 body.cm.dk #town .tmw{display:flex;align-items:center;justify-content:center;overflow:hidden}body.cm.dk #town .tmi{height:min(100%,50cqw);flex:none}}
 @media (orientation:landscape){body.cm.dk #town.s-mine .stop{top:64px!important}}
 body.cm.dk #town .fnpc span,body.cm.dk #town.s-farm button>span:not([class]){font-size:16px}
+/* 公園散步的主角 */
+#park .hero{position:absolute;width:12.5%;transform:translate(-50%,-96%);pointer-events:none}#park .hero .hwim{filter:drop-shadow(0 2px 2px #0005)}#park .hero.fl .hwim{transform:scaleX(-1)}#park .hero.mv .hwim{animation:hwsp .56s step-end infinite}#park .hero::before{content:"";position:absolute;left:18%;right:18%;bottom:-1%;height:7%;border-radius:50%;background:#0004}
+body.cm.dk #park .phud{top:62px}@media (orientation:landscape) and (max-height:520px){body.cm #park .phud{top:54px}}
+@media (max-width:1180px){#cmhud .dlb{display:none}}#toast{pointer-events:none}
+@media (max-width:430px){body.cm #cmhud{gap:4px}body.cm #cmhud button{padding:3px 7px;font-size:13px;gap:3px}body.cm #cmhud .pc svg,body.cm #cmhud .pc img,body.cm #cmhud .pc i.sp1{width:24px}body.cm #cmhud .sndc{padding:3px 6px}}

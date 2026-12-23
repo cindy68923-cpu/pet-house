@@ -2058,7 +2058,7 @@ document.addEventListener('click',e=>{
 /* ===== 農場（第一階段） ===== */
 // 作物：[id,中文,英文,季節0春1夏2秋3冬,天數,種子價,市價]
 const CROPS=[['cabbage','高麗菜','cabbage',0,3,6,12],['strawberry','草莓','strawberry',0,4,8,18],['corn','玉米','corn',1,4,8,18],['watermelon','西瓜','watermelon',1,5,12,28],['sweetpotato','地瓜','sweet potato',2,3,6,12],['pumpkin','南瓜','pumpkin',2,5,12,28],['radish','白蘿蔔','radish',3,3,6,12],['cauliflower','花椰菜','cauliflower',3,4,10,22]];
-const FBG=['bg','bg_summer','bg','bg']; // 春夏秋冬的農場背景；收到 G63、G64 後換後兩個
+const FBG=['bg','bg_summer','bg_autumn','bg']; // 春夏秋冬的農場背景；收到 G64 後換最後一個
 const SEAS=[['春','spring'],['夏','summer'],['秋','autumn'],['冬','winter']];
 const FM_LV=1,FUP_MAX=5,FM_MACH=100,FGOLD=[.1,.2];
 var FQ=null,FWQ=null,FGH=0; // FGH=1：目前在溫室裡

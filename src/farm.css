@@ -147,3 +147,16 @@ body.cm #town .hwtl{left:132px;bottom:3%;flex-direction:row}body.cm #town.tmap .
 @media(orientation:portrait){#cover .cvtop{margin-top:clamp(12px,5.5dvh,80px)}#cover .cvt{font-size:clamp(48px,min(17vw,10dvh),120px);line-height:1.12}#cover .cvt span{display:block}#cover .cvt i{display:none}#cover .cvt .cvt2{font-size:.78em}}
 @media(orientation:landscape) and (max-height:520px){#cover .cven{margin:0 0 5px;font-size:12px;line-height:1.3}#cover .cvtop{margin-top:6px}#cover .cvt{font-size:min(7.6vw,14dvh)}}
 @media(orientation:portrait) and (max-height:740px){#cover .cvpets img{width:min(94vw,43dvh)}#cover .cvpets img:first-child{width:min(80vw,35dvh);margin-bottom:-2vw}}
+/* 天氣 */
+#town .fwtv{left:2.5%;top:26%;width:8%}#town .fwtv span{margin-top:-4%}#town .wxdot{display:inline-block;width:1.35em;line-height:1.35em;border-radius:50%;background:#c4553a;color:#fff;font-style:normal;text-align:center;animation:npcbob 1.4s ease-in-out infinite}
+#town .fcp.hu-typhoon{transform:rotate(68deg);transform-origin:50% 88%;filter:saturate(.75)}#town .fcp.hu-cold{filter:saturate(.35) brightness(1.12) hue-rotate(40deg)}
+#town .fcov{position:absolute;left:4%;right:4%;top:2%;bottom:22%;pointer-events:none;border-radius:6px;clip-path:polygon(9% 0,91% 0,100% 100%,0 100%);opacity:.72}
+#town .fcov.typhoon{background:repeating-linear-gradient(45deg,#2f8a4d 0 1.5px,#0000 1.5px 7px),repeating-linear-gradient(-45deg,#2f8a4d 0 1.5px,#0000 1.5px 7px),#7cc58a44;box-shadow:inset 0 0 0 2px #2f8a4d}
+#town .fcov.cold{background:repeating-linear-gradient(90deg,#fff6e3 0 9px,#efe0c4 9px 11px);opacity:.62}
+.wxnews{font-size:17px;margin-top:8px}.wxsay{min-height:34px;padding:4px 12px;font-size:14px}.fqpic.wxtv{width:92px}
+#town .fwtv{left:6%}.fchips span{color:#3b2a20}
+@container (max-width:560px){#town.s-farm:not(.s-gh) .stop{top:auto!important;bottom:2.5%!important}}
+.hwpk img{display:block;width:100%;max-width:210px;height:auto;filter:drop-shadow(0 2px 3px #0003)}.hwpk button{padding:10px 8px;font-size:18px}
+@media(orientation:landscape) and (max-height:520px){.hwpk img{width:auto;height:38dvh}.hwpk button{padding:6px}}
+#town .fwtv{z-index:12}#town .fwtv .wxdot{position:absolute;right:-28%;top:-190%;font-size:13px;width:18px;line-height:18px}#town .fwtv span{position:relative}
+@container (max-width:560px){#town .fwtv{left:5.5%}#town .fwtv .wxdot{right:-4px;top:-32px}}

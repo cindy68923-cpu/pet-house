@@ -15,7 +15,7 @@ Cindy（高中／高職英文老師）做給學生背單字的養寵＋農場網
 
 ## 檔案結構
 - `index.html`：整個遊戲（單一檔案）。主程式在一個 `{...}` 區塊裡。
-- `src/farm.js`、`src/market.js`、`src/folk.js`、`src/wood.js`、`src/walk.js`、`src/mine.js`、`src/cover.js`：農場、市集、新居民、木工坊、走路、鐵匠鋪＋礦坑、封面模組，**注入**到 index.html 的 `/*FARM_START*/` 與 `/*FARM_END*/` 之間（位置在 `function welcome(){adoptOv(true)}` 之前），內容 = farm.js + market.js + folk.js + wood.js + walk.js + mine.js + cover.js。
+- `src/farm.js`、`src/market.js`、`src/folk.js`、`src/wood.js`、`src/walk.js`、`src/mine.js`、`src/weather.js`、`src/cover.js`：農場、市集、新居民、木工坊、走路、鐵匠鋪＋礦坑、天氣、封面模組，**注入**到 index.html 的 `/*FARM_START*/` 與 `/*FARM_END*/` 之間（位置在 `function welcome(){adoptOv(true)}` 之前），內容 = farm.js + market.js + folk.js + wood.js + walk.js + mine.js + weather.js + cover.js。
 - `src/farm.css`：注入在 `/*FARMCSS*/` 之後、`</style>` 之前。新 CSS 規則請**加在最後面**（早期曾把新規則加在前面，結果被舊規則蓋掉）。
 - 改完 src 後重建：`python3 dev/tools/build.py`（JS 和 CSS 一起注入）。原理：
   ```python
@@ -37,6 +37,7 @@ Cindy（高中／高職英文老師）做給學生背單字的養寵＋農場網
 - 測試需要 Playwright：`pip install playwright && python -m playwright install chromium`。
 
 ## 遊戲重點設定（已實作）
+- **天氣**（`src/weather.js`）：`fWx(日期)`＝sun／rain／typhoon／cold，由日期算出，全班一樣。每個夏天 1 次颱風、每個冬天 1 次寒流，都在平日；兩天前開始在 📺 天氣預報（農場左上的電視，英文短文＋理解題，答對 +2 枚，每天 1 次）播報。看過預報、答對 2 題就能保護整片田（`S.fm.cov`）；沒保護的作物受傷（`p.hurt`），不長大也不能收成，答 1 題救 1 格，不會直接死。溫室不受影響。夏天雨天背景 `bg_rain2.webp` 是由 G62 合成的。
 - **封面**（`src/cover.js`，貓狗圖在 `cover/`）：每次打開都先看到。新玩家輸入名字 → 領養貓狗並取名字；有存檔的顯示「歡迎回來」，按了才進遊戲。名字只是稱呼，**不是帳號**，換裝置要用備份代碼。收到 G73／G74 後換 `.cvbg` 背景圖。
 - **桌面圖示**：`cover/icon-*.png`（銀灰折耳貓＋單字書），捷徑名稱「字語大陸」。**不要加 manifest 或 `apple-mobile-web-app-capable`**：會改變捷徑的開啟方式，學生可能看不到原本的進度。
 - 農場**一開始就開放**（`FM_LV=1`，Cindy 決定），領養完、關掉分級測驗後，鎮公所寄英文信；居民、市集、鐵匠鋪也跟著開放。季節 14 天一換，換季時沒收成的作物全部枯死（有警告、倒數、換季彈窗）。
@@ -59,11 +60,11 @@ Cindy（高中／高職英文老師）做給學生背單字的養寵＋農場網
 2. ~~遊戲改名~~（已完成）。封面背景等 G73／G74 收到後更換；標題字用程式加（`src/cover.js`）。
 3. 第二階段（礦坑、鐵匠鋪、走路已完成）：主角換圖（G75a、G75b）、工具升級（G70，可用礦石）、寵物小幫手（G29）、**釣魚**（排在礦坑之後：G58–G61d，釣竿在用品店買，魚上鉤跳題目，稀有魚題目較難，傳說魚「金鱗鯉王」只在冬天出現）。
 4. 第三階段：民宿（G39、淑芬姐 G43）、餐廳（G40、料理 G41＋G41_cauli、傑克叔 G44、Emma G45）、花店／麵包店（G46、商品 G71/G72）、果園（G66–G68）、車站（G69）、圖書館＋博物館（G56，博物館放在圖書館裡面）。
-5. 天氣：晴、雨、颱風（夏天才有，用 G65）、寒流（G50，不下雪）；電視天氣預報 G51_fix。農場四季背景 G62–G64。
+5. ~~天氣~~（已完成：雨、颱風、寒流、電視天氣預報、農場四季背景）。
 6. 圖鑑（G53，6 色書籤：作物、料理、礦石、化石、魚、稱號）與稱號徽章（G54、G55，共 20 個）。
 
 ## 素材狀態
 - 第一～三批（G01–G61d）都已收到並檢查過，放在 `dev/art/`。
 - **第四批：G62、G63、G64（夏、秋、冬農場）已收到並上線**（`farm/bg_summer.webp`、`bg_autumn.webp`、`bg_winter.webp`，季節背景對照在 farm.js 的 `FBG`）。
-- **G65（夏天颱風農場）已收到、核對過，等做天氣系統時使用。
-- **第四批其餘（G66–G74，加上主角 G75a、G75b、G76a、G76b）還沒畫**，清單在 `dev/plan/生圖清單第四批.md`。Cindy 會一張一張傳圖，收到後：存成 `dev/art/G編號.webp`、用 `cut.py` 確認物件切得開、跟清單逐項核對，再用表格回報。
+- **G65（夏天颱風農場）已收到並上線（`farm/bg_typhoon.webp`）。G76a、G76b（男生、女生主角正式造型）已收到並切好放在 `hero/`（`m_`／`f_`＋`n` 微笑、`h` 大笑、`s` 驚訝、`full` 全身），選主角畫面已使用；走路小人等 G75a、G75b。
+- **第四批其餘（G66–G74，加上主角 G75a、G75b）還沒畫**，清單在 `dev/plan/生圖清單第四批.md`。Cindy 會一張一張傳圖，收到後：存成 `dev/art/G編號.webp`、用 `cut.py` 確認物件切得開、跟清單逐項核對，再用表格回報。

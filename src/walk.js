@@ -18,7 +18,7 @@ function heroSVG(d,hat,g=S.hero){const fem=g==='f',F='#f6cfa8',H='#5a3b28',O='#5
 const heroHTML=()=>`<div class="hero" data-d="d">${heroSVG('d',hwHat())}</div>`,hwHat=()=>!!(S.mn&&S.mn.hat);
 const hwUI=()=>`<button class="hwgo pri hide" data-hwgo></button><div class="hwpad" aria-hidden="true"><i></i></div>`;
 const hwTownUI=()=>`<div class="hwtl"><button data-hwpick aria-label="換主角"><i>${heroSVG('d',hwHat())}</i>主角</button><button data-hwmap>🗺️ 地點</button></div>`;
-function hwPick(){openOv(`<h2>選擇你的主角</h2><p class="sub">之後在小鎮按「主角」，隨時可以換。</p><div class="hwpk">${[['m','男生'],['f','女生']].map(([k,n])=>`<button data-hwset="${k}" class="${S.hero===k?'on':''}">${heroSVG('d',hwHat(),k)}<b>${n}</b></button>`).join('')}</div>`)}
+function hwPick(){openOv(`<h2>選擇你的主角</h2><p class="sub">之後在小鎮按「主角」，隨時可以換。</p><div class="hwpk">${[['m','男生'],['f','女生']].map(([k,n])=>`<button data-hwset="${k}" class="${S.hero===k?'on':''}"><img src="hero/${k}_n.webp" alt=""><b>${n}</b></button>`).join('')}</div>`)}
 function hwPlaces(){const L=[...document.querySelectorAll('#town .tmi .hot')].filter(b=>!b.classList.contains('soon'));openOv(`<h2>🗺️ 要去哪裡？</h2><div class="hwpl">${L.map(b=>`<button data-hwjump="${b.title||b.getAttribute('aria-label').replace(/（.*/,'')}">${esc(b.textContent)}</button>`).join('')}</div><div class="row"><button data-close>關閉</button></div>`)}
 document.addEventListener('click',e=>{let b;if(e.target.closest('[data-hwpick]'))return hwPick();if(e.target.closest('[data-hwmap]'))return hwPlaces();
  if(b=e.target.closest('[data-hwset]')){S.hero=b.dataset.hwset;save();closeOv();if($('#town').classList.contains('tmap'))renderTown();return}

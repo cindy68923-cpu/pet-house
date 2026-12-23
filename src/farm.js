@@ -12,7 +12,7 @@ const fSeason=(d=fDay())=>Math.floor((d+3)/14)%4;
 const fSDay=(d=fDay())=>(d+3)%14+1;
 const fLeft=(d=fDay())=>14-fSDay(d)+1;
 const fWkend=(d=fDay())=>(d+3)%7>=5;
-const fRain=(d=fDay())=>{if(fSeason(d)>1)return false;let x=(d*2654435761)>>>0;x^=x>>>13;x=Math.imul(x,1274126177)>>>0;return x%100<25};
+const fRain0=d=>{if(fSeason(d)>1)return false;let x=(d*2654435761)>>>0;x^=x>>>13;x=Math.imul(x,1274126177)>>>0;return x%100<25},fRain=(d=fDay())=>fWx(d)==='rain'||fWx(d)==='typhoon'; // 天氣在 weather.js
 const fShip=c=>Math.round(CROPS[c][6]*.6),fShipK=k=>Math.round(fShip(fKc(k))*TM[fKt(k)]);
 const fIco=k=>`<img class="fico" src="farm/i_${k}.webp" alt="">`;
 const cropPic=(c,col,cls='fcp')=>`<i class="${cls}" style="background-position:${col*20}% ${c*100/7}%"></i>`;
@@ -52,7 +52,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-fqa]');if(
  const u=e.target.closest('[data-fup]');if(u)return fUpGo(u.dataset.fup,u.dataset.hard==='1');
 });
 // ---- 每日更新：下雨自動澆水、枯萎 ----
-function fUpdate(){fMig(S.fm);const F=S.fm,d=fDay(),rain=fRain(d),se=fSeason(d);let dead=0;F.plots.forEach(p=>{if(p.s!==2)return;const C=CROPS[p.c];if(p.se==null)p.se=fSeason(p.pd??d);if(p.se!==se){p.s=3;p.why='season';dead++;return}if(p.g>=C[4])return;if(rain&&p.lw<d){p.g++;p.lw=d;p.rain=d}if(p.g<C[4]&&d-p.lw>=3){p.s=3;p.why='dry'}});
+function fUpdate(){fMig(S.fm);wxApply();const F=S.fm,d=fDay(),rain=fRain(d),se=fSeason(d);let dead=0;F.plots.forEach(p=>{if(p.s!==2)return;const C=CROPS[p.c];if(p.se==null)p.se=fSeason(p.pd??d);if(p.se!==se){p.s=3;p.why='season';delete p.hurt;dead++;return}if(p.g>=C[4])return;if(p.hurt){if(d-p.lw>=3){p.s=3;p.why='dry';delete p.hurt}return}if(rain&&p.lw<d){p.g++;p.lw=d;p.rain=d}if(p.g<C[4]&&d-p.lw>=3){p.s=3;p.why='dry'}});
  (F.gh||[]).forEach(p=>{if(p.s===2&&p.g<CROPS[p.c][4]&&d-p.lw>=3){p.s=3;p.why='dry'}}); // 溫室：不受換季影響，也淋不到雨
  if(dead){save();setTimeout(()=>openOv(`<h2>🍂 換季了</h2><p>現在是${SEAS[se][0]}天。上一季沒有收成的 <b>${dead}</b> 格作物都枯萎了。</p><p class="sub">農場主人要有責任心：季末記得算好天數，成熟了就趕快收成！點枯萎的格子可以清掉重種。</p><div class="row"><button class="pri" data-close>知道了</button></div>`),300)}}
 // ---- 農場畫面 ----
@@ -61,32 +61,33 @@ const FG={x0:13,dx:18.5,w:17,y0:38,dy:14},FG2={x0:12,dx:15.2,w:14,y0:36,dy:11.3}
 const fPos=(i,n)=>n<=4?[i%2,i/2|0]:n<=12||i<12?[i%4,i/4|0]:i<15?[4,i-12]:[i-15,3];
 function fStage(p){const C=CROPS[p.c],f=p.g/C[4];return f>=1?3:f<.34?1:2}
 function fTileIdx(p,d){if(p.s===0)return 0;if(p.s===3)return 3;if(p.s===2&&p.lw===d)return 2;return 1}
-function fPlotsHTML(P,g,off,d){return P.map((p,i)=>{const [c,r]=fPos(i,P.length),x=g.x0+c*g.dx,y=g.y0+r*g.dy;let crop='',tag='';
-  if(p.s===2){const st=fStage(p),ripe=st===3;crop=cropPic(p.c,st,'fcp'+(p.t==='g'?' gold':''));if(ripe)tag=`<em class="ftag ok">${p.t&&p.t!=='1'?tLbl(p.t)+(P.length>12?'':' 收成'):P.length>12?'🧺':'可以收成'}</em>`;else if(p.lw<d)tag='<em class="ftag">💧</em>'}
+function fPlotsHTML(P,g,off,d){const cv=wxCovOn(d);return P.map((p,i)=>{const [c,r]=fPos(i,P.length),x=g.x0+c*g.dx,y=g.y0+r*g.dy;let crop='',tag='';
+  if(p.s===2){const st=fStage(p),ripe=st===3;crop=cropPic(p.c,st,'fcp'+(p.t==='g'?' gold':'')+(p.hurt?' hu-'+p.hurt:''));if(p.hurt)tag=`<em class="ftag bad">${P.length>12?(p.hurt==='typhoon'?'🌀':'🥶'):p.hurt==='typhoon'?'🌀 倒了':'🥶 凍傷'}</em>`;else if(ripe)tag=`<em class="ftag ok">${p.t&&p.t!=='1'?tLbl(p.t)+(P.length>12?'':' 收成'):P.length>12?'🧺':'可以收成'}</em>`;else if(p.lw<d)tag='<em class="ftag">💧</em>'}
   if(p.s===3)tag='<em class="ftag bad">枯萎</em>';
-  return `<button class="fplot" data-fp="${i+off}" style="left:${x}%;top:${y}%;width:${g.w}%;z-index:${10+r}" aria-label="${off?'溫室':''}第 ${i+1} 格"><i class="ftl" style="background-position:${fTileIdx(p,d)*100/3}% 0"></i>${crop}${tag}</button>`}).join('')}
-const fThirst=(P,d=fDay())=>P.filter(p=>p.s===2&&p.g<CROPS[p.c][4]&&p.lw<d).length,fRipe=P=>P.filter(p=>p.s===2&&p.g>=CROPS[p.c][4]).length;
+  return `<button class="fplot" data-fp="${i+off}" style="left:${x}%;top:${y}%;width:${g.w}%;z-index:${10+r}" aria-label="${off?'溫室':''}第 ${i+1} 格"><i class="ftl" style="background-position:${fTileIdx(p,d)*100/3}% 0"></i>${crop}${!off&&p.s===2&&cv?`<i class="fcov ${cv}"></i>`:''}${tag}</button>`}).join('')}
+const fThirst=(P,d=fDay())=>P.filter(p=>p.s===2&&!p.hurt&&p.g<CROPS[p.c][4]&&p.lw<d).length,fRipe=P=>P.filter(p=>p.s===2&&p.g>=CROPS[p.c][4]).length;
 function renderGh(){const F=S.fm,d=fDay(),t=$('#town'),n=fThirst(F.gh);SCN=null;T=null;t.className='room tscn s-farm s-gh';t.style.backgroundImage='url(farm/bg_gh.webp)';
  t.innerHTML=`<div class="stop"><button data-fb="field">⬅ 農場</button><b>🏡 溫室</b></div>${fPlotsHTML(F.gh,FGG,GHI,d)}<div class="spanel fpanel"><span>${n?`還有 <b>${n}</b> 格需要澆水（每格答對 1 題）`:'四季的種子都能種，換季也不會枯死'}</span>${n?'<button class="pri" data-fb="water">🚿 澆水</button>':''}<button data-fb="seed">🌰 買種子</button><button data-fb="help">❓</button></div>`}
-function renderFarm(){if(!S.fm)return;fUpdate();if(FGH&&S.fm.gh)return renderGh();FGH=0;const F=S.fm,d=fDay(),rain=fRain(d),t=$('#town');SCN=null;T=null;t.className='room tscn s-farm';t.style.backgroundImage=`url(farm/${rain?'bg_rain':FBG[fSeason(d)]}.webp)`;
- const thirsty=F.plots.filter(p=>p.s===2&&p.g<CROPS[p.c][4]&&p.lw<d).length;
- let h=`<div class="stop"><b>${fIco(['spring','summer','autumn','winter'][fSeason()])} ${SEAS[fSeason()][0]}・第 ${fSDay()}／14 天<small class="fleft${fLeft()<=3?' warn':''}">${fLeft()===1?'今天換季前最後一天':'還有 '+fLeft()+' 天換季'}</small> ${rain?fIco('rain')+' 下雨':fIco('sun')+' 晴'}</b>${fWkend()?'<b>🧺 週末市集</b>':''}</div>`;
+function renderFarm(){if(!S.fm)return;fUpdate();if(FGH&&S.fm.gh)return renderGh();FGH=0;const F=S.fm,d=fDay(),rain=fRain(d),t=$('#town');SCN=null;T=null;t.className='room tscn s-farm';t.style.backgroundImage=`url(farm/${wxBg(d)}.webp)`;
+ const wx=fWx(d),wp=wxPanel(),thirsty=F.plots.filter(p=>p.s===2&&!p.hurt&&p.g<CROPS[p.c][4]&&p.lw<d).length;
+ let h=`<div class="stop"><b>${fIco(['spring','summer','autumn','winter'][fSeason()])} ${SEAS[fSeason()][0]}・第 ${fSDay()}／14 天 ${fIco(wx)} ${WXN[wx]}<small class="fleft${fLeft()<=3?' warn':''}">${fLeft()===1?'今天換季前最後一天':'還有 '+fLeft()+' 天換季'}</small></b>${fWkend()?'<b>🧺 週末市集</b>':''}</div>`;
  h+=`<button class="fobj fship${F.gh?' lf':''}" data-fb="ship" aria-label="出貨箱"><img src="farm/t_ship.webp" alt=""><span>出貨箱</span></button>`+(F.mach?`<button class="fobj fup" data-fb="up" aria-label="種子升級機"><img src="farm/m0.webp" alt=""><span>種子升級機</span></button>`:'')+(F.gh?`<button class="fobj fgh" data-fb="gh" aria-label="溫室"><img src="farm/ghouse.webp" alt=""><span>溫室${fRipe(F.gh)?' 🧺':fThirst(F.gh)?' 💧':''}</span></button>`:'');
- h+=fPlotsHTML(F.plots,F.plots.length>12?FG2:FG,0,d);
+ h+=wxTvObj();h+=fPlotsHTML(F.plots,F.plots.length>12?FG2:FG,0,d);
  const risk=F.plots.filter(p=>p.s===2&&p.g<CROPS[p.c][4]&&CROPS[p.c][4]-p.g>fLeft()-(p.lw<d?0:1)).length,ripeN=F.plots.filter(p=>p.s===2&&p.g>=CROPS[p.c][4]).length;
- h+=`<div class="spanel fpanel"><span>${fLeft()<=3&&(ripeN||risk)?`<b class="fwarn">⚠️ 還有 ${fLeft()} 天換季！${ripeN?`${ripeN} 格可以收成，`:''}${risk?`${risk} 格來不及成熟，`:''}換季時沒收成的會枯死</b>`:rain?'今天下雨，作物自動澆好水了！':thirsty?`還有 <b>${thirsty}</b> 格需要澆水（每格答對 1 題）`:'點田地格子：開墾、播種、澆水、收成'}</span>${thirsty&&!rain?`<button class="pri" data-fb="water">🚿 澆水</button>`:''}${fWkend()?'<button class="pri" data-fplace="market">🧺 市集</button>':''}<button data-fb="seed">🌰 買種子</button><button data-fb="help">❓</button></div>`;
+ h+=`<div class="spanel fpanel"><span>${wp?wp[0]:fLeft()<=3&&(ripeN||risk)?`<b class="fwarn">⚠️ 還有 ${fLeft()} 天換季！${ripeN?`${ripeN} 格可以收成，`:''}${risk?`${risk} 格來不及成熟，`:''}換季時沒收成的會枯死</b>`:rain?'今天下雨，作物自動澆好水了！':thirsty?`還有 <b>${thirsty}</b> 格需要澆水（每格答對 1 題）`:'點田地格子：開墾、播種、澆水、收成'}</span>${wp?wp[1]:''}${thirsty&&!rain?`<button class="pri" data-fb="water">🚿 澆水</button>`:''}${fWkend()?'<button class="pri" data-fplace="market">🧺 市集</button>':''}<button data-fb="seed">🌰 買種子</button><button data-fb="help">❓</button></div>`;
  t.innerHTML=h}
 function fRefresh(){if(tab==='farm'){renderFarm();renderView()}}
 function fPlot(i){const F=S.fm,p=fP(i),d=fDay();
  if(p.s===0)return fqStart({title:'🪓 開墾這塊地',sub:()=>'答對 1 題就能把草地翻成可以播種的土（答錯可以再答一題）',pic:'<img class="fqpic" src="farm/t_hoe.webp" alt="">',each:ok=>{if(ok){p.s=1}return !ok},stop:()=>fRefresh(),end:f=>{closeOv();if(f.ok)toast('翻好土了！可以播種了');fRefresh()}});
  if(p.s===1)return fSeedPick(i);
  if(p.s===3){p.s=1;delete p.c;delete p.why;save();toast('清掉枯萎的作物了，可以重新播種');return fRefresh()}
+ if(p.hurt)return wxFix(p);
  const C=CROPS[p.c];
  if(p.g>=C[4])return fHarvest(i);
  if(p.lw>=d)return toast(`今天已經澆過水了，${C[1]}還要再長 ${C[4]-p.g} 天`);
  fqStart({title:`🚿 幫${C[1]}澆水`,sub:()=>`答對 1 題就能澆水（再 ${C[4]-p.g} 天成熟）`,pic:'<img class="fqpic" src="farm/t_can.webp" alt="">',each:ok=>{if(ok)fWater(p);return !ok},stop:()=>fRefresh(),end:f=>{closeOv();if(f.ok)toast('澆好水了！');fRefresh()}})}
 function fWater(p){const d=fDay();if(p.lw<d){p.g++;p.lw=d}}
-function fWaterAll(){const F=S.fm,d=fDay(),L=()=>fHere().filter(p=>p.s===2&&p.g<CROPS[p.c][4]&&p.lw<d);if(!L().length)return toast('都澆好了！');
+function fWaterAll(){const F=S.fm,d=fDay(),L=()=>fHere().filter(p=>p.s===2&&!p.hurt&&p.g<CROPS[p.c][4]&&p.lw<d);if(!L().length)return toast('都澆好了！');
  fqStart({title:'🚿 幫作物澆水',sub:()=>`每答對 1 題澆 1 格・還有 ${L().length} 格`,pic:'<img class="fqpic" src="farm/t_can.webp" alt="">',stopTxt:'先澆到這裡',each:ok=>{if(ok){const p=L()[0];if(p)fWater(p)}return L().length>0},end:()=>{closeOv();toast('全部澆好水了！');fRefresh()},stop:()=>fRefresh()})}
 function fSeedPick(i){const G=i>=GHI,F=S.fm,ks=fSort(F.seeds),se=fSeason();
  if(!ks.length)return openOv(`<h2>🌰 沒有種子</h2><p>先去買種子吧！現在是${SEAS[se][0]}天，可以種${CROPS.filter(c=>c[3]===se).map(c=>c[1]).join('、')}。</p><div class="row"><button data-close>關閉</button><button class="pri" data-fb="seed">買種子</button></div>`);
@@ -116,7 +117,7 @@ function fUpGo(k,hard){const F=S.fm,t=fKt(k);if(!F.bag[k]||t==='g'||fUpLeft()<=0
    const nk=ok?fK(c,nt):null;
    openOv(`<div style="text-align:center"><img class="fqpic big" src="farm/${ok?'m2':'m0'}.webp" alt=""><h2>${nt==='g'?'✨ 出現金色種子了！':ok?'🌰 做出種子了！':'這次沒有成功'}</h2>${ok?seedPic(nk,'fcpi big'):''}<p>答對 ${f.ok}／3 題。${ok?`得到 <b>${fName(nk)}種子 ×${cnt}</b>！${cnt===2?'（挑戰題加倍）':''}${t==='3'&&nt==='3'?'這次沒抽到金色，種出 ★3 作物再來試試看！':''}`:`${tLbl(t)} ${CROPS[c][1]}還給你了，3 題全對才會成功喔！`}</p></div><div class="row"><button class="pri" data-close>好</button></div>`);fRefresh()}})}
 // ---- 說明、側欄、背包 ----
-function fHelp(){openOv(`<h2>🌱 農場怎麼玩</h2><ul class="fhelp"><li>點<b>草地</b>：答對 1 題就能開墾。</li><li>點<b>翻好的土</b>：選種子種下去。</li><li>每天<b>澆水</b>：每格答對 1 題，澆過水才會長大。下雨天會自動澆好。</li><li>連續 3 天沒澆水，作物會枯萎。</li><li>成熟了就點它<b>收成</b>，拿到出貨箱賣、等週末市集，或送給鎮上的居民。</li><li>季節每 14 天換一次（每季有 2 次週末市集），每季能種的作物不一樣。</li><li><b>換季時，沒收成的作物（包括已經成熟的）全部會枯死！</b>季末要算好天數，成熟了就趕快收成。</li><li><b>溫室</b>：請木工坊的大山師傅蓋。四季的種子都能種，換季也不會枯死；但是淋不到雨，每天都要自己澆水。</li><li><b>更大的田地</b>：也可以請大山師傅開墾，從 12 格變成 20 格。</li><li><b>種子升級機</b>：在種子店花 ${FM_MACH} 枚金幣買。放進 1 個作物答 3 題，全對就做出高一星的種子（選挑戰題可以做出 2 包）：★1 作物 → ★2 種子 → ★2 作物 → ★3 種子 → ★3 作物 → 有機會做出 🌟金色種子。星等越高賣越貴。🌟金色作物不能放進升級機。</li></ul><div class="row"><button class="pri" data-close>知道了</button></div>`)}
+function fHelp(){openOv(`<h2>🌱 農場怎麼玩</h2><ul class="fhelp"><li>點<b>草地</b>：答對 1 題就能開墾。</li><li>點<b>翻好的土</b>：選種子種下去。</li><li>每天<b>澆水</b>：每格答對 1 題，澆過水才會長大。下雨天會自動澆好。</li><li>連續 3 天沒澆水，作物會枯萎。</li><li><b>📺 天氣預報</b>：每天用英文播報明天和後天的天氣，答對問題 +2 枚金幣。</li><li>夏天會有<b>颱風</b>、冬天會有<b>寒流</b>，來的前兩天預報就會說。看完預報、答對 2 題就能保護整片田；沒保護的作物會受傷，要答題救回來。溫室不受影響。</li><li>成熟了就點它<b>收成</b>，拿到出貨箱賣、等週末市集，或送給鎮上的居民。</li><li>季節每 14 天換一次（每季有 2 次週末市集），每季能種的作物不一樣。</li><li><b>換季時，沒收成的作物（包括已經成熟的）全部會枯死！</b>季末要算好天數，成熟了就趕快收成。</li><li><b>溫室</b>：請木工坊的大山師傅蓋。四季的種子都能種，換季也不會枯死；但是淋不到雨，每天都要自己澆水。</li><li><b>更大的田地</b>：也可以請大山師傅開墾，從 12 格變成 20 格。</li><li><b>種子升級機</b>：在種子店花 ${FM_MACH} 枚金幣買。放進 1 個作物答 3 題，全對就做出高一星的種子（選挑戰題可以做出 2 包）：★1 作物 → ★2 種子 → ★2 作物 → ★3 種子 → ★3 作物 → 有機會做出 🌟金色種子。星等越高賣越貴。🌟金色作物不能放進升級機。</li></ul><div class="row"><button class="pri" data-close>知道了</button></div>`)}
 function fmView(){const F=S.fm;if(!F)return '';fMig(F);const sd=fSort(F.seeds),bg=fSort(F.bag);
  return `<h2>🌱 我的農場</h2><p class="sub">${SEAS[fSeason()][0]}天第 ${fSDay()}／14 天・農場答題 <b class="num">${F.qa[0]}</b> 題答對</p><h3 class="fh3">種子</h3>${sd.length?`<div class="fchips">${sd.map(k=>`<span>${seedPic(k,'fcpi sm')}${fName(k)} ×${F.seeds[k]}</span>`).join('')}</div>`:'<p class="empty">沒有種子</p>'}<h3 class="fh3">收成的作物</h3>${bg.length?`<div class="fchips">${bg.map(k=>`<span>${itemPic(k,'fcpi sm')}${fName(k)} ×${F.bag[k]}</span>`).join('')}</div>`:'<p class="empty">還沒有收成</p>'}<div class="row" style="justify-content:flex-start"><button data-fb="seed">🌰 買種子</button><button data-fb="ship">📦 出貨箱</button>${F.mach?'<button data-fb="up">⚙️ 種子升級機</button>':''}${F.gh?'<button data-fb="gh">🏡 溫室</button>':''}<button data-fb="help">❓ 怎麼玩</button></div>`}
 function fmBagAppend(){if(!S.fm)return;const F=S.fm;fMig(F);const bg=fSort(F.bag),sd=fSort(F.seeds);if(!bg.length&&!sd.length)return;

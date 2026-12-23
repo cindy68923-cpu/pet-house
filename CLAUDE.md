@@ -64,5 +64,5 @@ Cindy（高中／高職英文老師）做給學生背單字的養寵＋農場網
 
 ## 素材狀態
 - 第一～三批（G01–G61d）都已收到並檢查過，放在 `dev/art/`。
-- **第四批：G62（夏天農場）、G63（秋天農場）已收到並上線**（`farm/bg_summer.webp`、`bg_autumn.webp`，季節背景對照在 farm.js 的 `FBG`）。
-- **第四批其餘（G64–G74，加上主角 G75a、G75b、G76a、G76b）還沒畫**，清單在 `dev/plan/生圖清單第四批.md`。Cindy 會一張一張傳圖，收到後：存成 `dev/art/G編號.webp`、用 `cut.py` 確認物件切得開、跟清單逐項核對，再用表格回報。
+- **第四批：G62、G63、G64（夏、秋、冬農場）已收到並上線**（`farm/bg_summer.webp`、`bg_autumn.webp`、`bg_winter.webp`，季節背景對照在 farm.js 的 `FBG`）。
+- **第四批其餘（G65–G74，加上主角 G75a、G75b、G76a、G76b）還沒畫**，清單在 `dev/plan/生圖清單第四批.md`。Cindy 會一張一張傳圖，收到後：存成 `dev/art/G編號.webp`、用 `cut.py` 確認物件切得開、跟清單逐項核對，再用表格回報。

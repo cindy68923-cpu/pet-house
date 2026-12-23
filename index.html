@@ -212,6 +212,13 @@ body.cm #town .hwtl{left:132px;bottom:3%;flex-direction:row}body.cm #town.tmap .
 @media(orientation:landscape) and (max-height:520px){#cover .cvtop{margin-top:6px}#cover .cvt{font-size:min(8vw,17dvh)}#cover .cvf{padding:5px 9px;bottom:calc(6px + env(safe-area-inset-bottom))}#cover .cvf input,#cover .cvf .pri{min-height:40px}#cover .cvf .fb{order:-1}#cover .cvby{bottom:calc(8px + env(safe-area-inset-bottom))}}
 @media(orientation:landscape){#cover .cven,#cover .cvt{position:relative;z-index:1}}
 @media(orientation:landscape) and (max-width:780px){#cover .cvf label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#cover .cvf input{width:120px;font-size:16px}#cover .cvf .cvld{padding:4px 6px}}
+/* 封面直式：G74（名字欄放在天空、三隻動物完整露出）；較寬的平板名字列放最下面的草地 */
+@media(orientation:portrait){#cover .cvbg{top:0;-webkit-mask-image:none;mask-image:none;background:url(cover/bg_tall.webp) center bottom/cover no-repeat}#cover .cvpets{display:none}
+#cover .cvtop{z-index:1;margin-top:clamp(10px,3.6dvh,60px)}#cover .cvt{font-size:clamp(44px,min(17vw,9dvh),120px)}#cover .cven{margin-bottom:clamp(6px,1.4dvh,16px)}
+#cover .cvf{width:min(350px,90vw);padding:9px 10px;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 8px;border-radius:18px;background:#fffaf0d9}
+#cover .cvf label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#cover .cvf input{flex:1;width:120px;min-width:0;min-height:44px}#cover .cvf .pri{min-height:44px;padding-left:14px;padding-right:14px}#cover .cvf .cvld{width:100%;min-height:34px;padding:2px}#cover .cvf .fb{order:-1;width:100%}#cover .cvhi{width:100%}}
+@media(orientation:portrait) and (min-aspect-ratio:13/20){#cover .cvt{font-size:min(11.4vw,9dvh);line-height:1.15}#cover .cvt span,#cover .cvt i,#cover .cvt .cvt2{display:inline;font-size:1em}#cover .cvtop{position:static}#cover .cvt,#cover .cven{position:relative;z-index:1}
+#cover .cvf{position:absolute;z-index:1;bottom:calc(56px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:92vw}#cover .cvf input{width:200px}#cover .cvf .cvld{width:auto}#cover .cvhi{width:auto;margin:0 8px}}
 </style>
 <script src="kk.js?v=1" defer></script></head>
 <body>
@@ -2704,14 +2711,13 @@ const wxCovOn=(d=fDay())=>S.fm.cov>=d?wxBad(S.fm.cov):'';
 document.addEventListener('click',e=>{const g=q=>e.target.closest(q);let b;if(g('[data-wxtv]'))return wxTv();if(g('[data-wxsay]'))return ttsSpeak(wxNews().en);if(b=g('[data-wxa]'))return wxAns(+b.dataset.wxa);if(g('[data-wxcov]'))return wxCover();if(g('[data-wxfix]'))return wxFix()});
 /* ===== 封面 =====
    第一次玩：輸入名字 → 領養貓狗並取名字；已有存檔：歡迎回來 → 開始遊戲。
-   橫式背景＝cover/bg_wide.webp（G73）。收到 G74（直式）後，在 farm.css 最後加直式的 .cvbg 並隱藏 .cvpets。 */
+   背景：橫式＝cover/bg_wide.webp（G73）、直式＝cover/bg_tall.webp（G74）；版面在 farm.css 最後。 */
 let CVN='';
 function coverOff(){const c=$('#cover');if(c)c.remove()}
 function coverShow(old,go){coverOff();const c=document.createElement('div');c.id='cover';
  c.innerHTML=`<div class="cvbg"></div><div class="cvtop"><h1 class="cvt"><span>字語大陸</span><i>：</i><span class="cvt2">開拓者</span></h1><p class="cven" lang="en">Lexia: The Pioneers</p>
  <form class="cvf">${old?`<p class="cvhi">歡迎回來，<b>${esc(S.student)}</b>！</p>`:`<label for="wn">你的名字</label><input id="wn" maxlength="20" autocomplete="off" placeholder="請輸入名字" value="${esc(CVN)}"><div class="fb" id="cvw" role="alert"></div>`}
  <button class="pri" id="cvgo" type="submit">${old?'繼續遊戲':'開始遊戲'}</button>${old?'':'<button type="button" class="cvld" data-ld>📂 讀取存檔</button>'}</form></div>
- <div class="cvpets" aria-hidden="true"><img src="cover/b.webp" alt=""><img src="cover/a.webp?v=2" alt=""></div>
  <div class="cvby">製作人　${AUTHOR.replace(/^by /,'')}</div>`;
  document.body.appendChild(c);
  c.querySelector('form').onsubmit=e=>{e.preventDefault();if(old){coverOff();return go()}

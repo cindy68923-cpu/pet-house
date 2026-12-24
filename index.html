@@ -367,6 +367,8 @@ body.cm.dk #park .phud{top:62px}@media (orientation:landscape) and (max-height:5
 @media (max-aspect-ratio:1/1){#evfw{background:linear-gradient(#131967,transparent 45%) 0 100%/100% 62% no-repeat,url(fest/bg_newyear.webp) 50% 100%/auto 62% no-repeat,#131967}}
 @media (min-aspect-ratio:1/1){#evfw .evt{top:27%}#evfw .evn{margin-top:-8vh;font-size:clamp(80px,17vw,180px)!important}}
 @media (orientation:landscape) and (max-height:520px){.evh{aspect-ratio:auto;height:165px;padding-top:8px;background-position:50% calc(100% + 48px)}.evwc{aspect-ratio:auto;height:150px;padding-top:16px;background-position:50% calc(100% + 48px)}#evfw .evt{top:12%}#evfw .evn{margin-top:0}}
+
+#town .tmroof{display:none;position:absolute;inset:0;background-size:100% 100%;pointer-events:none;z-index:9;clip-path:polygon(29.8% 33%,31.6% 27.4%,35.4% 27.2%,35.4% 22.6%,36.1% 20.2%,36.7% 19%,37.3% 20.2%,38.1% 22.6%,38.2% 27.2%,42% 27.4%,43.9% 33%)}#town .bhall .tmroof{display:block}#town.tmap .npcm,body.cm.dk #town.tmap .npcm{width:5.6%;min-width:44px;max-width:none}
 </style>
 <script src="kk.js?v=2" defer></script></head>
 <body>
@@ -1639,11 +1641,11 @@ const TFARM=[['farm','農場','data-tfarm',[1,28,17,46]],['hall','鎮公所','da
 const tBox=b=>`left:${b[0]}%;top:${b[1]}%;width:${b[2]-b[0]}%;height:${b[3]-b[1]}%`;
 let TSX=null;
 function renderTown(){outSettle();if(OUT&&OUT.tmp)OUT=null;SCN=null;T=null;const t=$('#town');t.className='room tmap';t.style.backgroundImage='';const ss=['spring','summer','autumn','winter'][typeof fSeason==='function'?fSeason():0];
- const npc=(()=>{const pk=PLACES.find(p=>p[0]==='park');if(!pk||!placeOpen('park'))return '';const nb=nbToday(),d=npcDone(nb);return `<button class="npcm" data-npc="nb" style="left:74.8%;top:25%" aria-label="${NPCS[nb].name}">${PIC['npc_'+nb+(d?'_h':'_n')]}<span>${d?'謝謝你！':'💬 委託'}</span></button>`})();
+ const npc=(()=>{const pk=PLACES.find(p=>p[0]==='park');if(!pk||!placeOpen('park'))return '';const nb=nbToday(),d=npcDone(nb);return `<button class="npcm" data-npc="nb" style="left:81.4%;top:30%" aria-label="${NPCS[nb].name}">${PIC['npc_'+nb+(d?'_h':'_n')]}<span>${d?'謝謝你！':'💬 委託'}</span></button>`})();
  const pl=PLACES.map(p=>{const lk=!placeOpen(p[0]);return `<button class="hot${lk?' lk':''}" data-place-go="${p[0]}" aria-label="${p[1]}${lk?'（未開放）':''}" title="${p[1]}" style="${tBox(p[3])}"><span>${lk?'🔒 ':''}${p[1]}</span></button>`}).join('');
  const fm=TFARM.map(f=>S.fm?`<button class="hot" ${f[2]} aria-label="${f[1]}" title="${f[1]}" style="${tBox(f[3])}"><span>${f[1]}${f[0]==='market'&&fWkend()?' <em>開市中</em>':f[0]==='orchard'&&orRipe()?' <em>可採收</em>':''}</span></button>`:`<button class="hot lk" data-tsoon="${f[1]}" data-tlv="1" aria-label="${f[1]}（未開放）" style="${tBox(f[3])}"><span>🔒 ${f[1]}</span></button>`).join('');
  const so=TSOON.map(s=>`<button class="hot lk soon" data-tsoon="${s[1]}" aria-label="${s[1]}（施工中）" title="${s[1]}（施工中）" style="${tBox(s[2])}"><span>🚧</span></button>`).join('');
- t.innerHTML=`<div class="tmw"><div class="tmi" style="background-image:url(town/map_${ss}.webp?v=2)">${pl}${fm}${wkTownHot()}${wkBridgeHot()}${mnTownHot()}${S.fm?vhTownHot():''}${so}${npc}${fkTownHTML()}</div></div>${fkTownBtn()}${evTown()}`;
+ t.innerHTML=`<div class="tmw"><div class="tmi" style="background-image:url(town/map_${ss}.webp?v=3)">${pl}${fm}${wkTownHot()}${wkBridgeHot()}${mnTownHot()}${S.fm?vhTownHot():''}${so}${npc}${fkTownHTML()}</div></div>${fkTownBtn()}${evTown()}`;
  const w=t.querySelector('.tmw');requestAnimationFrame(()=>{if(TSX!=null)w.scrollLeft=TSX});w.addEventListener('scroll',()=>{TSX=w.scrollLeft},{passive:true});hwTown()}
 document.addEventListener('click',e=>{const s=e.target.closest('[data-tsoon]');if(s){return toast(s.dataset.tlv?`${s.dataset.tsoon}：先讀完鎮公所寄來的信，就能來囉！`:`🚧 ${s.dataset.tsoon}：Coming soon! 還在施工中，敬請期待`)}if(e.target.closest('[data-tfarm]'))return setTab('farm')});
 document.addEventListener('click',e=>{const g=e.target.closest('[data-place-go]');if(g)return goPlace(g.dataset.placeGo);if(e.target.closest('[data-town-back]')){renderTown();renderView()}});
@@ -2571,7 +2573,7 @@ dashan:[
  ["My lunch is always the same: rice, eggs, and fried cabbage. Without cabbage, I have no energy to work!","What gives Dashan energy to work?",["Cabbage","Coffee","Candy"],"我的午餐永遠一樣：白飯、蛋和炒高麗菜。沒有高麗菜，我就沒力氣工作！"],
  ["The old bridge near the mine is not safe now. Please stay away from it until I can repair it.","What does Dashan ask people to do?",["Keep away from the bridge","Help him cross the bridge","Meet him at the mine"],"礦坑附近的舊橋現在不安全。在我修好之前，請不要靠近那裡。"]]};
 const FKG={1:.25,2:.5,3:.75,g:1.5},FKTALK=.25,FKFAV=.25;
-const fkSpots=[[29.5,77],[59.5,77],[44.2,25]];
+const fkSpots=[[29.5,77],[59.5,77],[36.2,77]];
 var FKQ=null;
 const FKNP={zhe:'trainer',qing:'girl'}; // 這兩位的好感度和小鎮委託共用
 const fkSt=id=>{const F=S.fm;F.fr=F.fr||{};const s=F.fr[id]=F.fr[id]||{f:0,t:0,g:0,lk:[]};if(FKNP[id])s.f=Math.min(10,npcSt(FKNP[id]).f||0);return s};
@@ -2765,21 +2767,26 @@ const TROAD=[[15,83,68,83,2.4],[16,81,17,68,3],[17,68,18,56,2.6],[18,56,18.5,42,
 [46.4,28.6,51,30.6,1],[51,30.6,57,33,1],[57,33,65,34,1.1],[57.2,33,57.4,28,1.2],[57.4,28,60,23.6,1],[60,23.6,66,21.4,1],[66,21.4,71,22.2,1],[71,22.2,74.6,25.6,1],[74.6,25.6,77.6,30,1],[65,34,67.5,34.4,1],[67.5,34.4,70,32,1],[70,32,72.8,34.6,1],
 [79,26.4,77.8,30,1.4],[77.8,30,79.6,34,1.4],[79.6,34,77.4,39,1.4],[77.4,39,76.6,43,1.6],[76.6,43,79,47.4,1.6],[79,47.4,83,51.4,1.6],[83,51.4,86.4,57,1.6],[86.4,57,86.6,60,1.4],
 [69,75.4,72,74.6,1.4],[72,74.6,93.5,74.6,1],[20.6,83,20.6,89.5,1.8],[46.6,83,46.6,89.5,1.8],
-[12.2,26.4,15,25.8,1],[15,25.8,17,28.4,1],[17,28.4,19.5,29.8,1],[59.2,25,58.7,25.9,1],[72,58,68.7,57.6,1.1]]; // 最後一行：三間空房子的門口
+[12.2,26.4,15,25.8,1],[15,25.8,17,28.4,1],[17,28.4,19.5,29.8,1],[59.2,25,58.7,25.9,1],[72,58,68.7,57.6,1.1],
+[31,29,33.4,26.6,1],[33.4,26.6,38.8,26.5,1],[38.8,26.5,45.6,26.7,1]]; // 最後兩行：三間空房子的門口、鎮公所後面（學校到圖書館）
 const TBRG=[[79,26.4,81.2,28,1],[81.2,28,84.4,28.2,1],[84.4,28.2,88.4,25.6,1],[88.4,25.6,90.4,21.8,1.2],[90.4,21.8,93.6,17.6,1.4]];
 const TPOI=[['[data-place-go=home]',10,76.8],['[data-place-go=school]',25,24.6],['[data-libr],[data-tsoon="圖書館"]',45.6,25.8],['[data-fplace=hall],[data-tsoon="鎮公所"]',36.5,45.6],['[data-tfarm],[data-tsoon="農場"]',18.4,43],['[data-fplace=market],[data-tsoon="市集"]',25,58],['[data-place-go=water]',37.5,58.6],
 ['[data-place-go=vet]',52.4,49.4],['[data-place-go=salon]',59.4,49.4],['[data-place-go=free]',67.2,50.4],['[data-place-go=train]',57,61],['[data-place-go=park]',58.6,33.2],['[data-place-go=shop]',22.7,82.4],['[data-wk]',31,82.4],['[data-sh=flower],[data-tsoon="花店"]',38.5,82.4],['[data-sh=bakery],[data-tsoon="麵包店"]',46.2,82.4],['[data-smith]',54,82.4],['[data-sh=rest],[data-tsoon="餐廳"]',61.7,82.4],
 ['[data-stn],[data-tsoon="車站"]',79,74.6],['[data-sh=inn],[data-tsoon="民宿"]',93.2,74.6],['[data-orch],[data-tsoon="果園"]',84,52.5],['[data-wkbr]',79,26.6],['[data-minego]',93.4,17.8],['[data-river],[data-tsoon="河邊釣魚"]',20.6,89],['[data-vh="0"]',12.2,26.4],['[data-vh="1"]',59.2,25],['[data-vh="2"]',72,58]];
 let TCAN=null;
 function hwRoad(x,y){for(const L of TCAN.L){const ax=L[0]*2,ay=L[1],dx=L[2]*2-ax,dy=L[3]-ay,t=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy)));if(Math.hypot(ax+dx*t-x,ay+dy*t-y)<=L[4])return true}return false}
-function hwTown(){const t=$('#town'),w=t.querySelector('.tmw'),m=t.querySelector('.tmi');if(!m)return;TCAN={L:S.br?TROAD.concat(TBRG):TROAD};m.insertAdjacentHTML('beforeend',outPetHTML()+heroHTML());t.insertAdjacentHTML('beforeend',hwUI()+hwTownUI());if(!S.hero&&tab==='town')setTimeout(()=>{if(!S.hero&&tab==='town'&&$('#ov').classList.contains('hide'))hwPick()},350);
+function hwTown(){const t=$('#town'),w=t.querySelector('.tmw'),m=t.querySelector('.tmi');if(!m)return;TCAN={L:S.br?TROAD.concat(TBRG):TROAD};m.insertAdjacentHTML('beforeend',outPetHTML()+heroHTML()+`<div class="tmroof" style='background-image:${m.style.backgroundImage}'></div>`);t.insertAdjacentHTML('beforeend',hwUI()+hwTownUI());if(!S.hero&&tab==='town')setTimeout(()=>{if(!S.hero&&tab==='town'&&$('#ov').classList.contains('hide'))hwPick()},350);
  if(!TP||!hwRoad(TP[0],TP[1]))TP=[20,76.8];
  const P=TPOI.map(([q,x,y])=>{const b=m.querySelector(q);if(!b)return null;const n=b.title||b.getAttribute('aria-label').replace(/（.*/,''),lk=b.classList.contains('lk'),sn=b.classList.contains('soon');return {id:q,x:x*2,y,r:6,t:sn?`🚧 ${n}`:lk?`🔒 ${n}`:n==='吊橋'?'👀 看看吊橋':`🚪 去${n}`,go:()=>b.click()}}).filter(Boolean);
  m.querySelectorAll('.fkm,.npcm').forEach((b,i)=>{const n=b.getAttribute('aria-label'),mw=m.clientWidth||1,mh=m.clientHeight||1;P.push({id:'npc'+i,x:(b.offsetLeft+b.offsetWidth/2)/mw*200,y:(b.offsetTop+b.offsetHeight)/mh*100,r:9,t:`💬 跟${n}說話`,go:()=>b.click()})});
  const cam=()=>{w.scrollLeft=HW.x/200*m.clientWidth-w.clientWidth/2;w.scrollTop=HW.y/100*m.clientHeight-w.clientHeight*.55};
- hwStart({el:m,can:hwRoad,sp:21,size:[200,100],step:1,x:TP[0],y:TP[1],pois:()=>P,place:h=>{h.style.left=HW.x/2+'%';h.style.top=HW.y+'%';TP=[HW.x,HW.y];outFollow(HW.x,HW.y,HW.mv);if(HW.mv)cam()}});
+ hwStart({el:m,can:hwRoad,sp:21,size:[200,100],step:1,x:TP[0],y:TP[1],pois:()=>P,place:h=>{h.style.left=HW.x/2+'%';h.style.top=HW.y+'%';m.classList.toggle('bhall',HW.x>58&&HW.x<92&&HW.y<30);TP=[HW.x,HW.y];outFollow(HW.x,HW.y,HW.mv);if(HW.mv)cam()}});
  if(TSX==null)requestAnimationFrame(()=>HW&&HW.el===m&&cam());
- m.addEventListener('click',e=>{if(e.target!==m||!HW)return;const r=m.getBoundingClientRect();if(!hwTo((e.clientX-r.left)/r.width*200,(e.clientY-r.top)/r.height*100,null,14))toast('那裡沒有路，點石板路試試看')})}
+ // 點到路就走過去。手機會把點的位置吸到旁邊的按鈕，所以用手指真正碰到的位置（TPD）判斷；建築的點選範圍也會蓋到路，除非點在名稱牌子上，否則先當成走路
+ let TPD=null;m.addEventListener('pointerdown',e=>{TPD=[e.clientX,e.clientY,Date.now()]},true);
+ m.addEventListener('click',e=>{if(!HW||!e.detail)return;const p=TPD&&Date.now()-TPD[2]<900?TPD:[e.clientX,e.clientY],[cx,cy]=p,el=document.elementFromPoint(cx,cy),b=el&&el.closest('.hot'),r=m.getBoundingClientRect(),x=(cx-r.left)/r.width*200,y=(cy-r.top)/r.height*100;
+  if(el!==m){if(!b||!hwRoad(x,y))return;const s=b.querySelector('span').getBoundingClientRect();if(cx>=s.left&&cx<=s.right&&cy>=s.top&&cy<=s.bottom)return}
+  e.stopPropagation();e.preventDefault();if(!hwTo(x,y,null,14))toast('那裡沒有路，點石板路試試看')},true)}
 /* ===== 鐵匠鋪、礦坑（可以走路的迷宮） =====
    存檔 S.mn={pk:十字鎬,lv:最深可進樓層,ore:{cu,ag,au,gm},fo:[化石數量×4],hat:礦工帽,tp:十字鎬等級,tc:澆水壺等級,d:日期,got:[今天做過的事]}
    迷宮每天換一次（同一位玩家同一天固定）。要先修好吊橋（S.br）＋買十字鎬。 */

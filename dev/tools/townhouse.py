@@ -13,10 +13,12 @@ for i,h in enumerate(H):h.resize((300,round(h.height*300/h.width)),Image.LANCZOS
 P=[(195,203,92,[(195,203),(203,210),(222,206),(244,206)]),(946,197,98,[(946,197),(950,204),(958,210)]),(1153,456,108,[(1153,456),(1146,463),(1125,464),(1094,459)])]
 TINT={'spring':(1,1,1),'summer':(1,1,.98),'autumn':(1.02,.97,.9),'winter':(.8,.81,.88)}
 K=3
+# 鎮公所後面的小路（學校→圖書館），中間被塔樓擋住
+X=[[(500,230),(520,219),(545,213),(559,212)],[(619,212),(660,214),(700,213),(735,214)]]
 for s,t in TINT.items():
   M=Image.open(f'dev/art/map/map_{s}.webp').convert('RGB');src=M.copy()
   road=np.median(np.array(src.crop((1066,386,1080,404))).reshape(-1,3),0)
-  for h,(cx,by,w,pts) in zip(H,P):
+  for h,(cx,by,w,pts) in [(None,(0,0,0,q)) for q in X]+list(zip(H,P)):
     # 小路：用附近石板路的顏色，加一點紙紋和邊線
     L=Image.new('L',(M.width*K,M.height*K),0);D=Image.new('L',L.size,0);a,b=ImageDraw.Draw(L),ImageDraw.Draw(D)
     q=[(x*K,y*K) for x,y in pts]
@@ -27,6 +29,7 @@ for s,t in TINT.items():
     g=np.random.default_rng(3).normal(0,1,(M.height,M.width));g=ndimage.gaussian_filter(g,1.2)*18
     tex=Image.fromarray(np.clip(road[None,None]+g[...,None],0,255).astype(np.uint8))
     M.paste(Image.fromarray(np.clip(np.full((M.height,M.width,3),road*.68),0,255).astype(np.uint8)),(0,0),D.point(lambda v:int(v*.75)));M.paste(tex,(0,0),L)
+    if h is None:continue
     hh=round(h.height*w/h.width);o=h.resize((w,hh),Image.LANCZOS);r,gg,bb,al=o.split()
     o=Image.merge('RGBA',[c.point(lambda v,k=k:min(255,int(v*k))) for c,k in zip((r,gg,bb),t)]+[al])
     sh=Image.new('L',M.size,0);ImageDraw.Draw(sh).ellipse((cx-w*.46,by-7,cx+w*.46,by+5),fill=120);M.paste((50,42,34),(0,0),sh.filter(ImageFilter.GaussianBlur(2.5)))

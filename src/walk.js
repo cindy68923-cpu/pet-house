@@ -72,18 +72,23 @@ const TROAD=[[15,83,68,83,2.4],[16,81,17,68,3],[17,68,18,56,2.6],[18,56,18.5,42,
 [46.4,28.6,51,30.6,1],[51,30.6,57,33,1],[57,33,65,34,1.1],[57.2,33,57.4,28,1.2],[57.4,28,60,23.6,1],[60,23.6,66,21.4,1],[66,21.4,71,22.2,1],[71,22.2,74.6,25.6,1],[74.6,25.6,77.6,30,1],[65,34,67.5,34.4,1],[67.5,34.4,70,32,1],[70,32,72.8,34.6,1],
 [79,26.4,77.8,30,1.4],[77.8,30,79.6,34,1.4],[79.6,34,77.4,39,1.4],[77.4,39,76.6,43,1.6],[76.6,43,79,47.4,1.6],[79,47.4,83,51.4,1.6],[83,51.4,86.4,57,1.6],[86.4,57,86.6,60,1.4],
 [69,75.4,72,74.6,1.4],[72,74.6,93.5,74.6,1],[20.6,83,20.6,89.5,1.8],[46.6,83,46.6,89.5,1.8],
-[12.2,26.4,15,25.8,1],[15,25.8,17,28.4,1],[17,28.4,19.5,29.8,1],[59.2,25,58.7,25.9,1],[72,58,68.7,57.6,1.1]]; // 最後一行：三間空房子的門口
+[12.2,26.4,15,25.8,1],[15,25.8,17,28.4,1],[17,28.4,19.5,29.8,1],[59.2,25,58.7,25.9,1],[72,58,68.7,57.6,1.1],
+[31,29,33.4,26.6,1],[33.4,26.6,38.8,26.5,1],[38.8,26.5,45.6,26.7,1]]; // 最後兩行：三間空房子的門口、鎮公所後面（學校到圖書館）
 const TBRG=[[79,26.4,81.2,28,1],[81.2,28,84.4,28.2,1],[84.4,28.2,88.4,25.6,1],[88.4,25.6,90.4,21.8,1.2],[90.4,21.8,93.6,17.6,1.4]];
 const TPOI=[['[data-place-go=home]',10,76.8],['[data-place-go=school]',25,24.6],['[data-libr],[data-tsoon="圖書館"]',45.6,25.8],['[data-fplace=hall],[data-tsoon="鎮公所"]',36.5,45.6],['[data-tfarm],[data-tsoon="農場"]',18.4,43],['[data-fplace=market],[data-tsoon="市集"]',25,58],['[data-place-go=water]',37.5,58.6],
 ['[data-place-go=vet]',52.4,49.4],['[data-place-go=salon]',59.4,49.4],['[data-place-go=free]',67.2,50.4],['[data-place-go=train]',57,61],['[data-place-go=park]',58.6,33.2],['[data-place-go=shop]',22.7,82.4],['[data-wk]',31,82.4],['[data-sh=flower],[data-tsoon="花店"]',38.5,82.4],['[data-sh=bakery],[data-tsoon="麵包店"]',46.2,82.4],['[data-smith]',54,82.4],['[data-sh=rest],[data-tsoon="餐廳"]',61.7,82.4],
 ['[data-stn],[data-tsoon="車站"]',79,74.6],['[data-sh=inn],[data-tsoon="民宿"]',93.2,74.6],['[data-orch],[data-tsoon="果園"]',84,52.5],['[data-wkbr]',79,26.6],['[data-minego]',93.4,17.8],['[data-river],[data-tsoon="河邊釣魚"]',20.6,89],['[data-vh="0"]',12.2,26.4],['[data-vh="1"]',59.2,25],['[data-vh="2"]',72,58]];
 let TCAN=null;
 function hwRoad(x,y){for(const L of TCAN.L){const ax=L[0]*2,ay=L[1],dx=L[2]*2-ax,dy=L[3]-ay,t=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy)));if(Math.hypot(ax+dx*t-x,ay+dy*t-y)<=L[4])return true}return false}
-function hwTown(){const t=$('#town'),w=t.querySelector('.tmw'),m=t.querySelector('.tmi');if(!m)return;TCAN={L:S.br?TROAD.concat(TBRG):TROAD};m.insertAdjacentHTML('beforeend',outPetHTML()+heroHTML());t.insertAdjacentHTML('beforeend',hwUI()+hwTownUI());if(!S.hero&&tab==='town')setTimeout(()=>{if(!S.hero&&tab==='town'&&$('#ov').classList.contains('hide'))hwPick()},350);
+function hwTown(){const t=$('#town'),w=t.querySelector('.tmw'),m=t.querySelector('.tmi');if(!m)return;TCAN={L:S.br?TROAD.concat(TBRG):TROAD};m.insertAdjacentHTML('beforeend',outPetHTML()+heroHTML()+`<div class="tmroof" style='background-image:${m.style.backgroundImage}'></div>`);t.insertAdjacentHTML('beforeend',hwUI()+hwTownUI());if(!S.hero&&tab==='town')setTimeout(()=>{if(!S.hero&&tab==='town'&&$('#ov').classList.contains('hide'))hwPick()},350);
  if(!TP||!hwRoad(TP[0],TP[1]))TP=[20,76.8];
  const P=TPOI.map(([q,x,y])=>{const b=m.querySelector(q);if(!b)return null;const n=b.title||b.getAttribute('aria-label').replace(/（.*/,''),lk=b.classList.contains('lk'),sn=b.classList.contains('soon');return {id:q,x:x*2,y,r:6,t:sn?`🚧 ${n}`:lk?`🔒 ${n}`:n==='吊橋'?'👀 看看吊橋':`🚪 去${n}`,go:()=>b.click()}}).filter(Boolean);
  m.querySelectorAll('.fkm,.npcm').forEach((b,i)=>{const n=b.getAttribute('aria-label'),mw=m.clientWidth||1,mh=m.clientHeight||1;P.push({id:'npc'+i,x:(b.offsetLeft+b.offsetWidth/2)/mw*200,y:(b.offsetTop+b.offsetHeight)/mh*100,r:9,t:`💬 跟${n}說話`,go:()=>b.click()})});
  const cam=()=>{w.scrollLeft=HW.x/200*m.clientWidth-w.clientWidth/2;w.scrollTop=HW.y/100*m.clientHeight-w.clientHeight*.55};
- hwStart({el:m,can:hwRoad,sp:21,size:[200,100],step:1,x:TP[0],y:TP[1],pois:()=>P,place:h=>{h.style.left=HW.x/2+'%';h.style.top=HW.y+'%';TP=[HW.x,HW.y];outFollow(HW.x,HW.y,HW.mv);if(HW.mv)cam()}});
+ hwStart({el:m,can:hwRoad,sp:21,size:[200,100],step:1,x:TP[0],y:TP[1],pois:()=>P,place:h=>{h.style.left=HW.x/2+'%';h.style.top=HW.y+'%';m.classList.toggle('bhall',HW.x>58&&HW.x<92&&HW.y<30);TP=[HW.x,HW.y];outFollow(HW.x,HW.y,HW.mv);if(HW.mv)cam()}});
  if(TSX==null)requestAnimationFrame(()=>HW&&HW.el===m&&cam());
- m.addEventListener('click',e=>{if(e.target!==m||!HW)return;const r=m.getBoundingClientRect();if(!hwTo((e.clientX-r.left)/r.width*200,(e.clientY-r.top)/r.height*100,null,14))toast('那裡沒有路，點石板路試試看')})}
+ // 點到路就走過去。手機會把點的位置吸到旁邊的按鈕，所以用手指真正碰到的位置（TPD）判斷；建築的點選範圍也會蓋到路，除非點在名稱牌子上，否則先當成走路
+ let TPD=null;m.addEventListener('pointerdown',e=>{TPD=[e.clientX,e.clientY,Date.now()]},true);
+ m.addEventListener('click',e=>{if(!HW||!e.detail)return;const p=TPD&&Date.now()-TPD[2]<900?TPD:[e.clientX,e.clientY],[cx,cy]=p,el=document.elementFromPoint(cx,cy),b=el&&el.closest('.hot'),r=m.getBoundingClientRect(),x=(cx-r.left)/r.width*200,y=(cy-r.top)/r.height*100;
+  if(el!==m){if(!b||!hwRoad(x,y))return;const s=b.querySelector('span').getBoundingClientRect();if(cx>=s.left&&cx<=s.right&&cy>=s.top&&cy<=s.bottom)return}
+  e.stopPropagation();e.preventDefault();if(!hwTo(x,y,null,14))toast('那裡沒有路，點石板路試試看')},true)}

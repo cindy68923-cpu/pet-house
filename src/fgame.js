@@ -1,8 +1,8 @@
 /* ===== 節日攤位的小遊戲 =====
    那一攤的英文題 3 題全對才能玩（fvBooth）。九種玩法、十二個攤位，順序和 festdata.js 的 FSV 一樣。
    第一次玩依星星數給 1–3 枚（每次節日、每攤一次），之後可以一直玩。存檔：S.fv.p=[這次節日領過的攤位]、S.fv.g={'季_攤':最多幾顆星}。
-   圖示先用表情符號；G81、G82 畫好後，在 FGP 填 {代號:'路徑'} 就會換成圖。 */
-const FGP={},FGE={fl0:'🌸',fl1:'🌻',fl2:'🌼',fl3:'🌷',fl4:'🌺',petal:'🌸',bee:'🐝',cup:'🍵',fly:'✨',frog:'🐸',w0:'🔴',w1:'🔵',w2:'🟡',hook:'🪝',cat:'🐈',pump:'🎃',crow:'🐦',hen:'🐔',soup:'🍲',bread:'🍞',pie:'🥧',cheese:'🧀',corn:'🌽',grapes:'🍇',fish:'🐟',sky0:'🏮',star:'⭐',bird:'🕊️',pot:'🍲'};
+   圖示：FGP 有的代號用 fest/ 的圖（G81，用 dev/tools/cut_fest.py 切），其他用表情符號；G82 切好後把代號加進 FGP。 */
+const FGP=Object.fromEntries('fl0 fl1 fl2 fl3 fl4 petal bee cup fly frog w0 w1 w2 hook cat lamp'.split(' ').map(k=>[k,`fest/${k}.webp`])),FGE={fl0:'🌸',fl1:'🌻',fl2:'🌼',fl3:'🌷',fl4:'🌺',petal:'🌸',bee:'🐝',cup:'🍵',fly:'✨',frog:'🐸',w0:'🔴',w1:'🔵',w2:'🟡',hook:'🪝',cat:'🐈',pump:'🎃',crow:'🐦',hen:'🐔',soup:'🍲',bread:'🍞',pie:'🥧',cheese:'🧀',corn:'🌽',grapes:'🍇',fish:'🐟',sky0:'🏮',star:'⭐',bird:'🕊️',pot:'🍲'};
 const fgI=k=>FGP[k]?`<img src="${FGP[k]}" alt="">`:FGE[k];
 // [玩法,名稱,怎麼玩,設定,[2 顆星,3 顆星]]
 const FGM=[
@@ -15,7 +15,7 @@ let FVG=null;
 const fgKey=(s,i)=>s+'_'+i,fgStar=n=>'⭐'.repeat(n)+'<span class="off">'+'⭐'.repeat(3-n)+'</span>';
 const fgBtn=(s,i)=>{const b=((S.fv||{}).g||{})[fgKey(s,i)];return `<button class="pri" data-fgplay="${i}">🎮 玩小遊戲${b?' '+'⭐'.repeat(b):''}</button>`};
 function fgOpen(i){const n=fvNow(),s=fvS();if(!n)return fvOver();if(!s.b.includes(i)||FVG)return;closeOv();const M=FGM[n.s][i],el=document.createElement('div');el.id='fvg';
- el.innerHTML=`<div class="fgh"><b>${M[1]}</b><span class="fgs"></span><span class="fgt"></span><button data-fgx aria-label="離開">✕</button></div><div class="fgw${fvNt(n.s)}" style="background-image:url(${FSV[n.s][2]}.webp)"><div class="fgc"><h2>🎮 ${M[1]}</h2><p>${M[2]}</p><button class="pri" data-fgs>開始</button></div></div>`;document.body.appendChild(el);
+ el.innerHTML=`<div class="fgh"><b>${M[1]}</b><span class="fgs"></span><span class="fgt"></span><button data-fgx aria-label="離開">✕</button></div><div class="fgw${fvNt(n.s)}" style="background-image:url(${FSV[n.s][2]}.webp)"><div class="fgc"><h2>🎮 ${M[1]}</h2><p>${M[2]}</p><button class="pri" data-fgs>開始</button></div></div>`;document.body.appendChild(el);const u=JSON.stringify(M[3]);Object.keys(FGP).forEach(k=>{if(u.includes(`"${k}"`)||(M[0]==='hook'&&/^(w\d|hook)$/.test(k))||(M[0]==='torch'&&/^(cat|lamp)$/.test(k)))(new Image()).src=FGP[k]}); // 先載入圖
  FVG={el,st:el.lastElementChild,M,i,c:n.c,s:n.s,run:0,sc:0,id:0};if(typeof musicScene==='function')musicScene()}
 function fgStart(){const G=FVG;if(!G)return;G.id++;Object.assign(G,{run:1,sc:0,left:G.M[3].t||0,ob:[],tick:null,key:null,tap:null,move:null,last:0,star:null});G.st.innerHTML='<div class="fga"></div>';G.a=G.st.firstElementChild;G.W=G.a.clientWidth;G.H=G.a.clientHeight;FGR[G.M[0]](G,G.M[3]);fgHud();const id=G.id;
  const f=t=>{if(FVG!==G||G.id!==id||!G.run)return;const d=Math.min(.05,(t-(G.last||t))/1e3);G.last=t;if(G.M[3].t){G.left-=d;if(G.left<=0)return fgEnd();fgHud()}if(G.tick)G.tick(d);requestAnimationFrame(f)};requestAnimationFrame(f)}
@@ -35,7 +35,7 @@ catch(G,o){const z=Math.max(34,Math.min(54,G.W*.1)),me=fgAdd(o.p,G.W/2,G.H-z*.9,
   G.ob=G.ob.filter(q=>{q.y+=q.v*d;q.w+=d*2.4;q.x+=Math.cos(q.w)*q.sw*d;fgAt(q);if(Math.abs(q.y-me.y)<z*.75&&Math.abs(q.x-me.x)<z*.95){q.e.remove();G.sc=Math.max(0,G.sc+(q.bad?-1:1));fgPop(q.x,q.y-z*.7,q.bad?'−1':'+1',q.bad);return false}if(q.y>G.H+z){q.e.remove();return false}return true})}},
 // 點出現的東西
 tap(G,o){if(o.dk)G.a.classList.add('dk');const z=Math.max(42,Math.min(60,G.W*.12));let next=.1;G.tap=(x,y)=>{let b=null,m=z*.95;G.ob.forEach(q=>{const d=Math.hypot(q.x-x,q.y-y);if(d<m){m=d;b=q}});if(!b)return;G.ob=G.ob.filter(q=>q!==b);b.e.remove();G.sc=Math.max(0,G.sc+(b.bad?-1:1));fgPop(b.x,b.y,b.bad?'−1':'+1',b.bad)};
- G.tick=d=>{if((next-=d)<=0){next=.6;let x,y,i=0;do{x=fgR(z,G.W-z);y=fgR(z,G.H-z)}while(++i<20&&G.ob.some(q=>Math.hypot(q.x-x,q.y-y)<z*1.5));const bad=Math.random()<.25;G.ob.push(Object.assign(fgAdd(bad?o.b:o.g,x,y,z),{bad,l:1.7,w:fgR(0,6)}))}
+ G.tick=d=>{if((next-=d)<=0){next=.6;let x,y,i=0;do{x=fgR(z,G.W-z);y=fgR(z,G.H-z)}while(++i<20&&G.ob.some(q=>Math.hypot(q.x-x,q.y-y)<z*1.5));const bad=Math.random()<.25;G.ob.push(Object.assign(fgAdd(bad?o.b:o.g,x,y,z,o.dk&&!bad?'glow':''),{bad,l:1.7,w:fgR(0,6)}))}
   G.ob=G.ob.filter(q=>{q.l-=d;q.w+=d*3;q.y+=Math.sin(q.w)*14*d;fgAt(q);if(q.l<=0){q.e.remove();return false}return true})}},
 // 跟著方向按
 arrow(G){const A=[['ArrowLeft','←','左'],['ArrowUp','↑','上'],['ArrowDown','↓','下'],['ArrowRight','→','右']];let c=-1,lock=0;G.a.innerHTML=`<div class="fgar"></div><div class="fgab">${A.map((a,i)=>`<button data-fgk="${i}" aria-label="${a[2]}">${a[1]}</button>`).join('')}</div>`;const b=G.a.firstElementChild,nx=()=>{let n;do n=Math.floor(Math.random()*4);while(n===c);c=n;b.textContent=A[c][1];b.className='fgar';void b.offsetWidth;b.classList.add('in');G.ans=c};
@@ -48,12 +48,12 @@ seq(G,o){const q=[];let k=0,on=0,miss=0,N=o.it.length;G.lab='第 1 回';G.a.inne
 // 釣水球
 hook(G,o){G.a.classList.add('sea');const z=Math.max(38,Math.min(56,G.W*.1));let n=o.n,h=null;const lab=()=>{G.lab=`水球 ${G.sc}・紙鉤 ${n}`;fgHud()};lab();
  for(let i=0;i<6;i++){const r=i%3;G.ob.push(Object.assign(fgAdd('w'+(i%3),fgR(z,G.W-z),G.H*(.5+r*.18),z,'bal'),{v:G.W*fgR(.1,.2)*(i%2?1:-1)}))}
- G.tap=x=>{if(h||n<1)return;n--;const e=fgAdd('hook',Math.max(20,Math.min(G.W-20,x)),0,30),l=document.createElement('i');l.className='fgl';G.a.appendChild(l);h=Object.assign(e,{l,up:0,g:null});lab()};
- G.tick=d=>{G.ob.forEach(q=>{if(h&&h.g===q)return;q.x+=q.v*d;if(q.x<z*.6||q.x>G.W-z*.6){q.v=-q.v;q.x=Math.max(z*.6,Math.min(G.W-z*.6,q.x))}fgAt(q)});if(!h)return;h.y+=(h.up?-1:1)*G.H*1.1*d;fgAt(h);h.l.style.cssText=`left:${h.x}px;height:${Math.max(0,h.y-10)}px`;
+ G.tap=x=>{if(h||n<1)return;n--;const e=fgAdd('hook',Math.max(20,Math.min(G.W-20,x)),0,42),l=document.createElement('i');l.className='fgl';G.a.appendChild(l);h=Object.assign(e,{l,up:0,g:null});lab()};
+ G.tick=d=>{G.ob.forEach(q=>{if(h&&h.g===q)return;q.x+=q.v*d;if(q.x<z*.6||q.x>G.W-z*.6){q.v=-q.v;q.x=Math.max(z*.6,Math.min(G.W-z*.6,q.x))}fgAt(q)});if(!h)return;h.y+=(h.up?-1:1)*G.H*1.1*d;fgAt(h);h.l.style.cssText=`left:${h.x}px;height:${Math.max(0,h.y-16)}px`;
   if(!h.up){const q=G.ob.find(q=>Math.hypot(q.x-h.x,q.y-h.y)<z*.62);if(q){h.g=q;h.up=1}else if(h.y>G.H-14)h.up=1}else{if(h.g){h.g.x=h.x;h.g.y=h.y+z*.6;fgAt(h.g)}if(h.y<=0){h.e.remove();h.l.remove();if(h.g){G.sc++;fgPop(h.x,z,'+1');h.g.y=G.H*(.5+Math.floor(Math.random()*3)*.18);h.g.x=Math.random()<.5?z:G.W-z}h=null;lab();if(n<1){G.end=`釣到 ${G.sc} 顆水球`;fgEnd()}}}}},
 // 拿燈找貓
-torch(G){const z=Math.max(34,Math.min(46,G.W*.09)),D=document.createElement('div');let c;D.className='fgd';const at=(x,y)=>D.style.background=`radial-gradient(circle ${Math.round(z*2)}px at ${x}px ${y}px,#ffe9a822,#ffe9a80d 60%,#05061af7 100%)`;
- const put=()=>{G.ob.forEach(q=>q.e.remove());G.ob=[];const P=[],T=['🌳','🪨','🌿','🍄','🪵'];for(let i=0;i<14;i++){let x,y,j=0;do{x=fgR(z,G.W-z);y=fgR(z,G.H-z)}while(++j<40&&P.some(p=>Math.hypot(p[0]-x,p[1]-y)<z*1.3));P.push([x,y]);if(i)FGE.tmp=T[i%5];G.ob.push(fgAdd(i?'tmp':'cat',x,y,z))}c=G.ob[0];G.cat=c;G.a.appendChild(D)};
+torch(G){const z=Math.max(34,Math.min(46,G.W*.09)),D=document.createElement('div');let c;D.className='fgd';D.innerHTML=`<img src="${FGP.lamp}" alt="">`;const L=D.firstElementChild,at=(x,y)=>{L.style.transform=`translate(${x-z*.55}px,${y+z*1.5}px)`;L.style.width=z*1.1+'px';D.style.background=`radial-gradient(circle ${Math.round(z*2)}px at ${x}px ${y}px,#ffe9a808,#ffe9a812 62%,#05061af7 100%)`};
+ const put=()=>{G.ob.forEach(q=>q.e.remove());G.ob=[];const P=[],T=['🌳','🪨','🌿','🍄','🪵'];for(let i=0;i<14;i++){let x,y,j=0;do{x=fgR(z,G.W-z);y=fgR(z,G.H-z)}while(++j<40&&P.some(p=>Math.hypot(p[0]-x,p[1]-y)<z*1.3));P.push([x,y]);if(i)FGE.tmp=T[i%5];G.ob.push(fgAdd(i?'tmp':'cat',x,y,z,i?'':'ct'))}c=G.ob[0];G.cat=c;G.a.appendChild(D)};
  G.move=at;G.tap=(x,y)=>{at(x,y);if(Math.hypot(c.x-x,c.y-y)<z*.95){G.sc++;put();fgPop(x,y,'找到了！')}};put();at(G.W/2,G.H/2)},
 // 疊南瓜
 stack(G,o){const z=Math.max(44,Math.min(64,G.H*.13)),T=document.createElement('div');T.className='fgtw';G.a.appendChild(T);let n=o.n,x=0,w=0,f=null,top=null;const lab=()=>{G.lab=`疊了 ${G.sc} 顆・剩 ${n}`;fgHud()},h=()=>G.H-z*.7-G.sc*z*.72,cam=()=>Math.max(0,G.sc-Math.floor((G.H*.45)/(z*.72)))*z*.72;

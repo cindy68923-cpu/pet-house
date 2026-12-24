@@ -2,8 +2,8 @@
    每季第 15–18 天自動開始（季節依每位玩家自己計算）。內容在 festdata.js。
    三個攤位（英文短文＋3 題，全對 +5 枚）都完成得到這一季的徽章；好感度 4 顆心以上的對象可以用英文邀請，一次節日只能約一位。
    約會劇情 3 題全對：+5 枚、好感度 +½。英文題全對的攤位可以玩小遊戲（fgame.js）。存檔：S.fv={c:第幾次節日,b:[完成的攤位],a:{攤位:領小獎勵日},w:約了誰,x:約會完成,k:[四季徽章],d:{角色:[看過的季節]}} */
-// 夏天還在用白天的圖，先調成夜色；收到 G78 後拿掉。lo＝橫幅顯示圖的下半部
-const fvNt=s=>s===1?' nt':s===3?' lo':'';
+// lo＝橫幅顯示圖的下半部
+const fvNt=s=>s===3?' lo':'';
 const FV0=15,FV1=18,FVH=4;
 const fvNow=(d=fDay())=>fSDay(d)>=FV0&&fSDay(d)<=FV1?{c:fSN(d),s:fSeason(d),i:fSDay(d)-FV0}:null;
 const fvNext=()=>{const d=fDay();for(let k=d+1;k<=d+SLEN;k++)if(fvNow(k))return k;return d};
@@ -36,10 +36,10 @@ function fvAsk(id){const n=fvNow(),s=fvS();if(!n)return fvOver();if(s.w||!loIs(i
  rqStart({n:1,title:`💌 邀請${N2NAME[id]}`,paper:`<div class="npcov sm fvq"><div class="npcp">${npc2Pic(id)}</div><p class="sub">選出最適合的說法</p></div>`,qs:FSI,back:fvWho,stopTxt:'換個人',done:ok=>{const t=fvS();if(t.c!==n.c)return fvOver();if(!ok)return openOv(`<div class="npcov"><div class="npcp">${npc2Pic(id,'n')}</div><div><h2>${N2NAME[id]}沒聽懂</h2><div class="bubble fken">Sorry, what do you mean?</div><p>換個說法，再邀請一次吧！</p></div></div><div class="row"><button data-fv="who">返回</button><button class="pri" data-fvi="${id}">再試一次</button></div>`);
   t.w=id;save();fvMap();openOv(`<div class="npcov"><div class="npcp">${npc2Pic(id,'h')}</div><div><h2>💗 約好了！</h2><div class="bubble fken">${esc(FSY[id])}</div></div></div><div class="row"><button data-fv="home">等一下再去</button><button class="pri" data-fv="date">現在就出發</button></div>`)}})}
 // ---- 一起逛節日 ----
-function fvDate(ask){const n=fvNow(),s=fvS();if(!n)return fvOver();const id=s.w;if(!id||s.x)return fvOv();const E=FSD[id][n.s],F=FSV[n.s],T=`${F[3]} 和${N2NAME[id]}的${F[0]}`,sp=(S.lov||{}).sp===id,nt={nt:n.s===1};
+function fvDate(ask){const n=fvNow(),s=fvS();if(!n)return fvOver();const id=s.w;if(!id||s.x)return fvOv();const E=FSD[id][n.s],F=FSV[n.s],T=`${F[3]} 和${N2NAME[id]}的${F[0]}`,sp=(S.lov||{}).sp===id;
  const fin=()=>{const t=fvS();if(t.c!==n.c||t.x)return fvOv();t.x=1;const D=t.d[id]=t.d[id]||[];if(!D.includes(n.s))D.push(n.s);fkAdd(id,.5);award(5);save();fvMap();openOv(`<div class="npcov"><div class="npcp">${npc2Pic(id,'h')}</div><div><h2>💗 難忘的${F[0]}</h2><p>得到 <b class="num">5</b> 枚金幣，好感度 +½！</p>${loZ(E.z+(sp?'／'+FSPZ[id]:''))}</div></div><div class="row"><button class="pri" data-fv="home">好</button></div>`)};
- const q=()=>rqStart({n:3,keep:true,title:T,paper:loScr(id,E.a),qs:E.q,back:fvOv,stopTxt:'先離開',done:ok=>ok<3?loMiss(id,ok,'data-fv="ask"',"It's so loud here! Could you say that again?"):loPlay(id,F[2],sp?E.b.concat('n|'+FSP[id]):E.b,fin,nt)});
- if(ask)q();else loPlay(id,F[2],E.a,q,nt)}
+ const q=()=>rqStart({n:3,keep:true,title:T,paper:loScr(id,E.a),qs:E.q,back:fvOv,stopTxt:'先離開',done:ok=>ok<3?loMiss(id,ok,'data-fv="ask"',"It's so loud here! Could you say that again?"):loPlay(id,F[2],sp?E.b.concat('n|'+FSP[id]):E.b,fin)});
+ if(ask)q();else loPlay(id,F[2],E.a,q)}
 function fvMem(id,k){const s=fvS();if(!(s.d[id]||[]).includes(k))return;const E=FSD[id][k],F=FSV[k];openOv(`<h2>${F[3]} 和${N2NAME[id]}的${F[0]}</h2>${loScr(id,E.a.concat(E.b))}${loZ(E.z)}<div class="row"><button class="pri" data-fv="home">返回</button></div>`)}
 const fvMap=()=>{if(tab==='town'&&$('#town').classList.contains('tmap'))renderTown()};
 function fvOver(){closeOv();fvMap();toast('今天沒有節日活動，下次再來！')}

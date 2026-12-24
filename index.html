@@ -357,6 +357,8 @@ body.cm.dk #park .phud{top:62px}@media (orientation:landscape) and (max-height:5
 .erm{width:min(170px,40vw);margin:0 auto 6px;text-align:center}#box .ersq{font-size:20px}#err{text-align:center;min-height:26px;margin-top:8px}.erw{margin:4px 0}
 @keyframes erhit{25%{transform:translateX(-10px) rotate(-6deg)}50%{transform:translateX(9px) rotate(5deg)}75%{transform:translateX(-5px)}}@keyframes ermiss{40%{transform:scale(1.12)}}.erm.hit .erp{animation:erhit .45s}.erm.miss .erp{animation:ermiss .45s}
 .erb2 .q,.erb2 .sub{text-align:center}@media (orientation:landscape) and (max-height:520px){.erb2{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center}.erb2 .erm{width:auto;display:flex;align-items:center;justify-content:center;gap:12px}.erb2 .erm .erp{width:92px}.erb2 .sub{margin:2px 0}.erb2 .opts{gap:6px}.erb2 .opts button{min-height:42px;padding:6px 14px}}
+
+.fvic{width:1.7em;height:1.7em;object-fit:contain;vertical-align:-.5em;margin-right:5px}
 </style>
 <script src="kk.js?v=2" defer></script></head>
 <body>
@@ -1502,8 +1504,8 @@ function tortAct(a){const p=CP(),pe=$('#pet');if(!p)return;
  toast('陸龜不需要這個喔');}
 /* ===== 互動玩耍／餵奶 ===== */
 let PL=null;
-const BOTTLE=`<svg viewBox="0 0 40 80"><rect x="8" y="2" width="24" height="8" rx="3" fill="#7ec8e3"/><path d="M6 12h28v50q0 8-14 8T6 62z" fill="#ffffffd9" stroke="#bcd" stroke-width="2"/><rect id="mlk" x="8" y="20" width="24" height="44" fill="#fff8ec"/><path d="M6 12h28v4H6z" fill="#7ec8e3"/><path d="M14 70h12l-2 6q-4 4-8 0z" fill="#f4b183"/><path d="M12 30h6M12 40h6M12 50h6" stroke="#9bb" stroke-width="1.5"/></svg>`;
-const FEATHER=`<svg viewBox="0 0 40 40"><path d="M20 4q10 10 4 26q-4 6-8 0Q10 14 20 4z" fill="#ef7b5a"/><path d="M20 6q-12 8-6 24" stroke="#f9c74f" stroke-width="4" fill="none"/><path d="M20 4q12 6 10 22" stroke="#9b7bc4" stroke-width="3" fill="none"/><circle cx="20" cy="34" r="4" fill="#f9c74f"/></svg>`;
+const BOTTLE=`<svg viewBox="1388 0 121 260"><image href="items/atlas.webp" width="2048" height="3002"/><path d="M1398 122q50 14 101 0l4 56q-54 12-109 0z" fill="#f9e5c6" opacity=".9"/></svg>`;
+const FEATHER=`<svg viewBox="1738 1174 108 122"><image href="items/atlas.webp" width="2048" height="3002"/></svg>`;
 function petH(){const pe=$('#pet'),st=$('#stf');if(pe&&st&&st.offsetHeight)return pe.offsetHeight/st.offsetHeight*100;return 29.3*STM(CP())*(isSpr(CP())?1.6:1)} // 毛孩高度（房間高度 %）
 
 /* ===== 玩具耐用次數 ===== */
@@ -1520,7 +1522,7 @@ function startPlay(kind,id){
  room.classList.add('play');$('#pet').classList.add('live');$('#acts').classList.add('off');
  if(id==='wand'){const w=document.createElementNS('http://www.w3.org/2000/svg','svg');w.setAttribute('viewBox','0 0 100 '+stageV().toFixed(2));w.classList.add('wandsvg');w.id='wandsvg';w.innerHTML='<path id="wstick" stroke="#a8693a" stroke-width="1.6" stroke-linecap="round" fill="none"/><path id="wstr" stroke="#555" stroke-width=".5" fill="none"/>';STF().appendChild(w)}
  const h=document.createElement('div');h.className='held';h.id='held';
- h.style.width=(kind==='milk'?7:kind==='feed'?10:id==='wand'?9:11)+'cqw';if(kind==='milk')h.style.transform='translate(-50%,-50%) rotate(35deg)';
+ h.style.width=(kind==='milk'?7:kind==='feed'?10:id==='wand'?9:11)+'cqw';if(kind==='milk')h.style.transform='translate(-50%,-50%) rotate(215deg)';
  h.innerHTML=id==='laser'?`<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#ff3b3b44"/><circle cx="10" cy="10" r="4" fill="#ff2a2a"/></svg>`:kind==='milk'?BOTTLE:kind==='feed'?(PIC[d.pic]?picHTML(d.pic):`<span style="font-size:8cqw;line-height:1">${d.pic}</span>`):id==='wand'?FEATHER:(PIC[d.pic]?picHTML(d.pic):`<span style="font-size:9cqw;line-height:1">${d.pic}</span>`);STF().appendChild(h);
  const hud=document.createElement('div');hud.className='phud';hud.id='phud';
  hud.innerHTML=`<span id="ptx">${kind==='teeth'?'拿著牙刷，在'+esc(S.pet)+'的嘴巴來回刷':kind==='brush'?'拿著除毛梳，在'+esc(S.pet)+'身上來回梳':kind==='feed'?'把'+d.name+'拖到食物碗裡':kind==='milk'?'拖著奶瓶，讓'+esc(S.pet)+'過來喝':'用手指拖著'+d.name+'，逗'+esc(S.pet)+'玩'}</span><div class="bar"><i id="pbar" style="width:${kind==='milk'?100:0}%;background:${kind!=='toy'?'#f4a261':'#ef7b5a'}"></i></div><button data-endplay>結束</button>`;
@@ -1576,7 +1578,7 @@ function playLoop(){
  if(P.kind==='brush'||P.kind==='teeth'){if(brushLoop(P,pe,hx,hy)===undefined&&PL)requestAnimationFrame(playLoop);return}
  const held=$('#held');held.style.left=hx+'%';held.style.top=hy+'%';
  if(P.id==='wand'){const V=stageV(),sx=100,sy=V,fx=hx,fy=hy*V/100,ex=sx+(fx-sx)*.55,ey=sy+(fy-sy)*.55-6;
-  $('#wstick').setAttribute('d',`M${sx} ${sy}L${ex} ${ey}`);$('#wstr').setAttribute('d',`M${ex} ${ey}Q${(ex+fx)/2} ${Math.max(ey,fy)+4} ${fx} ${fy-2}`)}
+  $('#wstick').setAttribute('d',`M${sx} ${sy}L${ex} ${ey}`);$('#wstr').setAttribute('d',`M${ex} ${ey}Q${(ex+fx)/2} ${Math.max(ey,fy)+4} ${fx} ${fy-4.4}`)}
  const H=petH();
  // 目標：讓嘴巴（約在毛孩高度 55% 處）靠近物品
  const MF=pe.classList.contains('spr')&&P.kind==='milk'?.22:.5;let tx=tipX,ty=Math.max(66,Math.min(97,tipY+H*MF));
@@ -3934,7 +3936,7 @@ const fvMemo=s=>{const L=LOV6.flatMap(id=>(s.d[id]||[]).map(k=>[id,k]));return L
 function fvOv(){if(!S.fm)return;const n=fvNow(),s=fvS();if(!n){const k=fvNext(),F=FSV[fSeason(k)];return openOv(`<div class="fvh${fvNt(fSeason(k))}" style="background-image:url(${F[2]}.webp)"><div><small class="en">${F[1]}</small><h2>${F[3]} ${F[0]}</h2><p>${fSTxt(k)} 開始，還有 ${k-fDay()} 天</p></div></div><p class="sub">每一季的第 ${FV0} 到 ${FV1} 天都有節日。</p>${fvKeep(s)}${fvMemo(s)}<div class="row"><button class="pri" data-close>關閉</button></div>`)}
  const F=FSV[n.s],w=s.w;
  openOv(`<div class="fvh${fvNt(n.s)}" style="background-image:url(${F[2]}.webp)"><div><small class="en">${F[1]}</small><h2>${F[3]} ${F[0]}</h2><p>到 ${fSTxt(fvEnd())} 為止</p></div></div><p class="sub">${F[4]}</p>
- ${F[5].map((b,i)=>{const dn=s.b.includes(i);return `<div class="evc"><b>${b[1]} ${b[0]}</b><span>${dn?`🎮 ${FGM[n.s][i][1]}${(s.g||{})[fgKey(n.s,i)]?' '+'⭐'.repeat(s.g[fgKey(n.s,i)]):''}`:'讀短文，3 題全對 +5 枚金幣，還能玩小遊戲'}</span>${dn?`<div class="fgb2"><button class="pri" data-fgplay="${i}">玩遊戲</button><button data-fvb="${i}">看短文</button></div>`:`<button class="pri" data-fvb="${i}">去逛逛</button>`}</div>`}).join('')}
+ ${F[5].map((b,i)=>{const dn=s.b.includes(i);return `<div class="evc"><b>${fvIc(n.s,i)}${b[0]}</b><span>${dn?`🎮 ${FGM[n.s][i][1]}${(s.g||{})[fgKey(n.s,i)]?' '+'⭐'.repeat(s.g[fgKey(n.s,i)]):''}`:'讀短文，3 題全對 +5 枚金幣，還能玩小遊戲'}</span>${dn?`<div class="fgb2"><button class="pri" data-fgplay="${i}">玩遊戲</button><button data-fvb="${i}">看短文</button></div>`:`<button class="pri" data-fvb="${i}">去逛逛</button>`}</div>`}).join('')}
  <p class="sub">${s.b.length>2?`🎖️ 得到「${F[6][0]}」了！`:`逛完三個攤位，可以得到「${F[6][0]}」。`}</p>
  ${w?`<div class="fvw"><div class="npcp">${npc2Pic(w,s.x?'h':'n')}</div><div><b>${loMark(w)} ${N2NAME[w]}${s.x?'和你一起參加過了':'在等你'}</b><div class="bubble fken">${esc(s.x?"I had a great time with you!":"I'm ready when you are!")}</div><button class="${s.x?'':'pri'}" ${s.x?`data-fvm="${w}_${n.s}"`:'data-fv="date"'}>${s.x?'重看這一天':'💗 一起去逛'}</button></div></div>`
  :`<div class="evc"><b>💗 約人一起去</b><span>用英文邀請好感度 ${FVH} 顆心以上的人</span><button class="pri" data-fv="who">選人</button></div>`}
@@ -3942,7 +3944,9 @@ function fvOv(){if(!S.fm)return;const n=fvNow(),s=fvS();if(!n){const k=fvNext(),
 // ---- 攤位 ----
 const fvPap=b=>`<div class="fletter fvq">${b[2].split('\n').map(x=>`<p>${esc(x)}</p>`).join('')}</div>`;
 const fvTr=b=>`<details class="bkx loz"><summary>📖 看中文翻譯</summary>${esc(b[3])}</details>`;
-function fvBooth(i){const n=fvNow(),s=fvS();if(!n)return fvOver();const F=FSV[n.s],b=F[5][i],T=`${b[1]} ${b[0]}`,bk='<div class="row"><button class="pri" data-fv="home">返回</button></div>';if(s.b.includes(i))return openOv(`<h2>${T}</h2>${fvPap(b)}${fvTr(b)}${bk}`);
+// 攤位圖示（G81、G82 切好的圖），順序和 FSV 一樣
+const FVIC=[['fl1','petal','cup'],['fly','w1','lamp'],['pump','pie','crow'],['sky0','soup','star']],fvIc=(s,i)=>`<img class="fvic" src="fest/${FVIC[s][i]}.webp" alt="">`;
+function fvBooth(i){const n=fvNow(),s=fvS();if(!n)return fvOver();const F=FSV[n.s],b=F[5][i],T=`${fvIc(n.s,i)}${b[0]}`,bk='<div class="row"><button class="pri" data-fv="home">返回</button></div>';if(s.b.includes(i))return openOv(`<h2>${T}</h2>${fvPap(b)}${fvTr(b)}${bk}`);
  rqStart({n:3,keep:true,title:T,paper:fvPap(b),qs:b[4],back:fvOv,done:ok=>{const t=fvS();if(t.c!==n.c)return fvOver();let c=0,bg=0;
   if(ok<3){if(ok&&t.a[i]!==fDay()){t.a[i]=fDay();c=1;award(1)}else save();return openOv(`<h2>差一點點！</h2><p>答對 ${ok}／3 題，3 題全對才算完成。</p>${c?'<p>先送你 <b class="num">1</b> 枚金幣。</p>':''}<div class="row"><button data-fv="home">返回</button><button class="pri" data-fvb="${i}">再試一次</button></div>`)}
   if(!t.b.includes(i)){t.b.push(i);c=5;if(t.b.length===3&&!t.k[n.s]){t.k[n.s]=1;bg=1}award(5)}save();fvMap();

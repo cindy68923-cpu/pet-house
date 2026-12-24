@@ -321,3 +321,5 @@ body.cm.dk #park .phud{top:62px}@media (orientation:landscape) and (max-height:5
 .erm{width:min(170px,40vw);margin:0 auto 6px;text-align:center}#box .ersq{font-size:20px}#err{text-align:center;min-height:26px;margin-top:8px}.erw{margin:4px 0}
 @keyframes erhit{25%{transform:translateX(-10px) rotate(-6deg)}50%{transform:translateX(9px) rotate(5deg)}75%{transform:translateX(-5px)}}@keyframes ermiss{40%{transform:scale(1.12)}}.erm.hit .erp{animation:erhit .45s}.erm.miss .erp{animation:ermiss .45s}
 .erb2 .q,.erb2 .sub{text-align:center}@media (orientation:landscape) and (max-height:520px){.erb2{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center}.erb2 .erm{width:auto;display:flex;align-items:center;justify-content:center;gap:12px}.erb2 .erm .erp{width:92px}.erb2 .sub{margin:2px 0}.erb2 .opts{gap:6px}.erb2 .opts button{min-height:42px;padding:6px 14px}}
+
+.fvic{width:1.7em;height:1.7em;object-fit:contain;vertical-align:-.5em;margin-right:5px}

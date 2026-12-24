@@ -275,3 +275,4 @@ body.cm.dk #park .phud{top:62px}@media (orientation:landscape) and (max-height:5
 @container (max-width:460px){#park .wsg{font-size:12px;padding:3px 7px;border-width:1.5px;box-shadow:0 2px 0 #9a6a3a}}
 #town #tpet .sprs{transform-origin:50% 100%}#town #tpet[data-pose=sit] .sprs,#town #tpet[data-pose=sitf] .sprs{transform:scale(.78)}
 @media (min-width:860px) and (max-width:1180px){body.cm[data-tab=room] #cmhud .tdb{display:none}}
+#town .pcat .sprs{transform-origin:50% 100%}#town .pcat[data-pose=sit] .sprs,#town .pcat[data-pose=sitf] .sprs{transform:scale(.78)}#town .wpal{pointer-events:none}

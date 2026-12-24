@@ -311,6 +311,7 @@ body.cm.dk #park .phud{top:62px}@media (orientation:landscape) and (max-height:5
 @container (max-width:460px){#park .wsg{font-size:12px;padding:3px 7px;border-width:1.5px;box-shadow:0 2px 0 #9a6a3a}}
 #town #tpet .sprs{transform-origin:50% 100%}#town #tpet[data-pose=sit] .sprs,#town #tpet[data-pose=sitf] .sprs{transform:scale(.78)}
 @media (min-width:860px) and (max-width:1180px){body.cm[data-tab=room] #cmhud .tdb{display:none}}
+#town .pcat .sprs{transform-origin:50% 100%}#town .pcat[data-pose=sit] .sprs,#town .pcat[data-pose=sitf] .sprs{transform:scale(.78)}#town .wpal{pointer-events:none}
 </style>
 <script src="kk.js?v=1" defer></script></head>
 <body>
@@ -1565,7 +1566,7 @@ function endPlay(early){
 /* ===== 小鎮與散步 ===== */
 const DOOR=`<svg viewBox="0 0 50 90"><rect x="2" y="2" width="46" height="88" rx="4" fill="#8a5a36"/><rect x="7" y="7" width="36" height="83" rx="3" fill="#b07a4a"/><rect x="11" y="12" width="28" height="30" rx="2" fill="#9c6a3f"/><rect x="11" y="50" width="28" height="32" rx="2" fill="#9c6a3f"/><circle cx="36" cy="48" r="3" fill="#f9c74f"/></svg>`;
 // id,名稱,icon,熱區[x1,y1,x2,y2]%,說明
-const PLACES=[['home','我的家','🏠',[2,46,14,66],'回家照顧毛孩、布置家具'],['train','狗狗訓練場','🥏',[46,50,67,61],'帶狗狗練習接飛盤、接球'],['school','學校','🏫',[17,6,33,23],'到單字區、文法區、對話區答題賺金幣'],['vet','醫院','🏥',[47,33,56,49],'10 枚金幣健康檢查；15 枚金幣打預防針'],['shop','用品店','🛒',[18.6,60,26.8,81],'用金幣買飼料、玩具和家具'],['park','公園','🌳',[59,22,74,38],'帶貓咪或狗狗散步，牠會跟著你走'],['salon','美容院','🫧',[56,33,63,49],'8 枚金幣：洗香香，清潔變 100'],['water','飲水站','🚰',[33,45,42,57],'讓狗狗喝水休息一下'],['free','狗狗奔跑區','🐕',[62,38,72,50],'圍起來的草地，狗狗可以自由奔跑']];
+const PLACES=[['home','我的家','🏠',[2,46,14,66],'回家照顧毛孩、布置家具'],['train','狗狗訓練場','🥏',[46,50,67,61],'帶狗狗練習接飛盤、接球'],['school','學校','🏫',[17,6,33,23],'到單字區、文法區、對話區答題賺金幣'],['vet','醫院','🏥',[47,33,56,49],'10 枚金幣健康檢查；15 枚金幣打預防針'],['shop','用品店','🛒',[18.6,60,26.8,81],'用金幣買飼料、玩具和家具'],['park','公園','🌳',[59,22,74,38],'帶貓咪或狗狗散步，牠會跟著你走'],['salon','美容院','🫧',[56,33,63,49],'8 枚金幣：洗香香，清潔變 100'],['water','飲水站','🚰',[33,45,42,57],'讓毛孩喝水休息、認識新朋友'],['free','狗狗奔跑區','🐕',[62,38,72,50],'圍起來的草地，狗狗可以自由奔跑']];
 const PNAME=id=>(PLACES.find(p=>p[0]===id)||[])[1];
 function showScene(n){document.body.dataset.tab=n==='room'?(tab==='room'?'room':tab):n;if(n==='house')renderHouse();['room','town','park','house'].forEach(k=>$('#'+k).classList.toggle('hide',k!==n));const inRoom=n==='room';$('#acts').classList.toggle('hide',!inRoom);$('#roomHint').classList.toggle('hide',!inRoom);document.body.dataset.scene=n;cmHudLater()}
 let SCN=null;
@@ -1582,7 +1583,7 @@ function renderTown(){outSettle();if(OUT&&OUT.tmp)OUT=null;SCN=null;T=null;const
  const w=t.querySelector('.tmw');requestAnimationFrame(()=>{if(TSX!=null)w.scrollLeft=TSX});w.addEventListener('scroll',()=>{TSX=w.scrollLeft},{passive:true});hwTown()}
 document.addEventListener('click',e=>{const s=e.target.closest('[data-tsoon]');if(s){return toast(s.dataset.tlv?`${s.dataset.tsoon}：先讀完鎮公所寄來的信，就能來囉！`:`🚧 ${s.dataset.tsoon}：Coming soon! 還在施工中，敬請期待`)}if(e.target.closest('[data-tfarm]'))return setTab('farm')});
 document.addEventListener('click',e=>{const g=e.target.closest('[data-place-go]');if(g)return goPlace(g.dataset.placeGo);if(e.target.closest('[data-town-back]')){renderTown();renderView()}});
-function dogOnly(where){if(need()==='dog')return false;toast(S.pets.some(p=>needOf(p)==='dog')?`${where}要帶狗狗，先在上方切換到狗狗`:`${where}是狗狗去的地方，${need()==='tort'?'陸龜去公園散步就好':'貓咪去公園散步就好'}`);return true}
+function dogOnly(where){if(need()==='dog')return false;toast(S.pets.some(p=>needOf(p)==='dog')?`${where}要帶狗狗，先在上方切換到狗狗`:`${where}是狗狗去的地方，${need()==='tort'?'陸龜去公園散步就好':'貓咪可以去公園和飲水站'}`);return true}
 function goPlace(id){
  if(id==='home')return setTab('house');
  if(!placeOpen(id))return lockOv(id);
@@ -1592,7 +1593,7 @@ function goPlace(id){
  openScene(id);
 }
 const SPOS={vet:[70,73],salon:[74,77],water:[30,74],train:[50,84]};
-function scenePet(id,pose){const p=CP();if(!p||!SPOS[id])return'';const [x,y]=SPOS[id],w=24*STM(p)*(isSpr(p)?1.6:1)*.72;return isSpr(p)?`<div class="pet live spr" id="spet" data-pose="${pose||'sit'}" style="width:${w}cqw;left:${x}%;top:${y}%"><div class="flip">${sprHTML(p)}</div></div>`:`<div class="pet live" id="spet" style="width:${w}cqw;left:${x}%;top:${y}%"><div class="flip">${petArt(p.type,'happy',p.wear)}</div></div>`}
+function scenePet(id,pose){const p=CP();if(!p||!SPOS[id])return'';const [x,y]=SPOS[id],w=24*STM(p)*(isSpr(p)?1.6:1)*.72*(id==='water'&&need()==='cat'?.62:1);return isSpr(p)?`<div class="pet live spr${id==='water'?' pcat':''}" id="spet" data-pose="${pose||'sit'}" style="width:${w}cqw;left:${x}%;top:${y}%"><div class="flip">${sprHTML(p)}</div></div>`:`<div class="pet live" id="spet" style="width:${w}cqw;left:${x}%;top:${y}%"><div class="flip">${petArt(p.type,'happy',p.wear)}</div></div>`}
 function openScene(id){SCN=id;T=null;const t=$('#town');t.className='room tscn s-'+id;t.style.backgroundImage=`url(town/${id}.webp)`;
  const pl=PLACES.find(p=>p[0]===id),top=`<div class="stop"><button data-town-back>⬅ 小鎮地圖</button><b>${pl[2]} ${pl[1]}</b>${OUT&&OUT.w?'<button data-outpark>🌳 回公園</button>':''}</div>`,al=PETPL.includes(id)&&!outOn();let body='';
  if(id==='school')body=[['word','單字區',[15,17,34,64]],['gram','文法區',[37,13,63,66]],['dlg','對話區',[67,17,92,63]]].map(a=>`<button class="hot" data-school="${a[0]}" aria-label="${a[1]}" title="${a[1]}" style="left:${a[2][0]}%;top:${a[2][1]}%;width:${a[2][2]-a[2][0]}%;height:${a[2][3]-a[2][1]}%"></button>`).join('')+`<div class="spanel"><span>點牌子上的「單字區」「文法區」「對話區」開始測驗</span></div>`;
@@ -1604,17 +1605,17 @@ function openScene(id){SCN=id;T=null;const t=$('#town');t.className='room tscn s
  const nid=Object.keys(NPCS).find(k=>NPCS[k].place===id);
  if(al)body=outPanel(id);
  t.innerHTML=top+body+(nid?npcBtn(nid):'');renderView();
- if(id==='train'&&!al)trainInit();
+ if(id==='train'&&!al)trainInit();if(id==='water'&&!al)wpInit();
 }
 document.addEventListener('click',e=>{const sc=e.target.closest('[data-school]');if(sc){S.area=sc.dataset.school;save();setTab('quiz');return}
  const tg=e.target.closest('[data-tab-go]');if(tg)return setTab(tg.dataset.tabGo);
  if(e.target.closest('[data-drink]')&&SCN==='water'){const pe=$('#spet');if(!pe)return;cool['water'+S.cur]=Date.now();e.target.closest('[data-drink]').disabled=true;petDrink(pe)}});
 // 喝水：走到水池左邊 → 前腳搭上池邊、低頭喝 → 下來坐好。DRKW＝各品種低頭圖的半寬（佔圖寬）[成犬,幼犬]，用來算嘴巴和後腳的位置
-const DRKW={beagle:[.37,.335],border:[.34,.31],corgi:[.41,.33],golden:[.34,.3],husky:[.345,.31],kuro:[.38,.315],mix:[.34,.4],samoyed:[.39,.36],shiba:[.37,.335]};
-function petDrink(pe){const p=CP(),ad=stageOf()===2,ex=hasEx(p)&&ad,fl=pe.querySelector('.flip'),sp=$('#town .spanel span'),say=m=>{if(sp)sp.textContent=m},cw=$('#town').clientWidth/100,w=pe.offsetWidth/cw;
- const q=DRKW[(SP[p.type]||{}).spr]||[.37,.33],hf=ad?q[0]:q[1]*.6,L=w*hf*1.65,mx=51,my=53.6/1.5,gy=61.5/1.5,a=Math.asin(Math.min(.6,(gy-my)/L)),x=mx-L*Math.cos(a)+w*hf*.85,y=gy*1.5;
- fl.style.transform='';fl.style.transformOrigin=`${50-hf*85}% 99%`;pe.style.transition='left 1.6s linear,top 1.6s linear';pe.dataset.pose=ex?'walk':'run';void pe.offsetWidth;pe.style.left=x+'%';pe.style.top=y+'%';say(`${S.pet}走到水池邊…`);
- setTimeout(()=>{pe.dataset.pose='drink';fl.style.transform=`rotate(${-a*180/Math.PI}deg)`;say(`${S.pet}正在喝水…`);setTimeout(()=>{fl.style.transform='';pe.dataset.pose=ex?'sitf':'sit';S.h=cl(S.h+5);S.f=cl(S.f+3);save();renderTop();toast(`${S.pet}喝飽水了！飽足 +5、快樂 +3`);say(`${S.pet}喝飽水了，精神很好！`)},3000)},1650)}
+const DRKW={cat:[.475,.345],beagle:[.37,.335],border:[.34,.31],corgi:[.41,.33],golden:[.34,.3],husky:[.345,.31],kuro:[.38,.315],mix:[.34,.4],samoyed:[.39,.36],shiba:[.37,.335]};
+function drinkAt(p,w){const q=DRKW[needOf(p)==='cat'?'cat':(SP[p.type]||{}).spr]||[.37,.33],hf=stageOf(p)===2?q[0]:q[1]*.6,L=w*hf*1.65,mx=51,my=53.6/1.5,gy=61.5/1.5,a=Math.asin(Math.min(.6,(gy-my)/L));return {x:mx-L*Math.cos(a)+w*hf*.85,y:(gy-Math.max(0,gy-my-L*Math.sin(a)))*1.5,a:-a*180/Math.PI,o:`${50-hf*85}% 99%`}}
+function petDrink(pe){const p=CP(),ad=stageOf()===2,ex=hasEx(p)&&ad,fl=pe.querySelector('.flip'),sp=$('#town .spanel span'),say=m=>{if(sp)sp.textContent=m},k=drinkAt(p,pe.offsetWidth/($('#town').clientWidth/100));
+ pe.dataset.busy=1;wpAway();fl.style.transform='';fl.style.transformOrigin=k.o;pe.style.transition='left 1.6s linear,top 1.6s linear';pe.dataset.pose=ex?'walk':'run';void pe.offsetWidth;pe.style.left=k.x+'%';pe.style.top=k.y+'%';say(`${S.pet}走到水池邊…`);
+ setTimeout(()=>{pe.dataset.pose='drink';fl.style.transform=`rotate(${k.a}deg)`;say(`${S.pet}正在喝水…`);setTimeout(()=>{fl.style.transform='';pe.style.transition='left .9s linear,top .9s linear';pe.style.left='27%';pe.style.top='70%';fl.style.transform='scaleX(-1)';fl.style.transformOrigin='';pe.dataset.pose=ex?'walk':'run';setTimeout(()=>{fl.style.transform='';pe.dataset.pose=ex?'sitf':'sit';delete pe.dataset.busy},900);S.h=cl(S.h+5);S.f=cl(S.f+3);save();renderTop();toast(`${S.pet}喝飽水了！飽足 +5、快樂 +3`);say(`${S.pet}喝飽水了，精神很好！`)},3000)},1650)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-svc]');if(!b)return;const v=b.dataset.svc,c=v==='vet'?10:v==='vac'?15:8;if(S.gems<c)return;if(v==='vac'&&CP().vac&&Date.now()-CP().vac<6048e5)return;S.gems-=c;
  if(v==='vac'){CP().vac=Date.now();S.h=cl(S.h+10);S.f=cl(S.f+10);S.c=cl(S.c+10);S.grow+=5;toast(`${S.pet}打完預防針，好勇敢！`)}else
  if(v==='vet'){S.h=Math.max(S.h,60);S.f=Math.max(S.f,60);S.c=Math.max(S.c,60);toast(`${S.pet}檢查完了，很健康！`)}else{S.c=100;S.f=cl(S.f+5);toast(`${S.pet}洗得香噴噴！`)}
@@ -3316,14 +3317,14 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-today]')&&S)tdO
 /* ===== 帶毛孩出門：沒帶出門，外面的場景就不會出現牠 =====
    OUT＝現在帶出門的毛孩 {p:寵物,w:還沒結算的公園散步,tmp:只帶去看診或美容}。不存檔，重新整理＝在家。
    開始：公園散步、在場景按「帶牠來」。結束：回家（房間、我的家、散步按「回家」）。在小鎮地圖上會跟在主角後面（#tpet）。
-   公園路標 WSG（只有狗狗）：走到或點一下，就帶著狗狗去訓練場、飲水站、奔跑區；場景左上「回公園」接著散步，散步量和獎勵只算一次。 */
+   公園路標 WSG（狗狗 3 個、貓咪只有飲水站）：走到或點一下，就帶著牠去訓練場、飲水站、奔跑區；場景左上「回公園」接著散步，散步量和獎勵只算一次。 */
 var OUT=null,TFP=null;
 const PETPL=['water','train','vet','salon'],WSG=[['train',9,67,8,72,'⬅ 🥏 訓練場'],['water',87,55,86,66,'⬆ 🚰 飲水站'],['free',58,95,58,95,'⬇ 🐕 奔跑區']];
 function outOn(){return !!(OUT&&OUT.p===CP())}
 // 這隻毛孩現在能不能去：不行的話會說明原因
 function outCheck(id){
  if(YNG.includes(id)&&need()==='dog'&&stageOf()<1){openOv(`<h2>🍼 ${esc(S.pet)}還太小了</h2><p>奶犬還不需要出門去${PNAME(id)}，在家喝奶、睡覺就好。等${esc(S.pet)}長成幼犬再一起來吧！</p><p class="sub">長成幼犬：成長值 40 以上，而且累積通過 3 個單元過關測驗。</p><div class="row"><button class="pri" data-close>知道了</button></div>`);return false}
- if((id==='free'&&dogOnly('奔跑區'))||(id==='train'&&dogOnly('訓練場'))||(id==='water'&&dogOnly('飲水站')))return false;
+ if((id==='free'&&dogOnly('奔跑區'))||(id==='train'&&dogOnly('訓練場'))||(id==='water'&&need()==='tort'&&(toast('陸龜在後院喝水、泡澡就好'),true)))return false;
  if(['free','train','water'].includes(id)&&needBond())return false;
  if(id==='park'&&need()!=='tort'&&needBond())return false;
  if(id==='train'&&!S.own.ball&&!S.own.frisbee){openOv(`<h2>需要玩具</h2><p>訓練場要練習接球或接飛盤，先到用品店買「網球」或「飛盤」。</p><div class="row"><button data-close>關閉</button><button class="pri" data-place-go="shop" data-close>去用品店</button></div>`);return false}
@@ -3336,8 +3337,9 @@ const outPanel=id=>`<div class="spanel"><span>${esc(S.pet)}在家裡，沒有跟
 // 結算公園散步的獎勵（回家、回小鎮地圖、換分頁時）
 function outSettle(){if(!OUT||!OUT.w)return;const w=OUT.w,i=S.pets.indexOf(OUT.p),c=S.cur;OUT.w=null;if(i<0)return;S.cur=i;const m=w.dist>45?walkPay(w,'park'):walkPay(w,'park')&&'';S.cur=c;save();renderTop();if(m)toast(m)}
 function outTown(){const w=W;W=null;OUT={p:CP(),w};outSettle();growCheck()}
-function wSigns(){return WM==='park'&&need()==='dog'?WSG.map(s=>`<button class="wsg${placeOpen(s[0])?'':' lk'}" data-wsg="${s[0]}" style="left:${s[1]}%;top:${s[2]}%">${placeOpen(s[0])?'':'🔒 '}${s[5]}</button>`).join(''):''}
-function wSignTick(){if(WM!=='park'||need()!=='dog'||!W)return;let far=true;for(const s of WSG){const d=Math.hypot(W.hx-s[3],(W.hy-s[4])*.8);if(d<9)far=false;if(d<3.5&&W.arm){W.arm=false;W.go=null;return wExit(s[0])}}if(far)W.arm=true}
+const wsgOk=()=>need()==='dog'?WSG:need()==='cat'?WSG.filter(s=>s[0]==='water'):[];
+function wSigns(){return WM==='park'?wsgOk().map(s=>`<button class="wsg${placeOpen(s[0])?'':' lk'}" data-wsg="${s[0]}" style="left:${s[1]}%;top:${s[2]}%">${placeOpen(s[0])?'':'🔒 '}${s[5]}</button>`).join(''):''}
+function wSignTick(){if(WM!=='park'||!W)return;let far=true;for(const s of wsgOk()){const d=Math.hypot(W.hx-s[3],(W.hy-s[4])*.8);if(d<9)far=false;if(d<3.5&&W.arm){W.arm=false;W.go=null;return wExit(s[0])}}if(far)W.arm=true}
 function wExit(id){if(!W)return;if(!placeOpen(id))return lockOv(id);if(W.poo&&S.inv.poopbag>0)return toast('先把便便撿起來，再去別的地方吧');if(!outCheck(id))return;
  const w=W;W=null;w.go=null;OUT={p:CP(),w};if(id==='free'){WM='free';return enterPark(w)}
  tab='town';showScene('town');openScene(id)}
@@ -3350,6 +3352,25 @@ document.addEventListener('click',e=>{if(!S)return;let b;if(b=e.target.closest('
  if(b=e.target.closest('[data-outgo]')){closeOv();return startWalk(false,b.dataset.outgo==='free'?'free':undefined)}
  if(e.target.closest('[data-outpark]'))return outPark();
  if((b=e.target.closest('[data-wsg]'))&&W){const s=WSG.find(x=>x[0]===b.dataset.wsg);if(Math.hypot(W.hx-s[3],(W.hy-s[4])*.8)<3.5)return wExit(s[0]);W.go=[s[3],s[4]];W.arm=true}});
+/* 飲水站的動物朋友：帶狗遇到狗、帶貓遇到貓。會走過來打招呼（快樂 +5，2 分鐘內只算一次）、輪流到水池邊喝水。
+   WPS＝這次的兩隻；喝水的位置只有一個，自己的毛孩要喝時牠們會讓開（wpAway）。 */
+let WPS=null;const WPB=[[68,75],[86,71]];
+function wpInit(){const t=$('#town'),p=CP();if(!isSpr(p))return;if(!WPS||WPS.p!==p||Date.now()-WPS.t>180000)WPS={p,t:Date.now(),k:shuf(Object.keys(SP).filter(k=>SP[k].needs===need()&&k!==p.type&&isSpr({type:k})&&!SP[k].off)).slice(0,2)};
+ const me=$('#spet'),L=[],alive=o=>o.e.isConnected&&SCN==='water',wait=(o,s,f)=>{const n=o.n;setTimeout(()=>{if(alive(o)&&o.n===n)f()},s*1000)};WPS.l=L;
+ WPS.k.forEach((k,i)=>{const q={type:k,name:'',grow:200,minS:2},w=24*STM(q)*1.6*.72*(need()==='cat'?.62:1),e=document.createElement('div');e.className='pet live spr pcat wpal';e.style.cssText=`width:${w}cqw;left:${i?112:WPB[0][0]}%;top:${WPB[i][1]}%`;e.dataset.pose='sit';e.innerHTML=`<div class="flip">${sprHTML(q)}</div>`;t.insertBefore(e,me.nextSibling);
+  const o={e,q,w,i,n:0,x:i?112:WPB[0][0],y:WPB[i][1],fl:e.querySelector('.flip'),nm:SP[k].name.replace(/（.*/,'')};L.push(o);
+  const rest=()=>{o.e.dataset.pose=Math.random()<.6?'sit':'sitf';wait(o,3+Math.random()*4,next)};
+  o.go=(x,y,f)=>{o.n++;if(o.dr){o.dr=0}const d=Math.hypot(x-o.x,(y-o.y)*.67),s=Math.max(.35,d/17);if(!f)f=rest;o.fl.style.transformOrigin='';o.fl.style.transform=x<o.x-.5?'scaleX(-1)':'';e.style.transition=`left ${s}s linear,top ${s}s linear`;e.dataset.pose='walk';void e.offsetWidth;e.style.left=x+'%';e.style.top=y+'%';o.x=x;o.y=y;e.style.zIndex=y>=73?501:499;wait(o,s,f)};
+  o.home=()=>o.go(WPB[i][0]+Math.random()*6-3,WPB[i][1]+Math.random()*3-1.5);
+  const drink=()=>{if(me.dataset.busy||L.some(z=>z.dr))return rest();const k=drinkAt(q,w);o.go(k.x,k.y,()=>{o.fl.style.transform=`rotate(${k.a}deg)`;o.fl.style.transformOrigin=k.o;e.dataset.pose='drink';wait(o,3.4,()=>o.home())});o.dr=1};
+  const hello=()=>{if(me.dataset.busy||L.some(z=>z!==o&&(z.dr||z.hi)))return wait(o,1.5,hello);const mx=parseFloat(me.style.left),my=parseFloat(me.style.top),gap=need()==='cat'?14:20;o.met=1;o.hi=1;
+   o.go(mx+gap,my+.5,()=>{o.hi=0;if(me.dataset.busy)return rest();const mf=me.querySelector('.flip'),big=hasEx(CP())&&stageOf()===2;o.fl.style.transform='scaleX(-1)';e.dataset.pose='bow';mf.style.transform='';me.dataset.pose=big?'bow':'happy';
+    const h=document.createElement('div');h.className='fx';h.textContent='💕';h.style.left=mx+gap/2+'%';h.style.top=my-26+'%';t.appendChild(h);setTimeout(()=>h.remove(),1300);
+    const ck='wm'+S.cur+o.i,nw=Date.now()-(cool[ck]||0)>120000;if(nw){cool[ck]=Date.now();S.f=cl(S.f+5);save();renderTop()}toast(nw?`${S.pet}交到新朋友：${o.nm}，快樂 +5`:`${S.pet}又遇到${o.nm}了！`);
+    setTimeout(()=>{if(me.isConnected&&!me.dataset.busy)me.dataset.pose=big?'sitf':'sit'},1900);wait(o,2.2,()=>drink())})};
+  const next=()=>!o.met?hello():Math.random()<.5?drink():o.home();
+  if(i)wait(o,2.5,()=>o.go(WPB[1][0],WPB[1][1],()=>{e.dataset.pose='sit';wait(o,3.5,hello)}));else wait(o,1.4,hello)})}
+function wpAway(){if(WPS&&WPS.l)WPS.l.forEach(o=>{if(o.e.isConnected&&(o.dr||o.x<64)){o.hi=0;o.home()}})}
 /* ===== 心形劇情、約會、告白 =====
    六位：阿哲 zhe（寵物訓練師）、曉晴 qing（公園的大姊姊）、阿翔、可欣、阿海、安妮。主角性別不影響任何劇情，英文一律用 you。
    存檔：S.lov={角色:{n:看完幾段劇情 0–4,s:上次領小獎勵日,e:'l' 特別的人／'b' 最好的朋友,d:結局日,r:[已回答的信]},sp:特別的人}

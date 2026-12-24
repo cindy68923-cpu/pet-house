@@ -25,7 +25,7 @@ function lkCard(x){const v=x.v,z=v.ex&&zhOf(v,v.ex);return `<div class="lkc"><di
 const lkRow=x=>`<button class="lkr" data-lkw="${esc(x.v.en)}"><b class="en">${esc(x.v.disp)}</b><span>${esc(x.v.zh)}</span><small>${lkAt(x)}</small></button>`;
 function lkWait(s,zl,n){setTimeout(()=>{const i=$('#lkq');if(!i||i.value!==s)return;if(zl.every(l=>window.ZHTX[l]))return lkShow();if(n<20)lkWait(s,zl,n+1)},250)}
 function lkShow(){const el=$('#lkres'),i=$('#lkq');if(!el||!i)return;const s=i.value,r=lkFind(s);if(!r.q){el.innerHTML=`<p class="empty">輸入英文單字或中文意思，就會找出它在哪一級、哪個單元。</p>`;return}
- const H=r.hit.slice(0,12),R=r.more.slice(0,20);const zl=[...new Set(H.filter(x=>x.v.ex&&!window.ZHTX[x.lv]).map(x=>x.lv))];zl.forEach(zhLoad);if(zl.length)lkWait(s,zl,0); // 例句中文分級載入，載完自動補上
+ const H=r.hit.slice(0,12),R=r.more.slice(0,20);const zl=[...new Set(H.filter(x=>x.v.ex&&!window.ZHTX[x.v.o]).map(x=>x.v.o))];zl.forEach(zhLoad);if(zl.length)lkWait(s,zl,0); // 例句中文分級載入，載完自動補上
  let h='';if(r.base)h+=`<p class="sub">「${esc(s.trim())}」是 <b class="en">${esc(r.base)}</b> 的變化形</p>`;h+=H.map(lkCard).join('');if(r.hit.length>H.length)h+=`<p class="sub">還有 ${r.hit.length-H.length} 個，請輸入更完整的字</p>`;
  if(R.length)h+=`<p class="lkt">${H.length?'其他相關的字':'找到這些字'}</p>${R.map(lkRow).join('')}${r.more.length>R.length?`<p class="sub">還有 ${r.more.length-R.length} 個，請輸入更完整的字</p>`:''}`;
  if(!h)h=`<p class="empty">找不到「${esc(s.trim())}」。${/[\u3400-\u9fff]/.test(r.q)?'換一個意思相近的說法試試看。':r.near.length?'':`這個字不在遊戲的 ${ALL.length.toLocaleString()} 個單字裡，或是拼字有錯。`}</p>${r.near.length?`<p class="lkt">你要找的是不是：</p>${r.near.map(lkRow).join('')}`:''}`;

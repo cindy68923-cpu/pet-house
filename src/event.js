@@ -31,8 +31,9 @@ function evNow(){const D=tdD(),m=D.getUTCMonth()+1,d=D.getUTCDate(),Y=D.getUTCFu
 function evS(){const n=evNow();if(!n)return null;if(!S.ev||S.ev.y!==n.y)S.ev={y:n.y,q:[],a:{}};return S.ev}
 const evLeft=n=>8-n.i,evLbl=n=>n.i<8?`跨年倒數 ${evLeft(n)} 天`:'新年快樂！';
 // 小鎮地圖：上方燈串＋活動按鈕
-function evTown(){const n=evNow();if(!n)return '';const s=evS(),dot=!s.q.includes(n.i)||(n.i>=8&&!s.g),c=['#ffd45e','#ff8d7a','#8fd3ff','#b6e39a','#e3b1ff'];
- return `<div class="evl" aria-hidden="true">${Array.from({length:6},(_,k)=>`<svg viewBox="0 0 200 40" preserveAspectRatio="none"><path d="M0 4Q100 38 200 4" fill="none" stroke="#5a4634" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`).join('')}${Array.from({length:24},(_,k)=>{const x=(k%4+.5)/4,y=4+34*2*x*(1-x);return `<i style="left:${(k+.5)/24*100}%;top:${(y/40*100).toFixed(1)}%;--c:${c[k%5]};animation-delay:${(k%5)*.4}s"></i>`}).join('')}</div><button class="evb" data-ev="home">🎆 ${evLbl(n)}${dot?'<em>!</em>':''}</button>`}
+const evLights=()=>{const c=['#ffd45e','#ff8d7a','#8fd3ff','#b6e39a','#e3b1ff'];return `<div class="evl" aria-hidden="true">${Array.from({length:6},(_,k)=>`<svg viewBox="0 0 200 40" preserveAspectRatio="none"><path d="M0 4Q100 38 200 4" fill="none" stroke="#5a4634" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`).join('')}${Array.from({length:24},(_,k)=>{const x=(k%4+.5)/4,y=4+34*2*x*(1-x);return `<i style="left:${(k+.5)/24*100}%;top:${(y/40*100).toFixed(1)}%;--c:${c[k%5]};animation-delay:${(k%5)*.4}s"></i>`}).join('')}</div>`};
+// 小鎮地圖上方：跨年、四季節日的入口（兩個可能同時出現）
+function evTown(){const n=evNow(),f=fvBtn();if(!n&&!f)return '';let h='';if(n){const s=evS(),dot=!s.q.includes(n.i)||(n.i>=8&&!s.g);h=`<button class="evb" data-ev="home">🎆 ${evLbl(n)}${dot?'<em>!</em>':''}</button>`}return `${evLights()}<div class="evw">${h}${f}</div>`}
 const evWish=s=>s.w?`This year, I will ${EVW[0][s.w[0]][0]} ${EVW[1][s.w[1]][0]}.`:'';
 const evWishZh=s=>`新的一年，我要${EVW[1][s.w[1]][1]}${EVW[0][s.w[0]][1]}。`;
 function evOv(){const n=evNow();if(!n)return;const s=evS(),dn=s.q.includes(n.i),k=s.q.length;

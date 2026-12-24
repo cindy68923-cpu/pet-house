@@ -268,3 +268,10 @@ body.cm.dk #park .phud{top:62px}@media (orientation:landscape) and (max-height:5
 @media (max-width:430px){body.cm #cmhud .pc b{max-width:5em;overflow:hidden;text-overflow:ellipsis}body.cm[data-tab=room] #cmhud .pc b{max-width:3.5em}}
 @media (max-width:380px){body.cm #cmhud .pc b{max-width:3.6em}}
 @media (hover:none){#town .hot:hover:not(:active){background:none;box-shadow:none}}
+/* 帶毛孩出門：公園路標、小鎮地圖上跟著走 */
+#park .wsg{position:absolute;transform:translate(-50%,-50%);z-index:255;min-height:0;padding:5px 12px;font-size:max(13px,2.1cqw);font-weight:700;white-space:nowrap;color:#4a2f1a;background:#f3d6a2;border:2px solid #9a6a3a;border-radius:10px;box-shadow:0 3px 0 #9a6a3a}#park .wsg.lk{background:#e6ddd0;color:#6b5a4c}
+#town #tpet{transition:none;pointer-events:none}
+#park .wsg[data-wsg=train]{left:0!important;transform:translate(0,-50%);border-radius:0 10px 10px 0;border-left:0}#park .wsg[data-wsg=water]{left:auto!important;right:1%;transform:translate(0,-50%)}#park .wsg[data-wsg=free]{top:auto!important;bottom:5px;transform:translate(-50%,0)}#park .pet{pointer-events:none}
+@container (max-width:460px){#park .wsg{font-size:12px;padding:3px 7px;border-width:1.5px;box-shadow:0 2px 0 #9a6a3a}}
+#town #tpet .sprs{transform-origin:50% 100%}#town #tpet[data-pose=sit] .sprs,#town #tpet[data-pose=sitf] .sprs{transform:scale(.78)}
+@media (min-width:860px) and (max-width:1180px){body.cm[data-tab=room] #cmhud .tdb{display:none}}

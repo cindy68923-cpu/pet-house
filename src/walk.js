@@ -78,11 +78,11 @@ const TPOI=[['[data-place-go=home]',10,76.8],['[data-place-go=school]',25,24.6],
 ['[data-stn],[data-tsoon="車站"]',79,74.6],['[data-sh=inn],[data-tsoon="民宿"]',93.2,74.6],['[data-orch],[data-tsoon="果園"]',84,52.5],['[data-wkbr]',79,26.6],['[data-minego]',93.4,17.8],['[data-river],[data-tsoon="河邊釣魚"]',20.6,89]];
 let TCAN=null;
 function hwRoad(x,y){for(const L of TCAN.L){const ax=L[0]*2,ay=L[1],dx=L[2]*2-ax,dy=L[3]-ay,t=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy)));if(Math.hypot(ax+dx*t-x,ay+dy*t-y)<=L[4])return true}return false}
-function hwTown(){const t=$('#town'),w=t.querySelector('.tmw'),m=t.querySelector('.tmi');if(!m)return;TCAN={L:S.br?TROAD.concat(TBRG):TROAD};m.insertAdjacentHTML('beforeend',heroHTML());t.insertAdjacentHTML('beforeend',hwUI()+hwTownUI());if(!S.hero&&tab==='town')setTimeout(()=>{if(!S.hero&&tab==='town'&&$('#ov').classList.contains('hide'))hwPick()},350);
+function hwTown(){const t=$('#town'),w=t.querySelector('.tmw'),m=t.querySelector('.tmi');if(!m)return;TCAN={L:S.br?TROAD.concat(TBRG):TROAD};m.insertAdjacentHTML('beforeend',outPetHTML()+heroHTML());t.insertAdjacentHTML('beforeend',hwUI()+hwTownUI());if(!S.hero&&tab==='town')setTimeout(()=>{if(!S.hero&&tab==='town'&&$('#ov').classList.contains('hide'))hwPick()},350);
  if(!TP||!hwRoad(TP[0],TP[1]))TP=[20,76.8];
  const P=TPOI.map(([q,x,y])=>{const b=m.querySelector(q);if(!b)return null;const n=b.title||b.getAttribute('aria-label').replace(/（.*/,''),lk=b.classList.contains('lk'),sn=b.classList.contains('soon');return {id:q,x:x*2,y,r:6,t:sn?`🚧 ${n}`:lk?`🔒 ${n}`:n==='吊橋'?'👀 看看吊橋':`🚪 去${n}`,go:()=>b.click()}}).filter(Boolean);
  m.querySelectorAll('.fkm,.npcm').forEach((b,i)=>{const n=b.getAttribute('aria-label'),mw=m.clientWidth||1,mh=m.clientHeight||1;P.push({id:'npc'+i,x:(b.offsetLeft+b.offsetWidth/2)/mw*200,y:(b.offsetTop+b.offsetHeight)/mh*100,r:9,t:`💬 跟${n}說話`,go:()=>b.click()})});
  const cam=()=>{w.scrollLeft=HW.x/200*m.clientWidth-w.clientWidth/2;w.scrollTop=HW.y/100*m.clientHeight-w.clientHeight*.55};
- hwStart({el:m,can:hwRoad,sp:21,size:[200,100],step:1,x:TP[0],y:TP[1],pois:()=>P,place:h=>{h.style.left=HW.x/2+'%';h.style.top=HW.y+'%';TP=[HW.x,HW.y];if(HW.mv)cam()}});
+ hwStart({el:m,can:hwRoad,sp:21,size:[200,100],step:1,x:TP[0],y:TP[1],pois:()=>P,place:h=>{h.style.left=HW.x/2+'%';h.style.top=HW.y+'%';TP=[HW.x,HW.y];outFollow(HW.x,HW.y,HW.mv);if(HW.mv)cam()}});
  if(TSX==null)requestAnimationFrame(()=>HW&&HW.el===m&&cam());
  m.addEventListener('click',e=>{if(e.target!==m||!HW)return;const r=m.getBoundingClientRect();if(!hwTo((e.clientX-r.left)/r.width*200,(e.clientY-r.top)/r.height*100,null,14))toast('那裡沒有路，點石板路試試看')})}

@@ -304,6 +304,13 @@ body.cm.dk #park .phud{top:62px}@media (orientation:landscape) and (max-height:5
 @media (max-width:430px){body.cm #cmhud .pc b{max-width:5em;overflow:hidden;text-overflow:ellipsis}body.cm[data-tab=room] #cmhud .pc b{max-width:3.5em}}
 @media (max-width:380px){body.cm #cmhud .pc b{max-width:3.6em}}
 @media (hover:none){#town .hot:hover:not(:active){background:none;box-shadow:none}}
+/* 帶毛孩出門：公園路標、小鎮地圖上跟著走 */
+#park .wsg{position:absolute;transform:translate(-50%,-50%);z-index:255;min-height:0;padding:5px 12px;font-size:max(13px,2.1cqw);font-weight:700;white-space:nowrap;color:#4a2f1a;background:#f3d6a2;border:2px solid #9a6a3a;border-radius:10px;box-shadow:0 3px 0 #9a6a3a}#park .wsg.lk{background:#e6ddd0;color:#6b5a4c}
+#town #tpet{transition:none;pointer-events:none}
+#park .wsg[data-wsg=train]{left:0!important;transform:translate(0,-50%);border-radius:0 10px 10px 0;border-left:0}#park .wsg[data-wsg=water]{left:auto!important;right:1%;transform:translate(0,-50%)}#park .wsg[data-wsg=free]{top:auto!important;bottom:5px;transform:translate(-50%,0)}#park .pet{pointer-events:none}
+@container (max-width:460px){#park .wsg{font-size:12px;padding:3px 7px;border-width:1.5px;box-shadow:0 2px 0 #9a6a3a}}
+#town #tpet .sprs{transform-origin:50% 100%}#town #tpet[data-pose=sit] .sprs,#town #tpet[data-pose=sitf] .sprs{transform:scale(.78)}
+@media (min-width:860px) and (max-width:1180px){body.cm[data-tab=room] #cmhud .tdb{display:none}}
 </style>
 <script src="kk.js?v=1" defer></script></head>
 <body>
@@ -1566,7 +1573,7 @@ const TSOON=[];
 const TFARM=[['farm','農場','data-tfarm',[1,28,17,46]],['hall','鎮公所','data-fplace="hall"',[29.5,23,44,42]],['market','市集','data-fplace="market"',[19,37,31,57]],['orchard','果園','data-orch',[83,28,100,50]],['river','河邊釣魚','data-river',[6,89,90,100]],['flower','花店','data-sh="flower"',[34.8,60,42.3,81]],['bakery','麵包店','data-sh="bakery"',[42.4,60,50,81]],['rest','餐廳','data-sh="rest"',[57.6,60,65.7,81]],['inn','民宿','data-sh="inn"',[87,53,98,73]],['library','圖書館','data-libr',[39,9,53,25]],['station','車站','data-stn',[69,55,87,73]]];
 const tBox=b=>`left:${b[0]}%;top:${b[1]}%;width:${b[2]-b[0]}%;height:${b[3]-b[1]}%`;
 let TSX=null;
-function renderTown(){SCN=null;T=null;const t=$('#town');t.className='room tmap';t.style.backgroundImage='';const ss=['spring','summer','autumn','winter'][typeof fSeason==='function'?fSeason():0];
+function renderTown(){outSettle();if(OUT&&OUT.tmp)OUT=null;SCN=null;T=null;const t=$('#town');t.className='room tmap';t.style.backgroundImage='';const ss=['spring','summer','autumn','winter'][typeof fSeason==='function'?fSeason():0];
  const npc=(()=>{const pk=PLACES.find(p=>p[0]==='park');if(!pk||!placeOpen('park'))return '';const nb=nbToday(),d=npcDone(nb);return `<button class="npcm" data-npc="nb" style="left:74.5%;top:30%" aria-label="${NPCS[nb].name}">${PIC['npc_'+nb+(d?'_h':'_n')]}<span>${d?'謝謝你！':'💬 委託'}</span></button>`})();
  const pl=PLACES.map(p=>{const lk=!placeOpen(p[0]);return `<button class="hot${lk?' lk':''}" data-place-go="${p[0]}" aria-label="${p[1]}${lk?'（未開放）':''}" title="${p[1]}" style="${tBox(p[3])}"><span>${lk?'🔒 ':''}${p[1]}</span></button>`}).join('');
  const fm=TFARM.map(f=>S.fm?`<button class="hot" ${f[2]} aria-label="${f[1]}" title="${f[1]}" style="${tBox(f[3])}"><span>${f[1]}${f[0]==='market'&&fWkend()?' <em>開市中</em>':f[0]==='orchard'&&orRipe()?' <em>可採收</em>':''}</span></button>`:`<button class="hot lk" data-tsoon="${f[1]}" data-tlv="1" aria-label="${f[1]}（未開放）" style="${tBox(f[3])}"><span>🔒 ${f[1]}</span></button>`).join('');
@@ -1579,21 +1586,15 @@ function dogOnly(where){if(need()==='dog')return false;toast(S.pets.some(p=>need
 function goPlace(id){
  if(id==='home')return setTab('house');
  if(!placeOpen(id))return lockOv(id);
- if(YNG.includes(id)&&need()==='dog'&&stageOf()<1){openOv(`<h2>🍼 ${esc(S.pet)}還太小了</h2><p>奶犬還不需要出門去${PNAME(id)}，在家喝奶、睡覺就好。等${esc(S.pet)}長成幼犬再一起來吧！</p><p class="sub">長成幼犬：成長值 40 以上，而且累積通過 3 個單元過關測驗。</p><div class="row"><button class="pri" data-close>知道了</button></div>`);return}
  if(tab!=='town'){tab='town';$('#nav').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t==='town'));showScene('town')}
- if(id==='park')return startWalk(false);
- if(id==='free'){if(dogOnly('奔跑區')||needBond())return;return startWalk(false,'free')}
- if(id==='train'){if(dogOnly('訓練場')||needBond())return;if(!S.own.ball&&!S.own.frisbee){openOv(`<h2>需要玩具</h2><p>訓練場要練習接球或接飛盤，先到用品店買「網球」或「飛盤」。</p><div class="row"><button data-close>關閉</button><button class="pri" data-place-go="shop" data-close>去用品店</button></div>`);return}}
- if(id==='water'&&(dogOnly('飲水站')||needBond()))return;
- if(id==='salon'&&need()==='tort'){toast('陸龜不需要美容，在後院泡澡、刷殼就很乾淨了');return}
- if(id==='vet'&&need()==='tort'&&stageOf()<1){toast(`${S.pet}還是小寶寶，在後院好好長大吧`);return}
- if(id==='vet'||id==='salon'){if(need()==='cat'&&!S.own.carrier){openOv(`<h2>需要外出籠</h2><p>貓咪去${PNAME(id)}會緊張，要裝進外出籠才安全。到用品店的「外出」買外出籠（15 枚金幣）。</p><div class="row"><button data-close>關閉</button><button class="pri" data-place-go="shop" data-close>去用品店</button></div>`);return}}
+ if(id==='park'||id==='free'){if(!outOn())return outAsk(id);if(!outCheck(id))return;return startWalk(false,id==='free'?'free':undefined)}
+ if(PETPL.includes(id)&&outOn()&&!outCheck(id))return;
  openScene(id);
 }
 const SPOS={vet:[70,73],salon:[74,77],water:[30,74],train:[50,84]};
 function scenePet(id,pose){const p=CP();if(!p||!SPOS[id])return'';const [x,y]=SPOS[id],w=24*STM(p)*(isSpr(p)?1.6:1)*.72;return isSpr(p)?`<div class="pet live spr" id="spet" data-pose="${pose||'sit'}" style="width:${w}cqw;left:${x}%;top:${y}%"><div class="flip">${sprHTML(p)}</div></div>`:`<div class="pet live" id="spet" style="width:${w}cqw;left:${x}%;top:${y}%"><div class="flip">${petArt(p.type,'happy',p.wear)}</div></div>`}
 function openScene(id){SCN=id;T=null;const t=$('#town');t.className='room tscn s-'+id;t.style.backgroundImage=`url(town/${id}.webp)`;
- const pl=PLACES.find(p=>p[0]===id),top=`<div class="stop"><button data-town-back>⬅ 小鎮地圖</button><b>${pl[2]} ${pl[1]}</b></div>`;let body='';
+ const pl=PLACES.find(p=>p[0]===id),top=`<div class="stop"><button data-town-back>⬅ 小鎮地圖</button><b>${pl[2]} ${pl[1]}</b>${OUT&&OUT.w?'<button data-outpark>🌳 回公園</button>':''}</div>`,al=PETPL.includes(id)&&!outOn();let body='';
  if(id==='school')body=[['word','單字區',[15,17,34,64]],['gram','文法區',[37,13,63,66]],['dlg','對話區',[67,17,92,63]]].map(a=>`<button class="hot" data-school="${a[0]}" aria-label="${a[1]}" title="${a[1]}" style="left:${a[2][0]}%;top:${a[2][1]}%;width:${a[2][2]-a[2][0]}%;height:${a[2][3]-a[2][1]}%"></button>`).join('')+`<div class="spanel"><span>點牌子上的「單字區」「文法區」「對話區」開始測驗</span></div>`;
  if(id==='shop')body=`<div class="spanel"><span>飼料、玩具、牽繩、家具都在這裡買</span><button class="pri" data-tab-go="shop">🛒 開始購物</button></div>`;
  if(id==='vet'){const v=CP().vac&&Date.now()-CP().vac<6048e5;body=scenePet(id,'sit')+`<div class="spanel"><span>幫 <b>${esc(S.pet)}</b> 檢查：三項回到 60 以上${v?`；預防針 ${Math.ceil((6048e5-(Date.now()-CP().vac))/864e5)} 天後可再打`:''}</span><button class="pri" data-svc="vet" ${S.gems<10?'disabled':''}>看醫生 10🪙</button><button class="pri" data-svc="vac" ${S.gems<15||v?'disabled':''}>打預防針 15🪙</button></div>`}
@@ -1601,8 +1602,9 @@ function openScene(id){SCN=id;T=null;const t=$('#town');t.className='room tscn s
  if(id==='water'){const cd=Date.now()-(cool['water'+S.cur]||0)<120000;body=scenePet(id,'sitf')+`<div class="spanel"><span>${cd?`${esc(S.pet)}剛喝過水了`:`讓 <b>${esc(S.pet)}</b> 喝水休息：飽足 +5、快樂 +3`}</span><button class="pri" data-drink ${cd?'disabled':''}>🚰 喝水</button></div>`}
  if(id==='train')body=trainHTML();
  const nid=Object.keys(NPCS).find(k=>NPCS[k].place===id);
+ if(al)body=outPanel(id);
  t.innerHTML=top+body+(nid?npcBtn(nid):'');renderView();
- if(id==='train')trainInit();
+ if(id==='train'&&!al)trainInit();
 }
 document.addEventListener('click',e=>{const sc=e.target.closest('[data-school]');if(sc){S.area=sc.dataset.school;save();setTab('quiz');return}
  const tg=e.target.closest('[data-tab-go]');if(tg)return setTab(tg.dataset.tabGo);
@@ -1635,16 +1637,17 @@ function wPals(dt){const now=Date.now(),free=WM==='free';W.spots.forEach((o,i)=>
   if(e.dataset.pose!==ps)e.dataset.pose=ps;e.querySelector('.flip').style.transform=o.f<0?'scaleX(-1)':'';e.style.left=o.x+'%';e.style.top=o.y+'%';e.style.zIndex=Math.round(o.y*4)})}
 function wMeet(o,i,d){const now=Date.now();o.done=true;o.met=now;o.wait=now+2600;W.hold={p:hasEx(CP())&&stageOf()===2?'bow':'sit',t:now+1800};W.face=o.x<W.x?-1:1;o.f=-W.face;d.querySelector('.flip').style.transform=W.face<0?'scaleX(-1)':'';
  pfx('💕',(o.x+W.x)/2,Math.min(o.y,W.y));petVoice();if(!o.n1){o.n1=1;W.gain+=10;S.f=cl(S.f+10);renderTop();$('#wtx').textContent=`${S.pet}交到新朋友：${o.n}，快樂 +10`}else $('#wtx').textContent=`${S.pet}又遇到${o.n}了！`}
-function enterPark(){
- tab='park';$('#nav').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t==='town'));showScene('park');
- const tw=WM==='tort',fr=WM==='free'||tw;park.style.backgroundImage=`url(town/${WM==='free'?'free':'park'}.webp)`;park.classList.toggle('free',fr);const sp=tw?shuf(SPOTT).slice(0,4).map((o,i)=>({e:o[0],n:o[1],x:16+i*22+Math.random()*8,y:70+Math.random()*22,done:false})):wPalNew();
- W={x:fr?50:8,y:fr?88:86,px:fr?50:20,py:fr?70:80,hx:18,hy:84,hd:'s',hf:1,go:null,dist:0,spots:sp,poo:null,poo2:false,gain:0,face:1,last:0,lastFx:0};
+function enterPark(sv){
+ if(WM!=='tort'&&!sv)OUT={p:CP(),w:null};if(sv&&OUT)OUT.w=null;tab='park';$('#nav').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t==='town'));showScene('park');
+ const tw=WM==='tort',fr=WM==='free'||tw;park.style.backgroundImage=`url(town/${WM==='free'?'free':'park'}.webp)`;park.classList.toggle('free',fr);const sp=tw?shuf(SPOTT).slice(0,4).map((o,i)=>({e:o[0],n:o[1],x:16+i*22+Math.random()*8,y:70+Math.random()*22,done:false})):sv?sv.spots:wPalNew();
+ W={x:fr?50:8,y:fr?88:86,px:fr?50:20,py:fr?70:80,hx:18,hy:84,hd:'s',hf:1,go:null,dist:0,spots:sp,poo:null,poo2:false,gain:0,face:1,last:0,lastFx:0,arm:true};
+ if(sv){['dist','gain','poo','poo2','full'].forEach(k=>W[k]=sv[k]);W.pk=1;W.arm=false;if(!fr){W.hx=sv.hx;W.hy=sv.hy;W.x=sv.hx+(sv.hx>50?-12:12);W.y=Math.min(97,sv.hy+1)}}
  const H=petH();
  $('#park').innerHTML=`
  ${sp.map((o,i)=>o.pal?`<div class="pet live spr${fr?'':' pcat'}" id="sp${i}" data-pose="walk" style="width:${38.4*(fr?.7:need()==='cat'?.36:.58)}cqw;left:${o.x}%;top:${o.y}%"><div class="flip">${sprHTML(o.p)}</div></div>`:`<div class="spot" id="sp${i}" style="left:${o.x}%;top:${o.y}%">${o.e}<small>${o.n}</small></div>`).join('')}
- ${fr?'':`<div class="hero" id="whero" data-d="s">${heroSVG('s',hwHat())}</div>`}
+ ${wSigns()}${fr?'':`<div class="hero" id="whero" data-d="s">${heroSVG('s',hwHat())}</div>`}
  ${isSpr(CP())?`<div class="pet live spr${!fr&&stageOf()===2?' pcat':''}" id="wdog" data-pose="sit" style="width:${24*STM(CP())*1.6*(WM==='free'?.75:fr?1:need()==='cat'?(stageOf()===2?.36:.46):stageOf()===2?.58:.66)}cqw;left:${W.x}%;top:${W.y}%"><div class="flip">${sprHTML(CP())}</div></div>`:`<div class="pet live" id="wdog" style="width:${24*STM(CP())*(fr?1:.62)}cqw;left:${W.x}%;top:${W.y}%"><div class="flip">${petArt(S.type,'happy',CP().wear)}</div></div>`}
- <div class="phud"><span id="wtx">${WM==='tort'?`點草地上的地方，${esc(S.pet)}會慢慢爬過去`:fr?`點草地上的地方，${esc(S.pet)}會自己跑過去`:`點地面走路，${esc(S.pet)}會跟著你`}</span><div class="bar"><i id="wbar" style="width:0%;background:var(--good)"></i></div><button data-endwalk>回家</button></div>`;
+ <div class="phud"><span id="wtx">${WM==='tort'?`點草地上的地方，${esc(S.pet)}會慢慢爬過去`:fr?`點草地上的地方，${esc(S.pet)}會自己跑過去`:need()==='dog'?'點地面走路，跟著路標可以去別的地方':`點地面走路，${esc(S.pet)}會跟著你`}</span><div class="bar"><i id="wbar" style="width:0%;background:var(--good)"></i></div>${WM==='free'&&W.pk?'<button data-outpark>🌳 回公園</button>':''}<button data-endwalk>回家</button></div>`;
  $('#park').scrollIntoView({behavior:'smooth',block:'center'});requestAnimationFrame(walkLoop);
 }
 const park=$('#park');
@@ -1660,26 +1663,29 @@ park.addEventListener('pointermove',wPtr);park.addEventListener('pointerdown',e=
 park.addEventListener('click',e=>{if(e.target.closest('[data-endwalk]'))return endWalk(true);if(e.target.closest('.poo')&&W){if(S.inv.poopbag>0){S.inv.poopbag--;S.c=cl(S.c+10);W.poo.el.remove();W.poo=null;W.poo2=true;pfx('👍',W.x,W.y);toast('撿起來了，好公民！清潔 +10');save();renderTop()}else toast('沒有拾便袋了…')}});
 function pfx(t,x,y){const e=document.createElement('div');e.className='fx';e.textContent=t;e.style.left=x+'%';e.style.top=(y-26)+'%';park.appendChild(e);setTimeout(()=>e.remove(),1300)}
 function walkLoop(ts){
- if(!W)return;const d=$('#wdog');if(!d)return;const H=petH(),dt=Math.min(.05,Math.max(0,((ts||0)-(W.ts||ts||0))/1000));W.ts=ts||0;
+ if(!W)return;const d=$('#wdog');if(!d)return;const w0=W,H=petH(),dt=Math.min(.05,Math.max(0,((ts||0)-(W.ts||ts||0))/1000));W.ts=ts||0;
  const tw=WM==='tort',fr=WM==='free'||tw,pl=WM==='free'&&W.spots.find(o=>!o.done&&Math.hypot(o.x-W.x,(o.y-W.y)*.8)<22),fo=pl?[pl.x+(W.x<=pl.x?-1:1)*16,pl.y+.5,1.5]:fr?null:wHero(dt),near=fo?fo[2]:1.5,tx=fo?fo[0]:W.px,ty=!fo?Math.max(55,Math.min(97,W.py+H*.3)):Math.max(62,Math.min(97,fo[1])),mx=tx-W.x,my=ty-W.y,dist=Math.hypot(mx,my*1.2);
- const mvg=dist>near+(W.mvg?0:fr?0:2.5);W.mvg=mvg;if(mvg&&!(W.hold&&Date.now()<W.hold.t)){const st=Math.min(tw?.32:fr?1.1:Math.min(46,18+dist*1.1)*dt,dist-near+.01);W.x+=mx/dist*st;W.y+=my/dist*st;W.dist+=st;const f=mx<0?-1:1;if(Math.abs(mx)>1&&f!==W.face){W.face=f;d.querySelector('.flip').style.transform=f<0?'scaleX(-1)':''}}
+ if(W!==w0)return;const mvg=dist>near+(W.mvg?0:fr?0:2.5);W.mvg=mvg;if(mvg&&!(W.hold&&Date.now()<W.hold.t)){const st=Math.min(tw?.32:fr?1.1:Math.min(46,18+dist*1.1)*dt,dist-near+.01);W.x+=mx/dist*st;W.y+=my/dist*st;W.dist+=st;const f=mx<0?-1:1;if(Math.abs(mx)>1&&f!==W.face){W.face=f;d.querySelector('.flip').style.transform=f<0?'scaleX(-1)':''}}
  if(d.classList.contains('spr')){const ex=hasEx(CP())&&stageOf()===2,nw=Date.now();const ps=W.hold&&nw<W.hold.t?W.hold.p:mvg?(tw?'walk':fr?'run':ex&&dist<14?'walk':'run'):(W.sniff&&nw-W.sniff<1500?'eat':(ex?'sitf':'sit'));if(d.dataset.pose!==ps)d.dataset.pose=ps}
  d.style.left=W.x+'%';d.style.top=W.y+'%';d.style.zIndex=Math.round(W.y*4);
  const now=Date.now();
  wPals(dt);W.spots.forEach((o,i)=>{if(o.pal){if(!o.done&&Math.abs(o.x-W.x)<(fr?19:16)&&Math.abs(o.y-W.y)<(fr?10:5))wMeet(o,i,d);return}if(!o.done&&Math.abs(o.x-W.x)<8&&Math.abs(o.y-W.y)<9){o.done=true;W.sniff=Date.now();if(hasEx(CP())&&stageOf()===2&&/🌼|🍂|🦋/.test(o.e)&&Math.random()<.6)W.hold={p:'belly',t:Date.now()+2200};W.gain+=5;S.f=cl(S.f+5);$('#sp'+i).classList.add('done');pfx('💕',o.x,o.y);d.classList.remove('hop');void d.offsetWidth;d.classList.add('hop');renderTop();$('#wtx').textContent=`${S.pet}${'來'+o.n.replace(/^(來|看|吃)/,'$1')}，快樂 +5`}});
  if(need()==='dog'&&!W.poo&&!W.poo2&&W.dist>110){const b=document.createElement('button');b.className='poo';b.textContent='💩';b.setAttribute('aria-label','撿起便便');const px=Math.max(6,Math.min(94,W.x-W.face*8));b.style.left=px+'%';b.style.top=W.y+'%';park.appendChild(b);W.poo={el:b};W.hold={p:'poop',t:Date.now()+1800};$('#wtx').textContent=`${S.pet}大便了！點一下便便，用拾便袋撿起來`;toast(`${S.pet}大便了！點一下用拾便袋撿起來`)}
  const pr=Math.min(100,W.dist/(tw?2:3));$('#wbar').style.width=pr+'%';
- if(pr>=100)return endWalk(false);
+ if(pr>=100){if(tw)return endWalk(false);if(!W.full){W.full=1;$('#wtx').textContent='散步完成！可以繼續逛，想回家就按「回家」';toast(`散步完成！${S.pet}好開心`)}}
+ wSignTick();if(W!==w0)return;
  requestAnimationFrame(walkLoop);
 }
-function endWalk(early){
- if(!W)return;const w=W;W=null;
- const r=Math.min(1,w.dist/(WM==='tort'?200:300));let msg;
+function walkPay(w,mode){
+ const r=Math.min(1,w.dist/(mode==='tort'?200:300));let msg;
  if(r>.15){dN('play');cool['walk'+S.cur]=Date.now();S.f=cl(S.f+Math.round((S.own.harness?20:15)*r));S.h=cl(S.h-Math.round((S.own.bottle?4:10)*r));S.grow+=Math.round(4*r)+(r>=1?1:0);
-  if(WM==='tort'){S.h=cl(S.h+Math.round(6*r));if(r>=1)bondUp(5,'walk')}
-  msg=r>=1?`${WM==='free'?'跑得好過癮！':WM==='tort'?'慢慢散步完成！':'散步完成！'}${S.pet}好開心（快樂 +${15+w.gain}）`:`提早回家了，快樂 +${Math.round(15*r)+w.gain}`;
+  if(mode==='tort'){S.h=cl(S.h+Math.round(6*r));if(r>=1)bondUp(5,'walk')}
+  msg=r>=1?`${mode==='free'?'跑得好過癮！':mode==='tort'?'慢慢散步完成！':'散步完成！'}${S.pet}好開心（快樂 +${15+w.gain}）`:`散步回來了，快樂 +${Math.round(15*r)+w.gain}`;
   if(w.poo){S.c=cl(S.c-10);msg+='。便便沒撿，清潔 -10'}}
  else msg='才剛出門就回家了';
+ return msg}
+function endWalk(early){
+ if(!W)return;const w=W,msg=(W=null,walkPay(w,WM));OUT=null;
  S.ri=CP().r||0;save();tab='room';$('#nav').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t==='room'));showScene('room');petPos.x=86;petPos.y=72;renderAll();toast(msg);growCheck();
 }
 
@@ -1994,7 +2000,7 @@ let tab='room';
 const NAV=[['room','🏠','房間'],['town','🏘️','小鎮'],['bag','🎒','背包'],['card','📋','成果卡']];
 $('#nav').innerHTML=NAV.map(n=>`<button data-t="${n[0]}"><b>${n[1]}</b>${n[2]}</button>`).join('');
 $('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setTab(b.dataset.t)});
-function setTab(t){if(SHK)sheetClose();if(t==='town')tab=t;if(W)endWalk(true);if(PL&&t!=='room')endPlay(true);if(t==='town')renderTown();else{T=null;SCN=null}tab=t;if(t==='farm'){FGH=0;renderFarm()}showScene(t==='town'||t==='house'?t:t==='farm'?'town':'room');$('#nav').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===(t==='house'?'room':t==='quiz'||t==='shop'?'town':t)));renderView();if(t==='room'||t==='town'||t==='house'||t==='farm')$('#'+(t==='room'?'room':t==='farm'?'town':t)).scrollIntoView({behavior:'smooth',block:'center'}),t==='room'&&setTimeout(rscFit,400);else if(innerWidth<860)$('#view').scrollIntoView({behavior:'smooth',block:'start'})}
+function setTab(t){if(SHK)sheetClose();if(t==='town')tab=t;if(W){if(t==='town'&&WM!=='tort')outTown();else endWalk(true)}outSettle();if(t==='room'||t==='house')OUT=null;if(PL&&t!=='room')endPlay(true);if(t==='town')renderTown();else{T=null;SCN=null}tab=t;if(t==='farm'){FGH=0;renderFarm()}showScene(t==='town'||t==='house'?t:t==='farm'?'town':'room');$('#nav').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===(t==='house'?'room':t==='quiz'||t==='shop'?'town':t)));renderView();if(t==='room'||t==='town'||t==='house'||t==='farm')$('#'+(t==='room'?'room':t==='farm'?'town':t)).scrollIntoView({behavior:'smooth',block:'center'}),t==='room'&&setTimeout(rscFit,400);else if(innerWidth<860)$('#view').scrollIntoView({behavior:'smooth',block:'start'})}
 const MODES=[['match','中英配對','把英文和中文配成一對','全對 +1'],['e2z','看英選中','看英文單字，選出中文意思','全對 +1'],['z2e','看中選英','看中文，選出英文單字','全對 +1'],['listen','聽音選字','聽發音，選出聽到的單字','全對 +1'],['spell','拼單字','看中文，排出英文字母','每題 +1'],['sent','句子選擇','選出句子空格的單字','每題 +1']];
 function renderView(){if(tab==='farm'){$('#view').innerHTML=fmView();document.body.dataset.tab='town';cmHudLater();return}renderView0();if(tab==='bag'){fmBagAppend();mnBagAppend();fiBagAppend();gfBagAppend();$('#view').insertAdjacentHTML('afterbegin',bkBtn())}if(tab==='shop')fiShop();if(tab==='town'){mnTownCards();fmTownCards();wkTownCard()}const v=$('#view');if(tab==='quiz'||tab==='shop'){v.insertAdjacentHTML('afterbegin',`<button class="backbtn" data-place-go="${tab==='quiz'?'school':'shop'}">⬅ ${tab==='quiz'?'回學校':'回用品店'}</button>`)}}
 function renderView0(){
@@ -2675,12 +2681,12 @@ const TPOI=[['[data-place-go=home]',10,76.8],['[data-place-go=school]',25,24.6],
 ['[data-stn],[data-tsoon="車站"]',79,74.6],['[data-sh=inn],[data-tsoon="民宿"]',93.2,74.6],['[data-orch],[data-tsoon="果園"]',84,52.5],['[data-wkbr]',79,26.6],['[data-minego]',93.4,17.8],['[data-river],[data-tsoon="河邊釣魚"]',20.6,89]];
 let TCAN=null;
 function hwRoad(x,y){for(const L of TCAN.L){const ax=L[0]*2,ay=L[1],dx=L[2]*2-ax,dy=L[3]-ay,t=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy)));if(Math.hypot(ax+dx*t-x,ay+dy*t-y)<=L[4])return true}return false}
-function hwTown(){const t=$('#town'),w=t.querySelector('.tmw'),m=t.querySelector('.tmi');if(!m)return;TCAN={L:S.br?TROAD.concat(TBRG):TROAD};m.insertAdjacentHTML('beforeend',heroHTML());t.insertAdjacentHTML('beforeend',hwUI()+hwTownUI());if(!S.hero&&tab==='town')setTimeout(()=>{if(!S.hero&&tab==='town'&&$('#ov').classList.contains('hide'))hwPick()},350);
+function hwTown(){const t=$('#town'),w=t.querySelector('.tmw'),m=t.querySelector('.tmi');if(!m)return;TCAN={L:S.br?TROAD.concat(TBRG):TROAD};m.insertAdjacentHTML('beforeend',outPetHTML()+heroHTML());t.insertAdjacentHTML('beforeend',hwUI()+hwTownUI());if(!S.hero&&tab==='town')setTimeout(()=>{if(!S.hero&&tab==='town'&&$('#ov').classList.contains('hide'))hwPick()},350);
  if(!TP||!hwRoad(TP[0],TP[1]))TP=[20,76.8];
  const P=TPOI.map(([q,x,y])=>{const b=m.querySelector(q);if(!b)return null;const n=b.title||b.getAttribute('aria-label').replace(/（.*/,''),lk=b.classList.contains('lk'),sn=b.classList.contains('soon');return {id:q,x:x*2,y,r:6,t:sn?`🚧 ${n}`:lk?`🔒 ${n}`:n==='吊橋'?'👀 看看吊橋':`🚪 去${n}`,go:()=>b.click()}}).filter(Boolean);
  m.querySelectorAll('.fkm,.npcm').forEach((b,i)=>{const n=b.getAttribute('aria-label'),mw=m.clientWidth||1,mh=m.clientHeight||1;P.push({id:'npc'+i,x:(b.offsetLeft+b.offsetWidth/2)/mw*200,y:(b.offsetTop+b.offsetHeight)/mh*100,r:9,t:`💬 跟${n}說話`,go:()=>b.click()})});
  const cam=()=>{w.scrollLeft=HW.x/200*m.clientWidth-w.clientWidth/2;w.scrollTop=HW.y/100*m.clientHeight-w.clientHeight*.55};
- hwStart({el:m,can:hwRoad,sp:21,size:[200,100],step:1,x:TP[0],y:TP[1],pois:()=>P,place:h=>{h.style.left=HW.x/2+'%';h.style.top=HW.y+'%';TP=[HW.x,HW.y];if(HW.mv)cam()}});
+ hwStart({el:m,can:hwRoad,sp:21,size:[200,100],step:1,x:TP[0],y:TP[1],pois:()=>P,place:h=>{h.style.left=HW.x/2+'%';h.style.top=HW.y+'%';TP=[HW.x,HW.y];outFollow(HW.x,HW.y,HW.mv);if(HW.mv)cam()}});
  if(TSX==null)requestAnimationFrame(()=>HW&&HW.el===m&&cam());
  m.addEventListener('click',e=>{if(e.target!==m||!HW)return;const r=m.getBoundingClientRect();if(!hwTo((e.clientX-r.left)/r.width*200,(e.clientY-r.top)/r.height*100,null,14))toast('那裡沒有路，點石板路試試看')})}
 /* ===== 鐵匠鋪、礦坑（可以走路的迷宮） =====
@@ -3302,6 +3308,43 @@ const tdLine=()=>`<p class="tdl">📅 今天是 <b>${tdLong()}</b></p>`;
 function tdOv(){const d=fDay(),w=tdW(d),po=k=>{const P=poNow(k);return P.done?'✅ 已經送到了':P.late?'過了期限，下週一再來':'📋 還沒送'};
  openOv(`<h2>📅 ${tdLong()}</h2><div class="tdw">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map((n,i)=>`<div class="${i===w?'on':''}"><small class="en">${n}</small><b class="num">${tdD(d-w+i).getUTCDate()}</b></div>`).join('')}</div>${S.fm?`<ul class="fhelp"><li>農場：${SEAS[fSeason()][0]}天第 ${fSDay()}／14 天</li><li>週末市集：${fWkend()?'今天開市！':`還有 ${5-w} 天開市（星期六、日）`}</li><li>餐廳採購單：${po('rest')}</li><li>民宿採購單：${po('inn')}</li></ul><p class="sub">採購單每個星期一換新的。</p>`:''}<div class="row"><button class="pri" data-close>關閉</button></div>`)}
 document.addEventListener('click',e=>{if(e.target.closest('[data-today]')&&S)tdOv()});
+/* ===== 帶毛孩出門：沒帶出門，外面的場景就不會出現牠 =====
+   OUT＝現在帶出門的毛孩 {p:寵物,w:還沒結算的公園散步,tmp:只帶去看診或美容}。不存檔，重新整理＝在家。
+   開始：公園散步、在場景按「帶牠來」。結束：回家（房間、我的家、散步按「回家」）。在小鎮地圖上會跟在主角後面（#tpet）。
+   公園路標 WSG（只有狗狗）：走到或點一下，就帶著狗狗去訓練場、飲水站、奔跑區；場景左上「回公園」接著散步，散步量和獎勵只算一次。 */
+var OUT=null,TFP=null;
+const PETPL=['water','train','vet','salon'],WSG=[['train',9,67,8,72,'⬅ 🥏 訓練場'],['water',87,55,86,66,'⬆ 🚰 飲水站'],['free',58,95,58,95,'⬇ 🐕 奔跑區']];
+function outOn(){return !!(OUT&&OUT.p===CP())}
+// 這隻毛孩現在能不能去：不行的話會說明原因
+function outCheck(id){
+ if(YNG.includes(id)&&need()==='dog'&&stageOf()<1){openOv(`<h2>🍼 ${esc(S.pet)}還太小了</h2><p>奶犬還不需要出門去${PNAME(id)}，在家喝奶、睡覺就好。等${esc(S.pet)}長成幼犬再一起來吧！</p><p class="sub">長成幼犬：成長值 40 以上，而且累積通過 3 個單元過關測驗。</p><div class="row"><button class="pri" data-close>知道了</button></div>`);return false}
+ if((id==='free'&&dogOnly('奔跑區'))||(id==='train'&&dogOnly('訓練場'))||(id==='water'&&dogOnly('飲水站')))return false;
+ if(['free','train','water'].includes(id)&&needBond())return false;
+ if(id==='park'&&need()!=='tort'&&needBond())return false;
+ if(id==='train'&&!S.own.ball&&!S.own.frisbee){openOv(`<h2>需要玩具</h2><p>訓練場要練習接球或接飛盤，先到用品店買「網球」或「飛盤」。</p><div class="row"><button data-close>關閉</button><button class="pri" data-place-go="shop" data-close>去用品店</button></div>`);return false}
+ if(id==='salon'&&need()==='tort'){toast('陸龜不需要美容，在後院泡澡、刷殼就很乾淨了');return false}
+ if(id==='vet'&&need()==='tort'&&stageOf()<1){toast(`${S.pet}還是小寶寶，在後院好好長大吧`);return false}
+ if((id==='vet'||id==='salon')&&need()==='cat'&&!S.own.carrier){openOv(`<h2>需要外出籠</h2><p>貓咪去${PNAME(id)}會緊張，要裝進外出籠才安全。到用品店的「外出」買外出籠（15 枚金幣）。</p><div class="row"><button data-close>關閉</button><button class="pri" data-place-go="shop" data-close>去用品店</button></div>`);return false}
+ return true}
+function outAsk(id){if(!outCheck(id))return;openOv(`<h2>🐾 帶${esc(S.pet)}一起去嗎？</h2><p>${esc(S.pet)}現在在家裡。要回家帶牠一起去${PNAME(id)}嗎？</p><div class="row"><button data-close>先不要</button><button class="pri" data-outgo="${id}">帶牠一起去</button></div>`)}
+const outPanel=id=>`<div class="spanel"><span>${esc(S.pet)}在家裡，沒有跟你一起來</span><button class="pri" data-outbring="${id}">🐾 帶牠來</button></div>`;
+// 結算公園散步的獎勵（回家、回小鎮地圖、換分頁時）
+function outSettle(){if(!OUT||!OUT.w)return;const w=OUT.w,i=S.pets.indexOf(OUT.p),c=S.cur;OUT.w=null;if(i<0)return;S.cur=i;const m=w.dist>45?walkPay(w,'park'):walkPay(w,'park')&&'';S.cur=c;save();renderTop();if(m)toast(m)}
+function outTown(){const w=W;W=null;OUT={p:CP(),w};outSettle();growCheck()}
+function wSigns(){return WM==='park'&&need()==='dog'?WSG.map(s=>`<button class="wsg${placeOpen(s[0])?'':' lk'}" data-wsg="${s[0]}" style="left:${s[1]}%;top:${s[2]}%">${placeOpen(s[0])?'':'🔒 '}${s[5]}</button>`).join(''):''}
+function wSignTick(){if(WM!=='park'||need()!=='dog'||!W)return;let far=true;for(const s of WSG){const d=Math.hypot(W.hx-s[3],(W.hy-s[4])*.8);if(d<9)far=false;if(d<3.5&&W.arm){W.arm=false;W.go=null;return wExit(s[0])}}if(far)W.arm=true}
+function wExit(id){if(!W)return;if(!placeOpen(id))return lockOv(id);if(W.poo&&S.inv.poopbag>0)return toast('先把便便撿起來，再去別的地方吧');if(!outCheck(id))return;
+ const w=W;W=null;w.go=null;OUT={p:CP(),w};if(id==='free'){WM='free';return enterPark(w)}
+ tab='town';showScene('town');openScene(id)}
+function outPark(){const w=W||(OUT&&OUT.w);if(!w)return;W=null;WM='park';enterPark(w)}
+// 小鎮地圖：跟在主角後面
+function outPetHTML(){if(!outOn()||OUT.tmp)return '';const p=CP(),ad=stageOf()===2,c=isSpr(p)?24*STM(p)*1.6*(need()==='cat'?(ad?.36:.46):ad?.58:.66):24*STM(p)*.62;TFP=null;return `<div class="pet live${isSpr(p)?' spr':''}" id="tpet" data-pose="sit" style="width:${(c*.3).toFixed(2)}%"><div class="flip">${isSpr(p)?sprHTML(p):petArt(p.type,'happy',p.wear)}</div></div>`}
+function outFollow(hx,hy,mv){const e=$('#tpet');if(!e)return;if(!TFP)TFP=[hx-7,hy+.3];const a=hx-TFP[0],b=hy-TFP[1],m=Math.hypot(a,b),D=7;if(m>D){TFP[0]+=a/m*(m-D);TFP[1]+=b/m*(m-D)}
+ e.style.left=TFP[0]/2+'%';e.style.top=TFP[1]+'%';e.style.zIndex=TFP[1]>hy?8:6;if(Math.abs(a)>1)e.querySelector('.flip').style.transform=a<0?'scaleX(-1)':'';const ex=hasEx(CP())&&stageOf()===2,ps=mv?(ex?'walk':'run'):(ex?'sitf':'sit');if(e.dataset.pose!==ps)e.dataset.pose=ps}
+document.addEventListener('click',e=>{if(!S)return;let b;if(b=e.target.closest('[data-outbring]')){const id=b.dataset.outbring;if(!outCheck(id))return;OUT={p:CP(),w:null,tmp:id==='vet'||id==='salon'};return openScene(id)}
+ if(b=e.target.closest('[data-outgo]')){closeOv();return startWalk(false,b.dataset.outgo==='free'?'free':undefined)}
+ if(e.target.closest('[data-outpark]'))return outPark();
+ if((b=e.target.closest('[data-wsg]'))&&W){const s=WSG.find(x=>x[0]===b.dataset.wsg);if(Math.hypot(W.hx-s[3],(W.hy-s[4])*.8)<3.5)return wExit(s[0]);W.go=[s[3],s[4]];W.arm=true}});
 /* ===== 心形劇情、約會、告白 =====
    六位：阿哲 zhe（寵物訓練師）、曉晴 qing（公園的大姊姊）、阿翔、可欣、阿海、安妮。主角性別不影響任何劇情，英文一律用 you。
    存檔：S.lov={角色:{n:看完幾段劇情 0–4,s:上次領小獎勵日,e:'l' 特別的人／'b' 最好的朋友,d:結局日,r:[已回答的信]},sp:特別的人}

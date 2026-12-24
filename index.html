@@ -203,7 +203,7 @@ body.cm #town .hwtl{left:132px;bottom:3%;flex-direction:row}body.cm #town.tmap .
 @keyframes hwsp{0%,50%{background-position-x:0}25%{background-position-x:50%}75%{background-position-x:100%}}
 #town .hero:has(.hwim){width:4.7%;min-width:34px}#town .mnw .hero:has(.hwim){width:calc(var(--ts)*.8);min-width:0}#town .hero:has(.hwim)::before{bottom:-1%;height:7%}
 /* 封面：橫式用 G73（標題在天空、名字列在草地、製作人在右下角）；直式等 G74 */
-@media(orientation:landscape){#cover .cvbg{background:url(cover/bg_wide.webp?v=3) center 62%/cover no-repeat}#cover .cvpets{display:none}
+@media(orientation:landscape){#cover .cvbg{background:url(cover/bg_wide.webp?v=4) center 62%/cover no-repeat}#cover .cvpets{display:none}
 #cover .cvtop{position:static;margin-top:clamp(6px,4.5dvh,60px)}#cover .cvt{font-size:clamp(40px,min(9.6vw,13.5dvh),150px)}
 #cover .cvf{position:absolute;z-index:1;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));width:max-content;max-width:calc(100vw - 28px);padding:8px 12px;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;border-radius:18px}
 #cover .cvf input{flex:1;width:190px;min-width:120px;min-height:44px}#cover .cvf label{white-space:nowrap}#cover .cvf .pri{min-height:44px}#cover .cvf .fb{order:-1;width:100%}#cover .cvhi{margin:0 8px;max-width:40vw}
@@ -213,7 +213,7 @@ body.cm #town .hwtl{left:132px;bottom:3%;flex-direction:row}body.cm #town.tmap .
 @media(orientation:landscape){#cover .cven,#cover .cvt{position:relative;z-index:1}}
 @media(orientation:landscape) and (max-width:780px){#cover .cvf label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#cover .cvf input{width:120px;font-size:16px}#cover .cvf .cvld{padding:4px 6px}}
 /* 封面直式：G74（名字欄放在天空、三隻動物完整露出）；較寬的平板名字列放最下面的草地 */
-@media(orientation:portrait){#cover .cvbg{top:0;-webkit-mask-image:none;mask-image:none;background:url(cover/bg_tall.webp?v=3) center bottom/cover no-repeat}#cover .cvpets{display:none}
+@media(orientation:portrait){#cover .cvbg{top:0;-webkit-mask-image:none;mask-image:none;background:url(cover/bg_tall.webp?v=4) center bottom/cover no-repeat}#cover .cvpets{display:none}
 #cover .cvtop{z-index:1;margin-top:clamp(10px,3.6dvh,60px)}#cover .cvt{font-size:clamp(44px,min(17vw,9dvh),120px)}#cover .cven{margin-bottom:clamp(6px,1.4dvh,16px)}
 #cover .cvf{width:min(350px,90vw);padding:9px 10px;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 8px;border-radius:18px;background:#fffaf0d9}
 #cover .cvf label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#cover .cvf input{flex:1;width:120px;min-width:0;min-height:44px}#cover .cvf .pri{min-height:44px;padding-left:14px;padding-right:14px}#cover .cvf .cvld{width:100%;min-height:34px;padding:2px}#cover .cvf .fb{order:-1;width:100%}#cover .cvhi{width:100%}}

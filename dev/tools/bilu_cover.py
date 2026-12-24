@@ -57,9 +57,18 @@ def spr(f,pts,k,at):
   a=Image.open(f).convert('RGBA');m=Image.new('L',a.size,0 if pts else 255)
   if pts:ImageDraw.Draw(m).polygon(pts,fill=255)
   A=np.array(a).astype(float);A[...,3]*=np.array(m.filter(ImageFilter.GaussianBlur(.6)))/255;return A,k,at
+def perk(sp,deg):
+  """把 mix_back 的兩隻耳朵往上轉 deg 度（照 Cindy 的照片）"""
+  A,k,at=sp;im=Image.fromarray(np.clip(A,0,255).round().astype(np.uint8));lay=[];src=im.copy()
+  for pts,c,d in(([(205,190),(262,186),(272,200),(266,221),(252,229),(205,225)],(268,212),-deg),([(395,190),(338,186),(329,200),(332,226),(345,236),(395,225)],(332,212),deg)):
+    m=Image.new('L',im.size);ImageDraw.Draw(m).polygon(pts,fill=255);m=m.filter(ImageFilter.GaussianBlur(1.2));e=im.copy();e=e if d<0 else src.transpose(0).transform(im.size,0,(1,0,im.width-600,0,1,0));m=m if d<0 else m0.transpose(0).transform(m0.size,0,(1,0,im.width-600,0,1,0));m0=m;e.putalpha(Image.fromarray((np.array(e)[...,3]*(np.array(m)/255.)).astype(np.uint8)));lay.append(e.rotate(d,3,center=c))
+    hm=Image.new('L',im.size);ImageDraw.Draw(hm).polygon([(205,180),(262,180),(266,205),(266,240),(205,240)] if d<0 else [(395,180),(338,180),(334,205),(334,240),(395,240)],fill=255);hm=hm.filter(ImageFilter.GaussianBlur(1.5));x=np.array(im);x[...,3]=(x[...,3]*(1-np.array(hm)/255.)).astype(np.uint8);im=Image.fromarray(x)
+  o=Image.new('RGBA',im.size)
+  for e in lay+[im]:o=Image.alpha_composite(o,e)
+  return np.array(o).astype(float),k,at
 def put(shape,S,sp):
   """精靈圖 → 補圖座標（S＝每個 F 單位是幾個像素），回傳 rgb、alpha"""
-  A,k,(ax,ay)=sp;H,W=shape;yy,xx=np.mgrid[:H,:W];X=((xx-OX)/S-ax)/k;Y=((yy-OY)/S-ay)/abs(k);pm=np.dstack([A[...,:3]*A[...,3:]/255,A[...,3:]/255])
+  A,k,(ax,ay)=sp;H,W=shape;yy,xx=np.mgrid[:H,:W];X=((xx-OX)/S-ax)/k;Y=((yy-OY)/S-ay)/(abs(k)*(.74 if k<0 else 1));pm=np.dstack([A[...,:3]*A[...,3:]/255,A[...,3:]/255])
   o=np.dstack([ndimage.map_coordinates(pm[...,c],[Y,X],order=1) for c in range(4)]);al=o[...,3];return o[...,:3]/np.maximum(al,1e-3)[...,None],np.clip(al,0,1)
 POS=(.12,.2)
 def run(src,out,box,cat,rocks):
@@ -92,14 +101,22 @@ def run(src,out,box,cat,rocks):
   sat=np.clip((body.max(-1)-body.min(-1)-55)/70,0,1);dm=G(np.clip(F(BODY)+rump,0,1),1);body+=(TINT)*(sat*dm)[...,None]
   # 3 尾巴（在身體後面）→ 身體 → 頭
   shd=G(F([(560,1150),(700,1120),(960,1120),(985,1165),(900,1195),(600,1190)]),14*S)*.45;b*=1-shd[...,None]*np.array([.75,.7,.8])
-  c,al=put(h,S,TAIL);al=ragged(al,.5);b=b*(1-al[...,None])+(c*TW)*al[...,None]
+  c,al=put(h,S,TAIL);al=ragged(al,.5)*np.clip((928-fx-np.clip(1088-fy,0,60)*.6)/12,0,1);wt=np.clip((890-fx+(fy-1100)*.3)/45,0,1)*np.clip((c.mean(-1)-150)/60,0,1);c=c*(1-wt[...,None])+(np.array([214,140,72])*(c.mean(-1)/215)[...,None])*wt[...,None] # 只有尾巴尖是白的
+  b=b*(1-al[...,None])+(c*TW)*al[...,None];D=al.copy()
   keep=np.clip(F(BODY),0,1)*(1-hm);rg=ragged(rump,1.1*S*3)
-  al=np.clip(np.maximum(keep,rg),0,1);al=np.maximum(al,ragged(F(COLLB),.8)*(fy<640));b=b*(1-al[...,None])+body*al[...,None]
+  al=np.clip(np.maximum(keep,rg),0,1);al=np.maximum(al,ragged(F(COLLB),.8)*(fy<640));b=b*(1-al[...,None])+body*al[...,None];D=np.maximum(D,al)
   # 貼地的草
   c,al=put(h,S,HEADS);n=G(rng.normal(size=h),(3*S*3,.7*S*3));n/=n.std();fade=np.clip((FADE-fy+n*26-np.abs(fx-430)*.12)/70,0,1);al=al*fade
-  det=c-np.dstack([G(c[...,i],1.4) for i in range(3)]);c=c+det*.25;z1=(al>.9)&(np.abs(fy-520)<60);z2=(np.abs(fy-680)<50)&(np.abs(fx-450)<90);c=np.clip(c*(1+(body[z2].mean(0)/c[z1].mean(0)-1)*1.0)*np.array([1.03,1.07,1.12]),0,255);c=c+.35*(np.dstack([G(c[...,i],1.3) for i in range(3)])-c);lx=np.clip((fx-200)/420,0,1);c*=(1.05-.09*lx)[...,None];b=b*(1-al[...,None])+c*al[...,None]
+  det=c-np.dstack([G(c[...,i],1.4) for i in range(3)]);c=c+det*.25;z1=(al>.9)&(np.abs(fy-520)<60);z2=(np.abs(fy-680)<50)&(np.abs(fx-450)<90);c=np.clip(c*(1+(body[z2].mean(0)/c[z1].mean(0)-1)*1.0)*np.array([1.03,1.07,1.12]),0,255);c=c+.35*(np.dstack([G(c[...,i],1.3) for i in range(3)])-c);lx=np.clip((fx-200)/420,0,1);c*=(1.05-.09*lx)[...,None];b=b*(1-al[...,None])+c*al[...,None];D=np.maximum(D,al)
+  # 紅棕色的毛，背部最深；白毛不動
+  st=np.clip((b.max(-1)-b.min(-1)-50)/70,0,1)*D;bk=np.exp(-((fx-(455+np.clip(fy-500,0,400)*.2))/150)**2)*np.clip((fy+150)/420,0,1);dk=(.45+.55*bk)*st
+  b=b*(1-dk[...,None]*np.array([.2,.36,.46]))
+  # 紅色皮項圈
+  cy=352+.0016*(fx-422)**2;q=(fy-cy)/19;cm=np.clip((1.08-np.abs(q))*7*S*3,0,1)*np.clip(al*1.15,0,1);n1=G(rng.normal(size=h),1.2);sx=np.clip(1-((fx-430)/135)**2*.45,.4,1)
+  sd=np.exp(-((q-1.7)/.6)**2)*al*.35;b=b*(1-sd[...,None])
+  col=np.array([158,44,34])*(sx*(1.02-.2*q+.16*np.exp(-((q+.45)/.28)**2)+n1*.12))[...,None];st2=np.exp(-((np.abs(q)-.74)/.1)**2)*.25;col=col*(1-st2[...,None]);b=b*(1-cm[...,None])+np.clip(col,0,255)*cm[...,None]
   b[catm&~need]=a[catm&~need]
-  o=full.copy();zone=G((ndimage.binary_dilation(hole,iterations=22)).astype(float),3)[...,None];o[y0:y1,x0:x1]=a*(1-zone)+b*zone;o[y0:y1,x0:x1][catm]=a[catm]
+  o=full.copy();zone=G((ndimage.binary_dilation(hole|(D>.02),iterations=22)).astype(float),3)[...,None];o[y0:y1,x0:x1]=a*(1-zone)+b*zone;o[y0:y1,x0:x1][catm]=a[catm]
   Image.fromarray(np.clip(o,0,255).round().astype(np.uint8)).save(out,quality=86,method=6)
 DOG=[(225,75),(300,75),(365,150),(425,150),(455,75),(520,80),(565,200),(610,440),(610,520),(660,600),(710,705),(800,730),(870,820),(905,930),(890,1060),(820,1150),(720,1200),(420,1185),(225,1140),(120,1110),(120,1050),(185,1030),(170,760),(150,690),(150,480),(85,470),(85,340),(140,330),(140,290),(185,230),(222,190)]
 HEAD=[(60,60),(640,60),(640,440),(625,560),(610,560),(560,500),(250,500),(262,600),(226,600),(206,690),(194,770),(165,760),(165,600),(60,520)]
@@ -111,10 +128,10 @@ RUMP=[(560,560),(618,590),(655,660),(695,760),(725,870),(738,980),(728,1080),(69
 BODY=[(236,590),(262,590),(560,560),(640,640),(690,730),(540,780),(500,900),(560,1010),(600,1175),(420,1185),(225,1140),(120,1110),(120,1050),(180,1030),(196,760),(218,680)]
 COLL=[(250,500),(580,470),(610,580),(420,560),(320,570),(262,625),(225,640),(215,600)]
 COLLB=[(262,500),(590,480),(612,575),(600,650),(260,680),(236,630),(240,585)]
-HEADS=spr('spr/mix_back.webp',None,3.75,(-712,-595));FADE=600
+HEADS=perk(spr('spr/mix_back.webp',None,3.75,(-712,-595)),30);FADE=600
 TINT=np.array([9,15,15.]);TW=np.array([1.0,.965,.9]);SM=MM=0
 if __name__=='__main__':
   bx=Image.open('spr/mix_lie.webp').getbbox();q=lambda x,y:(bx[0]+(x-1003)/.9552,bx[1]+(y-752)/.9552)
-  k=-2.15;t0=q(1352,1000);TAIL=spr('spr/mix_lie.webp',[q(*z) for z in [(1335,1040),(1335,1002),(1362,993),(1400,990),(1440,984),(1462,960),(1500,950),(1500,1040)]],k,(935-t0[0]*k,1090-t0[1]*2.15)) # 左右翻
+  k=-2.15;t0=q(1352,1000);TAIL=spr('spr/mix_lie.webp',[q(*z) for z in [(1335,1040),(1335,1002),(1362,993),(1400,990),(1440,984),(1462,960),(1500,950),(1500,1040)]],k,(935-t0[0]*k,1088-t0[1]*2.15*.74)) # 左右翻
   run(sys.argv[1],'cover/bg_wide.webp' if len(sys.argv)<4 else sys.argv[3]+'wide.webp',(950,460,1280,870),[(0,600),(35,800),(52,930),(40,1010),(0,1130),(-300,1300),(-300,300)],0)
   run(sys.argv[2],'cover/bg_tall.webp' if len(sys.argv)<4 else sys.argv[3]+'tall.webp',(552.3,1071.1,857.9,1450.7),[(0,500),(60,600),(110,740),(140,870),(140,980),(105,1090),(20,1200),(-300,1300),(-300,200)],0)

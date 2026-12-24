@@ -15,7 +15,7 @@ Cindy（高中／高職英文老師）做給學生背單字的養寵＋農場網
 
 ## 檔案結構
 - `index.html`：整個遊戲（單一檔案）。主程式在一個 `{...}` 區塊裡。
-- `src/farm.js`、`src/market.js`、`src/folk.js`、`src/wood.js`、`src/walk.js`、`src/mine.js`、`src/orchard.js`、`src/fish.js`、`src/shops.js`、`src/places.js`、`src/helper.js`、`src/book.js`、`src/lookup.js`、`src/neigh.js`、`src/love.js`、`src/music.js`、`src/code.js`、`src/weather.js`、`src/cover.js`：農場、市集、新居民、木工坊、走路、鐵匠鋪＋礦坑、果園、釣魚、商店街、車站和圖書館、寵物小幫手、圖鑑、天氣、封面模組，**注入**到 index.html 的 `/*FARM_START*/` 與 `/*FARM_END*/` 之間（位置在 `function welcome(){adoptOv(true)}` 之前），內容 = farm.js + market.js + folk.js + wood.js + walk.js + mine.js + orchard.js + fish.js + weather.js + cover.js（順序以 `dev/tools/build.py` 為準）。
+- `src/farm.js`、`src/market.js`、`src/folk.js`、`src/wood.js`、`src/walk.js`、`src/mine.js`、`src/orchard.js`、`src/fish.js`、`src/shops.js`、`src/places.js`、`src/helper.js`、`src/book.js`、`src/lookup.js`、`src/neigh.js`、`src/today.js`、`src/love.js`、`src/music.js`、`src/code.js`、`src/weather.js`、`src/cover.js`：農場、市集、新居民、木工坊、走路、鐵匠鋪＋礦坑、果園、釣魚、商店街、車站和圖書館、寵物小幫手、圖鑑、天氣、封面模組，**注入**到 index.html 的 `/*FARM_START*/` 與 `/*FARM_END*/` 之間（位置在 `function welcome(){adoptOv(true)}` 之前），內容 = farm.js + market.js + folk.js + wood.js + walk.js + mine.js + orchard.js + fish.js + weather.js + cover.js（順序以 `dev/tools/build.py` 為準）。
 - `src/farm.css`：注入在 `/*FARMCSS*/` 之後、`</style>` 之前。新 CSS 規則請**加在最後面**（早期曾把新規則加在前面，結果被舊規則蓋掉）。
 - 改完 src 後重建：`python3 dev/tools/build.py`（JS 和 CSS 一起注入）。原理：
   ```python
@@ -62,6 +62,7 @@ Cindy（高中／高職英文老師）做給學生背單字的養寵＋農場網
 - **寵物小幫手**（`src/helper.js`，圖在 `help/`，用 `dev/tools/cut_book.py` 切）：成年而且快樂 60 以上（陸龜親密度 60 以上）的寵物，每隻每天幫忙 1 次、每種工作每天 1 次。看英文情況選出正確的英文口令，2 題全對才出動（`HPJ`）。狗：顧田 +6 枚、嗅寶（種子或金幣）、叼籃子（市集多擺 1 種）；貓：抓老鼠（種子 ×2）、招財貓（客人 +2）；陸龜：吃雜草（3 格免澆水）、吉祥物（每筆 +1 枚）。存在 `S.hp`。
 - **圖鑑與稱號**（`src/book.js`，圖在 `book/`）：入口在背包、成果卡、小鎮卡片。單字答對 1／3／5 次＝★／★★／★★★（`wcAdd`，存在 `S.wc`）。分頁：單字、作物、食譜、礦石、魚、寵物、居民日記（3、8 顆心各一篇，`DIA`）、稱號。`BTTL` 有 21 個徽章稱號（條件照規劃書；礦坑改為打敗鼴鼠大王、市集改為單季 300 枚），每個 +10 枚，和舊稱號共用 `S.titles`、`S.title`。收集紀錄 `S.dx`。
 - **小鎮委託**：5 題**全對才算完成**（+5 枚、好感度 +¼）；沒全對給小獎勵（答對 3 題以上 2 枚、1–2 題 1 枚，每位居民每天 1 次），列出答錯的字，可以再挑戰（Cindy 決定）。之後的新任務也照這個原則。
+- **今天的日期**（`src/today.js`）：上方列有「📅 月/日 週幾」（`tdBtn`；手機的房間畫面太擠不顯示），點開看這一週、市集和採購單狀況；採購單裡也有日期（`tdLine`）。
 - **老鄰居的身分**（`src/neigh.js`，`NBI`）：原本 9 位委託 NPC 都有名字、工作、住處和英文自我介紹（第一次見面自動打開，`S.npc[id].m`）。林老師、老吳（用品店，住樓上）、沈醫師、小蔓（美容師）、阿哲、小葵（蘇阿姨的女兒，以前怕狗）、曉晴（大學生）、阿凱（導遊，住車站附近）、春枝奶奶（曉晴的奶奶、退休裁縫師）。新劇情要和這些關係一致。「👥 居民」下方有老鄰居名單，只看介紹，不能從那裡接委託。
 - **查單字**（`src/lookup.js`）：入口在學校單字區上方、圖鑑的單字分頁（`data-lk`）。英文、中文都能查，變化形（went、studied）會找到原形，拼錯會列出相近的字；顯示音標、發音、意思、例句，和「第幾級・單元幾」，按「去這個單元」直接跳過去。級別單元直接從 `byLvU` 算（`lkMap`、`lkFind`），不另外存資料。
 - **心形劇情、約會、告白**（`src/love.js`）：阿哲、曉晴、阿翔、可欣、阿海、安妮。2／4／6／8 顆心各一段劇情（6、8 是約會；3 題全對才往下，+5 枚；沒全對給小獎勵、每位每天 1 次），10 顆心可以說出心意：**告白**要一束告白花束（`fl_vow`，花店 150 枚，有人到 10 顆心且看完 4 段劇情才會上架，不能送禮），5 題較難的英文全對才成功，成功才扣花束，不會被拒絕、不扣好感度；**特別的人只能一位**（`S.lov.sp`），選了不能改。也可以選「最好的朋友」（3 題、不用花束、不限人數、獎勵一樣）。結局送羈絆稱號（`l_角色`）、+20 枚、3 封信（每 7 天 1 封，讀懂 +3）。劇情維持清新，不寫結婚、不寫肢體親密。存在 `S.lov`。阿哲、曉晴＝委託的 trainer、girl，好感度共用 `S.npc`（`FKNP`），也能聊天、送禮。

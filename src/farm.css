@@ -262,3 +262,9 @@ body.cm.dk #park .phud{top:62px}@media (orientation:landscape) and (max-height:5
 /* 老鄰居的身分 */
 .nbh{line-height:1.6}.nbi{margin:8px 0;border:1.5px dashed var(--line);border-radius:14px;padding:8px 12px;text-align:left}.nbi>summary{cursor:pointer;font-weight:700;min-height:28px;line-height:28px}.nbi .fken,.nbb .fken{margin:6px 0;line-height:1.6}.nbz summary{cursor:pointer;color:#b4532a;font-size:15px;min-height:28px;line-height:28px}.nbz{font-size:15px;line-height:1.6}
 .nbb{color:#3b2a20;background:#fff8ec;border:2px solid #f3d9b5;border-radius:14px;padding:8px 14px;margin:12px 0;text-align:left}
+/* 今天的日期 */
+.tdl{margin:8px 0;font-size:16px}.tdw{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:10px 0}.tdw div{border:1px solid var(--line);border-radius:12px;padding:6px 0;text-align:center}.tdw small{display:block;font-size:12px}.tdw b{font-size:18px}.tdw .on{background:var(--coral);border-color:var(--coral);color:#fff}.tdw .on small{color:#fff}
+@media (max-width:600px){body.cm[data-tab=room] #cmhud .tdb{display:none}}
+@media (max-width:430px){body.cm #cmhud .pc b{max-width:5em;overflow:hidden;text-overflow:ellipsis}body.cm[data-tab=room] #cmhud .pc b{max-width:3.5em}}
+@media (max-width:380px){body.cm #cmhud .pc b{max-width:3.6em}}
+@media (hover:none){#town .hot:hover:not(:active){background:none;box-shadow:none}}

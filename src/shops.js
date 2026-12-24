@@ -96,8 +96,9 @@ rest:[
 ["Good food starts with a good farmer, and that's you! Please get me {A}. From the river, I need {B}. The last day for this order is Sunday.","好料理從好農夫開始，那就是你！請給我{A}。另外，我需要河裡的{B}。這張訂單的最後一天是星期日。",6]]};
 const poWk=(d=fDay())=>Math.floor((d+3)/7);
 const poRnd=(k,i)=>{let x=(poWk()*7919+(k==='inn'?17:53)+i*101)*2654435761>>>0;x^=x>>>13;x=Math.imul(x,1274126177)>>>0;return (x>>>8)%1000/1000};
-function poNow(k){const w=poWk(),cs=CROPS.map((_,i)=>i).filter(i=>CROPS[i][3]===fSeason()),F=S.fm.po=S.fm.po||{},T=POT[k][Math.floor(w/1)%POT[k].length],sw=poRnd(k,1)<.5;
- const fish=Object.keys(FPL)[fSeason()],a={t:'c',id:cs[k==='inn'?(sw?0:1):w%2],n:2+Math.floor(poRnd(k,2)*3)},b=k==='inn'?{t:'c',id:cs[sw?1:0],n:2+Math.floor(poRnd(k,3)*3)}:{t:'f',id:fish,n:1+Math.floor(poRnd(k,3)*2)};
+function poNow(k){const w=poWk(),F=S.fm.po=S.fm.po||{};if(!F.wk||F.wk[0]!==w)F.wk=[w,fSeason()];const se=F.wk[1],cs=CROPS.map((_,i)=>i).filter(i=>CROPS[i][3]===se), // 一週內固定同一季，換季了訂單也不會變
+ T=POT[k][Math.floor(w/1)%POT[k].length],sw=poRnd(k,1)<.5;
+ const fish=Object.keys(FPL)[se],a={t:'c',id:cs[k==='inn'?(sw?0:1):w%2],n:2+Math.floor(poRnd(k,2)*3)},b=k==='inn'?{t:'c',id:cs[sw?1:0],n:2+Math.floor(poRnd(k,3)*3)}:{t:'f',id:fish,n:1+Math.floor(poRnd(k,3)*2)};
  const en=x=>`${NW[x.n]} ${x.t==='f'?(x.n>1?FPL[x.id]:FISH[x.id][1]):CPL[CROPS[x.id][0]][x.n>1?1:0]}`,zh=x=>`${x.n} 份${x.t==='f'?FISH[x.id][0]:CROPS[x.id][1]}`;
  const fill=(s,f)=>s.replace('{A}',f(a)).replace('{B}',f(b)),val=x=>x.n*(x.t==='f'?FISH[x.id][4]*2:CROPS[x.id][6]);
  return {k,w,items:[a,b],en:fill(T[0],en),zh:fill(T[1],zh),due:T[2],done:F[k]===w,late:(fDay()+3)%7>T[2],pay:Math.round((val(a)+val(b))*1.2)+10}}

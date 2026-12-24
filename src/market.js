@@ -8,7 +8,7 @@ var MKF=null;
 const CPL={cabbage:['cabbage','cabbages'],strawberry:['box of strawberries','boxes of strawberries'],corn:['ear of corn','ears of corn'],watermelon:['watermelon','watermelons'],sweetpotato:['sweet potato','sweet potatoes'],pumpkin:['pumpkin','pumpkins'],radish:['radish','radishes'],cauliflower:['cauliflower','cauliflowers'],cherry:['bag of cherries','bags of cherries','cherries'],peach:['peach','peaches','peaches'],apple:['apple','apples','apples'],tangerine:['tangerine','tangerines','tangerines']};
 const NUMW=['','one','two','three'];
 const mkOpen=(d=fDay())=>fWkend(d)||!!MKF;
-const mkSeasonAbs=(d=fDay())=>Math.floor((d+3)/14);
+const mkSeasonAbs=(d=fDay())=>fSN(d);
 const mkPrice=k=>Math.round(CROPS[fKc(k)][6]*TM[fKt(k)]);
 function mkGoal(){const F=S.fm,a=mkSeasonAbs();if(!F.goal||F.goal.s!==a)F.goal={s:a,v:0};return F.goal}
 function mkCustPool(){return N2.filter(x=>x!=='chen').map(x=>({id:x,name:N2NAME[x],pic:m=>npc2Pic(x,m),full:1})).concat(['teacher','owner','vet','groomer','trainer','kid','girl','uncle','granny'].map(x=>({id:x,name:NPCS[x].name,pic:m=>PIC['npc_'+x+(m==='h'?'_h':'_n')]})))}

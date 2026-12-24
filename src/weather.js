@@ -1,9 +1,9 @@
 /* ===== 天氣：晴、雨、颱風（夏）、寒流（冬）＋英文電視預報 =====
-   每個夏天 1 次颱風、每個冬天 1 次寒流，都在平日（不撞週末市集），兩天前開始預報。
+   每個夏天 1 次颱風、每個冬天 1 次寒流，在第 5–13 天的平日（不撞週末市集和節日；每位玩家的季節不同，天氣也不同），兩天前開始預報。
    沒保護的作物會倒掉／凍傷（p.hurt），答 1 題救 1 格；不會直接死掉。
    存檔：S.fm.wxd 已處理到哪天、S.fm.cov 已保護的日子、S.fm.tv={d,ok} 今天的預報作答。 */
-const wxN=d=>Math.floor((d+3)/14),wxH=(a,b)=>{let x=Math.imul(a+77,2654435761)^Math.imul(b+13,1597334677);x^=x>>>15;x=Math.imul(x,1274126177);return (x^x>>>13)>>>0};
-const wxBad=d=>{const s=fSeason(d);if(s!==1&&s!==3)return '';return fSDay(d)===[5,8,9,10,11,12][wxH(wxN(d),s)%6]?(s===1?'typhoon':'cold'):''};
+const wxH=(a,b)=>{let x=Math.imul(a+77,2654435761)^Math.imul(b+13,1597334677);x^=x>>>15;x=Math.imul(x,1274126177);return (x^x>>>13)>>>0};
+const wxBad=d=>{const s=fSeason(d);if(s!==1&&s!==3)return '';const n=fSDay(d);if(n<5||n>13)return '';const st=d-n+1,L=[5,6,7,8,9,10,11,12,13].filter(x=>(st+x+2)%7<5);return n===L[wxH(st,s)%L.length]?(s===1?'typhoon':'cold'):''};
 const fWx=(d=fDay())=>wxBad(d)||(fRain0(d)?'rain':'sun');
 const WXN={sun:'晴',rain:'下雨',typhoon:'颱風',cold:'寒流'},WXBG={typhoon:'bg_typhoon',cold:'bg_cold'};
 const wxBg=d=>{const w=fWx(d),s=fSeason(d);return WXBG[w]||(w==='rain'?(s===1?'bg_rain2':'bg_rain'):FBG[s])};
@@ -11,7 +11,7 @@ const DAYN=[['Monday','星期一'],['Tuesday','星期二'],['Wednesday','星期�
 const wxNext=(d=fDay())=>wxBad(d+1)?d+1:wxBad(d+2)?d+2:0;
 // ---- 天氣造成的影響（每次進農場時結算） ----
 function wxApply(){const F=S.fm,d=fDay();if(F.wxd==null)F.wxd=d;let hit=0,k0=0,safe=0;
- for(let k=Math.max(F.wxd+1,d-13);k<=d;k++){const w=wxBad(k);if(!w)continue;const L=F.plots.filter(p=>p.s===2&&p.pd<k&&(p.se==null||p.se===fSeason(k)));if(!L.length)continue;k0=k;if(F.cov===k)safe=L.length;else L.forEach(p=>{if(!p.hurt){p.hurt=w;hit++}})}
+ for(let k=Math.max(F.wxd+1,d-SLEN);k<=d;k++){const w=wxBad(k);if(!w)continue;const L=F.plots.filter(p=>p.s===2&&p.pd<k&&(p.se==null||p.se===fSeason(k)));if(!L.length)continue;k0=k;if(F.cov===k)safe=L.length;else L.forEach(p=>{if(!p.hurt){p.hurt=w;hit++}})}
  if(F.wxd!==d){F.wxd=d;save()}
  if(!k0)return;const w=wxBad(k0),ty=w==='typhoon';if(safe&&ty){S.cnt=S.cnt||{};S.cnt.storm=(S.cnt.storm||0)+1}setTimeout(()=>{if($('#ov').classList.contains('hide'))openOv(safe?`<div style="text-align:center"><img class="fqpic big" src="farm/w_net.webp" alt=""><h2>🛡️ 作物都平安！</h2><p>${ty?'颱風來了，還好你先蓋了防護網':'寒流來了，還好你先蓋了保溫布'}，<b>${safe}</b> 格作物都沒有受傷。</p></div><div class="row"><button class="pri" data-close>太好了</button></div>`:`<h2>${fIco(w)} ${ty?'颱風來過了':'寒流來過了'}</h2><p><b>${hit}</b> 格作物${ty?'被風吹倒了':'凍傷了'}。</p><p class="sub">受傷的作物不會長大，也不能收成。答對 1 題可以救 1 格，救好就會繼續長。</p><p class="sub">颱風和寒流來的前兩天，📺 天氣預報都會先說。看完預報就可以保護作物。</p><div class="row"><button data-close>等一下再救</button><button class="pri" data-wxfix>開始救作物</button></div>`)},350)}
 const wxHurt=()=>S.fm.plots.filter(p=>p.s===2&&p.hurt);

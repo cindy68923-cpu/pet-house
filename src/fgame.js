@@ -13,7 +13,7 @@ const FGM=[
 FGM[2][2][2]='小鳥來偷吃稻子了！點一下把牠們趕走，不要點到母雞。';
 let FVG=null;
 const fgKey=(s,i)=>s+'_'+i,fgStar=n=>'⭐'.repeat(n)+'<span class="off">'+'⭐'.repeat(3-n)+'</span>';
-const fgBtn=(s,i)=>{const b=((S.fv||{}).g||{})[fgKey(s,i)];return `<button class="pri" data-fgo="${i}">🎮 玩小遊戲${b?' '+'⭐'.repeat(b):''}</button>`};
+const fgBtn=(s,i)=>{const b=((S.fv||{}).g||{})[fgKey(s,i)];return `<button class="pri" data-fgplay="${i}">🎮 玩小遊戲${b?' '+'⭐'.repeat(b):''}</button>`};
 function fgOpen(i){const n=fvNow(),s=fvS();if(!n)return fvOver();if(!s.b.includes(i)||FVG)return;closeOv();const M=FGM[n.s][i],el=document.createElement('div');el.id='fvg';
  el.innerHTML=`<div class="fgh"><b>${M[1]}</b><span class="fgs"></span><span class="fgt"></span><button data-fgx aria-label="離開">✕</button></div><div class="fgw${n.s%2?' nt':''}" style="background-image:url(${FSV[n.s][2]}.webp)"><div class="fgc"><h2>🎮 ${M[1]}</h2><p>${M[2]}</p><button class="pri" data-fgs>開始</button></div></div>`;document.body.appendChild(el);
  FVG={el,st:el.lastElementChild,M,i,c:n.c,s:n.s,run:0,sc:0,id:0};if(typeof musicScene==='function')musicScene()}
@@ -67,7 +67,7 @@ time(G,o){let n=o.n,x=0,v=1,lock=0,g=.4;const wd=.2;G.a.innerHTML=`<div class="f
  G.hit=()=>x>g+.02&&x<g+wd-.02&&!lock;G.pick=()=>{if(lock)return;lock=1;n--;const ok=x>=g&&x<=g+wd;if(ok)G.sc++;s.className=ok?'ok':'no';lab();fgLater(()=>{s.className='';if(n<1){G.end=`火候剛好 ${G.sc} 次`;return fgEnd()}nx()},420)};G.key=(k,dn)=>{if(dn&&(k===' '||k==='Enter'))G.pick()};
  G.tick=d=>{if(lock)return;x+=v*d*(.55+(o.n-n)*.06);if(x>1){x=1;v=-1}else if(x<0){x=0;v=1}s.style.left=x*100+'%'};lab();nx()}};
 // ---- 操作 ----
-document.addEventListener('click',e=>{const g=s=>e.target.closest(s);let b;if(b=g('[data-fgo]')){e.stopPropagation();return fgOpen(+b.dataset.fgo)}if(!FVG)return;if(g('[data-fgx]'))return fgClose();if(g('[data-fgs]'))return fgStart()});
+document.addEventListener('click',e=>{const g=s=>e.target.closest(s);let b;if(b=g('[data-fgplay]')){e.stopPropagation();return fgOpen(+b.dataset.fgplay)}if(!FVG)return;if(g('[data-fgx]'))return fgClose();if(g('[data-fgs]'))return fgStart()});
 document.addEventListener('pointerdown',e=>{const G=FVG;if(!G||!G.run||!G.a.contains(e.target))return;const b=e.target.closest('[data-fgk]');if(b){if(G.pick)G.pick(+b.dataset.fgk);return}const r=G.a.getBoundingClientRect();if(G.tap)G.tap(e.clientX-r.left,e.clientY-r.top)});
 document.addEventListener('pointermove',e=>{const G=FVG;if(!G||!G.run||!G.move||!G.a.contains(e.target))return;const r=G.a.getBoundingClientRect();G.move(e.clientX-r.left,e.clientY-r.top)});
 const fgKd=dn=>e=>{const G=FVG;if(!G)return;if(e.key==='Escape'){if(dn){e.stopImmediatePropagation();fgClose()}return}if(!G.run)return;const f=document.activeElement,b=f&&f.closest&&f.closest('#fvg [data-fgk]');if(dn&&b&&(e.key===' '||e.key==='Enter')&&!G.key&&G.pick){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)G.pick(+b.dataset.fgk);return}if(!G.key)return;if(/^Arrow|^ $|^Enter$/.test(e.key)&&!e.target.closest('[data-fgx]')){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)G.key(e.key,dn)}};

@@ -2270,9 +2270,18 @@ var FQ=null,FWQ=null,FGH=0; // FGH=1：目前在溫室裡
 const GHI=100; // 溫室格子編號從 100 開始
 const fP=i=>i>=GHI?S.fm.gh[i-GHI]:S.fm.plots[i],fHere=()=>FGH&&S.fm.gh?S.fm.gh:S.fm.plots;
 const fDay=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
-const fSeason=(d=fDay())=>Math.floor((d+3)/14)%4;
-const fSDay=(d=fDay())=>(d+3)%14+1;
-const fLeft=(d=fDay())=>14-fSDay(d)+1;
+// 季節：每位玩家自己算。S.fm.d0＝春季第 1 天（開始玩的那天），一季 SLEN 天，和現實的季節無關
+const SLEN=21,fOldS=d=>Math.floor((d+3)/14); // fOldS：舊版「全班同一季、14 天」的算法，只用來轉換舊存檔
+function fD0(){const F=S&&S.fm;if(!F)return fDay();if(F.d0==null){const d=fDay(),a=fOldS(d);let se=a%4,k=(d+3)%14;
+ // 舊存檔：留在原本的季節和天數，田裡的作物才不會因為換算而枯死
+ const L=F.plots.filter(p=>p.s===2);L.forEach(p=>{if(p.se==null)p.se=fOldS(p.pd??d)%4});if(L.length&&!L.some(p=>p.se===se)){se=L[0].se;k=13}
+ F.d0=d-se*SLEN-k;F.snew=1;if(F.goal)F.goal.s=F.goal.s===a?se:-1;if(S.fs&&S.fs.kg!=null)S.fs.kg=S.fs.kg===a?se:-1}return F.d0}
+const fSN=(d=fDay())=>Math.floor((d-fD0())/SLEN); // 第幾個季節（0 起算）
+const fSeason=(d=fDay())=>(fSN(d)%4+4)%4;
+const fSDay=(d=fDay())=>d-fD0()-fSN(d)*SLEN+1;
+const fLeft=(d=fDay())=>SLEN-fSDay(d)+1;
+const fSTxt=(d=fDay())=>`${SEAS[fSeason(d)][0]}季第 ${fSDay(d)} 天`;
+function fSTell(){const F=S&&S.fm;if(!F)return;fD0();if(!F.snew)return;setTimeout(()=>{if(!S.fm.snew||!$('#ov').classList.contains('hide'))return;delete S.fm.snew;save();openOv(`<h2>🌸 季節變長了！</h2><p>現在一個季節有 <b>${SLEN}</b> 天，而且每個人的季節各自計算，不再跟著現實的日期。</p><p>你現在是<b>${fSTxt()}</b>，還有 ${fLeft()} 天才換季。田裡的作物和你的東西都沒有變。</p><div class="row"><button class="pri" data-close>知道了</button></div>`)},500)}
 const fWkend=(d=fDay())=>(d+3)%7>=5;
 const fRain0=d=>{if(fSeason(d)>1)return false;let x=(d*2654435761)>>>0;x^=x>>>13;x=Math.imul(x,1274126177)>>>0;return x%100<25},fRain=(d=fDay())=>fWx(d)==='rain'||fWx(d)==='typhoon'; // 天氣在 weather.js
 const fShip=c=>Math.round(CROPS[c][6]*.6),fShipK=k=>Math.round(fShip(fKc(k))*TM[fKt(k)]);
@@ -2285,7 +2294,7 @@ const fName=k=>`<span class="ftier ${tCls(fKt(k))}">${tLbl(fKt(k))}</span>${CROP
 const fSort=o=>Object.keys(o).filter(k=>o[k]>0).sort((a,b)=>fKc(a)-fKc(b)||'123g'.indexOf(fKt(a))-'123g'.indexOf(fKt(b)));
 const seedPic=(k,cls='fcpi')=>cropPic(fKc(k),0,cls+(fKt(k)==='g'?' gold':'')),itemPic=(k,cls='fcpi')=>cropPic(fKc(k),fKt(k)==='g'?5:4,cls);
 function fMig(F){const fx=o=>{for(const k of Object.keys(o))if(String(k).indexOf('_')<0){const nk=fK(parseInt(k),fKt(k));o[nk]=(o[nk]||0)+o[k];delete o[k]}};fx(F.seeds);fx(F.bag);F.plots.concat(F.gh||[]).forEach(p=>{if(p.s===2&&p.t==null){p.t=p.q?'g':'1';delete p.q}})}
-function fmInit(){const c0=CROPS.findIndex(c=>c[3]===fSeason());return {plots:Array.from({length:12},(_,i)=>({s:i<2?1:0})),seeds:{[c0+'_1']:3},bag:{},qa:[0,0],up:{d:0,n:0},since:fDay()}}
+function fmInit(){const c0=CROPS.findIndex(c=>c[3]===fSeason());return {plots:Array.from({length:12},(_,i)=>({s:i<2?1:0})),seeds:{[c0+'_1']:3},bag:{},qa:[0,0],up:{d:0,n:0},since:fDay(),d0:fDay()}}
 function fmCheck(){if(!S||!S.student||S.fm||HLV()<FM_LV)return;if(!$('#ov').classList.contains('hide'))return;S.fm=fmInit();save();fmNav();fmLetter()}
 function fmNav(){if(!S.fm||NAV.some(n=>n[0]==='farm'))return;NAV.splice(1,0,['farm','🌱','農場']);$('#nav').innerHTML=NAV.map(n=>`<button data-t="${n[0]}"><b>${n[1]}</b>${n[2]}</button>`).join('');$('#nav').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===(tab==='house'?'room':tab==='quiz'||tab==='shop'?'town':tab)))}
 function fmLetter(zh){const nm=esc(S.student||'friend'),nw=!passN();openOv(`<h2>✉️ 鎮公所寄來一封信</h2><div class="fletter">${zh?`<p>親愛的 ${nm}：</p><p>${nw?'歡迎來到我們的小鎮！希望你和毛孩會喜歡這裡的新生活。':'謝謝你住在我們的小鎮！看到你把毛孩照顧得這麼好，大家都很開心。'}</p><p>你家旁邊有一塊老農地，已經好多年沒有人用了。你願意在那裡種種蔬菜嗎？從今天起，這塊農地就是你的了！</p><p>有需要幫忙的話，歡迎到鎮公所找我們。</p><p style="text-align:right">鎮公所 敬上</p>`:`<p>Dear ${nm},</p><p>${nw?'Welcome to our town! We hope you and your pet will enjoy your new life here.':'Thank you for living in our town! Everyone is happy to see you take such good care of your pets.'}</p><p>There is an old farm next to your house. Nobody has used it for many years. Would you like to grow some vegetables there? From today, the farm is yours!</p><p>If you need any help, please come to the Town Hall.</p><p style="text-align:right">Best wishes,<br>The Town Hall</p>`}</div><p class="sub">🎁 隨信附上：${CROPS[fKc(Object.keys(S.fm.seeds)[0])][1]}種子 ×3。選單多了「🌱 農場」。</p><div class="row"><button data-fletter="${zh?0:1}">${zh?'看英文':'看不懂？看中文'}</button><button class="pri" data-fgo>去農場看看</button></div>`)}
@@ -2331,9 +2340,9 @@ function fPlotsHTML(P,g,off,d){const cv=wxCovOn(d);return P.map((p,i)=>{const [c
 const fThirst=(P,d=fDay())=>P.filter(p=>p.s===2&&!p.hurt&&p.g<CROPS[p.c][4]&&p.lw<d).length,fRipe=P=>P.filter(p=>p.s===2&&p.g>=CROPS[p.c][4]).length;
 function renderGh(){const F=S.fm,d=fDay(),t=$('#town'),n=fThirst(F.gh);SCN=null;T=null;t.className='room tscn s-farm s-gh';t.style.backgroundImage='url(farm/bg_gh.webp)';
  t.innerHTML=`<div class="stop"><button data-fb="field">⬅ 農場</button><b>🏡 溫室</b></div>${fPlotsHTML(F.gh,FGG,GHI,d)}<div class="spanel fpanel"><span>${n?`還有 <b>${n}</b> 格需要澆水（答對 1 題澆 ${fCan()} 格）`:'四季的種子都能種，換季也不會枯死'}</span>${n?'<button class="pri" data-fb="water">🚿 澆水</button>':''}<button data-fb="seed">🌰 買種子</button><button data-fb="help">❓</button></div>`}
-function renderFarm(){if(!S.fm)return;fUpdate();if(FGH&&S.fm.gh)return renderGh();FGH=0;const F=S.fm,d=fDay(),rain=fRain(d),t=$('#town');SCN=null;T=null;t.className='room tscn s-farm';t.style.backgroundImage=`url(farm/${wxBg(d)}.webp)`;
+function renderFarm(){if(!S.fm)return;fSTell();fUpdate();if(FGH&&S.fm.gh)return renderGh();FGH=0;const F=S.fm,d=fDay(),rain=fRain(d),t=$('#town');SCN=null;T=null;t.className='room tscn s-farm';t.style.backgroundImage=`url(farm/${wxBg(d)}.webp)`;
  const wx=fWx(d),wp=wxPanel(),thirsty=F.plots.filter(p=>p.s===2&&!p.hurt&&p.g<CROPS[p.c][4]&&p.lw<d).length;
- let h=`<div class="stop"><b>${fIco(['spring','summer','autumn','winter'][fSeason()])} ${SEAS[fSeason()][0]}・第 ${fSDay()}／14 天 ${fIco(wx)} ${WXN[wx]}<small class="fleft${fLeft()<=3?' warn':''}">${fLeft()===1?'今天換季前最後一天':'還有 '+fLeft()+' 天換季'}</small></b>${fWkend()?'<b>🧺 週末市集</b>':''}</div>`;
+ let h=`<div class="stop"><b>${fIco(['spring','summer','autumn','winter'][fSeason()])} ${SEAS[fSeason()][0]}季第 ${fSDay()} 天 ${fIco(wx)} ${WXN[wx]}<small class="fleft${fLeft()<=3?' warn':''}">${fLeft()===1?'今天換季前最後一天':'還有 '+fLeft()+' 天換季'}</small></b>${fWkend()?'<b>🧺 週末市集</b>':''}</div>`;
  h+=`<button class="fobj fship${F.gh?' lf':''}" data-fb="ship" aria-label="出貨箱"><img src="farm/t_ship.webp" alt=""><span>出貨箱</span></button>`+(F.mach?`<button class="fobj fup" data-fb="up" aria-label="種子升級機"><img src="farm/m0.webp" alt=""><span>種子升級機</span></button>`:'')+(F.gh?`<button class="fobj fgh" data-fb="gh" aria-label="溫室"><img src="farm/ghouse.webp" alt=""><span>溫室${fRipe(F.gh)?' 🧺':fThirst(F.gh)?' 💧':''}</span></button>`:'');
  h+=wxTvObj()+hpObj();h+=fPlotsHTML(F.plots,F.plots.length>12?FG2:FG,0,d);
  const risk=F.plots.filter(p=>p.s===2&&p.g<CROPS[p.c][4]&&CROPS[p.c][4]-p.g>fLeft()-(p.lw<d?0:1)).length,ripeN=F.plots.filter(p=>p.s===2&&p.g>=CROPS[p.c][4]).length;
@@ -2388,9 +2397,9 @@ function fUpGo(k,hard){const F=S.fm,t=fKt(k);if(!F.bag[k]||t==='g'||fKc(k)>=8||f
    const nk=ok?fK(c,nt):null;
    openOv(`<div style="text-align:center"><img class="fqpic big" src="farm/${ok?'m2':'m0'}.webp" alt=""><h2>${nt==='g'?'✨ 出現金色種子了！':ok?'🌰 做出種子了！':'這次沒有成功'}</h2>${ok?seedPic(nk,'fcpi big'):''}<p>答對 ${f.ok}／3 題。${ok?`得到 <b>${fName(nk)}種子 ×${cnt}</b>！${cnt===2?'（挑戰題加倍）':''}${t==='3'&&nt==='3'?'這次沒抽到金色，種出 ★3 作物再來試試看！':''}`:`${tLbl(t)} ${CROPS[c][1]}還給你了，3 題全對才會成功喔！`}</p></div><div class="row"><button class="pri" data-close>好</button></div>`);fRefresh()}})}
 // ---- 說明、側欄、背包 ----
-function fHelp(){openOv(`<h2>🌱 農場怎麼玩</h2><ul class="fhelp"><li>點<b>草地</b>：答對 1 題就能開墾。</li><li>點<b>翻好的土</b>：選種子種下去。</li><li>每天<b>澆水</b>：答對 1 題就能澆水，澆過水才會長大；到鐵匠鋪升級澆水壺，一題可以澆更多格。下雨天會自動澆好。</li><li>連續 3 天沒澆水，作物會枯萎。</li><li><b>📺 天氣預報</b>：每天用英文播報明天和後天的天氣，答對問題 +2 枚金幣。</li><li>夏天會有<b>颱風</b>、冬天會有<b>寒流</b>，來的前兩天預報就會說。看完預報、答對 2 題就能保護整片田；沒保護的作物會受傷，要答題救回來。溫室不受影響。</li><li>成熟了就點它<b>收成</b>，拿到出貨箱賣、等週末市集，或送給鎮上的居民。</li><li><b>🍎 果園</b>：在小鎮地圖的右上方，可以種果樹。</li><li>季節每 14 天換一次（每季有 2 次週末市集），每季能種的作物不一樣。</li><li><b>換季時，沒收成的作物（包括已經成熟的）全部會枯死！</b>季末要算好天數，成熟了就趕快收成。</li><li><b>溫室</b>：請木工坊的大山師傅蓋。四季的種子都能種，換季也不會枯死；但是淋不到雨，每天都要自己澆水。</li><li><b>更大的田地</b>：也可以請大山師傅開墾，從 12 格變成 20 格。</li><li><b>種子升級機</b>：在種子店花 ${FM_MACH} 枚金幣買。放進 1 個作物答 3 題，全對就做出高一星的種子（選挑戰題可以做出 2 包）：★1 作物 → ★2 種子 → ★2 作物 → ★3 種子 → ★3 作物 → 有機會做出 🌟金色種子。星等越高賣越貴。🌟金色作物不能放進升級機。</li></ul><div class="row"><button class="pri" data-close>知道了</button></div>`)}
+function fHelp(){openOv(`<h2>🌱 農場怎麼玩</h2><ul class="fhelp"><li>點<b>草地</b>：答對 1 題就能開墾。</li><li>點<b>翻好的土</b>：選種子種下去。</li><li>每天<b>澆水</b>：答對 1 題就能澆水，澆過水才會長大；到鐵匠鋪升級澆水壺，一題可以澆更多格。下雨天會自動澆好。</li><li>連續 3 天沒澆水，作物會枯萎。</li><li><b>📺 天氣預報</b>：每天用英文播報明天和後天的天氣，答對問題 +2 枚金幣。</li><li>夏天會有<b>颱風</b>、冬天會有<b>寒流</b>，來的前兩天預報就會說。看完預報、答對 2 題就能保護整片田；沒保護的作物會受傷，要答題救回來。溫室不受影響。</li><li>成熟了就點它<b>收成</b>，拿到出貨箱賣、等週末市集，或送給鎮上的居民。</li><li><b>🍎 果園</b>：在小鎮地圖的右上方，可以種果樹。</li><li>開始玩的那天是<b>春季第 1 天</b>，每 ${SLEN} 天換一個季節，每季能種的作物不一樣。</li><li>每一季的第 15 到 18 天，鎮上有<b>節日</b>。</li><li><b>換季時，沒收成的作物（包括已經成熟的）全部會枯死！</b>季末要算好天數，成熟了就趕快收成。</li><li><b>溫室</b>：請木工坊的大山師傅蓋。四季的種子都能種，換季也不會枯死；但是淋不到雨，每天都要自己澆水。</li><li><b>更大的田地</b>：也可以請大山師傅開墾，從 12 格變成 20 格。</li><li><b>種子升級機</b>：在種子店花 ${FM_MACH} 枚金幣買。放進 1 個作物答 3 題，全對就做出高一星的種子（選挑戰題可以做出 2 包）：★1 作物 → ★2 種子 → ★2 作物 → ★3 種子 → ★3 作物 → 有機會做出 🌟金色種子。星等越高賣越貴。🌟金色作物不能放進升級機。</li></ul><div class="row"><button class="pri" data-close>知道了</button></div>`)}
 function fmView(){const F=S.fm;if(!F)return '';fMig(F);const sd=fSort(F.seeds),bg=fSort(F.bag);
- return `<h2>🌱 我的農場</h2><p class="sub">${SEAS[fSeason()][0]}天第 ${fSDay()}／14 天・農場答題 <b class="num">${F.qa[0]}</b> 題答對</p><h3 class="fh3">種子</h3>${sd.length?`<div class="fchips">${sd.map(k=>`<span>${seedPic(k,'fcpi sm')}${fName(k)} ×${F.seeds[k]}</span>`).join('')}</div>`:'<p class="empty">沒有種子</p>'}<h3 class="fh3">收成的作物和水果</h3>${bg.length?`<div class="fchips">${bg.map(k=>`<span>${itemPic(k,'fcpi sm')}${fName(k)} ×${F.bag[k]}</span>`).join('')}</div>`:'<p class="empty">還沒有收成</p>'}<div class="row" style="justify-content:flex-start"><button data-fb="seed">🌰 買種子</button><button data-fb="ship">📦 出貨箱</button>${F.mach?'<button data-fb="up">⚙️ 種子升級機</button>':''}${F.gh?'<button data-fb="gh">🏡 溫室</button>':''}<button data-orch>🍎 果園</button><button data-fb="help">❓ 怎麼玩</button></div>`}
+ return `<h2>🌱 我的農場</h2><p class="sub">${fSTxt()}・農場答題 <b class="num">${F.qa[0]}</b> 題答對</p><h3 class="fh3">種子</h3>${sd.length?`<div class="fchips">${sd.map(k=>`<span>${seedPic(k,'fcpi sm')}${fName(k)} ×${F.seeds[k]}</span>`).join('')}</div>`:'<p class="empty">沒有種子</p>'}<h3 class="fh3">收成的作物和水果</h3>${bg.length?`<div class="fchips">${bg.map(k=>`<span>${itemPic(k,'fcpi sm')}${fName(k)} ×${F.bag[k]}</span>`).join('')}</div>`:'<p class="empty">還沒有收成</p>'}<div class="row" style="justify-content:flex-start"><button data-fb="seed">🌰 買種子</button><button data-fb="ship">📦 出貨箱</button>${F.mach?'<button data-fb="up">⚙️ 種子升級機</button>':''}${F.gh?'<button data-fb="gh">🏡 溫室</button>':''}<button data-orch>🍎 果園</button><button data-fb="help">❓ 怎麼玩</button></div>`}
 function fmBagAppend(){if(!S.fm)return;const F=S.fm;fMig(F);const bg=fSort(F.bag),sd=fSort(F.seeds);if(!bg.length&&!sd.length)return;
  $('#view').insertAdjacentHTML('beforeend',`<h2 style="margin-top:16px">🌱 農場</h2><div class="grid">${sd.map(k=>`<div class="card">${seedPic(k)}<b>${fName(k)}種子</b><small class="num">x${F.seeds[k]}</small></div>`).join('')}${bg.map(k=>`<div class="card">${itemPic(k)}<b>${fName(k)}</b><small class="num">x${F.bag[k]}</small><button data-fb="ship">拿去出貨箱</button></div>`).join('')}</div>`)}
 /* ===== 週末市集、鎮公所 ===== */
@@ -2403,7 +2412,7 @@ var MKF=null;
 const CPL={cabbage:['cabbage','cabbages'],strawberry:['box of strawberries','boxes of strawberries'],corn:['ear of corn','ears of corn'],watermelon:['watermelon','watermelons'],sweetpotato:['sweet potato','sweet potatoes'],pumpkin:['pumpkin','pumpkins'],radish:['radish','radishes'],cauliflower:['cauliflower','cauliflowers'],cherry:['bag of cherries','bags of cherries','cherries'],peach:['peach','peaches','peaches'],apple:['apple','apples','apples'],tangerine:['tangerine','tangerines','tangerines']};
 const NUMW=['','one','two','three'];
 const mkOpen=(d=fDay())=>fWkend(d)||!!MKF;
-const mkSeasonAbs=(d=fDay())=>Math.floor((d+3)/14);
+const mkSeasonAbs=(d=fDay())=>fSN(d);
 const mkPrice=k=>Math.round(CROPS[fKc(k)][6]*TM[fKt(k)]);
 function mkGoal(){const F=S.fm,a=mkSeasonAbs();if(!F.goal||F.goal.s!==a)F.goal={s:a,v:0};return F.goal}
 function mkCustPool(){return N2.filter(x=>x!=='chen').map(x=>({id:x,name:N2NAME[x],pic:m=>npc2Pic(x,m),full:1})).concat(['teacher','owner','vet','groomer','trainer','kid','girl','uncle','granny'].map(x=>({id:x,name:NPCS[x].name,pic:m=>PIC['npc_'+x+(m==='h'?'_h':'_n')]})))}
@@ -3084,8 +3093,9 @@ rest:[
 ["Good food starts with a good farmer, and that's you! Please get me {A}. From the river, I need {B}. The last day for this order is Sunday.","好料理從好農夫開始，那就是你！請給我{A}。另外，我需要河裡的{B}。這張訂單的最後一天是星期日。",6]]};
 const poWk=(d=fDay())=>Math.floor((d+3)/7);
 const poRnd=(k,i)=>{let x=(poWk()*7919+(k==='inn'?17:53)+i*101)*2654435761>>>0;x^=x>>>13;x=Math.imul(x,1274126177)>>>0;return (x>>>8)%1000/1000};
-function poNow(k){const w=poWk(),cs=CROPS.map((_,i)=>i).filter(i=>CROPS[i][3]===fSeason()),F=S.fm.po=S.fm.po||{},T=POT[k][Math.floor(w/1)%POT[k].length],sw=poRnd(k,1)<.5;
- const fish=Object.keys(FPL)[fSeason()],a={t:'c',id:cs[k==='inn'?(sw?0:1):w%2],n:2+Math.floor(poRnd(k,2)*3)},b=k==='inn'?{t:'c',id:cs[sw?1:0],n:2+Math.floor(poRnd(k,3)*3)}:{t:'f',id:fish,n:1+Math.floor(poRnd(k,3)*2)};
+function poNow(k){const w=poWk(),F=S.fm.po=S.fm.po||{};if(!F.wk||F.wk[0]!==w)F.wk=[w,fSeason()];const se=F.wk[1],cs=CROPS.map((_,i)=>i).filter(i=>CROPS[i][3]===se), // 一週內固定同一季，換季了訂單也不會變
+ T=POT[k][Math.floor(w/1)%POT[k].length],sw=poRnd(k,1)<.5;
+ const fish=Object.keys(FPL)[se],a={t:'c',id:cs[k==='inn'?(sw?0:1):w%2],n:2+Math.floor(poRnd(k,2)*3)},b=k==='inn'?{t:'c',id:cs[sw?1:0],n:2+Math.floor(poRnd(k,3)*3)}:{t:'f',id:fish,n:1+Math.floor(poRnd(k,3)*2)};
  const en=x=>`${NW[x.n]} ${x.t==='f'?(x.n>1?FPL[x.id]:FISH[x.id][1]):CPL[CROPS[x.id][0]][x.n>1?1:0]}`,zh=x=>`${x.n} 份${x.t==='f'?FISH[x.id][0]:CROPS[x.id][1]}`;
  const fill=(s,f)=>s.replace('{A}',f(a)).replace('{B}',f(b)),val=x=>x.n*(x.t==='f'?FISH[x.id][4]*2:CROPS[x.id][6]);
  return {k,w,items:[a,b],en:fill(T[0],en),zh:fill(T[1],zh),due:T[2],done:F[k]===w,late:(fDay()+3)%7>T[2],pay:Math.round((val(a)+val(b))*1.2)+10}}
@@ -3360,10 +3370,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-nbi]');if(
 const TDW='一二三四五六日',tdD=(d=fDay())=>new Date(d*864e5),tdW=(d=fDay())=>(d+3)%7;
 const tdShort=()=>`${tdD().getUTCMonth()+1}/${tdD().getUTCDate()} 週${TDW[tdW()]}`;
 const tdLong=()=>`${tdD().getUTCMonth()+1} 月 ${tdD().getUTCDate()} 日 星期${TDW[tdW()]}`;
-const tdBtn=()=>`<button class="tdb" data-today aria-label="今天是 ${tdLong()}">📅 ${tdShort()}</button>`;
+const tdBtn=()=>`<button class="tdb" data-today aria-label="今天是 ${tdLong()}">📅 ${S.fm?`${SEAS[fSeason()][0]}季第 ${fSDay()} 天`:tdShort()}</button>`;
 const tdLine=()=>`<p class="tdl">📅 今天是 <b>${tdLong()}</b></p>`;
 function tdOv(){const d=fDay(),w=tdW(d),po=k=>{const P=poNow(k);return P.done?'✅ 已經送到了':P.late?'過了期限，下週一再來':'📋 還沒送'};
- openOv(`<h2>📅 ${tdLong()}</h2>${evNow()?`<div class="evc"><b>🎆 ${evLbl(evNow())}</b><span>跨年活動進行中</span><button class="pri" data-ev="home">去看看</button></div>`:''}${S.fm?fvToday():''}<div class="tdw">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map((n,i)=>`<div class="${i===w?'on':''}"><small class="en">${n}</small><b class="num">${tdD(d-w+i).getUTCDate()}</b></div>`).join('')}</div>${S.fm?`<ul class="fhelp"><li>農場：${SEAS[fSeason()][0]}天第 ${fSDay()}／14 天</li><li>週末市集：${fWkend()?'今天開市！':`還有 ${5-w} 天開市（星期六、日）`}</li><li>餐廳採購單：${po('rest')}</li><li>民宿採購單：${po('inn')}</li></ul><p class="sub">採購單每個星期一換新的。</p>`:''}<div class="row"><button class="pri" data-close>關閉</button></div>`)}
+ openOv(`<h2>📅 ${S.fm?fSTxt():tdLong()}</h2>${S.fm?`<p class="sub">今天是 ${tdLong()}・還有 ${fLeft()} 天換季</p>`:''}${evNow()?`<div class="evc"><b>🎆 ${evLbl(evNow())}</b><span>跨年活動進行中</span><button class="pri" data-ev="home">去看看</button></div>`:''}${S.fm?fvToday():''}<div class="tdw">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map((n,i)=>`<div class="${i===w?'on':''}"><small class="en">${n}</small><b class="num">${tdD(d-w+i).getUTCDate()}</b></div>`).join('')}</div>${S.fm?`<ul class="fhelp"><li>週末市集：${fWkend()?'今天開市！':`還有 ${5-w} 天開市（星期六、日）`}</li><li>餐廳採購單：${po('rest')}</li><li>民宿採購單：${po('inn')}</li></ul><p class="sub">採購單每個星期一換新的。</p>`:''}<div class="row"><button class="pri" data-close>關閉</button></div>`)}
 document.addEventListener('click',e=>{if(e.target.closest('[data-today]')&&S)tdOv()});
 /* ===== 跨年活動（每年 12/24–1/3，日期自動判斷，明年會再出現） =====
    S.ev={y:活動年（12 月那年）,q:[完成任務的第幾天],a:{第幾天:1}（拿過小獎勵）,w:[願望句,時間],g:新年禮物領了,s:元旦煙火看過了}
@@ -3400,7 +3410,7 @@ const evLeft=n=>8-n.i,evLbl=n=>n.i<8?`跨年倒數 ${evLeft(n)} 天`:'新年快�
 // 小鎮地圖：上方燈串＋活動按鈕
 const evLights=()=>{const c=['#ffd45e','#ff8d7a','#8fd3ff','#b6e39a','#e3b1ff'];return `<div class="evl" aria-hidden="true">${Array.from({length:6},(_,k)=>`<svg viewBox="0 0 200 40" preserveAspectRatio="none"><path d="M0 4Q100 38 200 4" fill="none" stroke="#5a4634" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`).join('')}${Array.from({length:24},(_,k)=>{const x=(k%4+.5)/4,y=4+34*2*x*(1-x);return `<i style="left:${(k+.5)/24*100}%;top:${(y/40*100).toFixed(1)}%;--c:${c[k%5]};animation-delay:${(k%5)*.4}s"></i>`}).join('')}</div>`};
 // 小鎮地圖上方：跨年、四季節日的入口（兩個可能同時出現）
-function evTown(){const n=evNow(),f=fvBtn();if(!n&&!f)return '';let h='';if(n){const s=evS(),dot=!s.q.includes(n.i)||(n.i>=8&&!s.g);h=`<button class="evb" data-ev="home">🎆 ${evLbl(n)}${dot?'<em>!</em>':''}</button>`}return `${evLights()}<div class="evw">${h}${f}</div>`}
+function evTown(){fSTell();const n=evNow(),f=fvBtn();if(!n&&!f)return '';let h='';if(n){const s=evS(),dot=!s.q.includes(n.i)||(n.i>=8&&!s.g);h=`<button class="evb" data-ev="home">🎆 ${evLbl(n)}${dot?'<em>!</em>':''}</button>`}return `${evLights()}<div class="evw">${h}${f}</div>`}
 const evWish=s=>s.w?`This year, I will ${EVW[0][s.w[0]][0]} ${EVW[1][s.w[1]][0]}.`:'';
 const evWishZh=s=>`新的一年，我要${EVW[1][s.w[1]][1]}${EVW[0][s.w[0]][1]}。`;
 function evOv(){const n=evNow();if(!n)return;const s=evS(),dn=s.q.includes(n.i),k=s.q.length;
@@ -3849,22 +3859,22 @@ annie:[
  b:["h|Five stars from a bird! That's better than last year. Last year, a cat ate the whole cake.","n|I saved us two pieces. They're still warm. Quick, before Chef Glow sees us."],
  z:"我做了一個戴廚師帽的燈籠！他叫發光大廚。／他前面為什麼有一個真的胡蘿蔔蛋糕？／他是試吃員。如果小鳥願意吃，就表示蛋糕好吃。／你看，有隻小鳥來了……牠把整顆櫻桃叼走了！／小鳥給的五顆星！比去年好，去年有隻貓把整個蛋糕吃掉了。／我幫我們留了兩塊，還是熱的。快點，別讓發光大廚看到。"}]};
 /* ===== 四季節日＋節日約會 =====
-   每季第二週的星期四到星期日（第 11–14 天）自動開始，颱風天暫停一天。內容在 festdata.js。
+   每季第 15–18 天自動開始（季節依每位玩家自己計算）。內容在 festdata.js。
    三個攤位（英文短文＋3 題，全對 +5 枚）都完成得到這一季的徽章；好感度 4 顆心以上的對象可以用英文邀請，一次節日只能約一位。
    約會劇情 3 題全對：+5 枚、好感度 +½。英文題全對的攤位可以玩小遊戲（fgame.js）。存檔：S.fv={c:第幾次節日,b:[完成的攤位],a:{攤位:領小獎勵日},w:約了誰,x:約會完成,k:[四季徽章],d:{角色:[看過的季節]}} */
-const FV0=11,FVH=4;
-const fvNow=(d=fDay())=>fSDay(d)>=FV0&&fWx(d)!=='typhoon'?{c:wxN(d),s:fSeason(d),i:fSDay(d)-FV0}:null;
-const fvNext=()=>{const d=fDay();for(let k=d+1;k<d+20;k++)if(fvNow(k))return k;return d};
+const FV0=15,FV1=18,FVH=4;
+const fvNow=(d=fDay())=>fSDay(d)>=FV0&&fSDay(d)<=FV1?{c:fSN(d),s:fSeason(d),i:fSDay(d)-FV0}:null;
+const fvNext=()=>{const d=fDay();for(let k=d+1;k<=d+SLEN;k++)if(fvNow(k))return k;return d};
 function fvS(){const n=fvNow(),s=S.fv=S.fv||{};s.k=s.k||[0,0,0,0];s.d=s.d||{};s.b=s.b||[];s.a=s.a||{};if(n&&s.c!==n.c){s.c=n.c;s.b=[];s.a={};s.p=[];delete s.w;delete s.x}return s}
-const fvMD=d=>{const D=tdD(d);return `${D.getUTCMonth()+1}/${D.getUTCDate()}`},fvEnd=()=>fDay()+14-fSDay();
+const fvEnd=()=>fDay()+FV1-fSDay();
 function fvBtn(){if(!S.fm)return '';const n=fvNow();if(!n)return '';const s=fvS(),F=FSV[n.s],dot=s.b.length<3||(s.w&&!s.x);return `<button class="evb fvb" data-fv="home">${F[3]} ${F[0]}${dot?'<em>!</em>':''}</button>`}
-function fvToday(){const n=fvNow(),k=n?0:fvNext(),F=FSV[n?n.s:fSeason(k)];return `<div class="evc"><b>${F[3]} ${F[0]}</b><span>${n?`節日進行中，到 ${fvMD(fvEnd())} 為止`:`${fvMD(k)} 開始，還有 ${k-fDay()} 天`}</span><button class="${n?'pri':''}" data-fv="home">${n?'去看看':'節日紀念'}</button></div>`}
+function fvToday(){const n=fvNow(),k=n?0:fvNext(),F=FSV[n?n.s:fSeason(k)];return `<div class="evc"><b>${F[3]} ${F[0]}</b><span>${n?`節日進行中，到 ${fSTxt(fvEnd())} 為止`:`${fSTxt(k)} 開始，還有 ${k-fDay()} 天`}</span><button class="${n?'pri':''}" data-fv="home">${n?'去看看':'節日紀念'}</button></div>`}
 const fvKeep=s=>`<h3 class="fvt">🎖️ 節日徽章</h3><div class="fvk">${FSV.map((F,i)=>`<span class="${s.k[i]?'on':''}"><i>${s.k[i]?F[3]:'？'}</i>${s.k[i]?F[6][0]:F[0]}</span>`).join('')}</div>`;
 const fvMemo=s=>{const L=LOV6.flatMap(id=>(s.d[id]||[]).map(k=>[id,k]));return L.length?`<h3 class="fvt">💗 一起參加過的節日</h3><div class="evo">${L.map(([id,k])=>`<button data-fvm="${id}_${k}">${FSV[k][3]} ${N2NAME[id]}</button>`).join('')}</div>`:''};
-function fvOv(){if(!S.fm)return;const n=fvNow(),s=fvS();if(!n){const k=fvNext(),F=FSV[fSeason(k)];return openOv(`<div class="fvh${fSeason(k)%2?' nt':''}" style="background-image:url(${F[2]}.webp)"><div><small class="en">${F[1]}</small><h2>${F[3]} ${F[0]}</h2><p>${fvMD(k)} 開始，還有 ${k-fDay()} 天</p></div></div><p class="sub">每一季的第二週，星期四到星期日都有節日。</p>${fvKeep(s)}${fvMemo(s)}<div class="row"><button class="pri" data-close>關閉</button></div>`)}
+function fvOv(){if(!S.fm)return;const n=fvNow(),s=fvS();if(!n){const k=fvNext(),F=FSV[fSeason(k)];return openOv(`<div class="fvh${fSeason(k)%2?' nt':''}" style="background-image:url(${F[2]}.webp)"><div><small class="en">${F[1]}</small><h2>${F[3]} ${F[0]}</h2><p>${fSTxt(k)} 開始，還有 ${k-fDay()} 天</p></div></div><p class="sub">每一季的第 ${FV0} 到 ${FV1} 天都有節日。</p>${fvKeep(s)}${fvMemo(s)}<div class="row"><button class="pri" data-close>關閉</button></div>`)}
  const F=FSV[n.s],w=s.w;
- openOv(`<div class="fvh${n.s%2?' nt':''}" style="background-image:url(${F[2]}.webp)"><div><small class="en">${F[1]}</small><h2>${F[3]} ${F[0]}</h2><p>到 ${fvMD(fvEnd())} 為止</p></div></div><p class="sub">${F[4]}</p>
- ${F[5].map((b,i)=>{const dn=s.b.includes(i);return `<div class="evc"><b>${b[1]} ${b[0]}</b><span>${dn?`🎮 ${FGM[n.s][i][1]}${(s.g||{})[fgKey(n.s,i)]?' '+'⭐'.repeat(s.g[fgKey(n.s,i)]):''}`:'讀短文，3 題全對 +5 枚金幣，還能玩小遊戲'}</span>${dn?`<div class="fgb2"><button class="pri" data-fgo="${i}">玩遊戲</button><button data-fvb="${i}">看短文</button></div>`:`<button class="pri" data-fvb="${i}">去逛逛</button>`}</div>`}).join('')}
+ openOv(`<div class="fvh${n.s%2?' nt':''}" style="background-image:url(${F[2]}.webp)"><div><small class="en">${F[1]}</small><h2>${F[3]} ${F[0]}</h2><p>到 ${fSTxt(fvEnd())} 為止</p></div></div><p class="sub">${F[4]}</p>
+ ${F[5].map((b,i)=>{const dn=s.b.includes(i);return `<div class="evc"><b>${b[1]} ${b[0]}</b><span>${dn?`🎮 ${FGM[n.s][i][1]}${(s.g||{})[fgKey(n.s,i)]?' '+'⭐'.repeat(s.g[fgKey(n.s,i)]):''}`:'讀短文，3 題全對 +5 枚金幣，還能玩小遊戲'}</span>${dn?`<div class="fgb2"><button class="pri" data-fgplay="${i}">玩遊戲</button><button data-fvb="${i}">看短文</button></div>`:`<button class="pri" data-fvb="${i}">去逛逛</button>`}</div>`}).join('')}
  <p class="sub">${s.b.length>2?`🎖️ 得到「${F[6][0]}」了！`:`逛完三個攤位，可以得到「${F[6][0]}」。`}</p>
  ${w?`<div class="fvw"><div class="npcp">${npc2Pic(w,s.x?'h':'n')}</div><div><b>${loMark(w)} ${N2NAME[w]}${s.x?'和你一起參加過了':'在等你'}</b><div class="bubble fken">${esc(s.x?"I had a great time with you!":"I'm ready when you are!")}</div><button class="${s.x?'':'pri'}" ${s.x?`data-fvm="${w}_${n.s}"`:'data-fv="date"'}>${s.x?'重看這一天':'💗 一起去逛'}</button></div></div>`
  :`<div class="evc"><b>💗 約人一起去</b><span>用英文邀請好感度 ${FVH} 顆心以上的人</span><button class="pri" data-fv="who">選人</button></div>`}
@@ -3908,7 +3918,7 @@ const FGM=[
 FGM[2][2][2]='小鳥來偷吃稻子了！點一下把牠們趕走，不要點到母雞。';
 let FVG=null;
 const fgKey=(s,i)=>s+'_'+i,fgStar=n=>'⭐'.repeat(n)+'<span class="off">'+'⭐'.repeat(3-n)+'</span>';
-const fgBtn=(s,i)=>{const b=((S.fv||{}).g||{})[fgKey(s,i)];return `<button class="pri" data-fgo="${i}">🎮 玩小遊戲${b?' '+'⭐'.repeat(b):''}</button>`};
+const fgBtn=(s,i)=>{const b=((S.fv||{}).g||{})[fgKey(s,i)];return `<button class="pri" data-fgplay="${i}">🎮 玩小遊戲${b?' '+'⭐'.repeat(b):''}</button>`};
 function fgOpen(i){const n=fvNow(),s=fvS();if(!n)return fvOver();if(!s.b.includes(i)||FVG)return;closeOv();const M=FGM[n.s][i],el=document.createElement('div');el.id='fvg';
  el.innerHTML=`<div class="fgh"><b>${M[1]}</b><span class="fgs"></span><span class="fgt"></span><button data-fgx aria-label="離開">✕</button></div><div class="fgw${n.s%2?' nt':''}" style="background-image:url(${FSV[n.s][2]}.webp)"><div class="fgc"><h2>🎮 ${M[1]}</h2><p>${M[2]}</p><button class="pri" data-fgs>開始</button></div></div>`;document.body.appendChild(el);
  FVG={el,st:el.lastElementChild,M,i,c:n.c,s:n.s,run:0,sc:0,id:0};if(typeof musicScene==='function')musicScene()}
@@ -3962,7 +3972,7 @@ time(G,o){let n=o.n,x=0,v=1,lock=0,g=.4;const wd=.2;G.a.innerHTML=`<div class="f
  G.hit=()=>x>g+.02&&x<g+wd-.02&&!lock;G.pick=()=>{if(lock)return;lock=1;n--;const ok=x>=g&&x<=g+wd;if(ok)G.sc++;s.className=ok?'ok':'no';lab();fgLater(()=>{s.className='';if(n<1){G.end=`火候剛好 ${G.sc} 次`;return fgEnd()}nx()},420)};G.key=(k,dn)=>{if(dn&&(k===' '||k==='Enter'))G.pick()};
  G.tick=d=>{if(lock)return;x+=v*d*(.55+(o.n-n)*.06);if(x>1){x=1;v=-1}else if(x<0){x=0;v=1}s.style.left=x*100+'%'};lab();nx()}};
 // ---- 操作 ----
-document.addEventListener('click',e=>{const g=s=>e.target.closest(s);let b;if(b=g('[data-fgo]')){e.stopPropagation();return fgOpen(+b.dataset.fgo)}if(!FVG)return;if(g('[data-fgx]'))return fgClose();if(g('[data-fgs]'))return fgStart()});
+document.addEventListener('click',e=>{const g=s=>e.target.closest(s);let b;if(b=g('[data-fgplay]')){e.stopPropagation();return fgOpen(+b.dataset.fgplay)}if(!FVG)return;if(g('[data-fgx]'))return fgClose();if(g('[data-fgs]'))return fgStart()});
 document.addEventListener('pointerdown',e=>{const G=FVG;if(!G||!G.run||!G.a.contains(e.target))return;const b=e.target.closest('[data-fgk]');if(b){if(G.pick)G.pick(+b.dataset.fgk);return}const r=G.a.getBoundingClientRect();if(G.tap)G.tap(e.clientX-r.left,e.clientY-r.top)});
 document.addEventListener('pointermove',e=>{const G=FVG;if(!G||!G.run||!G.move||!G.a.contains(e.target))return;const r=G.a.getBoundingClientRect();G.move(e.clientX-r.left,e.clientY-r.top)});
 const fgKd=dn=>e=>{const G=FVG;if(!G)return;if(e.key==='Escape'){if(dn){e.stopImmediatePropagation();fgClose()}return}if(!G.run)return;const f=document.activeElement,b=f&&f.closest&&f.closest('#fvg [data-fgk]');if(dn&&b&&(e.key===' '||e.key==='Enter')&&!G.key&&G.pick){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)G.pick(+b.dataset.fgk);return}if(!G.key)return;if(/^Arrow|^ $|^Enter$/.test(e.key)&&!e.target.closest('[data-fgx]')){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)G.key(e.key,dn)}};
@@ -4021,11 +4031,11 @@ Object.keys(MUS).forEach(k=>SND.add(k,X=>{const M=MUS[k],A=M.m.map(muBars);retur
 function muScn(){if(!$('#ov').classList.contains('hide')&&$('#box').querySelector('.fvh,.fvq')||$('#fvg'))return 'market';if(!$('#ov').classList.contains('hide')&&$('#box').querySelector('.losc,.lolet,.loch2,.lofq'))return 'love';if(tab!=='town'&&tab!=='farm')return '';const c=$('#town').classList,h=x=>c.contains(x);if(!h('tscn'))return tab==='farm'?'farm':'';
  return h('s-fmarket')?'market':h('s-farm')?'farm':h('s-wood')||h('s-smith')?'forge':h('s-mine')?'mine':h('s-orch')?'orch':h('s-river')?'river':h('s-station')?'rail':h('s-library')||h('s-museum')?'lib':h('s-shop')?'shop':''}
 /* ===== 天氣：晴、雨、颱風（夏）、寒流（冬）＋英文電視預報 =====
-   每個夏天 1 次颱風、每個冬天 1 次寒流，都在平日（不撞週末市集），兩天前開始預報。
+   每個夏天 1 次颱風、每個冬天 1 次寒流，在第 5–13 天的平日（不撞週末市集和節日；每位玩家的季節不同，天氣也不同），兩天前開始預報。
    沒保護的作物會倒掉／凍傷（p.hurt），答 1 題救 1 格；不會直接死掉。
    存檔：S.fm.wxd 已處理到哪天、S.fm.cov 已保護的日子、S.fm.tv={d,ok} 今天的預報作答。 */
-const wxN=d=>Math.floor((d+3)/14),wxH=(a,b)=>{let x=Math.imul(a+77,2654435761)^Math.imul(b+13,1597334677);x^=x>>>15;x=Math.imul(x,1274126177);return (x^x>>>13)>>>0};
-const wxBad=d=>{const s=fSeason(d);if(s!==1&&s!==3)return '';return fSDay(d)===[5,8,9,10,11,12][wxH(wxN(d),s)%6]?(s===1?'typhoon':'cold'):''};
+const wxH=(a,b)=>{let x=Math.imul(a+77,2654435761)^Math.imul(b+13,1597334677);x^=x>>>15;x=Math.imul(x,1274126177);return (x^x>>>13)>>>0};
+const wxBad=d=>{const s=fSeason(d);if(s!==1&&s!==3)return '';const n=fSDay(d);if(n<5||n>13)return '';const st=d-n+1,L=[5,6,7,8,9,10,11,12,13].filter(x=>(st+x+2)%7<5);return n===L[wxH(st,s)%L.length]?(s===1?'typhoon':'cold'):''};
 const fWx=(d=fDay())=>wxBad(d)||(fRain0(d)?'rain':'sun');
 const WXN={sun:'晴',rain:'下雨',typhoon:'颱風',cold:'寒流'},WXBG={typhoon:'bg_typhoon',cold:'bg_cold'};
 const wxBg=d=>{const w=fWx(d),s=fSeason(d);return WXBG[w]||(w==='rain'?(s===1?'bg_rain2':'bg_rain'):FBG[s])};
@@ -4033,7 +4043,7 @@ const DAYN=[['Monday','星期一'],['Tuesday','星期二'],['Wednesday','星期�
 const wxNext=(d=fDay())=>wxBad(d+1)?d+1:wxBad(d+2)?d+2:0;
 // ---- 天氣造成的影響（每次進農場時結算） ----
 function wxApply(){const F=S.fm,d=fDay();if(F.wxd==null)F.wxd=d;let hit=0,k0=0,safe=0;
- for(let k=Math.max(F.wxd+1,d-13);k<=d;k++){const w=wxBad(k);if(!w)continue;const L=F.plots.filter(p=>p.s===2&&p.pd<k&&(p.se==null||p.se===fSeason(k)));if(!L.length)continue;k0=k;if(F.cov===k)safe=L.length;else L.forEach(p=>{if(!p.hurt){p.hurt=w;hit++}})}
+ for(let k=Math.max(F.wxd+1,d-SLEN);k<=d;k++){const w=wxBad(k);if(!w)continue;const L=F.plots.filter(p=>p.s===2&&p.pd<k&&(p.se==null||p.se===fSeason(k)));if(!L.length)continue;k0=k;if(F.cov===k)safe=L.length;else L.forEach(p=>{if(!p.hurt){p.hurt=w;hit++}})}
  if(F.wxd!==d){F.wxd=d;save()}
  if(!k0)return;const w=wxBad(k0),ty=w==='typhoon';if(safe&&ty){S.cnt=S.cnt||{};S.cnt.storm=(S.cnt.storm||0)+1}setTimeout(()=>{if($('#ov').classList.contains('hide'))openOv(safe?`<div style="text-align:center"><img class="fqpic big" src="farm/w_net.webp" alt=""><h2>🛡️ 作物都平安！</h2><p>${ty?'颱風來了，還好你先蓋了防護網':'寒流來了，還好你先蓋了保溫布'}，<b>${safe}</b> 格作物都沒有受傷。</p></div><div class="row"><button class="pri" data-close>太好了</button></div>`:`<h2>${fIco(w)} ${ty?'颱風來過了':'寒流來過了'}</h2><p><b>${hit}</b> 格作物${ty?'被風吹倒了':'凍傷了'}。</p><p class="sub">受傷的作物不會長大，也不能收成。答對 1 題可以救 1 格，救好就會繼續長。</p><p class="sub">颱風和寒流來的前兩天，📺 天氣預報都會先說。看完預報就可以保護作物。</p><div class="row"><button data-close>等一下再救</button><button class="pri" data-wxfix>開始救作物</button></div>`)},350)}
 const wxHurt=()=>S.fm.plots.filter(p=>p.s===2&&p.hurt);

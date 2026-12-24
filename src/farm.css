@@ -325,3 +325,9 @@ body.cm.dk #park .phud{top:62px}@media (orientation:landscape) and (max-height:5
 .fvic{width:1.7em;height:1.7em;object-fit:contain;vertical-align:-.5em;margin-right:5px}
 
 .vhn{display:flex;gap:12px;align-items:center;margin:8px 0}.vhn .fletter{flex:1;min-width:0;margin:0}.vhp{width:120px;flex:none}@media(max-width:560px){.vhn{flex-direction:column}.vhp{width:104px}.vhn .fletter{width:100%;box-sizing:border-box}}@media(max-height:480px){.vhn{flex-direction:row}.vhp{width:84px}}
+
+.evh,.evwc{background:#131967 url(fest/bg_newyear.webp) 50% 100%/cover;color:#ffe9a8;text-shadow:0 1px 6px #0a0c3a,0 0 2px #0a0c3a}.evh{aspect-ratio:16/9;box-sizing:border-box;padding-top:14px}.evwc{aspect-ratio:16/9;box-sizing:border-box;padding:7% 14px 0}
+#evfw{background:#131967 url(fest/bg_newyear.webp) 50% 100%/cover no-repeat}
+@media (max-aspect-ratio:1/1){#evfw{background:linear-gradient(#131967,transparent 45%) 0 100%/100% 62% no-repeat,url(fest/bg_newyear.webp) 50% 100%/auto 62% no-repeat,#131967}}
+@media (min-aspect-ratio:1/1){#evfw .evt{top:27%}#evfw .evn{margin-top:-8vh;font-size:clamp(80px,17vw,180px)!important}}
+@media (orientation:landscape) and (max-height:520px){.evh{aspect-ratio:auto;height:165px;padding-top:8px;background-position:50% calc(100% + 48px)}.evwc{aspect-ratio:auto;height:150px;padding-top:16px;background-position:50% calc(100% + 48px)}#evfw .evt{top:12%}#evfw .evn{margin-top:0}}

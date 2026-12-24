@@ -344,3 +344,4 @@ body.cm.dk #park .phud{top:62px}@media (orientation:landscape) and (max-height:5
 .cpg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.cpg button{padding:0 0 8px;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:2px}.cpg i{display:block;width:100%;aspect-ratio:2;background-size:cover;background-position:center}
 @media (min-width:521px){body.cm #town.tmap .fkbtn{flex-direction:column-reverse;align-items:flex-start}}
 @media (max-width:520px){body.cm #town.tmap .fkbtn [data-fk]{position:absolute;left:0;bottom:124px;white-space:nowrap}}
+.losc.wd .loch{left:62%}.losc.wd .lome{height:78%;left:33%;transform:translateX(-50%)}.losc.wd .lome.dim{filter:brightness(.8)}.losc.wd .lofl{width:auto;height:36%;right:2%}

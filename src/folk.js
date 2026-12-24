@@ -68,7 +68,7 @@ dashan:[
  ["My lunch is always the same: rice, eggs, and fried cabbage. Without cabbage, I have no energy to work!","What gives Dashan energy to work?",["Cabbage","Coffee","Candy"],"我的午餐永遠一樣：白飯、蛋和炒高麗菜。沒有高麗菜，我就沒力氣工作！"],
  ["The old bridge near the mine is not safe now. Please stay away from it until I can repair it.","What does Dashan ask people to do?",["Keep away from the bridge","Help him cross the bridge","Meet him at the mine"],"礦坑附近的舊橋現在不安全。在我修好之前，請不要靠近那裡。"]]};
 const FKG={1:.25,2:.5,3:.75,g:1.5},FKTALK=.25,FKFAV=.25;
-const fkSpots=[[29.5,77],[59.5,77],[54.5,3]];
+const fkSpots=[[29.5,77],[59.5,77],[44.2,25]];
 var FKQ=null;
 const FKNP={zhe:'trainer',qing:'girl'}; // 這兩位的好感度和小鎮委託共用
 const fkSt=id=>{const F=S.fm;F.fr=F.fr||{};const s=F.fr[id]=F.fr[id]||{f:0,t:0,g:0,lk:[]};if(FKNP[id])s.f=Math.min(10,npcSt(FKNP[id]).f||0);return s};

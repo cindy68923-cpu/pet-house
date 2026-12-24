@@ -359,6 +359,8 @@ body.cm.dk #park .phud{top:62px}@media (orientation:landscape) and (max-height:5
 .erb2 .q,.erb2 .sub{text-align:center}@media (orientation:landscape) and (max-height:520px){.erb2{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center}.erb2 .erm{width:auto;display:flex;align-items:center;justify-content:center;gap:12px}.erb2 .erm .erp{width:92px}.erb2 .sub{margin:2px 0}.erb2 .opts{gap:6px}.erb2 .opts button{min-height:42px;padding:6px 14px}}
 
 .fvic{width:1.7em;height:1.7em;object-fit:contain;vertical-align:-.5em;margin-right:5px}
+
+.vhn{display:flex;gap:12px;align-items:center;margin:8px 0}.vhn .fletter{flex:1;min-width:0;margin:0}.vhp{width:120px;flex:none}@media(max-width:560px){.vhn{flex-direction:column}.vhp{width:104px}.vhn .fletter{width:100%;box-sizing:border-box}}@media(max-height:480px){.vhn{flex-direction:row}.vhp{width:84px}}
 </style>
 <script src="kk.js?v=2" defer></script></head>
 <body>
@@ -1631,11 +1633,11 @@ const TFARM=[['farm','農場','data-tfarm',[1,28,17,46]],['hall','鎮公所','da
 const tBox=b=>`left:${b[0]}%;top:${b[1]}%;width:${b[2]-b[0]}%;height:${b[3]-b[1]}%`;
 let TSX=null;
 function renderTown(){outSettle();if(OUT&&OUT.tmp)OUT=null;SCN=null;T=null;const t=$('#town');t.className='room tmap';t.style.backgroundImage='';const ss=['spring','summer','autumn','winter'][typeof fSeason==='function'?fSeason():0];
- const npc=(()=>{const pk=PLACES.find(p=>p[0]==='park');if(!pk||!placeOpen('park'))return '';const nb=nbToday(),d=npcDone(nb);return `<button class="npcm" data-npc="nb" style="left:74.5%;top:30%" aria-label="${NPCS[nb].name}">${PIC['npc_'+nb+(d?'_h':'_n')]}<span>${d?'謝謝你！':'💬 委託'}</span></button>`})();
+ const npc=(()=>{const pk=PLACES.find(p=>p[0]==='park');if(!pk||!placeOpen('park'))return '';const nb=nbToday(),d=npcDone(nb);return `<button class="npcm" data-npc="nb" style="left:74.8%;top:25%" aria-label="${NPCS[nb].name}">${PIC['npc_'+nb+(d?'_h':'_n')]}<span>${d?'謝謝你！':'💬 委託'}</span></button>`})();
  const pl=PLACES.map(p=>{const lk=!placeOpen(p[0]);return `<button class="hot${lk?' lk':''}" data-place-go="${p[0]}" aria-label="${p[1]}${lk?'（未開放）':''}" title="${p[1]}" style="${tBox(p[3])}"><span>${lk?'🔒 ':''}${p[1]}</span></button>`}).join('');
  const fm=TFARM.map(f=>S.fm?`<button class="hot" ${f[2]} aria-label="${f[1]}" title="${f[1]}" style="${tBox(f[3])}"><span>${f[1]}${f[0]==='market'&&fWkend()?' <em>開市中</em>':f[0]==='orchard'&&orRipe()?' <em>可採收</em>':''}</span></button>`:`<button class="hot lk" data-tsoon="${f[1]}" data-tlv="1" aria-label="${f[1]}（未開放）" style="${tBox(f[3])}"><span>🔒 ${f[1]}</span></button>`).join('');
  const so=TSOON.map(s=>`<button class="hot lk soon" data-tsoon="${s[1]}" aria-label="${s[1]}（施工中）" title="${s[1]}（施工中）" style="${tBox(s[2])}"><span>🚧</span></button>`).join('');
- t.innerHTML=`<div class="tmw"><div class="tmi" style="background-image:url(town/map_${ss}.webp)">${pl}${fm}${wkTownHot()}${wkBridgeHot()}${mnTownHot()}${so}${npc}${fkTownHTML()}</div></div>${fkTownBtn()}${evTown()}`;
+ t.innerHTML=`<div class="tmw"><div class="tmi" style="background-image:url(town/map_${ss}.webp?v=2)">${pl}${fm}${wkTownHot()}${wkBridgeHot()}${mnTownHot()}${S.fm?vhTownHot():''}${so}${npc}${fkTownHTML()}</div></div>${fkTownBtn()}${evTown()}`;
  const w=t.querySelector('.tmw');requestAnimationFrame(()=>{if(TSX!=null)w.scrollLeft=TSX});w.addEventListener('scroll',()=>{TSX=w.scrollLeft},{passive:true});hwTown()}
 document.addEventListener('click',e=>{const s=e.target.closest('[data-tsoon]');if(s){return toast(s.dataset.tlv?`${s.dataset.tsoon}：先讀完鎮公所寄來的信，就能來囉！`:`🚧 ${s.dataset.tsoon}：Coming soon! 還在施工中，敬請期待`)}if(e.target.closest('[data-tfarm]'))return setTab('farm')});
 document.addEventListener('click',e=>{const g=e.target.closest('[data-place-go]');if(g)return goPlace(g.dataset.placeGo);if(e.target.closest('[data-town-back]')){renderTown();renderView()}});
@@ -2563,7 +2565,7 @@ dashan:[
  ["My lunch is always the same: rice, eggs, and fried cabbage. Without cabbage, I have no energy to work!","What gives Dashan energy to work?",["Cabbage","Coffee","Candy"],"我的午餐永遠一樣：白飯、蛋和炒高麗菜。沒有高麗菜，我就沒力氣工作！"],
  ["The old bridge near the mine is not safe now. Please stay away from it until I can repair it.","What does Dashan ask people to do?",["Keep away from the bridge","Help him cross the bridge","Meet him at the mine"],"礦坑附近的舊橋現在不安全。在我修好之前，請不要靠近那裡。"]]};
 const FKG={1:.25,2:.5,3:.75,g:1.5},FKTALK=.25,FKFAV=.25;
-const fkSpots=[[29.5,77],[59.5,77],[54.5,3]];
+const fkSpots=[[29.5,77],[59.5,77],[44.2,25]];
 var FKQ=null;
 const FKNP={zhe:'trainer',qing:'girl'}; // 這兩位的好感度和小鎮委託共用
 const fkSt=id=>{const F=S.fm;F.fr=F.fr||{};const s=F.fr[id]=F.fr[id]||{f:0,t:0,g:0,lk:[]};if(FKNP[id])s.f=Math.min(10,npcSt(FKNP[id]).f||0);return s};
@@ -2706,7 +2708,7 @@ const heroHTML=()=>`<div class="hero" data-d="d">${heroSVG('d',hwHat())}</div>`,
 const hwUI=()=>`<button class="hwgo pri hide" data-hwgo></button><div class="hwpad" aria-hidden="true"><i></i></div>`;
 const hwTownUI=()=>`<div class="hwtl"><button data-hwpick aria-label="換主角"><i>${heroSVG('d',hwHat())}</i>主角</button><button data-hwmap>🗺️ 地點</button></div>`;
 function hwPick(){openOv(`<h2>選擇你的主角</h2><p class="sub">之後在小鎮按「主角」，隨時可以換。</p><div class="hwpk">${[['m','男生'],['f','女生']].map(([k,n])=>`<button data-hwset="${k}" class="${S.hero===k?'on':''}"><img src="hero/${k}_n.webp" alt=""><b>${n}</b></button>`).join('')}</div>`)}
-function hwPlaces(){const L=[...document.querySelectorAll('#town .tmi .hot')].filter(b=>!b.classList.contains('soon'));openOv(`<h2>🗺️ 要去哪裡？</h2><div class="hwpl">${L.map(b=>`<button data-hwjump="${b.title||b.getAttribute('aria-label').replace(/（.*/,'')}">${esc(b.textContent)}</button>`).join('')}</div><div class="row"><button data-close>關閉</button></div>`)}
+function hwPlaces(){const L=[...document.querySelectorAll('#town .tmi .hot')].filter(b=>!b.classList.contains('soon'));openOv(`<h2>🗺️ 要去哪裡？</h2><div class="hwpl">${L.map(b=>`<button data-hwjump="${b.title||b.getAttribute('aria-label').replace(/（.*/,'')}">${esc(b.dataset.vh?'🏠 '+b.title:b.textContent)}</button>`).join('')}</div><div class="row"><button data-close>關閉</button></div>`)}
 document.addEventListener('click',e=>{let b;if(e.target.closest('[data-hwpick]'))return hwPick();if(e.target.closest('[data-hwmap]'))return hwPlaces();
  if(b=e.target.closest('[data-hwset]')){S.hero=b.dataset.hwset;save();closeOv();if($('#town').classList.contains('tmap'))renderTown();return}
  if(b=e.target.closest('[data-hwjump]')){const n=b.dataset.hwjump;closeOv();const h=[...document.querySelectorAll('#town .tmi .hot')].find(x=>(x.title||x.getAttribute('aria-label').replace(/（.*/,''))===n);if(h)h.click()}});
@@ -2756,11 +2758,12 @@ const TROAD=[[15,83,68,83,2.4],[16,81,17,68,3],[17,68,18,56,2.6],[18,56,18.5,42,
 [45,48,47.5,49.4,1.2],[47.5,49.4,64,49.4,1],[64,49.4,67.4,50.5,1.4],[66.6,46,68.8,54,1.8],[68.8,54,68.4,60,2],[44,60.6,68,61.2,1.1],[68,60,67.6,72,2.2],[67.6,72,68.4,78,2.4],[68.4,78,67,83,2.4],
 [46.4,28.6,51,30.6,1],[51,30.6,57,33,1],[57,33,65,34,1.1],[57.2,33,57.4,28,1.2],[57.4,28,60,23.6,1],[60,23.6,66,21.4,1],[66,21.4,71,22.2,1],[71,22.2,74.6,25.6,1],[74.6,25.6,77.6,30,1],[65,34,67.5,34.4,1],[67.5,34.4,70,32,1],[70,32,72.8,34.6,1],
 [79,26.4,77.8,30,1.4],[77.8,30,79.6,34,1.4],[79.6,34,77.4,39,1.4],[77.4,39,76.6,43,1.6],[76.6,43,79,47.4,1.6],[79,47.4,83,51.4,1.6],[83,51.4,86.4,57,1.6],[86.4,57,86.6,60,1.4],
-[69,75.4,72,74.6,1.4],[72,74.6,93.5,74.6,1],[20.6,83,20.6,89.5,1.8],[46.6,83,46.6,89.5,1.8]];
+[69,75.4,72,74.6,1.4],[72,74.6,93.5,74.6,1],[20.6,83,20.6,89.5,1.8],[46.6,83,46.6,89.5,1.8],
+[12.2,26.4,15,25.8,1],[15,25.8,17,28.4,1],[17,28.4,19.5,29.8,1],[59.2,25,58.7,25.9,1],[72,58,68.7,57.6,1.1]]; // 最後一行：三間空房子的門口
 const TBRG=[[79,26.4,81.2,28,1],[81.2,28,84.4,28.2,1],[84.4,28.2,88.4,25.6,1],[88.4,25.6,90.4,21.8,1.2],[90.4,21.8,93.6,17.6,1.4]];
 const TPOI=[['[data-place-go=home]',10,76.8],['[data-place-go=school]',25,24.6],['[data-libr],[data-tsoon="圖書館"]',45.6,25.8],['[data-fplace=hall],[data-tsoon="鎮公所"]',36.5,45.6],['[data-tfarm],[data-tsoon="農場"]',18.4,43],['[data-fplace=market],[data-tsoon="市集"]',25,58],['[data-place-go=water]',37.5,58.6],
 ['[data-place-go=vet]',52.4,49.4],['[data-place-go=salon]',59.4,49.4],['[data-place-go=free]',67.2,50.4],['[data-place-go=train]',57,61],['[data-place-go=park]',58.6,33.2],['[data-place-go=shop]',22.7,82.4],['[data-wk]',31,82.4],['[data-sh=flower],[data-tsoon="花店"]',38.5,82.4],['[data-sh=bakery],[data-tsoon="麵包店"]',46.2,82.4],['[data-smith]',54,82.4],['[data-sh=rest],[data-tsoon="餐廳"]',61.7,82.4],
-['[data-stn],[data-tsoon="車站"]',79,74.6],['[data-sh=inn],[data-tsoon="民宿"]',93.2,74.6],['[data-orch],[data-tsoon="果園"]',84,52.5],['[data-wkbr]',79,26.6],['[data-minego]',93.4,17.8],['[data-river],[data-tsoon="河邊釣魚"]',20.6,89]];
+['[data-stn],[data-tsoon="車站"]',79,74.6],['[data-sh=inn],[data-tsoon="民宿"]',93.2,74.6],['[data-orch],[data-tsoon="果園"]',84,52.5],['[data-wkbr]',79,26.6],['[data-minego]',93.4,17.8],['[data-river],[data-tsoon="河邊釣魚"]',20.6,89],['[data-vh="0"]',12.2,26.4],['[data-vh="1"]',59.2,25],['[data-vh="2"]',72,58]];
 let TCAN=null;
 function hwRoad(x,y){for(const L of TCAN.L){const ax=L[0]*2,ay=L[1],dx=L[2]*2-ax,dy=L[3]-ay,t=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy)));if(Math.hypot(ax+dx*t-x,ay+dy*t-y)<=L[4])return true}return false}
 function hwTown(){const t=$('#town'),w=t.querySelector('.tmw'),m=t.querySelector('.tmi');if(!m)return;TCAN={L:S.br?TROAD.concat(TBRG):TROAD};m.insertAdjacentHTML('beforeend',outPetHTML()+heroHTML());t.insertAdjacentHTML('beforeend',hwUI()+hwTownUI());if(!S.hero&&tab==='town')setTimeout(()=>{if(!S.hero&&tab==='town'&&$('#ov').classList.contains('hide'))hwPick()},350);
@@ -3216,6 +3219,22 @@ function muGive(k){if(muS()[k]||!muHave(k))return muList();const q=muTx(k);rqSta
  if(muS()[k]||!muHave(k))return muList();muTake(k);muS()[k]=fDay();const n=muN(),g=MU_GIFT[n]||0;award(5+g);if(tab==='town'&&$('#town').classList.contains('s-museum'))muScene();openOv(`<div style="text-align:center">${muPic(k,'gfp big')}<h2>🎉 ${muNm(k)[0]}開始展出了！</h2><p>得到 <b class="num">5</b> 枚金幣${g?`，再加上集滿 ${n} 件的大獎 <b class="num">${g}</b> 枚！`:'！'}</p></div><p class="sub">💡 ${esc(q[1])}</p><div class="row"><button data-mulist>繼續捐贈</button><button class="pri" data-close>太好了</button></div>`)}})}
 function muSee(k){openOv(`<h2>${muNm(k)[0]}</h2>${muPaper(k)}<p class="sub">💡 ${esc(muTx(k)[1])}</p><div class="row"><button data-mulist>返回</button><button class="pri" data-close>關閉</button></div>`)}
 document.addEventListener('click',e=>{if(!S||!S.fm)return;const g=s=>e.target.closest(s);let b;if(g('[data-stn]'))return trScene();if(g('[data-trgo]'))return trGo();if(g('[data-trpc]'))return trPc();if(g('[data-libr]'))return lbScene();if(g('[data-lbgo]'))return lbGo();if(g('[data-lblist]'))return lbList();if(b=g('[data-lbshow]'))return lbShow(+b.dataset.lbshow);if(g('[data-mus]'))return muScene();if(g('[data-mulist]'))return muList();if(b=g('[data-mugive]'))return muGive(b.dataset.mugive);if(b=g('[data-musee]'))return muSee(b.dataset.musee)});
+// ---- 空房子（G87，dev/tools/townhouse.py 貼到四季地圖上）：之後開店或讓新居民住進去，在那一筆加標記，不要刪（編號存在 S.vh） ----
+// [名稱,地圖框,英文告示,中文,題目]；S.vh=[讀懂告示的房子編號]，每間第一次全對 +3
+const VHS=[
+['綠屋頂的空屋',[9.4,12.6,15.2,25.4],"This wooden house stands beside the school. It has a green roof, two windows, and wooden steps in front of the door. It is a little noisy in the morning because students walk past on their way to class. If you wake up early and enjoy the sound of laughter, this house is for you.","這間木屋就在學校旁邊，有綠色的屋頂、兩扇窗戶，門前還有木頭台階。早上會有點吵，因為學生上學時會經過這裡。如果你習慣早起，也喜歡聽到笑聲，這間房子就很適合你。",
+ [['Why is it noisy in the morning?',['Students walk past the house.','A train passes by.','The farm animals wake up early.'],'because students walk past on their way to class：學生上學會經過。'],['Who would like this house?',['Someone who gets up early.','Someone who wants a quiet morning.','Someone who works at night.'],'If you wake up early…：適合早起的人。']]],
+['藍屋頂的空屋',[56,9.8,62.4,24.6],"This small house is next to the pond in the park. From the round window upstairs, you can watch the sun rise over the mountains. The kitchen is tiny, so it may not suit a big family. However, a writer or a painter would find it perfect.","這間小房子在公園的池塘旁邊。從樓上的圓形窗戶，可以看到太陽從山上升起。廚房很小，所以可能不適合大家庭。不過，作家或畫家會覺得這裡再適合不過了。",
+ [['What can you see from the round window?',['The sunrise over the mountains.','The shops on the main street.','The trains at the station.'],'watch the sun rise over the mountains：看日出。'],['Why may it not suit a big family?',['The kitchen is too small.','It is too far from the park.','It has no windows.'],'The kitchen is tiny, so…：廚房太小。']]],
+['紅屋頂的空屋',[68.4,42,75.6,57.4],"This building is only a short walk from the station, so visitors pass by every day. It has a striped awning and a wide front room. You could open a shop here and live in the back. Anyone who is interested should leave a note at the town hall.","這棟房子離車站只有幾步路，所以每天都有旅客經過。它有條紋遮雨棚和寬敞的前廳。你可以在這裡開店，自己住在後面。有興趣的人，請到鎮公所留一張字條。",
+ [['Why is this a good place for a shop?',['Many visitors pass by.','It is the cheapest building.','It is next to the school.'],'visitors pass by every day：每天都有旅客經過。'],['What should you do if you are interested?',['Leave a note at the town hall.','Wait at the station.','Knock on the door.'],'leave a note at the town hall：到鎮公所留字條。']]]];
+const vhS=()=>S.vh=S.vh||[],vhImg=i=>`<img class="vhp" src="town/vh${i}.webp" alt="">`,vhPap=i=>`<div class="vhn">${vhImg(i)}<div class="fletter wkpaper"><b>HOUSE FOR RENT</b><p>${esc(VHS[i][2])}</p></div></div>`;
+function vhTownHot(){return VHS.map((h,i)=>`<button class="hot" data-vh="${i}" aria-label="${h[0]}" title="${h[0]}" style="${tBox(h[1])}"><span>🏠 空屋</span></button>`).join('')}
+function vhShow(i){openOv(`<h2>🏠 ${VHS[i][0]}</h2>${vhPap(i)}<p class="sub">${VHS[i][3]}</p><p>這裡還沒有人住。說不定哪一天，會有新的鄰居搬進來。</p><div class="row"><button class="pri" data-close>關閉</button></div>`)}
+function vhOpen(i){if(vhS().includes(i))return vhShow(i);rqStart({n:2,keep:true,title:`🏠 ${VHS[i][0]}`,paper:vhPap(i),qs:VHS[i][4],back:closeOv,stopTxt:'先離開',done:ok=>{
+ if(ok<2)return openOv(`<h2>再讀一次告示吧！</h2><p>答對 ${ok}／2 題，全部答對才算讀懂。告示會一直貼在門上。</p><div class="row"><button data-close>關閉</button><button class="pri" data-vh="${i}">再讀一次</button></div>`);
+ if(!vhS().includes(i)){S.vh.push(i);award(3);toast('讀懂出租告示，得到 3 枚金幣')}vhShow(i)}})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-vh]');if(b)vhOpen(+b.dataset.vh)});
 /* ===== 寵物小幫手 =====
    成年而且快樂 60 以上的貓狗、親密度 60 以上的成年陸龜，每隻每天幫忙 1 次、每種工作每天 1 次。效果只是加分，不取代答題。
    存檔 S.hp={d:日期,j:{工作:寵物id}} */

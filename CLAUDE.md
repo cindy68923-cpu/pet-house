@@ -24,7 +24,7 @@ Cindy（高中／高職英文老師）做給學生背單字的養寵＋農場網
   h=h[:i]+'/*FARM_START*/\n'+farm+'\n'+mk+'\n'+h[j:]
   ```
   （CSS 同理，替換 `/*FARMCSS*/` 到該 `</style>` 之間）。也可以直接改 index.html，但要同步回 src。
-- `kk.js`：9,854 個單字的 KK 音標（改了要把 index.html 的 `kk.js?v=` 加 1）。`zh/zh1–12.js`：例句的中文翻譯。`aud/`：第 1–6 級 6,012 字的錄音。`spr/`：寵物精靈圖。`farm/`：農場素材。`town/map_{spring,summer,autumn,winter}.webp`：四季小鎮地圖。`items/coin.webp`：肉球金幣。
+- `kk.js`：9,854 個單字的 KK 音標（改了要把 index.html 的 `kk.js?v=` 加 1）。`zh/zh1–12.js`：例句的中文翻譯。`aud/`：第 1–6 級 6,012 字的錄音。`spr/`：寵物精靈圖。`farm/`：農場素材。`town/map_{spring,summer,autumn,winter}.webp`：四季小鎮地圖。`items/coin.webp`：肉球金幣。`items/townmap.webp`：牆上的小鎮地圖（`dev/tools/townmap.py`；商品代號仍是 `worldmap`，不能改，原本的世界地圖已不使用）。
 - `dev/`：開發用，不是遊戲本體
   - `dev/art/G01…G61d.webp`：ChatGPT 畫的原始素材圖（見下方編號）
   - `dev/tools/cut.py`：去背切圖 `pieces(path,n,minarea)`；`dehalo.py`：清除捲髮之間的白色殘留；`make_test_copy.py`：產生測試用 `_t.html`（會開放 `window._T`）；`conv.py`/`tier.py`：KK 音標轉換

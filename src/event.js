@@ -70,7 +70,7 @@ function evShow(cnt){const s=evS();if(!s||EVF)return;closeOv();const n=evNow(),e
  EVF={el,size,r:0};addEventListener('resize',size);cv.addEventListener('pointerdown',e=>{if(!calm&&!cnt)rocket(e.clientX,Math.min(e.clientY,H*.85))});if(calm){if(cnt)cnt=0;big()}else EVF.r=requestAnimationFrame(step)}
 function evEnd(){if(!EVF)return;cancelAnimationFrame(EVF.r);removeEventListener('resize',EVF.size);EVF.el.remove();const on=EVF.on;EVF=null;if(on)evMap()}
 // 12/31 最後十秒：停在小鎮地圖時自動倒數；元旦第一次到小鎮時自動放一次煙火
-setInterval(()=>{if(!S||!S.student||EVF||document.hidden||tab!=='town'||!$('#town').classList.contains('tmap')||!$('#ov').classList.contains('hide')||$('#cover'))return;const n=evNow();if(!n)return;const d=new Date();
+setInterval(()=>{if(!S||!S.student||EVF||FVG||document.hidden||tab!=='town'||!$('#town').classList.contains('tmap')||!$('#ov').classList.contains('hide')||$('#cover'))return;const n=evNow();if(!n)return;const d=new Date();
  if(n.i===7&&d.getMonth()===11&&d.getDate()===31&&d.getHours()===23&&d.getMinutes()===59&&d.getSeconds()>=49)return evShow(new Date(d.getFullYear()+1,0,1).getTime());const s=evS();if(n.i>=8&&!s.s){s.s=1;save();evShow()}},500);
 document.addEventListener('click',e=>{if(!S||!S.student)return;const g=s=>e.target.closest(s);let b;if(g('[data-evx]'))return evEnd();if(b=g('[data-evp]')){const [x,i]=b.dataset.evp.split('_').map(Number);EVP[x]=i;return evWishOv()}
  if(b=g('[data-ev]')){const k=b.dataset.ev;if(!evNow()){closeOv();evMap();return toast('跨年活動已經結束了，明年見！')}if(k==='wish'){const s=evS();if(s.w)EVP=s.w.slice()}({home:evOv,quiz:evQuiz,again:evAgain,wish:evWishOv,hang:evHang,gift:evGift,show:()=>evShow()})[k]()}});

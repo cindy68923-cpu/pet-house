@@ -338,3 +338,5 @@ body.cm.dk #park .phud{top:62px}@media (orientation:landscape) and (max-height:5
 
 #evfw .evt{transition:opacity 2.5s}#evfw .evt.dim{opacity:0}
 @media (max-aspect-ratio:1/1){#evfw .evt{top:62%}}
+.wkst2{margin-top:4px;display:flex;align-items:center;justify-content:center;gap:4px}
+@media (max-width:520px) and (orientation:portrait){.spanel.opanel{flex-wrap:nowrap!important;gap:4px!important}.spanel.opanel>span{min-width:0;flex:1 1 0}.spanel.opanel button{padding-left:8px;padding-right:8px;white-space:nowrap;flex:none}}

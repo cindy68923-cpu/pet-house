@@ -1,6 +1,6 @@
 /* ===== 果園 =====
    水果＝CROPS 第 8–11 種（季節欄填 9，種子店和田地才不會出現），收成放進 S.fm.bag，出貨、市集、送禮共用。
-   存檔：S.fm.or={t:[6 格，null 或 {c:作物編號,g:已長天數,lw:上次澆水日,pk:上次採收日}],free:免費樹苗 1 棵} */
+   存檔：S.fm.or={t:[6 格，null 或 {c:作物編號,g:已長天數,lw:上次澆水日,pk:上次採收日,cut:上次修剪日}],free:免費樹苗 1 棵} */
 const OR0=8,ORN=2,ORGAP=3,orSea=c=>c-OR0;
 // 種植說明：[英文,中文,[問題,[正解,錯,錯]]…]
 const ORJ=[
@@ -20,11 +20,15 @@ const orReady=t=>!!t&&orGrown(t)&&orSea(t.c)===fSeason()&&!orWait(t);
 const orDry=()=>orS().t.filter(t=>t&&!orGrown(t)&&t.lw<fDay());
 const orRipe=()=>S.fm&&S.fm.or?S.fm.or.t.filter(orReady).length:0;
 const orCost=c=>orS().free?0:CROPS[c][5];
+// 修剪樹枝：長大的樹每棵每天 1 次、一天最多 ORCUT 棵，答對 1 題得到木材 1–2 塊（放進 S.wk.w，木工坊共用）
+const ORCUT=3,orCuts=()=>{const d=fDay(),L=orS().t.filter(t=>t&&orGrown(t)),n=L.filter(t=>t.cut===d).length;return L.filter(t=>t.cut!==d).slice(0,Math.max(0,ORCUT-n))};
+function orCutGo(){let got=0;const fin=()=>{closeOv();if(got)toast(`得到木材 ${got} 塊，可以拿去木工坊用`);orRef()};if(!orCuts().length)return;
+ fqStart({title:'✂️ 修剪樹枝',sub:()=>`答對 1 題修剪 1 棵・還有 ${orCuts().length} 棵`,pic:wkIco('wood','fqpic'),stopTxt:'先剪到這裡',each:ok=>{if(ok){const t=orCuts()[0];if(t){const n=Math.random()<.5?2:1;t.cut=fDay();wkS().w+=n;got+=n;$('#fqr').insertAdjacentHTML('beforeend',` 得到木材 ×${n}`)}}return orCuts().length>0},stop:fin,end:fin})}
 function orUpdate(){const d=fDay();if(fRain(d))orDry().forEach(orWater)}
 function orWater(t){t.g++;t.lw=fDay()}
 function orEnter(){closeOv();if(!S.fm)return;const nw=!S.fm.or;if(nw){S.fm.or={t:Array(6).fill(null),free:1};save()}orScene();if(nw)orHello()}
 function orHello(){openOv(`<div class="npcov"><div class="npcp">${npc2Pic('li','h')}</div><div><h2>李爺爺</h2><div class="bubble">Welcome to the orchard! I am too old to take care of all this land, so please use this part. Here is a free young tree for you. Which fruit do you like best?<br><small>（歡迎來到果園！我年紀大了，照顧不了這麼大的地，這一塊就給你用吧。送你一棵免費的小樹苗，你最喜歡哪種水果呢？）</small></div><p class="sub">🎁 得到免費樹苗 1 棵，點草地上的空位就能種。</p></div></div><div class="row"><button data-orhelp>❓ 怎麼玩</button><button class="pri" data-close>謝謝李爺爺</button></div>`)}
-function orHelp(){openOv(`<h2>🍎 果園怎麼玩</h2><ul class="fhelp"><li>點<b>空位</b>選一種樹苗，讀懂英文種植說明、答對 3 題就能種下。四季都可以種，最多 6 棵。</li><li>小樹每天<b>澆水</b> 1 次，澆滿 ${CROPS[OR0][4]} 天就長大。下雨天會自動澆好。忘記澆水不會枯死，只是那天不會長。</li><li>長大以後就不用再澆水，每年都會結果：春天<b>櫻桃</b>、夏天<b>桃子</b>、秋天<b>蘋果</b>、冬天<b>橘子</b>。</li><li>結果的季節裡，每 ${ORGAP} 天可以<b>採收</b> 1 次，每次 ${ORN} 個。採收要答 3 題：答對 3 題是 ★3、2 題是 ★2，其他是 ★1。</li><li>換季時，還沒採的水果會掉光，但是樹不會枯死。</li><li>水果可以拿到出貨箱、週末市集賣，或送給居民。水果不能放進種子升級機。</li></ul><div class="row"><button class="pri" data-close>知道了</button></div>`)}
+function orHelp(){openOv(`<h2>🍎 果園怎麼玩</h2><ul class="fhelp"><li>點<b>空位</b>選一種樹苗，讀懂英文種植說明、答對 3 題就能種下。四季都可以種，最多 6 棵。</li><li>小樹每天<b>澆水</b> 1 次，澆滿 ${CROPS[OR0][4]} 天就長大。下雨天會自動澆好。忘記澆水不會枯死，只是那天不會長。</li><li>長大以後就不用再澆水，每年都會結果：春天<b>櫻桃</b>、夏天<b>桃子</b>、秋天<b>蘋果</b>、冬天<b>橘子</b>。</li><li>結果的季節裡，每 ${ORGAP} 天可以<b>採收</b> 1 次，每次 ${ORN} 個。採收要答 3 題：答對 3 題是 ★3、2 題是 ★2，其他是 ★1。</li><li>長大的樹每天可以<b>修剪樹枝</b>，答對 1 題剪 1 棵，得到 1–2 塊<b>木材</b>，一天最多 ${ORCUT} 棵。木材可以在木工坊蓋東西。</li><li>換季時，還沒採的水果會掉光，但是樹不會枯死。</li><li>水果可以拿到出貨箱、週末市集賣，或送給居民。水果不能放進種子升級機。</li></ul><div class="row"><button class="pri" data-close>知道了</button></div>`)}
 const ORP=[[22,53],[50,53],[78,53],[20,26],[50,26],[80,26]];
 function orTree(t,i,d){const [x,b]=ORP[i],st=`left:${x}%;bottom:${b}%;z-index:${i<3?9:10}`;
  if(!t)return `<button class="ortree orno" data-ort="${i}" style="${st}" aria-label="第 ${i+1} 個空位"><b>＋</b></button>`;
@@ -33,8 +37,8 @@ function orTree(t,i,d){const [x,b]=ORP[i],st=`left:${x}%;bottom:${b}%;z-index:${
  const sz=gr?1:.75+.25*t.g/C[4];
  return `<button class="ortree" data-ort="${i}" style="${st}" aria-label="第 ${i+1} 棵：${C[1]}樹"><img src="orchard/t${!gr?(t.g*2>=C[4]?1:0):rd?s+2:1}.webp" alt="" style="transform:scale(${gr||t.g*2<C[4]?1:(sz-.15).toFixed(2)})">${tag}</button>`}
 function orScene(){if(!S.fm||!S.fm.or)return;if(tab!=='town'){tab='town';$('#nav').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t==='town'));showScene('town');renderView()}
- orUpdate();const O=orS(),d=fDay(),se=fSeason(),t=$('#town'),dry=orDry().length,rp=orRipe(),n=O.t.filter(Boolean).length;SCN=null;T=null;t.className='room tscn s-orch';t.style.backgroundImage=`url(orchard/bg_${SEAS[se][1]}.webp)`;
- t.innerHTML=`<div class="stop"><button data-town-back>⬅ 小鎮地圖</button><b>🍎 果園・${SEAS[se][0]}天${fLeft()===1?'最後一天':`還有 ${fLeft()} 天`}</b></div>${O.t.map((x,i)=>orTree(x,i,d)).join('')}<div class="spanel opanel"><span>${rp?`有 <b>${rp}</b> 棵樹可以採收了！`:dry?`<b>${dry}</b> 棵小樹要澆水`:O.free?'點空位種下免費樹苗！':n<6?'點空位可以種新的果樹':'果樹都照顧好了！'}</span>${dry?'<button class="pri" data-orwater>🚿 澆水</button>':''}<button data-fb="ship" aria-label="出貨箱" title="出貨箱">📦</button><button data-orhelp>❓</button></div>`}
+ orUpdate();const O=orS(),d=fDay(),se=fSeason(),t=$('#town'),dry=orDry().length,ct=orCuts().length,rp=orRipe(),n=O.t.filter(Boolean).length;SCN=null;T=null;t.className='room tscn s-orch';t.style.backgroundImage=`url(orchard/bg_${SEAS[se][1]}.webp)`;
+ t.innerHTML=`<div class="stop"><button data-town-back>⬅ 小鎮地圖</button><b>🍎 果園・${SEAS[se][0]}天${fLeft()===1?'最後一天':`還有 ${fLeft()} 天`}</b></div>${O.t.map((x,i)=>orTree(x,i,d)).join('')}<div class="spanel opanel"><span>${rp?`有 <b>${rp}</b> 棵樹可以採收了！`:dry?`<b>${dry}</b> 棵要澆水`:O.free?'點空位種下免費樹苗！':ct?`<b>${ct}</b> 棵樹可以修剪`:n<6?'點空位可以種新的果樹':'果樹都照顧好了！'}</span>${dry?'<button class="pri" data-orwater>🚿 澆水</button>':''}${ct?`<button${dry?'':' class="pri"'} data-orcut>✂️ 修剪</button>`:''}<button data-fb="ship" aria-label="出貨箱" title="出貨箱">📦</button><button data-orhelp>❓</button></div>`}
 const orRef=()=>{if(orOn()){orScene();renderView()}};
 function orTap(i){const t=orS().t[i],d=fDay();if(!t)return orPick(i);const C=CROPS[t.c],s=orSea(t.c);
  if(!orGrown(t))return t.lw>=d?toast(`今天已經澆過水了，再澆 ${C[4]-t.g} 天就長大`):orWaterGo(t);
@@ -59,4 +63,4 @@ function orHarvest(i){const t=orS().t[i],C=CROPS[t.c];fqStart({n:3,title:`🧺 �
  openOv(`<div style="text-align:center"><h2>🧺 採到水果了！</h2>${itemPic(k,'fcpi big')}<p style="font-size:20px"><b>${fName(k)} ×${ORN}</b> <span class="en">${CPL[C[0]][2]}</span></p><p class="sub">答對 ${f.ok}／3 題。水果放進背包了，可以拿到出貨箱、週末市集賣，或送給居民。${more?`${ORGAP} 天後可以再採一次。`:'這一季採完了，明年見！'}</p></div><div class="row"><button class="pri" data-close>太好了</button></div>`);orRef()}})}
 document.addEventListener('click',e=>{if(!S||!S.fm)return;const g=s=>e.target.closest(s);let b;if(g('[data-orch]'))return orEnter();if(!S.fm.or)return;
  if(b=g('[data-ort]')){if(!orOn())return;return orTap(+b.dataset.ort)}if(b=g('[data-orbuy]'))return orOrder(+b.dataset.at,+b.dataset.orbuy);if(b=g('[data-orquiz]'))return orQuiz(+b.dataset.at,+b.dataset.orquiz);
- if(b=g('[data-ora]'))return orAns(+b.dataset.ora);if(g('[data-ornext]'))return orNext();if(g('[data-orwater]'))return orWaterGo();if(g('[data-orhelp]'))return orHelp()});
+ if(b=g('[data-ora]'))return orAns(+b.dataset.ora);if(g('[data-ornext]'))return orNext();if(g('[data-orwater]'))return orWaterGo();if(g('[data-orcut]'))return orCutGo();if(g('[data-orhelp]'))return orHelp()});

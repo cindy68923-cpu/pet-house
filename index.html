@@ -374,6 +374,8 @@ body.cm.dk #park .phud{top:62px}@media (orientation:landscape) and (max-height:5
 
 #evfw .evt{transition:opacity 2.5s}#evfw .evt.dim{opacity:0}
 @media (max-aspect-ratio:1/1){#evfw .evt{top:62%}}
+.wkst2{margin-top:4px;display:flex;align-items:center;justify-content:center;gap:4px}
+@media (max-width:520px) and (orientation:portrait){.spanel.opanel{flex-wrap:nowrap!important;gap:4px!important}.spanel.opanel>span{min-width:0;flex:1 1 0}.spanel.opanel button{padding-left:8px;padding-right:8px;white-space:nowrap;flex:none}}
 </style>
 <script src="kk.js?v=2" defer></script></head>
 <body>
@@ -2090,7 +2092,7 @@ $('#nav').innerHTML=NAV.map(n=>`<button data-t="${n[0]}"><b><img src="icon/${n[1
 $('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setTab(b.dataset.t)});
 function setTab(t){if(SHK)sheetClose();if(t==='town')tab=t;if(W){if(t==='town'&&WM!=='tort')outTown();else endWalk(true)}outSettle();if(t==='room'||t==='house')OUT=null;if(PL&&t!=='room')endPlay(true);if(t==='town')renderTown();else{T=null;SCN=null}tab=t;if(t==='farm'){FGH=0;renderFarm()}showScene(t==='town'||t==='house'?t:t==='farm'?'town':'room');$('#nav').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===(t==='house'?'room':t==='quiz'||t==='shop'?'town':t)));renderView();if(t==='room'||t==='town'||t==='house'||t==='farm')$('#'+(t==='room'?'room':t==='farm'?'town':t)).scrollIntoView({behavior:'smooth',block:'center'}),t==='room'&&setTimeout(rscFit,400);else if(innerWidth<860)$('#view').scrollIntoView({behavior:'smooth',block:'start'})}
 const MODES=[['match','中英配對','把英文和中文配成一對','全對 +1'],['e2z','看英選中','看英文單字，選出中文意思','全對 +1'],['z2e','看中選英','看中文，選出英文單字','全對 +1'],['listen','聽音選字','聽發音，選出聽到的單字','全對 +1'],['spell','拼單字','看中文，排出英文字母','每題 +1'],['sent','句子選擇','選出句子空格的單字','每題 +1']];
-function renderView(){if(tab==='farm'){$('#view').innerHTML=fmView();document.body.dataset.tab='town';cmHudLater();return}renderView0();if(tab==='bag'){fmBagAppend();mnBagAppend();fiBagAppend();gfBagAppend();$('#view').insertAdjacentHTML('afterbegin',bkBtn())}if(tab==='shop')fiShop();if(tab==='town'){mnTownCards();fmTownCards();wkTownCard()}const v=$('#view');if(tab==='quiz'||tab==='shop'){v.insertAdjacentHTML('afterbegin',`<button class="backbtn" data-place-go="${tab==='quiz'?'school':'shop'}">⬅ ${tab==='quiz'?'回學校':'回用品店'}</button>`)}}
+function renderView(){if(tab==='farm'){$('#view').innerHTML=fmView();document.body.dataset.tab='town';cmHudLater();return}renderView0();if(tab==='bag'){fmBagAppend();(mnBagAppend(),wkBagAppend());fiBagAppend();gfBagAppend();$('#view').insertAdjacentHTML('afterbegin',bkBtn())}if(tab==='shop')fiShop();if(tab==='town'){mnTownCards();fmTownCards();wkTownCard()}const v=$('#view');if(tab==='quiz'||tab==='shop'){v.insertAdjacentHTML('afterbegin',`<button class="backbtn" data-place-go="${tab==='quiz'?'school':'shop'}">⬅ ${tab==='quiz'?'回學校':'回用品店'}</button>`)}}
 function renderView0(){
  document.body.dataset.tab=tab;cmHudLater();
  const v=$('#view'),typ=i=>i.for==='both'||S.pets.some(p=>needOf(p)===i.for);
@@ -2641,6 +2643,7 @@ gh:{i:'🏡',t:'4 格田地，四季的種子都能種，換季也不會枯死',
 stall:{i:'🧺',t:'擺攤從 6 種作物變成 8 種，每場多 2 位客人',lock:()=>!S.fm?'農場開放後才能蓋':S.fm.lic?'':'要先到鎮公所申請攤位執照',done:()=>!!(S.fm&&S.fm.big),fin:()=>{S.fm.big=1},msg:'大攤位做好了！下次擺攤可以擺 <b>8 種</b>作物，客人也會多 2 位。',pic:'board'},
 bridge:{i:'🌉',t:'通往山上的路，修好就能走到礦坑',lock:()=>S.fm?'':'農場開放後才能蓋',done:()=>!!S.br,fin:()=>{S.br=1},msg:'吊橋修好了，可以走到山上的礦坑了！挖礦需要十字鎬，可以到鐵匠鋪買。',pic:'br1'}};
 var WKQ=null;
+function wkBagAppend(){const W=S.wk;if(!W||!(W.w||W.s))return;$('#view').insertAdjacentHTML('beforeend',`<h2 style="margin-top:16px">🪵 建材</h2><div class="grid">${[['w','wood','木材'],['s','stone','石材']].filter(x=>W[x[0]]).map(([k,i,n])=>`<div class="card">${wkIco(i,'mnic')}<b>${n}</b><small class="en">${i}</small><small class="num">x${W[k]}</small></div>`).join('')}</div>`)}
 const wkS=()=>S.wk=S.wk||{w:0,s:0,job:null};
 const wkJob=()=>(S.wk||{}).job||null;
 const wkLeft=()=>{const j=wkJob();return j?Math.max(0,Math.min(j.n,j.d+j.n-fDay())):0};
@@ -2672,7 +2675,7 @@ function wkList(){const h=wkHouse(),j=wkJob(),card=(k,ico,txt,lock)=>`<div class
 // ---- 吊橋 ----
 function wkBridgeHot(){return `<button class="hot" data-wkbr aria-label="吊橋" title="吊橋" style="${tBox([79,20,89,29])}"><span>${S.br?'吊橋':(wkJob()||{}).k==='bridge'?'🔨 吊橋':'⚠️ 吊橋'}</span></button>`}
 function wkBridge(){const j=wkJob(),on=j&&j.k==='bridge';openOv(`<h2>🌉 吊橋</h2><img class="wkbr" src="farm/br${S.br?1:0}.webp" alt=""><p>${S.br?'吊橋很堅固，可以放心走過去，前面就是礦坑。':on?`大山師傅正在修吊橋，還有 <b>${wkLeft()}</b> 天完工。`:'吊橋斷了，沒辦法走到山上。請木工坊的大山師傅來修吧！'}</p><div class="row"><button data-close>關閉</button>${S.br||on?'':'<button class="pri" data-wk>🔨 去木工坊</button>'}</div>`)}
-function wkShop(){const W=wkS();openOv(`<h2>🪵 買材料</h2><p class="sub">你有 <span class="gi">${gemSVG()}</span> <b class="num">${S.gems}</b> 枚</p><div class="grid">${[['w','wood','木材'],['s','stone','石材']].map(([k,i,n])=>`<div class="card">${wkIco(i,'wkbig')}<b>${n} <span class="en">${i}</span></b><small class="num">你有 ${W[k]} 份</small><button class="pri" data-wkbuy="${k}" data-n="1" ${S.gems<WKP[k]?'disabled':''}>${wkCoin(WKP[k])}</button><button data-wkbuy="${k}" data-n="5" ${S.gems<WKP[k]*5?'disabled':''}>買 5 份 ${WKP[k]*5}</button></div>`).join('')}</div><div class="row"><button data-close>關閉</button><button class="pri" data-wklist><img class="ic" src="icon/card.webp" alt=""> 施工專案</button></div>`)}
+function wkShop(){const W=wkS();openOv(`<h2>🪵 買材料</h2><p class="sub">你有 <span class="gi">${gemSVG()}</span> <b class="num">${S.gems}</b> 枚</p><div class="grid">${[['w','wood','木材'],['s','stone','石材']].map(([k,i,n])=>`<div class="card">${wkIco(i,'wkbig')}<b>${n} <span class="en">${i}</span></b><small class="num">你有 ${W[k]} 份</small><button class="pri" data-wkbuy="${k}" data-n="1" ${S.gems<WKP[k]?'disabled':''}>${wkCoin(WKP[k])}</button><button data-wkbuy="${k}" data-n="5" ${S.gems<WKP[k]*5?'disabled':''}>買 5 份 ${WKP[k]*5}</button></div>`).join('')}</div>${S.fm?'<p class="sub">也可以自己收集：到果園修剪長大的果樹會得到木材，到礦坑挖礦有機會撿到石材。</p>':''}<div class="row"><button data-close>關閉</button><button class="pri" data-wklist><img class="ic" src="icon/card.webp" alt=""> 施工專案</button></div>`)}
 function wkBuy(k,n){const c=WKP[k]*n;if(S.gems<c)return toast('金幣不夠，去學校答題賺金幣吧！');S.gems-=c;wkS()[k]+=n;save();renderTop();wkSync();toast(`買了 ${n} 份${k==='w'?'木材':'石材'}`);wkShop()}
 function wkSync(){if(tab==='town'&&$('#town').classList.contains('s-wood'))wkScene()}
 const wkPaper=k=>`<div class="fletter wkpaper"><b>WORK ORDER</b><p>${esc(WKJ[k][5])}</p></div>`;
@@ -2799,6 +2802,8 @@ const MN_PK=60,ORE={cu:['銅礦','copper ore',2],ag:['銀礦','silver ore',4],au
 const MNL=[null,{n:'淺層',w:13,h:9,ore:['cu','cu','cu','cu','ag'],boss:['golem','小石頭人',3],fo:[0,2],dk:.35,wall:'#8a5a2c',top:'#b9803f'},{n:'水晶洞',w:15,h:11,ore:['cu','cu','ag','ag','ag','au'],boss:['bat','水晶蝙蝠',3],fo:[1,0,2],dk:.5,wall:'#2f2a52',top:'#4a4378'},{n:'熔岩深處',w:17,h:11,ore:['ag','ag','au','au','au','gm'],boss:['mole','鼴鼠大王',5],mini:['lizard','熔岩蜥蜴',3],fo:[1,3],dk:.55,wall:'#2b1210',top:'#4e231b'}];
 var MN=null,MNQ=null;
 const mnS=()=>{const m=S.mn=S.mn||{pk:0,lv:1,ore:{},fo:[0,0,0,0],d:0,got:[]};if(m.d!==fDay()){m.d=fDay();m.got=[]}return m};
+// 挖礦時有 35% 機會多撿到石材（放進 S.wk.s），一天最多 3 塊；次數記在 got 的 'st'
+const MNST=.35,MNSTN=3,mnStone=()=>{const m=mnS();if(m.got.filter(x=>x==='st').length>=MNSTN||Math.random()>=MNST)return 0;m.got.push('st');wkS().s++;return 1};
 const mnDid=k=>mnS().got.includes(k),mnImg=(n,c='')=>`<img class="${c}" src="mine/${n}.webp" alt="">`;
 const mnWhy=()=>!S.fm?'農場開放後才能去礦坑':!S.br?'吊橋斷了，過不去！先請木工坊的大山師傅修好吊橋':!(S.mn||{}).pk?'挖礦需要十字鎬，先到鐵匠鋪找可欣買一把':'';
 function mnTownHot(){const o=S.fm?'':' lk';return `<button class="hot${o}" data-smith aria-label="鐵匠鋪" title="鐵匠鋪" style="${tBox([50.2,60,57.6,81])}"><span>${S.fm?'':'🔒 '}鐵匠鋪</span></button><button class="hot${mnWhy()?' lk':''}" data-minego aria-label="礦坑" title="礦坑" style="${tBox([91,6,98,18])}"><span>${mnWhy()?'🔒 ':'⛏️ '}礦坑</span></button>`}
@@ -2877,7 +2882,7 @@ function mnScene(L){if(mnWhy())return;closeOv();if(tab!=='town'){tab='town';show
   tick:()=>{if(v.clientWidth!==cw||v.clientHeight!==ch){fit();HW.dirty=1}},
   place:h=>{h.style.setProperty('--x',HW.x-.5);h.style.setProperty('--y',HW.y-.5);h.style.zIndex=11+Math.floor(HW.y)*2;const mw=G.W*ts,mh=G.H*ts,ax=(c,m,p,a,b)=>m+a+b<=c?a+(c-m-a-b)/2:Math.max(c-m-b,Math.min(a,c/2-p*ts)),x=ax(cw,mw,HW.x,0,0),y=ax(ch,mh,HW.y,ch<430&&cw>560?84:56,56);w.style.transform=`translate(${x}px,${y}px)`;dk.style.setProperty('--px',x+HW.x*ts+'px');dk.style.setProperty('--py',y+(HW.y-.3)*ts+'px')}});
  v.addEventListener('click',e=>{if(!HW)return;const m=e.target.closest('[data-mne]'),r=w.getBoundingClientRect();if(m){const p=mnPois().find(p=>p.id===m.dataset.mne);if(p){if(HNEAR&&HNEAR.id===p.id)return hwGo();hwTo(p.x,p.y,p.id)}return}hwTo((e.clientX-r.left)/ts,(e.clientY-r.top)/ts)});
- $('#view').innerHTML=`<h2>⛏️ 第 ${L} 層　${C.n}</h2><p class="sub">推右下角的搖桿，或點地面走路；電腦也可以用方向鍵。走到礦石、寶箱或怪物旁邊，就會出現按鈕。</p><ul class="fhelp"><li>答對題目就能挖到礦石。</li><li>答錯會少一顆愛心，愛心用完會回到入口，挖到的東西不會不見。</li><li>打敗守關怪物，就能打開後面的路。</li></ul>${mnFos()}`}
+ $('#view').innerHTML=`<h2>⛏️ 第 ${L} 層　${C.n}</h2><p class="sub">推右下角的搖桿，或點地面走路；電腦也可以用方向鍵。走到礦石、寶箱或怪物旁邊，就會出現按鈕。</p><ul class="fhelp"><li>答對題目就能挖到礦石，運氣好還會撿到石材（一天最多 ${MNSTN} 塊），可以拿去木工坊用。</li><li>答錯會少一顆愛心，愛心用完會回到入口，挖到的東西不會不見。</li><li>打敗守關怪物，就能打開後面的路。</li></ul>${mnFos()}`}
 const mnName=id=>{const C=MNL[MN.L];return id==='b'?C.boss[1]:id==='m'?C.mini[1]:id==='c'?'寶箱':id==='e'?(MN.L<3?'往下的梯子':'大寶箱'):ORE[C.ore[+id.slice(1)]][0]};
 function mnPois(){const {L,G}=MN,C=MNL[L],P=[{id:'x',x:1.5,y:1.5,r:.6,t:'⬆ 離開礦坑',go:mnLeave}];G.or.forEach((p,i)=>{if(!mnDid(L+'o'+i))P.push({id:'o'+i,x:p[0]+.5,y:p[1]+1.5,r:.7,t:`⛏️ 挖${ORE[C.ore[i]][0]}`,go:()=>mnDo('o'+i)})});
  if(!mnDid(L+'b'))P.push({id:'b',x:G.eb[0]+.5,y:G.eb[1]+.5,r:1.3,t:`⚔️ 挑戰${C.boss[1]}`,go:()=>mnDo('b')});else if(L<3||!mnDid(L+'e'))P.push({id:'e',x:G.end[0]+.5,y:G.end[1]+.5,r:.75,t:L<3?`⬇ 下到第 ${L+1} 層`:'🎁 打開大寶箱',go:()=>L<3?mnScene(L+1):mnLoot('e')});
@@ -2901,7 +2906,7 @@ function mnAns(i){const M=MNQ;if(!M||M.lock||!MN)return;M.lock=true;const q=M.q,
  $('#box').querySelectorAll('[data-mna]').forEach((b,j)=>{if(q.ops[j]===q.ans)b.classList.add('ok');else if(j===i)b.classList.add('bad');b.disabled=true});
  let h,btn='<button class="pri" data-mnnext>下一題</button>';if(ok){M.ok++;if(q.type==='word')wcAdd(q.ans.en);h='<span style="color:var(--good)">✔ 答對了！</span>'}else{if(q.type==='word')erAdd(q.ans);MN.hp--;h=`<span style="color:var(--bad)">✘ 正確答案：<span class="en">${esc(q.type==='word'?(q.v.m==='e2z'?q.ans.zh:(q.ans.disp||q.ans.en)):q.ans)}</span></span>`;$('#mnhq').textContent='❤️'.repeat(MN.hp)+'🤍'.repeat(mnHP()-MN.hp)}
  if(q.x)h+=`<div class="sub" style="margin-top:4px">💡 ${esc(q.x)}</div>`;
- if(ok&&M.ok>=M.n){M.win=1;const m=mnS();if(M.o){if(!mnDid(L+M.id)){m.got.push(L+M.id);M.got=Math.random()<TLDB[tlLv('pk')]?2:1;m.ore[M.o]=(m.ore[M.o]||0)+M.got;S.cnt=S.cnt||{};S.cnt.ore=(S.cnt.ore||0)+1}h+=` 挖到 <b>${ORE[M.o][0]}</b> <span class="en">${ORE[M.o][1]}</span> ×${M.got||1}${M.got>1?'　✨ 多挖到 1 個！':''}`;btn='<button class="pri" data-close>繼續探險</button>'}else btn=`<button class="pri" data-mnnext>${M.mon?'看結果':'打開寶箱'}</button>`}
+ if(ok&&M.ok>=M.n){M.win=1;const m=mnS();if(M.o){if(!mnDid(L+M.id)){m.got.push(L+M.id);M.got=Math.random()<TLDB[tlLv('pk')]?2:1;m.ore[M.o]=(m.ore[M.o]||0)+M.got;S.cnt=S.cnt||{};S.cnt.ore=(S.cnt.ore||0)+1;M.st=mnStone()}h+=` 挖到 <b>${ORE[M.o][0]}</b> <span class="en">${ORE[M.o][1]}</span> ×${M.got||1}${M.got>1?'　✨ 多挖到 1 個！':''}${M.st?`<div class="wkst2">${wkIco('stone')}還撿到石材 ×1</div>`:''}`;btn='<button class="pri" data-close>繼續探險</button>'}else btn=`<button class="pri" data-mnnext>${M.mon?'看結果':'打開寶箱'}</button>`}
  else if(MN.hp<=0){M.out=1;btn='<button class="pri" data-mnnext>回到入口</button>'}
  save();mnState();hwNear();$('#mnr').innerHTML=h;$('#mnb').innerHTML=(M.win||M.out?'':'<button data-close>先離開</button>')+btn}
 function mnNext(){const M=MNQ;if(!M||!M.lock||!MN)return;if(M.out){const L=MN.L;MNQ=null;mnScene(L);return openOv(`<h2>💫 愛心用完了</h2><p>你被送回這一層的入口休息，愛心補滿了！挖到的礦石都還在。</p><div class="row"><button class="pri" data-close>再出發</button></div>`)}
@@ -2916,7 +2921,7 @@ document.addEventListener('click',e=>{if(!S)return;const g=s=>e.target.closest(s
  if(g('[data-minego]'))return mnGate();if(b=g('[data-mnin]'))return mnScene(+b.dataset.mnin);if(g('[data-mnout]'))return mnLeave();if(b=g('[data-mna]'))return mnAns(+b.dataset.mna);if(g('[data-mnnext]'))return mnNext()});
 /* ===== 果園 =====
    水果＝CROPS 第 8–11 種（季節欄填 9，種子店和田地才不會出現），收成放進 S.fm.bag，出貨、市集、送禮共用。
-   存檔：S.fm.or={t:[6 格，null 或 {c:作物編號,g:已長天數,lw:上次澆水日,pk:上次採收日}],free:免費樹苗 1 棵} */
+   存檔：S.fm.or={t:[6 格，null 或 {c:作物編號,g:已長天數,lw:上次澆水日,pk:上次採收日,cut:上次修剪日}],free:免費樹苗 1 棵} */
 const OR0=8,ORN=2,ORGAP=3,orSea=c=>c-OR0;
 // 種植說明：[英文,中文,[問題,[正解,錯,錯]]…]
 const ORJ=[
@@ -2936,11 +2941,15 @@ const orReady=t=>!!t&&orGrown(t)&&orSea(t.c)===fSeason()&&!orWait(t);
 const orDry=()=>orS().t.filter(t=>t&&!orGrown(t)&&t.lw<fDay());
 const orRipe=()=>S.fm&&S.fm.or?S.fm.or.t.filter(orReady).length:0;
 const orCost=c=>orS().free?0:CROPS[c][5];
+// 修剪樹枝：長大的樹每棵每天 1 次、一天最多 ORCUT 棵，答對 1 題得到木材 1–2 塊（放進 S.wk.w，木工坊共用）
+const ORCUT=3,orCuts=()=>{const d=fDay(),L=orS().t.filter(t=>t&&orGrown(t)),n=L.filter(t=>t.cut===d).length;return L.filter(t=>t.cut!==d).slice(0,Math.max(0,ORCUT-n))};
+function orCutGo(){let got=0;const fin=()=>{closeOv();if(got)toast(`得到木材 ${got} 塊，可以拿去木工坊用`);orRef()};if(!orCuts().length)return;
+ fqStart({title:'✂️ 修剪樹枝',sub:()=>`答對 1 題修剪 1 棵・還有 ${orCuts().length} 棵`,pic:wkIco('wood','fqpic'),stopTxt:'先剪到這裡',each:ok=>{if(ok){const t=orCuts()[0];if(t){const n=Math.random()<.5?2:1;t.cut=fDay();wkS().w+=n;got+=n;$('#fqr').insertAdjacentHTML('beforeend',` 得到木材 ×${n}`)}}return orCuts().length>0},stop:fin,end:fin})}
 function orUpdate(){const d=fDay();if(fRain(d))orDry().forEach(orWater)}
 function orWater(t){t.g++;t.lw=fDay()}
 function orEnter(){closeOv();if(!S.fm)return;const nw=!S.fm.or;if(nw){S.fm.or={t:Array(6).fill(null),free:1};save()}orScene();if(nw)orHello()}
 function orHello(){openOv(`<div class="npcov"><div class="npcp">${npc2Pic('li','h')}</div><div><h2>李爺爺</h2><div class="bubble">Welcome to the orchard! I am too old to take care of all this land, so please use this part. Here is a free young tree for you. Which fruit do you like best?<br><small>（歡迎來到果園！我年紀大了，照顧不了這麼大的地，這一塊就給你用吧。送你一棵免費的小樹苗，你最喜歡哪種水果呢？）</small></div><p class="sub">🎁 得到免費樹苗 1 棵，點草地上的空位就能種。</p></div></div><div class="row"><button data-orhelp>❓ 怎麼玩</button><button class="pri" data-close>謝謝李爺爺</button></div>`)}
-function orHelp(){openOv(`<h2>🍎 果園怎麼玩</h2><ul class="fhelp"><li>點<b>空位</b>選一種樹苗，讀懂英文種植說明、答對 3 題就能種下。四季都可以種，最多 6 棵。</li><li>小樹每天<b>澆水</b> 1 次，澆滿 ${CROPS[OR0][4]} 天就長大。下雨天會自動澆好。忘記澆水不會枯死，只是那天不會長。</li><li>長大以後就不用再澆水，每年都會結果：春天<b>櫻桃</b>、夏天<b>桃子</b>、秋天<b>蘋果</b>、冬天<b>橘子</b>。</li><li>結果的季節裡，每 ${ORGAP} 天可以<b>採收</b> 1 次，每次 ${ORN} 個。採收要答 3 題：答對 3 題是 ★3、2 題是 ★2，其他是 ★1。</li><li>換季時，還沒採的水果會掉光，但是樹不會枯死。</li><li>水果可以拿到出貨箱、週末市集賣，或送給居民。水果不能放進種子升級機。</li></ul><div class="row"><button class="pri" data-close>知道了</button></div>`)}
+function orHelp(){openOv(`<h2>🍎 果園怎麼玩</h2><ul class="fhelp"><li>點<b>空位</b>選一種樹苗，讀懂英文種植說明、答對 3 題就能種下。四季都可以種，最多 6 棵。</li><li>小樹每天<b>澆水</b> 1 次，澆滿 ${CROPS[OR0][4]} 天就長大。下雨天會自動澆好。忘記澆水不會枯死，只是那天不會長。</li><li>長大以後就不用再澆水，每年都會結果：春天<b>櫻桃</b>、夏天<b>桃子</b>、秋天<b>蘋果</b>、冬天<b>橘子</b>。</li><li>結果的季節裡，每 ${ORGAP} 天可以<b>採收</b> 1 次，每次 ${ORN} 個。採收要答 3 題：答對 3 題是 ★3、2 題是 ★2，其他是 ★1。</li><li>長大的樹每天可以<b>修剪樹枝</b>，答對 1 題剪 1 棵，得到 1–2 塊<b>木材</b>，一天最多 ${ORCUT} 棵。木材可以在木工坊蓋東西。</li><li>換季時，還沒採的水果會掉光，但是樹不會枯死。</li><li>水果可以拿到出貨箱、週末市集賣，或送給居民。水果不能放進種子升級機。</li></ul><div class="row"><button class="pri" data-close>知道了</button></div>`)}
 const ORP=[[22,53],[50,53],[78,53],[20,26],[50,26],[80,26]];
 function orTree(t,i,d){const [x,b]=ORP[i],st=`left:${x}%;bottom:${b}%;z-index:${i<3?9:10}`;
  if(!t)return `<button class="ortree orno" data-ort="${i}" style="${st}" aria-label="第 ${i+1} 個空位"><b>＋</b></button>`;
@@ -2949,8 +2958,8 @@ function orTree(t,i,d){const [x,b]=ORP[i],st=`left:${x}%;bottom:${b}%;z-index:${
  const sz=gr?1:.75+.25*t.g/C[4];
  return `<button class="ortree" data-ort="${i}" style="${st}" aria-label="第 ${i+1} 棵：${C[1]}樹"><img src="orchard/t${!gr?(t.g*2>=C[4]?1:0):rd?s+2:1}.webp" alt="" style="transform:scale(${gr||t.g*2<C[4]?1:(sz-.15).toFixed(2)})">${tag}</button>`}
 function orScene(){if(!S.fm||!S.fm.or)return;if(tab!=='town'){tab='town';$('#nav').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t==='town'));showScene('town');renderView()}
- orUpdate();const O=orS(),d=fDay(),se=fSeason(),t=$('#town'),dry=orDry().length,rp=orRipe(),n=O.t.filter(Boolean).length;SCN=null;T=null;t.className='room tscn s-orch';t.style.backgroundImage=`url(orchard/bg_${SEAS[se][1]}.webp)`;
- t.innerHTML=`<div class="stop"><button data-town-back>⬅ 小鎮地圖</button><b>🍎 果園・${SEAS[se][0]}天${fLeft()===1?'最後一天':`還有 ${fLeft()} 天`}</b></div>${O.t.map((x,i)=>orTree(x,i,d)).join('')}<div class="spanel opanel"><span>${rp?`有 <b>${rp}</b> 棵樹可以採收了！`:dry?`<b>${dry}</b> 棵小樹要澆水`:O.free?'點空位種下免費樹苗！':n<6?'點空位可以種新的果樹':'果樹都照顧好了！'}</span>${dry?'<button class="pri" data-orwater>🚿 澆水</button>':''}<button data-fb="ship" aria-label="出貨箱" title="出貨箱">📦</button><button data-orhelp>❓</button></div>`}
+ orUpdate();const O=orS(),d=fDay(),se=fSeason(),t=$('#town'),dry=orDry().length,ct=orCuts().length,rp=orRipe(),n=O.t.filter(Boolean).length;SCN=null;T=null;t.className='room tscn s-orch';t.style.backgroundImage=`url(orchard/bg_${SEAS[se][1]}.webp)`;
+ t.innerHTML=`<div class="stop"><button data-town-back>⬅ 小鎮地圖</button><b>🍎 果園・${SEAS[se][0]}天${fLeft()===1?'最後一天':`還有 ${fLeft()} 天`}</b></div>${O.t.map((x,i)=>orTree(x,i,d)).join('')}<div class="spanel opanel"><span>${rp?`有 <b>${rp}</b> 棵樹可以採收了！`:dry?`<b>${dry}</b> 棵要澆水`:O.free?'點空位種下免費樹苗！':ct?`<b>${ct}</b> 棵樹可以修剪`:n<6?'點空位可以種新的果樹':'果樹都照顧好了！'}</span>${dry?'<button class="pri" data-orwater>🚿 澆水</button>':''}${ct?`<button${dry?'':' class="pri"'} data-orcut>✂️ 修剪</button>`:''}<button data-fb="ship" aria-label="出貨箱" title="出貨箱">📦</button><button data-orhelp>❓</button></div>`}
 const orRef=()=>{if(orOn()){orScene();renderView()}};
 function orTap(i){const t=orS().t[i],d=fDay();if(!t)return orPick(i);const C=CROPS[t.c],s=orSea(t.c);
  if(!orGrown(t))return t.lw>=d?toast(`今天已經澆過水了，再澆 ${C[4]-t.g} 天就長大`):orWaterGo(t);
@@ -2975,7 +2984,7 @@ function orHarvest(i){const t=orS().t[i],C=CROPS[t.c];fqStart({n:3,title:`🧺 �
  openOv(`<div style="text-align:center"><h2>🧺 採到水果了！</h2>${itemPic(k,'fcpi big')}<p style="font-size:20px"><b>${fName(k)} ×${ORN}</b> <span class="en">${CPL[C[0]][2]}</span></p><p class="sub">答對 ${f.ok}／3 題。水果放進背包了，可以拿到出貨箱、週末市集賣，或送給居民。${more?`${ORGAP} 天後可以再採一次。`:'這一季採完了，明年見！'}</p></div><div class="row"><button class="pri" data-close>太好了</button></div>`);orRef()}})}
 document.addEventListener('click',e=>{if(!S||!S.fm)return;const g=s=>e.target.closest(s);let b;if(g('[data-orch]'))return orEnter();if(!S.fm.or)return;
  if(b=g('[data-ort]')){if(!orOn())return;return orTap(+b.dataset.ort)}if(b=g('[data-orbuy]'))return orOrder(+b.dataset.at,+b.dataset.orbuy);if(b=g('[data-orquiz]'))return orQuiz(+b.dataset.at,+b.dataset.orquiz);
- if(b=g('[data-ora]'))return orAns(+b.dataset.ora);if(g('[data-ornext]'))return orNext();if(g('[data-orwater]'))return orWaterGo();if(g('[data-orhelp]'))return orHelp()});
+ if(b=g('[data-ora]'))return orAns(+b.dataset.ora);if(g('[data-ornext]'))return orNext();if(g('[data-orwater]'))return orWaterGo();if(g('[data-orcut]'))return orCutGo();if(g('[data-orhelp]'))return orHelp()});
 /* ===== 河邊釣魚 =====
    存檔：S.fs={rod:有釣竿,bait:香香魚餌,d:日期,n:今天已釣次數,bag:{id:數量},got:{id:[釣過幾隻,最大公分]},kg:上次釣到鯉王的季節編號} */
 // id:[中文,英文,季節,稀有度1–3（4＝傳說）,售價,[最小,最大公分],英文介紹,中文]

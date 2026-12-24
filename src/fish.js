@@ -36,7 +36,7 @@ function fiRoll(b){const f=fiS(),se=fSeason(),r=Math.random;
 function fiPull(){if(!FI)return;if(FI.st!=='bite'){fiStop();fiDraw();return toast('太早拉了！等浮標往下沉、出現 ❗ 再拉')}
  const f=fiS(),b=FI.b;fiStop();f.n++;if(b)f.bait--;const id=fiRoll(b);save();fiDraw();
  if(JUNK[id]){award(1);return openOv(`<div style="text-align:center">${fiPic(id,'fipic big')}<h2>釣到${JUNK[id][0]}了……</h2><p class="en" style="font-size:20px">${JUNK[id][1]}</p><p class="sub">把垃圾撿起來，河水就更乾淨了。得到 1 枚金幣！</p>${fiLeftP()}</div><div class="row"><button class="pri" data-close>${fiLeft()>0?'繼續釣魚':'好'}</button></div>`)}
- const F=FISH[id],rk=F[3],need=[0,1,2,2,5][rk],nx=LVS[LVS.indexOf(curLv())+1];
+ const F=FISH[id],rk=F[3],need=[0,1,2,2,5][rk],nx=nxLv();
  fqStart({bad:0,lv:rk>2&&nx?nx:curLv(),title:rk===4?'👑 有什麼金光閃閃的東西！':rk===3?'💪 好大的力氣！是稀有的魚！':'🎣 魚上鉤了！',sub:q=>`答對 ${q.ok}／${need} 題・再答錯 ${2-q.bad} 題就會跑掉`,pic:'<img class="fqpic" src="fish/bob1.webp" alt="" style="object-fit:contain">',stopTxt:'放牠走',each:(ok,q)=>{if(!ok)q.bad++;return !(q.ok>=need||q.bad>=2)},stop:()=>fiOn()&&fiDraw(),end:q=>q.ok>=need?fiGet(id):fiAway(rk)})}
 function fiAway(rk){openOv(`<div style="text-align:center"><img class="fipic big" src="fish/bob0.webp" alt=""><h2>${rk===4?'金光慢慢沉進水裡……':'魚跑掉了……'}</h2><p class="sub">${rk===4?'下次一定要抓住機會！':'下次再加油！'}</p>${fiLeftP()}</div><div class="row"><button class="pri" data-close>好</button></div>`);if(fiOn())fiDraw()}
 function fiGet(id){const f=fiS(),F=FISH[id],[a,b]=F[5],cm=Math.round((a+(b-a)*Math.pow(Math.random(),1.4))*(b<20?10:1))/(b<20?10:1),g=f.got[id]||[0,0],nw=!g[0],rec=!nw&&cm>g[1];

@@ -276,3 +276,7 @@ body.cm.dk #park .phud{top:62px}@media (orientation:landscape) and (max-height:5
 #town #tpet .sprs{transform-origin:50% 100%}#town #tpet[data-pose=sit] .sprs,#town #tpet[data-pose=sitf] .sprs{transform:scale(.78)}
 @media (min-width:860px) and (max-width:1180px){body.cm[data-tab=room] #cmhud .tdb{display:none}}
 #town .pcat .sprs{transform-origin:50% 100%}#town .pcat[data-pose=sit] .sprs,#town .pcat[data-pose=sitf] .sprs{transform:scale(.78)}#town .wpal{pointer-events:none}
+/* 級數有 12 個：直接換行全部顯示，不用左右滑 */
+#view #lvs{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;overflow:visible}
+#view #lvs button{width:100%;margin:0;padding-left:4px;padding-right:4px}
+.bklv{display:flex;flex-wrap:wrap}.bklv button{flex:0 0 auto;width:auto;white-space:nowrap;padding:4px 9px}

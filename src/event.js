@@ -56,19 +56,44 @@ function evHang(){const s=evS();if(!s)return;const f=!s.w;s.w=EVP.slice();if(f)a
 function evGift(){const n=evNow(),s=evS();if(!n||n.i<8||s.g)return;s.g=1;award(20);evMap();openOv(`<h2><img class="ic" src="icon/gift.webp" alt=""> 新年快樂！</h2><p>得到 <b class="num">20</b> 枚金幣。謝謝你今年也住在我們的小鎮！</p><div class="row"><button class="pri" data-ev="home">謝謝大家</button></div>`)}
 function evMap(){if($('#town').classList.contains('tmap'))renderTown()}
 // ---- 煙火 ----
-const evKinds=s=>Math.min(8,2+s.q.length),EVC=['#ffd45e','#ff7f7f','#7fd0ff','#a9f08a','#f0a8ff','#ffffff','#ffb066','#8affe0'];let EVF=null;
+// 圖案煙火：[顏色, 線條…]，座標 -50～50；放的時候沿著線條排光點
+const EVPIC={
+ cat:[['#ffb066','M-34 6L-37 -40L-15 -25Q0 -30 15 -25L37 -40L34 6Q30 36 0 38Q-30 36 -34 6Z'],['#a9f08a','M-20 2Q-14 -8 -8 2Q-14 9 -20 2ZM8 2Q14 -8 20 2Q14 9 8 2Z'],['#ff9fb8','M-4 14L4 14L0 19ZM0 19Q-3 26 -10 23M0 19Q3 26 10 23'],['#ffffff','M-26 14L-48 9M-26 20L-47 23M26 14L48 9M26 20L47 23']],
+ dog:[['#e8a45c','M-24 -28Q0 -40 24 -28Q32 -10 28 14Q20 38 0 39Q-20 38 -28 14Q-32 -10 -24 -28Z'],['#c9743a','M-24 -28Q-46 -34 -48 -4Q-48 18 -38 18Q-29 12 -29 -8M24 -28Q46 -34 48 -4Q48 18 38 18Q29 12 29 -8'],['#ffffff','M-15 -7A4 5 0 1 1 -7 -7A4 5 0 1 1 -15 -7M7 -7A4 5 0 1 1 15 -7A4 5 0 1 1 7 -7M-7 9Q0 4 7 9Q5 16 0 17Q-5 16 -7 9M0 17L0 22Q-7 28 -13 22M0 22Q7 28 13 22'],['#ff7f8f','M-5 26Q-5 36 0 36Q5 36 5 26']],
+ tort:[['#8ad06a','M-34 14Q-32 -30 0 -32Q32 -30 34 14Z'],['#ffd45e','M-14 -8L0 -18L14 -8L10 6L-10 6ZM0 -18L0 -31M-14 -8L-29 -10M14 -8L29 -10M-10 6L-14 14M10 6L14 14'],['#b6e39a','M34 8Q34 -8 44 -10Q53 -6 50 4Q46 12 34 14M-34 10L-44 16L-33 15M-26 15L-28 28L-15 28L-14 15M14 15L15 28L28 28L26 15'],['#ffffff','M43 -3A2 2 0 1 1 47 -3A2 2 0 1 1 43 -3']],
+ house:[['#ff7f7f','M-42 -6L0 -42L42 -6ZM20 -25L20 -40L30 -40L30 -17'],['#ffe9a8','M-33 -5L-33 38L33 38L33 -5'],['#ffb066','M-8 38L-8 16Q0 6 8 16L8 38'],['#7fd0ff','M-26 6L-14 6L-14 18L-26 18ZM14 6L26 6L26 18L14 18Z']],
+ paw:[['#ff9fb8','M0 -2Q20 0 26 20Q26 38 10 33Q0 29 -10 33Q-26 38 -26 20Q-20 0 0 -2Z'],['#ffd4e0','M-42 -4A8 11 0 1 1 -26 -4A8 11 0 1 1 -42 -4M-23 -24A8 11 0 1 1 -7 -24A8 11 0 1 1 -23 -24M7 -24A8 11 0 1 1 23 -24A8 11 0 1 1 7 -24M26 -4A8 11 0 1 1 42 -4A8 11 0 1 1 26 -4']],
+ flower:[['#ffa8cf','M0 -10Q-20 -34 0 -44Q20 -34 0 -10M9 -3Q26 -28 42 -14Q38 8 9 -3M6 8Q34 14 26 36Q6 36 6 8M-6 8Q-6 36 -26 36Q-34 14 -6 8M-9 -3Q-38 8 -42 -14Q-26 -28 -9 -3'],['#ffd45e','M-8 0A8 8 0 1 1 8 0A8 8 0 1 1 -8 0']],
+ fish:[['#7fd0ff','M-44 0Q-20 -30 18 -4L44 -22Q36 0 44 22L18 4Q-20 30 -44 0Z'],['#d9f4ff','M-18 -14Q-8 0 -18 14M-2 -9Q6 0 -2 9'],['#ffffff','M-33 -3A3 3 0 1 1 -27 -3A3 3 0 1 1 -33 -3']],
+ hall:[['#7f9dff','M-46 -2L-34 -18L34 -18L46 -2ZM-12 -30Q-10 -44 0 -45Q10 -44 12 -30Z'],['#ffe9a8','M-9 -30L-9 -18M9 -30L9 -18M-40 -2L-40 36L40 36L40 -2M-18 -2L-18 36M18 -2L18 36'],['#ffb066','M-9 36L-9 14Q0 2 9 14L9 36'],['#ffd45e','M-34 10L-25 10L-25 22L-34 22ZM25 10L34 10L34 22L25 22Z']],
+ heart:[['#ff7f9f','M0 36Q-48 4 -38 -20Q-22 -40 0 -14Q22 -40 38 -20Q48 4 0 36Z'],['#ffd4e0','M0 20Q-26 2 -21 -10Q-12 -20 0 -4Q12 -20 21 -10Q26 2 0 20Z']],
+ star:[['#ffd45e','M0 -44L12 -15L43 -13L19 7L27 37L0 20L-27 37L-19 7L-43 -13L-12 -15Z'],['#ffffff','M-9 -2L-4 -2M4 -2L9 -2M-6 6Q0 12 6 6']]};
+// 前 5 種一開始就有（圓形、花圈、貓、狗、烏龜），每完成一天任務多一種
+const EVK=['round','ring','cat','dog','tort','house','paw','flower','fish','hall','heart','star','burst'],evKinds=s=>Math.min(EVK.length,5+s.q.length),EVC=['#ffd45e','#ff7f7f','#7fd0ff','#a9f08a','#f0a8ff','#ffffff','#ffb066','#8affe0'];let EVF=null;
+const EVPT={},evPts=k=>EVPT[k]||(EVPT[k]=EVPIC[k].flatMap(([c,d])=>d.split(/(?=M)/).flatMap(s=>{const q=document.createElementNS('http://www.w3.org/2000/svg','path');q.setAttribute('d',s);const n=q.getTotalLength(),m=Math.max(2,Math.round(n/(n<45?2.8:4.2)));return Array.from({length:m},(_,i)=>{const v=q.getPointAtLength(n*i/m);return [v.x,v.y,c]})})));
 function evShow(cnt){const s=evS();if(!s||EVF)return;closeOv();const n=evNow(),el=document.createElement('div'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;el.id='evfw';el.innerHTML=`<canvas></canvas><div class="evt" aria-live="polite"></div><button data-evx>關閉</button>`;document.body.appendChild(el);
- const cv=el.querySelector('canvas'),g=cv.getContext('2d'),tx=el.querySelector('.evt'),K=evKinds(s),P=[],R=[],Fs=(Math.min(innerWidth,innerHeight)/390);let W,H,t0=performance.now(),last=t0,nx=0,ph='';const size=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight};size();
+ const cv=el.querySelector('canvas'),g=cv.getContext('2d'),tx=el.querySelector('.evt'),K=evKinds(s),P=[],R=[],Q=[],dp=Math.min(2,devicePixelRatio||1);let W,H,Fs,t0=performance.now(),last=t0,nx=0,ph='',bi=0,si=0;const size=()=>{W=innerWidth;H=innerHeight;cv.width=W*dp;cv.height=H*dp;Fs=Math.min(W,H)/390;g.setTransform(dp,0,0,dp,0,0)};size();
  const say=(k,h)=>{if(ph!==k){ph=k;tx.innerHTML=h}},big=()=>say('big',`<b class="en">${n.i<7||(n.i===7&&!cnt)?'Almost New Year!':'Happy New Year!'}</b>${s.w?`<span class="en">${evWish(s)}</span>`:''}`);
- const boom=(x,y,k=Math.floor(Math.random()*K))=>{if(P.length>900)return;const c=EVC[k],N=k%4===3?60:46,sp=(1.6+Math.random()*1.2)*Math.min(1.6,Fs);for(let i=0;i<N;i++){const a=i/N*6.283,r=k%4===0?Math.random()**.5:k%4===1?1:k%4===2?(i%5<2?1:.55):.55+.45*Math.abs(Math.cos(a*2.5));P.push({x,y,vx:Math.cos(a)*r*sp,vy:Math.sin(a)*r*sp,l:1,c:k>3&&i%2?'#fff3c4':c})}};
- const rocket=(x,y)=>R.push({x,y:H,ty:y,k:Math.floor(Math.random()*K)});
- const step=now=>{if(!EVF)return;const dt=Math.min(50,now-last)/16.7,T=(now-t0)/1000;last=now;const cd=cnt?Math.ceil((cnt-Date.now())/1000):0;
-  if(cd>0)say('c'+cd,`<b class="num evn">${cd}</b>`);else{if(cnt){cnt=0;s.s=1;save();EVF.on=1;n.i=Math.max(n.i,8);t0=now}big();nx-=dt;if(nx<=0&&T<26){rocket(W*(.12+Math.random()*.76),H*(.14+Math.random()*.36));nx=22+Math.random()*26}}
-  g.globalCompositeOperation='destination-out';g.fillStyle='rgba(0,0,0,.2)';g.fillRect(0,0,W,H);g.globalCompositeOperation='lighter';
-  for(let i=R.length;i--;){const r=R[i];r.y-=dt*H/70;g.fillStyle='#ffe9b0';g.fillRect(r.x-1.5,r.y,3,9);if(r.y<=r.ty){boom(r.x,r.y,r.k);R.splice(i,1)}}
-  for(let i=P.length;i--;){const p=P[i];p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.985**dt;p.vy=p.vy*.985**dt+.018*dt;p.l-=.012*dt;if(p.l<=0){P.splice(i,1);continue}g.globalAlpha=p.l;g.fillStyle=p.c;g.beginPath();g.arc(p.x,p.y,1.9*Math.min(1.5,Fs),0,6.3);g.fill()}g.globalAlpha=1;
+ // 光點：先畫好每種顏色的小光暈，再貼上去
+ const GL={},glow=c=>{if(GL[c])return GL[c];const o=document.createElement('canvas');o.width=o.height=32;const x=o.getContext('2d'),r=x.createRadialGradient(16,16,0,16,16,16);r.addColorStop(0,'#fff');r.addColorStop(.16,c);r.addColorStop(.42,c);r.addColorStop(.55,c+'38');r.addColorStop(1,c+'00');x.fillStyle=r;x.fillRect(0,0,32,32);return GL[c]=o};
+ // 輪流放：圖案和圓形煙火穿插，每一種都看得到
+ const next=()=>{if(!Q.length){const a=shuf(EVK.slice(0,K).filter(k=>EVPIC[k])),b=EVK.slice(0,K).filter(k=>!EVPIC[k]);a.forEach((k,i)=>Q.push(k,...(i%2?[b[bi++%b.length]]:[])))}return Q.shift()};
+ const psz=()=>Math.min(W*.34,H*.21,190)/50; // 圖案煙火的大小
+ const boom=(x,y,k)=>{if(P.length>2200)return;if(EVPIC[k]){const z=psz(),m=52*z;x=Math.max(m,Math.min(W-m,x));y=Math.max(m*.95,y);evPts(k).forEach(([a,b,c])=>P.push({x,y,ox:x,oy:y,tx:a*z,ty:b*z,a:0,c,s:1.15,tw:Math.random()*6}));return}
+  const c=EVC[Math.floor(Math.random()*EVC.length)],N=k==='burst'?84:64,sp=(1.5+Math.random()*.6)*Math.min(1.7,Fs);for(let i=0;i<N;i++){const a=i/N*6.283,r=k==='round'?Math.random()**.5:k==='ring'?(i%3?1:.5):.5+.5*Math.abs(Math.cos(a*3));P.push({x,y,vx:Math.cos(a)*r*sp,vy:Math.sin(a)*r*sp,a:0,l:1,c:i%4?c:'#fff3c4',s:1,tw:Math.random()*6})}};
+ const rocket=(x,y)=>R.push({x,y:H,y0:H,ty:y,t:0,k:next()});
+ const step=now=>{if(!EVF)return;const ms=Math.min(50,now-last),dt=ms/16.7,T=(now-t0)/1000;last=now;const cd=cnt?Math.ceil((cnt-Date.now())/1000):0;
+  if(cd>0)say('c'+cd,`<b class="num evn">${cd}</b>`);else{if(cnt){cnt=0;s.s=1;save();EVF.on=1;n.i=Math.max(n.i,8);t0=now}big();tx.classList.toggle('dim',T>7);nx-=ms;if(nx<=0&&T<60){const j=Math.random()*.06,up=si++%2;W>H?rocket(W*(up?.76+j:.18+j),H*(.24+j)):rocket(W*(.42+j*2.6),H*(up?.46:.18+j/2));nx=2500+Math.random()*700}}
+  g.globalCompositeOperation='destination-out';g.fillStyle=`rgba(0,0,0,${1-.86**dt})`;g.fillRect(0,0,W,H);g.globalCompositeOperation='lighter';
+  const dot=(x,y,r,c)=>g.drawImage(glow(c),x-r,y-r,r*2,r*2),rr=5.2*Math.min(1.5,Math.max(1,Fs));
+  // 升空約 1.8 秒，越高越慢
+  for(let i=R.length;i--;){const r=R[i];r.t+=ms/1800;const e=1-(1-Math.min(1,r.t))**2.2;r.y=r.y0+(r.ty-r.y0)*e;g.globalAlpha=1;dot(r.x+Math.sin(r.t*9)*1.5,r.y,rr*1.1,'#ffe9b0');if(r.t>=1){boom(r.x,r.ty,r.k);R.splice(i,1)}}
+  for(let i=P.length;i--;){const p=P[i];p.a+=ms/1000;let al;
+   if(p.ox!=null){const e=1-(1-Math.min(1,p.a/1.1))**3,f=Math.max(0,p.a-3.4);p.x=p.ox+p.tx*e;p.y=p.oy+p.ty*e+f*f*16;al=p.a<3.4?1:1-f/1.6} // 圖案：展開 1.1 秒、停留、慢慢落下
+   else{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.982**dt;p.vy=p.vy*.982**dt+.007*dt;al=1-p.a/3.2}
+   if(al<=0){P.splice(i,1);continue}g.globalCompositeOperation=p.ox!=null?'source-over':'lighter';g.globalAlpha=al*(p.ox!=null?.34+.14*Math.sin(p.a*6+p.tw):.5+.15*Math.sin(p.a*7+p.tw));dot(p.x,p.y,rr*p.s,p.c)}g.globalAlpha=1;
   EVF.r=requestAnimationFrame(step)};
- EVF={el,size,r:0};addEventListener('resize',size);cv.addEventListener('pointerdown',e=>{if(!calm&&!cnt)rocket(e.clientX,Math.min(e.clientY,H*.85))});if(calm){if(cnt)cnt=0;big()}else EVF.r=requestAnimationFrame(step)}
+ EVF={el,size,r:0,P,R};addEventListener('resize',size);cv.addEventListener('pointerdown',e=>{if(!calm&&!cnt&&R.length<5)rocket(e.clientX,Math.min(e.clientY,H*.6))});if(calm){if(cnt)cnt=0;big()}else EVF.r=requestAnimationFrame(step)}
 function evEnd(){if(!EVF)return;cancelAnimationFrame(EVF.r);removeEventListener('resize',EVF.size);EVF.el.remove();const on=EVF.on;EVF=null;if(on)evMap()}
 // 12/31 最後十秒：停在小鎮地圖時自動倒數；元旦第一次到小鎮時自動放一次煙火
 setInterval(()=>{if(!S||!S.student||EVF||FVG||document.hidden||tab!=='town'||!$('#town').classList.contains('tmap')||!$('#ov').classList.contains('hide')||$('#cover'))return;const n=evNow();if(!n)return;const d=new Date();

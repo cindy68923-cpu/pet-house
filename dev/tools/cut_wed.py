@@ -14,7 +14,7 @@ for r,(y0,y1) in enumerate(rows):
     if o[1].stop-o[1].start>250:xs=np.where((~bg)[:round((y1-y0)*.45),o[1]].sum(0)>3)[0];mid.append(o[1].start+(xs[0]+xs[-1])//2)
   for i,o in enumerate(ndimage.find_objects(lb),1): # 頭髮縫隙的白色；臉（牙齒、眼睛）和衣服不動
     m=lb[o]==i;y=(o[0].start+o[0].stop)/2;x=(o[1].start+o[1].stop)/2
-    if m.sum()<12 or bg[o][m].any() or y>(y1-y0)*(.5 if k=='a' else .95) or (y>85 and min(abs(x-c) for c in mid)<88):continue
+    if m.sum()<12 or bg[o][m].any() or y>(y1-y0)*(.5 if k=='a' else .95) or (y>85 and min(abs(x-c) for c in mid)<(88 if k=='a' else 76)):continue
     bg[o]|=m;print('gap',r,o[1].start,o[0].start,int(m.sum()))
   fg=~bg;d=ndimage.distance_transform_edt(np.vstack([fg,np.ones((3,W),bool)]))[:y1-y0];al=np.clip(d/1.5,0,1);wh=np.clip((lo[y0:y1]-200)/55,0,1);al=np.where(d<3,al*(1-.6*wh),al)
   p=Image.fromarray(np.dstack([a[y0:y1],al*255]).astype(np.uint8));fl,_=ndimage.label(fg);obs=sorted([o for o in ndimage.find_objects(fl) if (o[1].stop-o[1].start)>250],key=lambda o:o[1].start);print(len(obs))

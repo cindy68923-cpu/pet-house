@@ -32,8 +32,8 @@ function cpAnGo(id){if(!cpAn(id))return fkOv(id);const k=loG(id).an||0,E=LOAN[id
 function cpNoteGo(id){const i=cpNote(id);if(i<0)return fkOv(id);const m=LONT[id][i],p=loLet(id,m[1]);
  rqStart({n:1,title:`✉️ ${N2NAME[id]}留的紙條`,paper:p,qs:[[m[2],m[3]]],back:()=>fkOv(id),stopTxt:'晚點再看',done:ok=>{if(!ok)return openOv(`<h2>再讀一次吧！</h2><p>紙條還在這裡，看看答案在哪一句。</p><div class="row"><button data-fk="${id}">返回</button><button class="pri" data-cpnote="${id}">再讀一次</button></div>`);
   if(cpNote(id)<0)return fkOv(id);loS(id).nt=fDay();let r;if(m[0]==='w'){const L=cpDry();L.forEach(fWater);r=`<p>🚿 ${N2NAME[id]}幫你澆好了 <b class="num">${L.length}</b> 格作物！</p>`}else r=fkRow(id,fkRnd(),'已經收好了');save();cpDone(id,'<img class="ic" src="icon/mail.webp" alt=""> 讀懂了！',r+cpStar(id,.25)+loZ(m[4]))}})}
-// 婚禮禮服：[圖, 第幾欄]；還沒有圖的人先穿平常的衣服
-const WDS={zhe:['a',0],xiang:['a',1],hai:['a',2]},wdPic=(id,m='n')=>WDS[id]?`<svg viewBox="${WDS[id][1]*210} ${m==='h'?245:0} 210 245" xmlns="http://www.w3.org/2000/svg"><image href="fest/wed_${WDS[id][0]}.webp" width="630" height="490"/></svg>`:npc2Pic(id,m);
+// 婚禮禮服：[圖, 第幾欄]
+const WDS={zhe:['a',0],xiang:['a',1],hai:['a',2],qing:['b',0],kexin:['b',1],annie:['b',2]},wdPic=(id,m='n')=>WDS[id]?`<svg viewBox="${WDS[id][1]*210} ${m==='h'?245:0} 210 245" xmlns="http://www.w3.org/2000/svg"><image href="fest/wed_${WDS[id][0]}.webp" width="630" height="490"/></svg>`:npc2Pic(id,m);
 // ---- 婚禮：1 束豪華花束＋5 題全對 ----
 function cpWedOv(id){if(!cpWed(id))return fkOv(id);const b=(gb().fl_bouquet||0)>0;openOv(`<div class="npcov"><div class="npcp">${npc2Pic(id,'h')}</div><div><h2>💍 舉行婚禮</h2><p>你和${N2NAME[id]}一起走過了好多日子。鎮上的大家都準備好了！</p><p class="sub">${b?'會用掉 1 束豪華花束。5 題全對，婚禮就完成；沒全對可以再試，花束不會不見。':'要先準備 1 束豪華花束，花店賣 40 枚。'}</p></div></div><div class="row"><button data-fk="${id}">再等一下</button>${b?`<button class="pri" data-cpwedgo="${id}">💐 開始婚禮</button>`:'<button class="pri" data-shop-go="flower">💐 去花店</button>'}</div>`)}
 function cpWedGo(id){if(!cpWed(id)||!((gb().fl_bouquet||0)>0))return cpWedOv(id);const E=LOWD[id],bg='fest/bg_wedding',o={fl:'fl_bouquet',wd:1};

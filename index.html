@@ -1608,8 +1608,13 @@ function openScene(id){SCN=id;T=null;const t=$('#town');t.className='room tscn s
 }
 document.addEventListener('click',e=>{const sc=e.target.closest('[data-school]');if(sc){S.area=sc.dataset.school;save();setTab('quiz');return}
  const tg=e.target.closest('[data-tab-go]');if(tg)return setTab(tg.dataset.tabGo);
- if(e.target.closest('[data-drink]')&&SCN==='water'){const pe=$('#spet');if(!pe)return;cool['water'+S.cur]=Date.now();e.target.closest('[data-drink]').disabled=true;pe.querySelector('.flip').style.transform='';pe.style.transition='left 1s';pe.dataset.pose=hasEx(CP())&&stageOf()===2?'walk':'run';const [x,y]=SPOS.water,hd=24*STM(CP())*(isSpr(CP())?1.6:1)*.72*(SP[CP().type]&&SP[CP().type].eo||.22)/1.5;pe.style.left=(46-hd)+'%';
-  setTimeout(()=>{pe.dataset.pose='drink';setTimeout(()=>{pe.dataset.pose=hasEx(CP())&&stageOf()===2?'sitf':'sit';S.h=cl(S.h+5);S.f=cl(S.f+3);save();renderTop();toast(`${S.pet}喝飽水了！飽足 +5、快樂 +3`);const sp=$('#town .spanel span');if(sp)sp.textContent=`${S.pet}喝飽水了，精神很好！`},2800)},1000)}});
+ if(e.target.closest('[data-drink]')&&SCN==='water'){const pe=$('#spet');if(!pe)return;cool['water'+S.cur]=Date.now();e.target.closest('[data-drink]').disabled=true;petDrink(pe)}});
+// 喝水：走到水池左邊 → 前腳搭上池邊、低頭喝 → 下來坐好。DRKW＝各品種低頭圖的半寬（佔圖寬）[成犬,幼犬]，用來算嘴巴和後腳的位置
+const DRKW={beagle:[.37,.335],border:[.34,.31],corgi:[.41,.33],golden:[.34,.3],husky:[.345,.31],kuro:[.38,.315],mix:[.34,.4],samoyed:[.39,.36],shiba:[.37,.335]};
+function petDrink(pe){const p=CP(),ad=stageOf()===2,ex=hasEx(p)&&ad,fl=pe.querySelector('.flip'),sp=$('#town .spanel span'),say=m=>{if(sp)sp.textContent=m},cw=$('#town').clientWidth/100,w=pe.offsetWidth/cw;
+ const q=DRKW[(SP[p.type]||{}).spr]||[.37,.33],hf=ad?q[0]:q[1]*.6,L=w*hf*1.65,mx=51,my=53.6/1.5,gy=61.5/1.5,a=Math.asin(Math.min(.6,(gy-my)/L)),x=mx-L*Math.cos(a)+w*hf*.85,y=gy*1.5;
+ fl.style.transform='';fl.style.transformOrigin=`${50-hf*85}% 99%`;pe.style.transition='left 1.6s linear,top 1.6s linear';pe.dataset.pose=ex?'walk':'run';void pe.offsetWidth;pe.style.left=x+'%';pe.style.top=y+'%';say(`${S.pet}走到水池邊…`);
+ setTimeout(()=>{pe.dataset.pose='drink';fl.style.transform=`rotate(${-a*180/Math.PI}deg)`;say(`${S.pet}正在喝水…`);setTimeout(()=>{fl.style.transform='';pe.dataset.pose=ex?'sitf':'sit';S.h=cl(S.h+5);S.f=cl(S.f+3);save();renderTop();toast(`${S.pet}喝飽水了！飽足 +5、快樂 +3`);say(`${S.pet}喝飽水了，精神很好！`)},3000)},1650)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-svc]');if(!b)return;const v=b.dataset.svc,c=v==='vet'?10:v==='vac'?15:8;if(S.gems<c)return;if(v==='vac'&&CP().vac&&Date.now()-CP().vac<6048e5)return;S.gems-=c;
  if(v==='vac'){CP().vac=Date.now();S.h=cl(S.h+10);S.f=cl(S.f+10);S.c=cl(S.c+10);S.grow+=5;toast(`${S.pet}打完預防針，好勇敢！`)}else
  if(v==='vet'){S.h=Math.max(S.h,60);S.f=Math.max(S.f,60);S.c=Math.max(S.c,60);toast(`${S.pet}檢查完了，很健康！`)}else{S.c=100;S.f=cl(S.f+5);toast(`${S.pet}洗得香噴噴！`)}

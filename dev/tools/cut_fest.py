@@ -7,7 +7,7 @@ import numpy as np
 from scipy import ndimage
 SET={'G81':['fl0','fl1','fl2','fl3','fl4','petal','bee','cup','fly','frog','w0','w1','w2','hook','cat','lamp'],
  'G82':['pump','crow','hen','soup','bread','pie','cheese','corn','grapes','fish','sky0','sky1','sky2','star','bird','pot']}
-HOLE={'cup':250,'lamp':40,'pot':250,'fly':25};GLOW={'fly','sky0','sky1','sky2'}
+HOLE={'cup':250,'lamp':40,'pot':50,'crow':40,'hen':40,'grapes':25,'fly':25};GLOW={'fly'}
 g=sys.argv[1];im=Image.open(f'dev/art/{g}.webp').convert('RGB');a=np.array(im).astype(int);mn=a.min(2)
 ink=mn<225
 def cuts(v): # 找出格子之間的空白中線
@@ -27,6 +27,8 @@ for r in range(4):
       w=(m>=238)&(sat<14)&(A>0);l2,n2=ndimage.label(w)
       for i in range(1,n2+1):
         z=l2==i
+        yy=ndimage.center_of_mass(z)[0];q0=np.where(A.sum(1)>0)[0]
+        if k in('crow','hen') and (yy-q0[0])/(q0[-1]-q0[0])<.78:continue # 只清兩腳之間
         if z.sum()>=HOLE[k]:A[ndimage.binary_dilation(z,iterations=2)&(m>205)&(sat<50)]=0;info+=f' 洞{int(z.sum())}'
     if k in GLOW:
       dark=ndimage.binary_fill_holes(ndimage.binary_closing(m<150 if k=='fly' else m<110,iterations=2)&(R[...,2]<150));solid=(R.max(2)<200)|((R[...,0]>R[...,1]+8)&(sat>25)) if k=='fly' else dark

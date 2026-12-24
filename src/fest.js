@@ -11,7 +11,8 @@ function fvS(){const n=fvNow(),s=S.fv=S.fv||{};s.k=s.k||[0,0,0,0];s.d=s.d||{};s.
 const fvEnd=()=>fDay()+FV1-fSDay();
 function fvBtn(){if(!S.fm)return '';const n=fvNow();if(!n)return '';const s=fvS(),F=FSV[n.s];(new Image()).src=F[2]+'.webp';const dot=s.b.length<3||(s.w&&!s.x);return `<button class="evb fvb" data-fv="home">${F[3]} ${F[0]}${dot?'<em>!</em>':''}</button>`}
 function fvToday(){const n=fvNow(),k=n?0:fvNext(),F=FSV[n?n.s:fSeason(k)];return `<div class="evc"><b>${F[3]} ${F[0]}</b><span>${n?`節日進行中，到 ${fSTxt(fvEnd())} 為止`:`${fSTxt(k)} 開始，還有 ${k-fDay()} 天`}</span><button class="${n?'pri':''}" data-fv="home">${n?'去看看':'節日紀念'}</button></div>`}
-const fvKeep=s=>`<h3 class="fvt">🎖️ 節日徽章</h3><div class="fvk">${FSV.map((F,i)=>`<span class="${s.k[i]?'on':''}"><i>${s.k[i]?F[3]:'？'}</i>${s.k[i]?F[6][0]:F[0]}</span>`).join('')}</div>`;
+const fvBg=i=>`<img src="fest/badge${i}.webp" alt="">`; // 徽章圖（G83，dev/tools/cut_badge.py）
+const fvKeep=s=>`<h3 class="fvt">🎖️ 節日徽章</h3><div class="fvk">${FSV.map((F,i)=>`<span class="${s.k[i]?'on':''}"><i>${s.k[i]?fvBg(i):'？'}</i>${s.k[i]?F[6][0]:F[0]}</span>`).join('')}</div>`;
 const fvMemo=s=>{const L=LOV6.flatMap(id=>(s.d[id]||[]).map(k=>[id,k]));return L.length?`<h3 class="fvt">💗 一起參加過的節日</h3><div class="evo">${L.map(([id,k])=>`<button data-fvm="${id}_${k}">${FSV[k][3]} ${N2NAME[id]}</button>`).join('')}</div>`:''};
 function fvOv(){if(!S.fm)return;const n=fvNow(),s=fvS();if(!n){const k=fvNext(),F=FSV[fSeason(k)];return openOv(`<div class="fvh${fvNt(fSeason(k))}" style="background-image:url(${F[2]}.webp)"><div><small class="en">${F[1]}</small><h2>${F[3]} ${F[0]}</h2><p>${fSTxt(k)} 開始，還有 ${k-fDay()} 天</p></div></div><p class="sub">每一季的第 ${FV0} 到 ${FV1} 天都有節日。</p>${fvKeep(s)}${fvMemo(s)}<div class="row"><button class="pri" data-close>關閉</button></div>`)}
  const F=FSV[n.s],w=s.w;
@@ -28,7 +29,7 @@ function fvBooth(i){const n=fvNow(),s=fvS();if(!n)return fvOver();const F=FSV[n.
  rqStart({n:3,keep:true,title:T,paper:fvPap(b),qs:b[4],back:fvOv,done:ok=>{const t=fvS();if(t.c!==n.c)return fvOver();let c=0,bg=0;
   if(ok<3){if(ok&&t.a[i]!==fDay()){t.a[i]=fDay();c=1;award(1)}else save();return openOv(`<h2>差一點點！</h2><p>答對 ${ok}／3 題，3 題全對才算完成。</p>${c?'<p>先送你 <b class="num">1</b> 枚金幣。</p>':''}<div class="row"><button data-fv="home">返回</button><button class="pri" data-fvb="${i}">再試一次</button></div>`)}
   if(!t.b.includes(i)){t.b.push(i);c=5;if(t.b.length===3&&!t.k[n.s]){t.k[n.s]=1;bg=1}award(5)}save();fvMap();
-  openOv(`<h2>🎉 ${b[0]}完成！</h2><p>3 題全對，得到 <b class="num">${c}</b> 枚金幣！</p>${bg?`<div class="fvk one"><span class="on"><i>${F[3]}</i>${F[6][0]}<small class="en">${F[6][1]}</small></span></div><p>三個攤位都逛完了，得到新的徽章！</p>`:''}${fvTr(b)}<div class="row"><button data-fv="home">返回</button>${fgBtn(n.s,i)}</div>`)}})}
+  openOv(`<h2>🎉 ${b[0]}完成！</h2><p>3 題全對，得到 <b class="num">${c}</b> 枚金幣！</p>${bg?`<div class="fvk one"><span class="on"><i>${fvBg(n.s)}</i>${F[6][0]}<small class="en">${F[6][1]}</small></span></div><p>三個攤位都逛完了，得到新的徽章！</p>`:''}${fvTr(b)}<div class="row"><button data-fv="home">返回</button>${fgBtn(n.s,i)}</div>`)}})}
 // ---- 邀請 ----
 function fvWho(){const n=fvNow(),s=fvS();if(!n)return fvOver();if(s.w)return fvOv();const any=LOV6.some(id=>loF(id)>=FVH);
  openOv(`<h2>💗 想約誰一起去？</h2><p class="sub">${any?'每次節日只能約一位，約好了就不能換人。':`好感度到 ${FVH} 顆心，對方才會答應。先多聊天、送禮，節日還會再來！`}</p><div class="fvl">${LOV6.map(id=>{const f=loF(id),ok=f>=FVH;return `<button data-fvi="${id}" ${ok?'':'disabled'}><span class="npcp">${npc2Pic(id)}</span><b>${N2NAME[id]} ${ok?loMark(id):'🔒'}</b><small>❤ ${fkTxt(f)}／10</small></button>`}).join('')}</div><div class="row"><button data-fv="home">返回</button></div>`)}

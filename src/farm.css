@@ -259,3 +259,6 @@ body.cm.dk #park .phud{top:62px}@media (orientation:landscape) and (max-height:5
 .lkp{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}.lkt{font-weight:700;margin:12px 0 6px;text-align:left}
 .lkr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;width:100%;text-align:left;margin:0 0 6px;padding:8px 12px;border-radius:12px;font-weight:400}.lkr b{font-size:17px}.lkr span{grid-column:1;font-size:14px}.lkr small{grid-column:2;grid-row:1/3;align-self:center;color:var(--mute);font-size:13px}
 #ov:has(#lkq){align-items:flex-start;align-content:flex-start;place-items:start center}#ov:has(#lkq) #box{margin-top:0;margin-bottom:auto}
+/* 老鄰居的身分 */
+.nbh{line-height:1.6}.nbi{margin:8px 0;border:1.5px dashed var(--line);border-radius:14px;padding:8px 12px;text-align:left}.nbi>summary{cursor:pointer;font-weight:700;min-height:28px;line-height:28px}.nbi .fken,.nbb .fken{margin:6px 0;line-height:1.6}.nbz summary{cursor:pointer;color:#b4532a;font-size:15px;min-height:28px;line-height:28px}.nbz{font-size:15px;line-height:1.6}
+.nbb{color:#3b2a20;background:#fff8ec;border:2px solid #f3d9b5;border-radius:14px;padding:8px 14px;margin:12px 0;text-align:left}

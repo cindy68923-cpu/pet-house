@@ -1,5 +1,6 @@
 """G106（4 款壁紙、2 款地板）→ house/{wp1..wp4,fl1,fl2}_{房間0-5}.webp：依每個房間的牆角貼上去的透明圖層（1000×595，疊在 house/r{i}.webp 上面），
 保留原本的光影、門牌、門、窗戶、踢腳板；house/pat_{代號}.webp 是商店裡的樣本圖。頂樓花園和後院沒有牆，不能貼。"""
+import os,sys
 import numpy as np
 from PIL import Image,ImageDraw,ImageFilter
 G=Image.open('dev/art/G106.webp').convert('RGB')
@@ -31,9 +32,11 @@ def warp(tile,W,H,dst,src):
   for x in range(0,W,tile.width):
     for y in range(0,H,tile.height):big.paste(tile,(x,y))
   return big.transform((1000*K,595*K),Image.PERSPECTIVE,coef([(a*K,b*K) for a,b in dst],src),Image.BICUBIC)
+WIN=None # 窗戶的形狀（room_window.py 產生），壁紙要留空
 def poly(ps,keep=()):
   m=Image.new('L',(1000*K,595*K));d=ImageDraw.Draw(m);d.polygon([(a*K,b*K) for a,b in ps],fill=255)
   for x0,y0,x1,y1,r in keep:d.rounded_rectangle((x0*K,y0*K,x1*K,y1*K),r*K,fill=0)
+  if WIN and keep:m.paste(0,(0,0),WIN)
   return m.filter(ImageFilter.GaussianBlur(1.2*K))
 def shade(room,m,blur,lo,hi): # 原圖的明暗
   L=np.array(room.convert('L').resize((1000*K,595*K)).filter(ImageFilter.GaussianBlur(blur*K)),float);s=np.array(m)>200;return np.clip(L/np.median(L[s]),lo,hi)[...,None]
@@ -44,7 +47,8 @@ def save(acc,al,f):
 if __name__=='__main__':
   for k,b in SW.items():cut(*b).resize((160,160),Image.LANCZOS).save(f'house/pat_{k}.webp',quality=88)
   for i,(Lo,Ro,T,l,r,t,b,bl,br,f,fl,fr,fb,keep) in enumerate(R):
-    room=Image.open(f'house/r{i}.webp').convert('RGB')
+    if len(sys.argv)>1 and str(i) not in sys.argv[1:]:continue # 只重做指定的房間：wallpaper.py 1
+    room=Image.open(f'house/r{i}.webp').convert('RGB');w=f'dev/art/room/win{i}.png';WIN=Image.open(w).resize((1000*K,595*K)) if os.path.exists(w) else None
     back=poly([(l,t),(r,t),(r,b),(l,b)],keep);left=poly([(Lo,T),(l,t),(l,b),(Lo,bl)],keep);right=poly([(r,t),(Ro,T),(Ro,br),(r,b)],keep);ceil=poly([(Lo,T),(Ro,T),(r,t),(l,t)],keep)
     allw=Image.fromarray(np.maximum(np.maximum(np.array(back),np.array(left)),np.array(right)));sh=shade(room,allw,5,.72,1.05)
     for k,(tile,s) in P.items():

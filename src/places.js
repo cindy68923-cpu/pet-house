@@ -87,7 +87,7 @@ const VHS=[
 const vhS=()=>S.vh=S.vh||[],vhImg=i=>`<img class="vhp" src="town/vh${i}.webp" alt="">`,vhPap=i=>`<div class="vhn">${vhImg(i)}<div class="fletter wkpaper"><b>HOUSE FOR RENT</b><p>${esc(VHS[i][2])}</p></div></div>`;
 function vhTownHot(){return VHS.map((h,i)=>`<button class="hot" data-vh="${i}" aria-label="${h[0]}" title="${h[0]}" style="${tBox(h[1])}"><span><img class="ic" src="icon/${['home','mail','books'][h[5]||0]}.webp" alt=""> ${h[5]?h[0]:'空屋'}${h[5]===2&&!moMet()?'❗':''}</span></button>`).join('')}
 function vhShow(i){openOv(`<h2><img class="ic" src="icon/home.webp" alt=""> ${VHS[i][0]}</h2>${vhPap(i)}<p class="sub">${VHS[i][3]}</p><p>這裡還沒有人住。說不定哪一天，會有新的鄰居搬進來。</p><div class="row"><button class="pri" data-close>關閉</button></div>`)}
-function vhOpen(i){if(VHS[i][5]===2)return S.fm?fkOv('mo'):moHi();if(VHS[i][5])return psOv();if(vhS().includes(i))return vhShow(i);rqStart({n:2,keep:true,title:`🏠 ${VHS[i][0]}`,paper:vhPap(i),qs:VHS[i][4],back:closeOv,stopTxt:'先離開',done:ok=>{
+function vhOpen(i){if(VHS[i][5]===2)return S.fm?fkOv('mo'):moHi();if(VHS[i][5])return S.fm?psScene():psOv();if(vhS().includes(i))return vhShow(i);rqStart({n:2,keep:true,title:`🏠 ${VHS[i][0]}`,paper:vhPap(i),qs:VHS[i][4],back:closeOv,stopTxt:'先離開',done:ok=>{
  if(ok<2)return openOv(`<h2>再讀一次告示吧！</h2><p>答對 ${ok}／2 題，全部答對才算讀懂。告示會一直貼在門上。</p><div class="row"><button data-close>關閉</button><button class="pri" data-vh="${i}">再讀一次</button></div>`);
  if(!vhS().includes(i)){S.vh.push(i);award(3);toast('讀懂出租告示，得到 3 枚金幣')}vhShow(i)}})}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-vh]');if(b)vhOpen(+b.dataset.vh)});

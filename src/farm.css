@@ -365,3 +365,5 @@ body.cm.dk #park .phud{top:62px}@media (orientation:landscape) and (max-height:5
 /* 才藝比賽舞台：G94（fest/bg_stage.webp），毛孩站在地板的聚光燈上 */
 .tastc{width:min(380px,100%,60vh);aspect-ratio:1.5;background:#c98b5a url(fest/bg_stage.webp) center/cover}.tastc .pet{width:44%!important;bottom:15%!important}
 @media (orientation:landscape) and (max-height:520px){.tastc{width:min(300px,100%,66vh)}}
+/* 郵局裡面：信袋可以點 */
+#town .psbag{position:absolute;left:79%;top:60%;width:20.5%;height:38%;background:none;border:0;box-shadow:none;padding:0;margin:0;min-height:0}

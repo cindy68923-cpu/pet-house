@@ -1,6 +1,6 @@
 /* ===== 週末市集、鎮公所 ===== */
 const N2=['chen','li','su','xiang','kexin','hai','annie','tom','dashan'],N2NAME={chen:'陳大哥',li:'李爺爺',su:'蘇阿姨',xiang:'阿翔',kexin:'可欣',hai:'阿海',annie:'安妮',tom:'Tom',dashan:'大山師傅'};
-const npc2Pic=(id,m='n')=>{if(id==='mo')return PIC['npc_mo_'+m];if(FKNP[id])return PIC['npc_'+FKNP[id]+'_'+m]||PIC['npc_'+FKNP[id]+'_n'];const r=N2.indexOf(id),c={n:0,h:1,a:2}[m];return `<svg viewBox="${c*210} ${r*245} 210 245" xmlns="http://www.w3.org/2000/svg"><image href="farm/npc2.webp" width="630" height="2205"/></svg>`};
+const npc2Pic=(id,m='n')=>{if(id==='mo'||id==='lyra')return PIC['npc_'+id+'_'+m];if(FKNP[id])return PIC['npc_'+FKNP[id]+'_'+m]||PIC['npc_'+FKNP[id]+'_n'];const r=N2.indexOf(id),c={n:0,h:1,a:2}[m];return `<svg viewBox="${c*210} ${r*245} 210 245" xmlns="http://www.w3.org/2000/svg"><image href="farm/npc2.webp" width="630" height="2205"/></svg>`};
 const npc2Full=id=>`<i class="nfull" style="background-position:${N2.indexOf(id)*12.5}% 0"></i>`;
 const MK_LIC=50,MK_FEE=10,MK_GOAL=300;
 const mkSlots=()=>(S.fm.big?8:6)+(hpDid('basket')?1:0),mkMax=()=>(S.fm.stall===2?10:8)+(S.fm.big?2:0)+(hpDid('lucky')?2:0); // big：木工坊做的大攤位

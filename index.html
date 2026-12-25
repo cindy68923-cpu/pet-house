@@ -412,6 +412,7 @@ body.cm #cmhud .pc img.ic{display:inline-block;width:1.3em;height:1.3em;margin:0
 .twsc .twnm{position:absolute;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 8px;padding:3px 8px;background:#fffbf2e6;color:#3b2a20;font-size:14px}.twsc .erh i{font-size:16px}
 .twsc.hit .twp img{animation:erhit .45s}.twsc.miss .twp img{animation:ermiss .45s}
 @media (orientation:landscape) and (max-height:520px){#box .erm.twsc{width:min(100%,46vh);margin-bottom:2px}#box .twsc .twnm{flex-wrap:nowrap;gap:6px;padding:2px 6px;white-space:nowrap}#box .twsc .twnm b{font-size:12px}#box .twsc .erh{gap:1px}#box .twsc .erh i{font-size:9px;margin:0;width:auto;line-height:1}#box .twsc #erhp{flex:none}#box .twsc .twnm b{font-size:11px}#box .twsc .twnm{gap:4px;padding:2px 3px}}
+.swt{width:64px;height:64px;object-fit:cover;border-radius:12px;box-shadow:0 0 0 1px #0002}
 </style>
 <script src="kk.js?v=2" defer></script></head>
 <body>
@@ -848,10 +849,10 @@ const IT=[
 ['frame','掛畫','🖼️',10,'wall','both',13,{},'掛在牆上'],
 ['clock','時鐘','🕰️',8,'wall','both',10,{},'掛在牆上'],
 ['shelf','壁架','shelf',8,'wall','both',22,{},'掛在牆上'],
-['wp1','薄荷綠壁紙','wp:#cfe9dc',12,'theme','both',0,{wall:'#cfe9dc'},'換牆壁顏色（買一次，可到背包套用到任何房間）'],
-['wp2','天空藍壁紙','wp:#cfe0f2',12,'theme','both',0,{wall:'#cfe0f2'},'換牆壁顏色'],
-['wp3','奶油黃壁紙','wp:#f8ecc0',12,'theme','both',0,{wall:'#f8ecc0'},'換牆壁顏色'],
-['fl1','深色木地板','fl:#8f5f3b',12,'theme','both',0,{fl:'#8f5f3b',fl2:'#835535'},'換地板'],
+['wp1','薄荷葉壁紙','sw:wp1',12,'theme','both',0,{wall:'#cfe9dc'},'換壁紙（買一次，可到背包套用到任何房間）'],
+['wp2','藍天白雲壁紙','sw:wp2',12,'theme','both',0,{wall:'#cfe0f2'},'換壁紙'],
+['wp3','奶油條紋壁紙','sw:wp3',12,'theme','both',0,{wall:'#f8ecc0'},'換壁紙'],
+['fl1','深色木地板','sw:fl1',12,'theme','both',0,{fl:'#8f5f3b',fl2:'#835535'},'換地板'],
 ['hairball','化毛膏','🧪',4,'health','cat',0,{c:10,f:5,g:1,hb:1},'幫助排出毛球（長毛貓會吐毛球）：清潔 +10'],
 ['deworm','驅蟲藥','💊',6,'health','both',0,{h:5,f:5,c:5,g:3},'定期驅蟲：三項 +5、成長 +3'],
 ['fishoil','魚油','fishoil',5,'health','both',0,{h:5,f:5,g:3},'營養品：成長 +3'],
@@ -951,11 +952,12 @@ const IT=[
 ['r_bask_green','小葵的野餐籃','i_r_bask_green',0,'deco','both',14,{},'小葵好感度滿 5 顆心的專屬獎勵'],
 ['r_bask_floral','春枝奶奶的野餐籃','i_r_bask_floral',0,'deco','both',14,{},'春枝奶奶好感度滿 5 顆心的專屬獎勵'],
 ['r_frame','小鎮合照相框','i_r_frame',0,'wall','both',13,{},'第一位 NPC 好感度滿 10 顆心的專屬獎勵'],
-['fl2','灰白磁磚','fl:#cfcac4',12,'theme','both',0,{fl:'#d6d1cb',fl2:'#bdb7b0'},'換地板']
+['fl2','灰白磁磚','sw:fl2',12,'theme','both',0,{fl:'#d6d1cb',fl2:'#bdb7b0'},'換地板'],
+['wp4','星空壁紙','sw:wp4',12,'theme','both',0,{wall:'#6d6796'},'換壁紙']
 ].map(a=>({id:a[0],name:a[1],pic:a[2],price:a[3],cat:a[4],for:a[5],size:a[6],ef:a[7],desc:a[8]}));
 const ITM=Object.fromEntries(IT.map(i=>[i.id,i]));['brush','toothbrush','clipper','dryer','scoop'].forEach(k=>ITM[k].perm=1);
 
-const SHOPTABS=[['food','食物'],['health','保健'],['clean','清潔'],['toy','玩具'],['gear','外出'],['wear','穿搭'],['collar','項圈'],['furn','寵物家具'],['deco','居家裝飾'],['wall','牆面']];
+const SHOPTABS=[['food','食物'],['health','保健'],['clean','清潔'],['toy','玩具'],['gear','外出'],['wear','穿搭'],['collar','項圈'],['furn','寵物家具'],['deco','居家裝飾'],['wall','牆面'],['theme','壁紙地板']];
 const WEAR={cap:'head',bow:'neck',bandana:'neck',tag:'neck',sweater:'body',tee:'body',raincoat:'body'};
 /* ===== 圖 ===== */
 const gemSVG=()=>`<svg viewBox="0 0 32 32"><image href="items/coin.webp" x="0" y="0" width="32" height="32"/></svg>`;
@@ -1160,6 +1162,7 @@ function npcGrant(id){const st=npcSt(id),out=[];S.nrw=S.nrw||{};if(st.f>=5&&!S.n
  const SZ={doghouse:26,fence:30,catbed3:20,catbed2:20,box4:24,feeder:12,tv:26,desk:22,aquarium:20,beanbag:18,piano:24,guitar:9,hoop:8,game:11,cactus:8,sunflower:9,teddy:10,books:9,window:16,poster:12,catposter:12,dogposter:12,sofa:30,frame:12,clock:9,worldmap:16,dart:10,plant:13,flamp:11,rug:36,curtain:28,shelf:22,bookshelf:22,bowl:11,waterbowl:11,fountain:13,litterbox:22,cattree:20,scratcher:16,catbed:20,dogbed:22,box:18,box2:20,box3:15,catbed4:18,catbed5:20,coolmat:22,warmmat:20,tunnel:24,stairs:16,hammock:20,catstep:18};Object.entries(SZ).forEach(([id,n])=>{if(ITM[id])ITM[id].size=n});
  ITM.catbed4.for='cat';ITM.tbrush.perm=1;}
 function picHTML(p){
+ if(p.startsWith('sw:')||p.startsWith('sr:'))return `<img class="swt" src="house/${p[1]==='w'?'pat_':'r'}${p.slice(3)}.webp" alt="">`;
  if(p.startsWith('wp:')||p.startsWith('fl:')){const c=p.slice(3);return `<svg viewBox="0 0 60 60"><rect x="6" y="6" width="48" height="48" rx="10" fill="${c}" stroke="#0002"/></svg>`}
  return PIC[p]||`<span>${p}</span>`;
 }
@@ -1294,11 +1297,16 @@ function crowd(p,x,y){return S.pets.some(o=>o!==p&&(o.r||0)===(p.r||0)&&PP[o.id]
 function freeSpot(p){let best=null,bd=-1;for(let k=0;k<16;k++){const x=12+Math.random()*76,y=72+Math.random()*22;if(!crowd(p,x,y))return{x,y};let d=99;S.pets.forEach(o=>{if(o!==p&&(o.r||0)===(p.r||0)&&PP[o.id])d=Math.min(d,Math.abs(PP[o.id].x-x))});if(d>bd){bd=d;best={x,y}}}return best}
 const pos=p=>PP[p.id]||(PP[p.id]=Object.assign({},freeSpot(p)));let petPos={x:50,y:82};
 const RIMG=[[76,92],[76,92],[79,93],[79,93],[81,93.5],[81,93.5],[84,95],[44,68]];
+// 壁紙和地板：記在房間的 wp、fp（''＝原色）；舊存檔只有顏色，照顏色找回來。只有 0–5 號房間有牆
+const TH_OK=i=>i<6;
+function rmTh(r,i,k){if(!r||!TH_OK(i))return '';const w=k==='wp',v=w?r.wp:r.fp;if(v!==undefined)return ITM[v]?v:'';const c=w?r.wall:r.fl;if(!c||c===ROOMDEF[i][w?1:2])return '';const t=IT.find(x=>x.cat==='theme'&&(w?x.ef.wall:x.ef.fl)===c);return t?t.id:''}
+function thPut(id){if(!TH_OK(S.ri))return false;const r=CR();if(id==='def'){Object.assign(S,{wall:RD()[1],fl:RD()[2],fl2:RD()[3]});r.wp='';r.fp=''}else{const e=ITM[id].ef,i=S.ri;if(r.wp===undefined)r.wp=rmTh(r,i,'wp');if(r.fp===undefined)r.fp=rmTh(r,i,'fp');Object.assign(S,e);if(e.wall)r.wp=id;else r.fp=id}return true}
+const rmBg=i=>[rmTh(RM(i),i,'fp'),rmTh(RM(i),i,'wp')].filter(Boolean).map(t=>`url(house/${t}_${i}.webp),`).join('')+`url(house/r${i}.webp)`;
 function roomGeo(i){const [F0,F1]=RIMG[i]||[60,100],hs=(F1-F0)/.36;return {t:F0-.62*hs,hs,wh:F0/.6}}
 const STF=()=>$('#stf')||room,STW=()=>$('#stw')||room;
 function stageV(){const st=$('#stf');return st&&st.offsetWidth?st.offsetHeight/st.offsetWidth*100:75}
 function renderRoom(){
- room.style.setProperty('--wall',S.wall);room.style.setProperty('--fl',S.fl);room.style.setProperty('--fl2',S.fl2);{const g=roomGeo(S.ri);room.classList.add('img');room.style.backgroundImage=`url(house/r${S.ri}.webp)`;room.style.setProperty('--t',g.t+'%');room.style.setProperty('--hs',g.hs+'%');room.style.setProperty('--wh',g.wh+'%')}
+ room.style.setProperty('--wall',S.wall);room.style.setProperty('--fl',S.fl);room.style.setProperty('--fl2',S.fl2);{const g=roomGeo(S.ri);room.classList.add('img');room.style.backgroundImage=rmBg(S.ri);room.style.setProperty('--t',g.t+'%');room.style.setProperty('--hs',g.hs+'%');room.style.setProperty('--wh',g.wh+'%')}
  room.querySelectorAll('.it,.pet,.door').forEach(e=>e.remove());
  S.placed.slice().sort((a,b)=>a.y-b.y).forEach(p=>{const d=ITM[p.id];if(!d)return;const e=document.createElement('div');e.className='it';e.dataset.u=p.u;
   e.style.cssText=`left:${p.x}%;top:${p.y}%;width:${d.size*.82}cqw;z-index:${d.cat==='wall'?1:Math.round(p.y*4)};`+(PIC[d.pic]?'':`font-size:${d.size*.74}cqw;width:auto`);
@@ -1919,7 +1927,7 @@ const lockTxt=id=>{const [t,n]=PLOCK[id];return t==='p'?`通過 ${n} 個單元�
 const BRK=['dog','cat_diandian','dog_beagle','cat_wazi','dog_corgi','cat_miaomiao','dog_kuro','cat_huihui','dog_golden','cat_amao','dog_border','cat_jiejie','dog_samoyed','cat_weiwei','dog_husky','cat_lianlian','cat_jiumi','cat_xiaohu','cat_meixin','cat_odin','cat_white'];
 const TLV={tort_sulcata:6,tort_leopard:10,tort_star:14,tort_aldabra:18,tort_radiated:22};
 const breedLv=k=>TLV[k]?TLV[k]:(k==='cat'||k==='dog_mix')?1:BRK.indexOf(k)<0?99:BRK.indexOf(k)+2;
-const ILVT={2:'catfood dogfood poopbag paperball ball mouse yarn scratcher chew',3:'wand rope treat bone shampoo clipper toothbrush col4',4:'carrier deworm vitsnack harness cushion plant',5:'can dcan frisbee roller holeball rug clock col5',6:'cattree fishwand laser catnip hairball window',7:'duck snuffle bottle tunnel fence shelf col1',8:'fishoil silvervine puzzle coolmat catbench frame',9:'tower boxtunnel stairs teddy poster fishkick col2',10:'box2 books catposter dogposter spray',11:'sofa doghouse dclock wp1 dryer',12:'catbed2 catshelf fl1 cactus col7',13:'catbed5 catstep worldmap sunflower col8',14:'fountain curtain dart wp2',15:'box3 hammock table fl2 col3',16:'catbed3 beanbag flamp col6',17:'cattower hoop wp3 col9',18:'catbed4 catbubble desk',19:'box4 bookshelf guitar',20:'feeder game',21:'aquarium tv',22:'piano'};
+const ILVT={2:'catfood dogfood poopbag paperball ball mouse yarn scratcher chew',3:'wand rope treat bone shampoo clipper toothbrush col4',4:'carrier deworm vitsnack harness cushion plant',5:'can dcan frisbee roller holeball rug clock col5',6:'cattree fishwand laser catnip hairball window',7:'duck snuffle bottle tunnel fence shelf col1',8:'fishoil silvervine puzzle coolmat catbench frame',9:'tower boxtunnel stairs teddy poster fishkick col2',10:'box2 books catposter dogposter spray',11:'sofa doghouse dclock wp1 dryer',12:'catbed2 catshelf fl1 cactus col7',13:'catbed5 catstep worldmap sunflower col8',14:'fountain curtain dart wp2',15:'box3 hammock table fl2 col3',16:'catbed3 beanbag flamp col6',17:'cattower hoop wp3 col9',18:'catbed4 catbubble desk',19:'box4 bookshelf guitar wp4',20:'feeder game',21:'aquarium tv',22:'piano'};
 const ILV={};for(const l in ILVT)ILVT[l].split(' ').forEach(k=>ILV[k]=+l);
 const itemLv=id=>ILV[id]||1;
 function unlockedSet(){const u=[];for(const id in PLOCK)if(placeOpen(id))u.push('p:'+id);const L=HLV();for(const k in SP)if(!SP[k].off&&breedLv(k)<=L)u.push('b:'+k);for(let l=2;l<=L&&ILVT[l];l++)u.push('i:'+l);return u}
@@ -2168,7 +2176,7 @@ function renderView0(){
  if(tab==='bag'){const cons=Object.entries(S.inv).filter(([k,n])=>n>0&&ITM[k]);
   const toys=IT.filter(i=>S.own[i.id]&&(['toy','gear','collar','wear'].includes(i.cat)||i.perm));
   v.innerHTML=`<h2>背包</h2><p class="sub">食物和清潔用品可以直接使用；家具按「放進房間」。</p>${cons.length?`<div class="grid">${cons.map(([k,n])=>{const d=ITM[k],f=['furn','wall','deco'].includes(d.cat);return `<div class="card"><div class="pic">${picHTML(d.pic)}</div><b>${d.name}</b><small class="num">x${n}</small>${['poopbag'].includes(k)?'<small>散步時自動使用</small>':`<button class="pri" data-${f?'place':'use'}="${k}">${f?'放進房間':'使用'}</button>`}</div>`}).join('')}</div>`:'<p class="empty">背包空空的，去答題賺金幣吧！</p>'}
-  <h2 style="margin-top:16px;font-size:17px">壁紙與地板（套用到：${esc(CR().name)}）</h2><div class="grid">${[['def','房間原色','wp:'+RD()[1],{wall:RD()[1],fl:RD()[2],fl2:RD()[3]}],...IT.filter(i=>i.cat==='theme'&&S.own[i.id]).map(i=>[i.id,i.name,i.pic,i.ef])].map(t=>`<div class="card"><div class="pic">${picHTML(t[2])}</div><b>${t[1]}</b><button data-theme="${t[0]}">套用</button></div>`).join('')}</div>
+  <h2 style="margin-top:16px;font-size:17px">壁紙與地板${TH_OK(S.ri)?`（套用到：${esc(CR().name)}）`:''}</h2>${TH_OK(S.ri)?`<div class="grid">${[['def','房間原色','sr:'+S.ri],...IT.filter(i=>i.cat==='theme'&&S.own[i.id]).map(i=>[i.id,i.name,i.pic])].map(t=>{const on=t[0]==='def'?!rmTh(CR(),S.ri,'wp')&&!rmTh(CR(),S.ri,'fp'):t[0]===rmTh(CR(),S.ri,'wp')||t[0]===rmTh(CR(),S.ri,'fp');return `<div class="card"><div class="pic">${picHTML(t[2])}</div><b>${t[1]}</b><button data-theme="${t[0]}" ${on?'disabled':''}>${on?'使用中':'套用'}</button></div>`}).join('')}</div>`:`<p class="sub">${esc(CR().name)}沒有牆壁可以貼。先切換到其他房間，再回來套用。</p>`}
   ${toys.length?`<h2 style="margin-top:16px;font-size:17px">玩具與用品</h2><div class="grid">${toys.map(d=>{const L=durLeft(d.id);return `<div class="card"><div class="pic">${picHTML(d.pic)}</div><b>${d.name}</b>${L!==null?`<small class="num" style="color:${L<=3?'var(--bad)':'var(--mute)'}">還能${d.id==='scoop'?'用':'玩'} ${L}／${TDUR[d.id]} 次</small>`:''}</div>`}).join('')}</div>`:''}`;return}
  if(tab==='card'){const r=S.rec,tc=Object.values(r).reduce((s,x)=>s+x[0],0),tw=Object.values(r).reduce((s,x)=>s+x[1],0);
   const d=new Date(),ds=`${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
@@ -2189,9 +2197,9 @@ $('#view').addEventListener('click',e=>{
  const st=e.target.closest('[data-st]');if(st){renderView.st=st.dataset.st;return renderView()}
  const m=e.target.closest('[data-m]');if(m)return startQuiz(m.dataset.m);
  const b=e.target.closest('[data-buy]');if(b){const d=ITM[b.dataset.buy],cost=pr(d);if(S.gems<cost||itemLv(d.id)>HLV())return;S.gems-=cost;
-  if(['toy','gear','wear','collar'].includes(d.cat)||d.perm){S.own[d.id]=1;if(TDUR[d.id]){S.dur=S.dur||{};S.dur[d.id]=TDUR[d.id]}}else if(d.cat==='theme'){S.own[d.id]=1;Object.assign(S,d.ef)}else S.inv[d.id]=(S.inv[d.id]||0)+1;
-  save();renderAll();toast(`買到 ${d.name}！`+(['furn','wall','deco'].includes(d.cat)?'到背包放進房間吧':''));return}
- const th=e.target.closest('[data-theme]');if(th){const id=th.dataset.theme,ef=id==='def'?{wall:RD()[1],fl:RD()[2],fl2:RD()[3]}:ITM[id].ef;Object.assign(S,ef);save();renderAll();toast(`${CR().name}換好了！`);return}
+  if(['toy','gear','wear','collar'].includes(d.cat)||d.perm){S.own[d.id]=1;if(TDUR[d.id]){S.dur=S.dur||{};S.dur[d.id]=TDUR[d.id]}}else if(d.cat==='theme'){S.own[d.id]=1;thPut(d.id)}else S.inv[d.id]=(S.inv[d.id]||0)+1;
+  save();renderAll();toast(`買到 ${d.name}！`+(['furn','wall','deco'].includes(d.cat)?'到背包放進房間吧':d.cat==='theme'?(TH_OK(S.ri)?`${CR().name}換好了，其他房間到背包套用`:'到有牆壁的房間，再從背包套用'):''));return}
+ const th=e.target.closest('[data-theme]');if(th){thPut(th.dataset.theme);save();renderAll();toast(`${CR().name}換好了！`);return}
  const u=e.target.closest('[data-use]');if(u)return useItem(u.dataset.use);
  const p=e.target.closest('[data-place]');if(p){try{const id=p.dataset.place,d=ITM[id];if(!(S.inv[id]>0))return toast('背包裡已經沒有了');if(!Number.isFinite(S.uid))S.uid=Date.now()%1e7;S.inv[id]--;const nu=S.uid++;CR().placed.push({u:nu,id,x:20+Math.random()*60,y:d.cat==='wall'?30+Math.random()*12:72+Math.random()*20});save();
   renderAll();if(document.body.classList.contains('cm'))setTab('room');

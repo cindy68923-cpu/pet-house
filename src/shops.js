@@ -14,7 +14,7 @@ hai:['fl_sunflower','br_bagel','d_juice',"Sunflowers always face the sun, just l
 annie:['fl_tulip','br_croissant','d_salad',"Tulips are so cheerful! I have a croissant on Sundays. I make cakes all day, so I'd rather eat a fresh cauliflower salad."],
 tom:['fl_daisy','br_toast','d_fries',"My mum grows daisies at home. I miss buttered toast, and I can never say no to sweet potato fries."],
 dashan:['fl_tulip','br_baguette','d_rolls',"There are always tulips on my table. After a hard day, I want a long baguette and some cabbage rolls."]};
-const gb=()=>S.gb=S.gb||{},gfPic=(id,cls='gfp')=>`<img class="${cls}" src="shops/${id}.webp" alt="">`,gfAdd=(id,n)=>{const b=gb();b[id]=(b[id]||0)+n;if(b[id]<=0)delete b[id]},gfList=t=>Object.keys(GF).filter(k=>gb()[k]>0&&(!t||k.startsWith(t)));
+const gb=()=>S.gb=S.gb||{},gfPic=(id,cls='gfp')=>`<img class="${cls}" src="shops/${id}.webp?v=2" alt="">`,gfAdd=(id,n)=>{const b=gb();b[id]=(b[id]||0)+n;if(b[id]<=0)delete b[id]},gfList=t=>Object.keys(GF).filter(k=>gb()[k]>0&&(!t||k.startsWith(t)));
 // ---- 共用：閱讀後答題 ----
 var RQ=null; // {title,paper,qs:[[問題,[正解,錯,錯]]…],n,back,done(ok)}
 function rqStart(o){RQ=Object.assign({i:0,ok:0},o);RQ.qs=(o.keep?o.qs.slice():shuf(o.qs.slice())).slice(0,o.n);rqAsk()}

@@ -31,7 +31,7 @@ function lkShow(){const el=$('#lkres'),i=$('#lkq');if(!el||!i)return;const s=i.v
  if(!h)h=`<p class="empty">找不到「${esc(s.trim())}」。${/[\u3400-\u9fff]/.test(r.q)?'換一個意思相近的說法試試看。':r.near.length?'':`這個字不在遊戲的 ${ALL.length.toLocaleString()} 個單字裡，或是拼字有錯。`}</p>${r.near.length?`<p class="lkt">你要找的是不是：</p>${r.near.map(lkRow).join('')}`:''}`;
  el.innerHTML=h}
 function lkOv(q){openOv(`<h2><img class="ic" src="icon/find.webp" alt=""> 查單字</h2><input id="lkq" class="lkq" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="40" placeholder="輸入英文或中文" aria-label="輸入英文單字或中文意思"><div id="lkres" aria-live="polite"></div><div class="row"><button data-close>關閉</button></div>`);const i=$('#lkq');i.value=q||'';lkShow();if(!q)i.focus()}
-const lkBtn=()=>`<button class="lkbtn" data-lk><img class="ic" src="icon/find.webp" alt=""> 查單字<small>輸入英文或中文，看意思和在哪一級、哪個單元</small></button>`;
+const lkBtn=()=>`<button class="lkbtn erbtn" data-lk><span class="qbic"><img src="icon/find.webp" alt=""></span><span>查單字<small>輸入英文或中文，看意思和在哪個單元</small></span></button>`;
 document.addEventListener('input',e=>{if(e.target.id==='lkq'){clearTimeout(LKT);LKT=setTimeout(lkShow,120)}});
 document.addEventListener('keydown',e=>{if(e.target.id==='lkq'&&e.key==='Enter'&&!e.isComposing){clearTimeout(LKT);lkShow();e.target.blur()}});
 document.addEventListener('click',e=>{let b;if(e.target.closest('[data-lk]'))return lkOv();if(b=e.target.closest('[data-lkw]')){$('#lkq').value=b.dataset.lkw;lkShow();const x=$('#box');if(x)x.scrollTop=0;return}

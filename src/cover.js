@@ -7,7 +7,7 @@ function coverShow(old,go){coverOff();const c=document.createElement('div');c.id
  c.innerHTML=`<div class="cvbg"></div><div class="cvtop"><h1 class="cvt"><span>字語大陸</span><i>：</i><span class="cvt2">開拓者</span></h1><p class="cven" lang="en">Lexia: The Pioneers</p>
  <form class="cvf">${old?`<p class="cvhi">歡迎回來，<b>${esc(S.student)}</b>！</p>`:`<label for="wn">你的名字</label><input id="wn" maxlength="20" autocomplete="off" placeholder="請輸入名字" value="${esc(CVN)}"><div class="fb" id="cvw" role="alert"></div>`}
  <button class="pri" id="cvgo" type="submit">${old?'繼續遊戲':'開始遊戲'}</button>${old?'':'<button type="button" class="cvld" data-ld>📂 讀取存檔</button>'}</form></div>
- <div class="cvby">製作人　${AUTHOR.replace(/^by /,'')}</div>`;
+ <div class="cvby">製作人　${AUTHOR.replace(/^by /,'')}<small>© Cindy，請勿複製或改作</small></div>`;
  document.body.appendChild(c);
  c.querySelector('form').onsubmit=e=>{e.preventDefault();if(old){coverOff();return go()}
   const n=$('#wn').value.trim();if(!n){$('#cvw').textContent='請先輸入你的名字';$('#wn').focus();return}

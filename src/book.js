@@ -1,6 +1,6 @@
 /* ===== 圖鑑、稱號徽章 =====
    S.wc={單字:答對次數（最多 5）}：1 次 ★、3 次 ★★、5 次 ★★★；S.dx={c:{作物_星等:1},o:{礦石:1},f:{化石編號:1}}；稱號記在 S.titles（和舊稱號共用） */
-function wcAdd(en){if(!S||!en)return;const w=wcS(),n=w[en]||0;if(n<5){w[en]=n+1;WCD=null}}
+function wcAdd(en){if(!S||!en)return;const w=wcS(),n=w[en]||0;if(n<5){rvAdd(en);w[en]=n+1;WCD=null}}
 var WCD=null; // 統計快取
 const wcS=()=>{if(!S.wc){S.wc={};for(const k in S.known||{})S.wc[k]=1}return S.wc},wStar=n=>n>=5?3:n>=3?2:n>=1?1:0;
 // 各等級：[單字數,收集,三星]；總計放在 0

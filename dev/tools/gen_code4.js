@@ -1,0 +1,50 @@
+/* 產生 src/code4.js 裡的固定資料（K4D 字典、K4K 欄位、K4T 範本）。
+   ⚠️ PV4 上線之後不能再執行：資料一變，學生存的代碼就讀不出來。留著只是記錄當初怎麼做的。
+   用法：node dev/tools/gen_code4.js 常數.json 存檔樣本資料夾 */
+const fs=require('fs'),path=require('path'),C=JSON.parse(fs.readFileSync(process.argv[2])),dir=process.argv[3];
+let x=77;const R=n=>{x=(x*1103515245+12345)%2147483648;return Math.floor(x/65536)%n},P=p=>R(100)<p,pick=a=>a[R(a.length)];
+const lastD=20850,day=n=>lastD-n,ds=n=>{const t=new Date(day(n)*864e5);return t.getUTCFullYear()+'-'+(t.getUTCMonth()+1)+'-'+t.getUTCDate()};
+const F18=C.FOLK.slice(0,16);
+// k＝玩了多久（0 新手～1 全部玩遍）
+function mk(k,units,seed){const D=Math.round(3+k*110),O={},on=a=>k>=a;let last=(lastD*1440+700)*6e4;
+ const o={student:'王小明',pets:[],cur:0,gems:20+R(80)+Math.round(k*300),inv:{},own:{},rooms:[],ri:0,hl:Math.round(k*8),last,rec:{},gemTotal:Math.round(60+units*18+k*2500),born:last-D*864e5+36e5*3,stgv:1,titles:{},breeds:[],dx:{c:{},o:{},f:{}},ev:{y:2026,q:[],a:{}},daily:{date:ds(0),words:[],n:{spell:R(4),review:R(2)*5,care:R(2),play:R(2)},got:{},box:false},hero:pick(['m','f']),lv:1+Math.floor(units/40),un:units%40};
+ const nm=['奶茶','麻糬','小黑','Lucky','Coco'],ty=['cat_xiaohu','dog_corgi','tort_star','cat','dog_mix'];const np=1+Math.round(k*3);for(let i=0;i<np;i++){const p={id:i+1,type:ty[i],name:nm[i],h:60+R(40),f:55+R(45),c:60+R(40),grow:i<np-1||k>.3?120+R(80):20+R(20),r:ty[i].startsWith('tort')?7:i===1&&on(.5)?1:0,bond:i===0?60+R(40):20+R(60)};if(p.grow>=120)p.minS=2;if(on(.4)&&i<2){p.dr={head:'cap',neck:'bow'}}if(P(20))p.col='col3';o.pets.push(p);}if(k>.6)o.breeds.push('dog');
+ for(const r of ['match','spell','sent','gram','e2z','z2e','listen','dlg'])if(k>.1||R(2)){const a=Math.round(units*1.6+R(40));o.rec[r]=[a,Math.round(a*.15)]}
+ const nr=1+Math.min(5,Math.round(k*5)),fur=C.ITM.filter(i=>/bed|mat|box|cat[tsbcp]|desk|sofa|rug|plant|lamp|shelf|table|poster|window|clock|bowl|fountain|feeder|litterbox|tunnel|tower/.test(i));for(let i=0;i<nr;i++){const d=C.ROOM[i],m={name:d[0],wall:d[1],fl:d[2],fl2:d[3],placed:[]};const n=i===0?2+Math.round(k*7):R(6);for(let j=0;j<n;j++)m.placed.push({id:i===0&&j<2?['litterbox','waterbowl'][j]:pick(fur),x:15+R(70),y:P(20)?30+R(12):70+R(25)});if(m.placed.some(q=>/waterbowl|fountain/.test(q.id)))m.wl=20+R(80);if(k>.5&&P(40))m.wp='wp'+(1+R(12));if(k>.7&&P(30))m.fp='fl1';o.rooms.push(m)}
+ if(on(.45))o.yard={name:'後院',wall:'#cfe9b0',fl:'#8cc06e',fl2:'#7fb362',placed:[{id:'thide',x:70,y:80}]};
+ for(const i of ['milk','catfood','dogfood','can','dcan','treat','bone','litter','shampoo','tfeed'])if(P(45))o.inv[i]=1+R(5);for(const i of ['wand','yarn','brush','carrier','ball','scoop','clipper','toothbrush','leash'])if(P(20+k*50))o.own[i]=1;if(on(.4)){o.own.cap=1;o.own.bow=1;o.dur={wand:8,yarn:5}}if(P(k*90)){o.inv[pick(fur)]=1;o.inv[pick(fur)]=1}
+ for(const t of C.TTL){const [a,b]=t.split(':');if(R(5)<k*6-b*1.4)o.titles[t]=1}for(let i=0;i<6;i++)if(P(k*70))o.titles[C.BTTL[i]]=1;for(const t of C.HTTL)if(P(k*30))o.titles[t]=1;o.title=Object.keys(o.titles)[0]||undefined;if(!o.title)delete o.title;
+ o.unl=[];o.cnt={ftp:0};for(const c of ['catplay','fktalk','fkgift','npc','harvest','mksold','ore','fish','train','wk','help','cook','fruit','order'])if(P(30+k*70))o.cnt[c]=1+Math.round(k*(5+R(60)));
+ if(units>1){o.lastDone=ds(R(3));o.streak=1+R(5);o.bestStreak=o.streak+R(8)}if(on(.1))o.lastBk=last-(1+R(4000))*6e4;o.pfail=P(50)?{['1_'+R(20)]:1}:{};if(P(60))o.plc={lv:1+R(3),date:last-D*864e5+36e5*4,res:[3,2,1]};
+ // 農場
+ const np2=on(.3)?20:12,sn=Math.floor(D/21)%4,cr=[0,1].map(i=>sn*2+i),plots=[];for(let i=0;i<np2;i++)plots.push(i<2+k*20?P(82)?{s:2,c:pick(cr),t:pick(['1','1','2','3','g']),g:R(5),lw:day(R(3)?0:1),pd:day(2+R(5)),se:Math.floor(D/21)}:{s:1}:{s:0});
+ const fm=o.fm={plots,seeds:{},bag:{},qa:[Math.round(units*3+k*200),Math.round(units*.4+k*30)],up:{d:P(50)?day(0):0,n:R(3)},since:day(D),d0:day(D),wxd:day(0),fr:{}};
+ for(const c of cr)for(const t of ['1','2','3','g'])if(P(t==='1'?70:k*45))fm.seeds[c+'_'+t]=1+R(6);for(let c=0;c<12;c++)for(const t of ['1','2','3','g'])if(P(k*(t==='g'?12:28)))fm.bag[c+'_'+t]=1+R(7);for(const q in fm.bag)o.dx.c[q]=1;for(let c=0;c<12;c++)for(const t of ['1','2','3'])if(P(k*50))o.dx.c[c+'_'+t]=1;
+ if(P(k*80))fm.mach=1;if(P(k*90))fm.lic=1;if(on(.4)){fm.stall=1+R(2);fm.big=1;fm.goal=[Math.floor(D/21),120+R(200)];fm.mk={d:day(3),items:{},n:8,max:10,sold:12,coins:80,cur:null,closed:1}}if(on(.6))fm.gh=[0,1,2,3].map(()=>P(70)?{s:2,c:R(8),t:'2',g:R(3),lw:day(0),pd:day(3),se:Math.floor(D/21)}:{s:1});if(P(60))fm.tv={d:day(0),ok:1};if(P(k*60))fm.po={inn:Math.floor((lastD+3)/7),wk:Math.floor((lastD+3)/7)*1};
+ for(const f of F18)if(P(25+k*80)){const v=Math.min(40,Math.round(k*36*(40+R(70))/100+R(4)))/4,e={f:v,t:day(R(4)),g:P(60)?day(R(6)):0,lk:[]};for(let q=0;q<3;q++)if(P(k*60))e.lk.push(pick([0,1,2,3,4,5,6,7,8,9]));if(P(k*50))e.lx=[C.GFV[f][R(3)]];if(v>=5)e.r5=1;if(v>=10)e.r10=1;e.rg=v>=10?4:v>=7?3:v>=5?2:v>=3?1:0;if(!e.rg)delete e.rg;if(v>=10)e.rw=Math.floor(lastD/7);fm.fr[f]=e}
+ o.npc={};for(const n of C.NPC)if(P(25+k*75)){const v=Math.min(40,Math.round(k*30*(40+R(70))/100+R(3)))/4;o.npc[n]={f:v,d:P(50)?ds(R(5)):'',m:1};if(v>=5)(o.nrw=o.nrw||{})[n]=1}
+ if(on(.2)){fm.or={t:[0,1,2,3,4,5].map(i=>i<1+k*5?{c:8+i%4,g:P(60)?6:R(6),lw:day(R(3)),pk:P(50)?day(R(5)):0}:null),free:0};o.wk={w:R(12),s:R(8),job:P(30)?{k:'field',d:day(1),n:2}:null}}
+ o.hp={d:day(0),j:P(k*70)?{mouse:1}:{}};if(on(.3)){o.br=1;o.mn={pk:1,lv:1+Math.round(k*2),ore:{cu:R(9),ag:R(6),au:R(4),gm:R(3)},fo:[R(3),R(3),R(2),R(2)],d:day(R(2)),got:['1o0','1o1','1o3','1b','2o0'].slice(0,R(6)),tp:Math.round(k*3),tc:Math.round(k*3),st:R(4)};for(const q of ['cu','ag','au','gm'])if(P(70))o.dx.o[q]=1}
+ if(on(.2)){o.fs={rod:1,bait:R(6),d:day(R(2)),n:R(9),bag:{},got:{}};C.FISH.forEach((f,i)=>{if(P(k*75)){o.fs.got[f]=[1+R(9),10+R(60)];if(P(40))o.fs.bag[f]=1+R(3)}});for(let i=0;i<4;i++)if(P(k*80))o.dx.f[i]=1}
+ if(on(.2)){o.gb={};for(const g of [...C.SHQ,...C.RCP])if(P(k*35))o.gb[g]=1+R(3);o.rc={};for(const g of C.RCP)if(P(k*70))o.rc[g]=1+R(3);o.tr={d:day(R(4)),t:R(2),c:[0,1,2,3,4,5,6,7].filter(()=>P(k*60)),w:1};o.lb={d:day(R(4)),r:[0,1,2,3,4,5,6,7,8,9,10,11,12,13].filter(()=>P(k*60))};o.mu={};for(const m of C.mu)if(P(k*65))o.mu[m]=day(R(40))}
+ if(on(.3)){o.dt={k:[0,1,2,3,4,5,6,7,8].slice(0,Math.round(k*9)),d:day(R(9))};if(k>=1){o.dt.k.push(9);o.dt.f=day(5)}o.tw=[Math.round(k*10),Math.round(k*7),Math.round(k*3),0,0];o.tl={d:day(R(5)),p:R(3),m:[R(9),R(6),R(4)],l:R(3)};o.ps={d:day(R(5)),n:R(4),k:Math.round(k*30),l:R(3)};o.vh=[0,1,2].slice(0,R(4))}
+ if(on(.35)){o.fv={c:Math.floor(D/21),b:[0,1,2],a:{},p:[0,1],g:{'0_0':3,'0_1':2,'0_2':3},k:[0,1,2,3].slice(0,Math.round(k*4)),d:{zhe:[0]}};if(P(50)){o.fv.w='zhe';o.fv.x=1}}
+ if(on(.3)){o.lov={};for(const q of C.LOV)if(P(k*85))o.lov[q]={n:Math.min(4,1+R(4)),d:day(R(9))};if(k>.7){const q=pick(C.LOV);o.lov.sp=q;o.lov[q]={n:4,d:day(30),e:'l',r:[0,1,2],s:day(30),v:4.5,wk:Math.floor((lastD+3)/7),dt:[0,1,2,3],nt:day(2),vg:1,an:1};o.titles['l_'+q]=1}}
+ if(P(k*70)){o.ddone={jh1:4,jh2:5};o.gdone={};for(let i=0;i<6;i++)o.gdone['jh'+(i+1)]=5}if(P(40)){o.garea='jh';o.area='word'}
+ if(units){o.er={k:Math.round(units*.4),d:day(0),n:R(6)};o.rv={d:day(0),n:R(11),c:R(9),g:10,k:Math.round(units*3*k)};o.plog=P(50)?[{lv:o.lv,u:o.un,t:last-R(90)*6e4,s:'19/20'}]:undefined;if(!o.plog)delete o.plog}
+ return [o,units,seed]}
+const T=[mk(0,0,3),mk(.12,5,5),mk(.35,18,7),mk(.55,45,11),mk(.8,80,13),mk(1,140,17)];
+// 欄位、字典
+const K={},DS=new Set(),W=new Set(C.L3),WILD=new Set(['fm.fr','npc','lov','inv','own','dur','titles','nrw','gb','rc','mu','fm.seeds','fm.bag','dx.c','dx.o','dx.f','fs.bag','cnt','deck','vh']);
+const add=(p,ks)=>{const a=K[p]=K[p]||[];ks.forEach(k=>{if(!a.includes(k))a.push(k)})},SK=new Set(['known','wc','pass','deck','uid','last','plog_']);
+const walk=(o,p)=>{if(Array.isArray(o))o.forEach(v=>walk(v,p+'[]'));else if(o&&typeof o==='object'){add(p,Object.keys(o).filter(k=>!(p===''&&SK.has(k))&&!(p==='rooms[].placed[]'&&k==='u')&&!(p==='yard.placed[]'&&k==='u')));for(const k in o){if(p===''&&SK.has(k))continue;walk(o[k],WILD.has(p)?p+'.*':(p?p+'.':'')+k)}}else if(typeof o==='string'&&!/^\d{4}-|\/|^[01]*$/.test(o)&&!W.has(o)&&!/^(student|pets\[\]\.name|.*\.m)$/.test(p))DS.add(o)};
+const q4=[];for(let c=0;c<12;c++)for(const t of ['1','2','3','g'])q4.push(c+'_'+t);
+const titles=[...C.TTL,...C.HTTL,...C.BTTL,...C.LOV.map(k=>'l_'+k)];
+add('inv',C.ITM);add('own',C.ITM);add('dur',C.TDUR);add('titles',titles);add('fm.fr',C.FOLK);add('npc',C.NPC);add('nrw',[...C.NPC,'frame']);add('fm.seeds',q4);add('fm.bag',q4);add('dx.c',q4);add('dx.o',['cu','ag','au','gm']);add('fs.bag',C.FISH);add('fs.got',C.FISH);add('gb',[...C.SHQ,...C.RCP,'fl_vow','fl_lux']);add('rc',C.RCP);add('mu',C.mu);add('lov',['sp',...C.LOV,'lyra']);
+T.forEach(t=>walk(t[0],''));const files=dir?fs.readdirSync(dir).filter(f=>f.endsWith('.json')).sort():[];files.forEach(f=>walk(JSON.parse(fs.readFileSync(path.join(dir,f))),''));
+[...C.ITM,...C.SP,...titles,...C.FOLK,...C.NPC,...C.FISH,...C.wall,...C.WKJ].forEach(v=>DS.add(v));C.ROOM.forEach(r=>r.slice(0,4).forEach(v=>typeof v==='string'&&DS.add(v)));
+const DI=[...DS].filter(v=>v.length<24&&v!=='測試'&&!/^Mochi/.test(v)).slice(0,1024),NC=[...new Set([...('陳林黃張李王吳劉蔡楊許鄭謝郭洪曾邱廖賴徐周葉蘇莊江呂何蕭羅高潘簡朱鍾游詹胡施沈余趙盧梁顏柯翁魏孫戴范方宋鄧杜傅侯曹薛丁卓馬董唐藍蔣石古紀姚連馮歐程湯田康姜汪白鄒尤巫黎涂龔嚴韓袁金童陸夏柳邵錢伍倪溫于譚駱熊任甘秦顧毛章史官萬俞雷粘饒張婷雅怡君佳宜欣穎淑芬美惠玲志明俊傑建宏家豪冠宇承恩柏翰彥廷宥品妍詠晴子涵思妤宜蓁語彤羽芯睿哲軒瑋晟皓宸佑丞奕安樂心筱珮詩琪萱馨庭瑜婕如儀靜雯薇琳慧嘉文凱翔偉倫仁德銘昌聖賢育誠信元智勝博鈞辰澤浩楷諺紹昱祥瑞芷郁若允希沛昕甯寧筠雨茵可米豆豆花咪喵喵汪球糖布丁奶茶麻糬黑白橘灰胖虎小大乖寶貝皮蛋餅乾巧克力可樂芝麻湯圓柚子栗年糕吐司年寶妞弟妹哥姐仔阿旺財福來吉龜殼綠石頭慢吞星月雲雪天空海')].concat([...C.zh]))].slice(0,512).join('');
+const B=Math.ceil(Math.log2(DI.length));
+const js=`const K4D=${JSON.stringify(DI)},K4K=${JSON.stringify(K)},K4T=${JSON.stringify(T)},K4C={B:${B},N:${JSON.stringify(NC)},DI:new Map(K4D.map((v,i)=>[v,i]))};`;
+const f=path.join(__dirname,'../../src/code4.js');let t=fs.readFileSync(f,'utf8');const i=t.indexOf('/*K4DATA*/')+10,j=t.indexOf('/*K4END*/');fs.writeFileSync(f,t.slice(0,i)+'\n'+js+'\n'+t.slice(j));
+console.log('字典',DI.length,'範本',JSON.stringify(T).length,'欄位',Object.keys(K).length,'共',js.length);

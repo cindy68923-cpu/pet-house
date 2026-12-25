@@ -2018,18 +2018,23 @@ const NPF=id=>id==='girl'?'qing':id==='trainer'?'zhe':id; // 委託代號 → �
 const npcDone=id=>npcSt(id).d===dkey();
 const npcOpen=id=>placeOpen(NPCS[id].place);
 // 委託的題目跟著學生在學校選的級別和單元（Cindy 決定）：3 個字來自目前的單元、2 個來自同一級；林老師考這一級已經學會的字
-function npcWords(id){const lv=curLv(),un=shuf(pool().slice()),al=shuf((byLv[lv]||[]).slice()),kn=id==='teacher'?al.filter(w=>(S.known||{})[w.en]):[];
- const seen=new Set(),out=[],add=(L,n)=>{for(const w of L){if(out.length>=n)return;if(seen.has(w.zh)||seen.has(w.en))continue;seen.add(w.zh);seen.add(w.en);out.push(w)}};
- if(kn.length>=5)add(kn,5);else{add(un,3);add(al,5)}return shuf(out)}
+// 學過的字：自己按過「會了」、通過單元測驗，或答對過 3 次以上（猜對一兩次不算）。委託、農場、市集、礦坑、釣魚都從這裡出題，不會考還沒學到的單元
+const lrnt=w=>(!!(S.known||{})[w.en]||((S.wc||{})[w.en]||0)>=3)&&!lrDup().has(w);
+// 同一個拼字在好幾個級別都有、意思不同時，只算最前面那個，不考還沒學過的意思
+let LRD=null;const lrDup=()=>{if(!LRD){LRD=new Set();const s=new Set();LVS.forEach(l=>byLv[l].forEach(w=>{if(s.has(w.en))LRD.add(w);s.add(w.en)}))}return LRD};
+// 先用目前級別學過的字，不到 40 個再加前面的級別；總共不到 10 個（剛開始）就加目前這個單元的字
+function lrnPool(){const lv=curLv(),O=LVS.filter(l=>l<=lv).reverse().concat(LVS.filter(l=>l>lv));let L=[];for(const l of O){if(L.length>=40)break;L=L.concat((byLv[l]||[]).filter(lrnt))}if(L.length<10)L=L.concat(pool().filter(w=>!L.includes(w)));return L}
+let LRR=[];const lrnPick=()=>{const L=lrnPool(),A=L.filter(w=>!LRR.includes(w.en)),B=A.length?A:L,w=B[Math.random()*B.length|0];LRR.push(w.en);while(LRR.length>Math.min(12,L.length>>1))LRR.shift();return w};
+function npcWords(){const seen=new Set(),out=[],add=(L,n)=>{for(const w of shuf(L.slice())){if(out.length>=n)return;if(seen.has(w.zh)||seen.has(w.en))continue;seen.add(w.zh);seen.add(w.en);out.push(w)}};add(lrnPool(),5);add(pool(),5);return shuf(out)}
 // 5 題：看英選中 1、看中選英 2、句子填空 2；教甄、GRE（SLV）全部考句子。沒有合適例句的字會改考看中選英
-function npcQs(id){const L=npcWords(id),T=SLV(curLv())?['s','s','s','s','s']:['e','z','z','s','s'],n=T.filter(x=>x==='s').length,q=[];
+function npcQs(id){const L=npcWords(),T=SLV(curLv())?['s','s','s','s','s']:['e','z','z','s','s'],n=T.filter(x=>x==='s').length,q=[];
  const H=L.filter(w=>ptSent(w)).slice(0,n),R=L.filter(w=>!H.includes(w)),O=T.filter(x=>x!=='s');H.forEach(w=>q.push([w,'s']));R.forEach((w,i)=>q.push([w,O[i]||'z']));return shuf(q).map(([w,m])=>qMk(w,m))}
 function npcBtn(id){if(!npcOpen(id))return '';const d=npcDone(id);return `<button class="npcb" data-npc="${id}" aria-label="${NPCS[id].name}">${PIC['npc_'+id+(d?'_h':'_n')]}<span>${d?'謝謝你！':'<img class="ic" src="icon/chat.webp" alt="">委託'}</span></button>`}
 let NQ=null;
 const rwHTML=L=>L.map(k=>`<div class="rwgot"><div class="pic">${picHTML(ITM[k].pic)}</div><div><b><img class="ic" src="icon/gift.webp" alt=""> 得到專屬獎勵：${ITM[k].name}</b><br><small>${ITM[k].desc.split('：')[1]||'到背包把它放進房間吧！'}</small></div></div>`).join('');
 function heartsHTML(f){f=Math.min(10,Math.max(0,f||0));let h='';for(let i=0;i<10;i++){const r=Math.max(0,Math.min(1,f-i));h+=r>=1?'❤️':r<=0?'🤍':`<span class="hq">🤍<span style="width:${r*100}%">❤️</span></span>`}return h+`<small class="hqn">（${Number.isInteger(f)?f:f.toFixed(2).replace(/0$/,'')}／10）</small>`}
 function npcOv(id){const gotR=npcGrant(id);const n=NPCS[id],st=npcSt(id),d=npcDone(id),hearts=heartsHTML(st.f);
- openOv(`<div class="npcov"><div class="npcp">${PIC['npc_'+id+(d?'_h':'_n')]}</div><div><h2>${n.name}</h2>${nbHome(id)}<p class="sub">好感度 ${hearts}</p>${NREW[id]?`<p class="rwp"><span class="pic">${picHTML(ITM[NREW[id]].pic)}</span>滿 5 顆心送：${ITM[NREW[id]].name}${(S.nrw||{})[id]?' <img class="ic" src="icon/check.webp" alt="">已獲得':''}</p>`:''}<p class="rwp"><span class="pic">${picHTML(ITM.r_frame.pic)}</span>滿 10 顆心送：${ITM.r_frame.name}${(S.nrw||{}).frame?' <img class="ic" src="icon/check.webp" alt="">已獲得':'（全鎮限一個）'}</p>${rwHTML(gotR)}<div class="bubble">${d?'今天的委託已經完成囉，謝謝你！明天再來找我吧！':n.hi}</div>${d?'':`<p class="sub">題目級別：${LN(curLv())}・單元 ${curUn()+1}（跟著你在學校選的級別和單元）</p>`}</div></div>${nbIntro(id)}
+ openOv(`<div class="npcov"><div class="npcp">${PIC['npc_'+id+(d?'_h':'_n')]}</div><div><h2>${n.name}</h2>${nbHome(id)}<p class="sub">好感度 ${hearts}</p>${NREW[id]?`<p class="rwp"><span class="pic">${picHTML(ITM[NREW[id]].pic)}</span>滿 5 顆心送：${ITM[NREW[id]].name}${(S.nrw||{})[id]?' <img class="ic" src="icon/check.webp" alt="">已獲得':''}</p>`:''}<p class="rwp"><span class="pic">${picHTML(ITM.r_frame.pic)}</span>滿 10 顆心送：${ITM.r_frame.name}${(S.nrw||{}).frame?' <img class="ic" src="icon/check.webp" alt="">已獲得':'（全鎮限一個）'}</p>${rwHTML(gotR)}<div class="bubble">${d?'今天的委託已經完成囉，謝謝你！明天再來找我吧！':n.hi}</div>${d?'':`<p class="sub">題目從你學過的單字出（剛開始就從學校現在的單元出）</p>`}</div></div>${nbIntro(id)}
  <div class="row"><button data-close>${d?'關閉':'下次再說'}</button>${S.fm?`<button data-fk="${NPF(id)}"><img class="ic" src="icon/chat.webp" alt=""> 聊天、送禮</button>`:''}${d?'':`<button class="pri" data-npcgo="${id}">接受委託（5 題）</button>`}</div>`)}
 function npcStart(id){const qs=npcQs(id);if(qs.length<4)return toast('題目不夠，先去學校學幾個單字吧！');NQ={id,qs,i:0,ok:0,lock:false};npcQ()}
 function npcQ(){const Q=NQ.qs[NQ.i],n=NPCS[NQ.id];
@@ -2159,19 +2164,19 @@ function passCard(){const L=(S.plog||[]).filter(x=>{const d=new Date(x.t);return
  return `<table><tr><th>今天通過的單元</th><th class="n">分數</th><th class="n">時間</th></tr>${L.length?L.map(x=>`<tr><td>${LN(x.lv)}・單元 ${x.u+1}</td><td class="n num">${x.s}</td><td class="n num">${f(x.t)}</td></tr>`).join(''):'<tr><td colspan="3" style="color:var(--mute)">今天還沒有通過單元過關測驗</td></tr>'}<tr><th>累積通過</th><th class="n num" colspan="2">${all} 個單元・小屋 Lv.${HLV()}</th></tr></table>`}
 /* ===== 單字複習區 ===== */
 const AUD={},AUDLOAD={};window.AUDSET=o=>Object.assign(AUD,o);
-/* 發音：1–6 級用 aud/ 的錄音檔。先用 SND.clip（和背景音樂同一套）播；音樂那套不能用時才用備用播放器 AUDP，第一次點畫面時先播一段無聲解鎖，
+/* 發音：全部單字都有 aud/ 的錄音檔。先用 SND.clip（和背景音樂同一套）播；音樂那套不能用時才用備用播放器 AUDP，第一次點畫面時先播一段無聲解鎖，
    手機才不會擋下「載入完才播放」的錄音而改用內建語音；AUDN 是最新一次的編號，連點時舊的那次直接作廢。 */
 const AUDP=new Audio();let AUDN=0,AUDU=false;
 function audUnlock(){if(AUDU||navigator.audioSession)return;AUDU=true;try{AUDP.src='data:audio/wav;base64,UklGRsQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YaAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA';const q=AUDP.play();if(q)q.catch(()=>{if(!AUDN)AUDU=false})}catch(e){AUDU=false}}
 ['touchend','click'].forEach(n=>document.addEventListener(n,audUnlock,true));
-// 沒有錄音檔的字：固定挑比較自然的美式女聲，不讓裝置隨便選
+// 錄音讀不到時的備用語音：固定挑比較自然的美式女聲，不讓裝置隨便選
 const TTSV=['Samantha','Ava','Allison','Google US English','Microsoft Aria','Microsoft Jenny','Microsoft Zira'];
 function ttsVoice(){const L=speechSynthesis.getVoices().filter(v=>/^en[-_]US/i.test(v.lang));for(const n of TTSV){const v=L.find(x=>x.name.startsWith(n));if(v)return v}return null}
 try{speechSynthesis.getVoices()}catch(e){}
 function ttsSpeak(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.9;const vo=ttsVoice();if(vo)u.voice=vo;AUDP.pause();SND.hush();u.onend=u.onerror=()=>setTimeout(SND.up,200);if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel();speechSynthesis.resume();speechSynthesis.speak(u)}catch(e){toast('這台裝置不支援發音')}}
-function audKey(t){const v=ALL.find(x=>x.en===t);if(!v||v.o>6)return null;const L=byLvO[v.o],i=L.indexOf(v),an=Math.max(1,Math.floor(L.length/ASIZE));return v.lv+'_g'+Math.floor(Math.min(Math.floor(i/ASIZE),an-1)/4)}
+function audKey(t){const v=ALL.find(x=>x.en===t);if(!v)return null;const L=byLvO[v.o],i=L.indexOf(v);if(v.o>6)return 'x'+v.o+'_'+Math.floor(i/100);const an=Math.max(1,Math.floor(L.length/ASIZE));return v.lv+'_g'+Math.floor(Math.min(Math.floor(i/ASIZE),an-1)/4)}
 function audPlay(t){const b=AUD[t];if(!b)return false;const n=AUDN;try{try{speechSynthesis.cancel()}catch(e){}if(SND.clip(b,()=>{if(n===AUDN)ttsSpeak(t)},()=>{if(n===AUDN)audEl(t,b,n)})){AUDP.pause();return true}return audEl(t,b,n)}catch(e){return false}}
-function audEl(t,b,n){try{AUDP.src='data:audio/mpeg;base64,'+b;AUDP.play().catch(e=>{if(n===AUDN&&e.name!=='AbortError')ttsSpeak(t)});return true}catch(e){return false}}
+function audEl(t,b,n){try{AUDP.src='data:audio/'+(b.startsWith('AAAA')?'mp4':'mpeg')+';base64,'+b;AUDP.play().catch(e=>{if(n===AUDN&&e.name!=='AbortError')ttsSpeak(t)});return true}catch(e){return false}}
 function speak(t){const n=++AUDN;if(audPlay(t))return;const k=audKey(t);if(!k)return ttsSpeak(t);
  if(!AUDLOAD[k]){AUDLOAD[k]=new Promise(r=>{const sc=document.createElement('script');sc.src='aud/'+k+'.js';sc.onload=()=>r(true);sc.onerror=()=>{delete AUDLOAD[k];r(false)};document.head.appendChild(sc)})}
  Promise.resolve(AUDLOAD[k]).then(ok=>{if(n!==AUDN)return;if(!ok||!audPlay(t))ttsSpeak(t)})}
@@ -2460,7 +2465,7 @@ function fmNav(){if(!S.fm||NAV.some(n=>n[0]==='farm'))return;NAV.splice(1,0,['fa
 function fmLetter(zh){const nm=esc(S.student||'friend'),nw=!passN();openOv(`<h2><img class="ic" src="icon/mail.webp" alt=""> 鎮公所寄來一封信</h2><div class="fletter">${zh?`<p>親愛的 ${nm}：</p><p>${nw?'歡迎來到我們的小鎮！希望你和毛孩會喜歡這裡的新生活。':'謝謝你住在我們的小鎮！看到你把毛孩照顧得這麼好，大家都很開心。'}</p><p>你家旁邊有一塊老農地，已經好多年沒有人用了。你願意在那裡種種蔬菜嗎？從今天起，這塊農地就是你的了！</p><p>有需要幫忙的話，歡迎到鎮公所找我們。</p><p style="text-align:right">鎮公所 敬上</p>`:`<p>Dear ${nm},</p><p>${nw?'Welcome to our town! We hope you and your pet will enjoy your new life here.':'Thank you for living in our town! Everyone is happy to see you take such good care of your pets.'}</p><p>There is an old farm next to your house. Nobody has used it for many years. Would you like to grow some vegetables there? From today, the farm is yours!</p><p>If you need any help, please come to the Town Hall.</p><p style="text-align:right">Best wishes,<br>The Town Hall</p>`}</div><p class="sub"><img class="ic" src="icon/gift.webp" alt="">隨信附上：${CROPS[fKc(Object.keys(S.fm.seeds)[0])][1]}種子 ×3。選單多了「<img class="ic" src="icon/sprout.webp" alt="">農場」。</p><div class="row"><button data-fletter="${zh?0:1}">${zh?'看英文':'看不懂？看中文'}</button><button class="pri" data-fgo>去農場看看</button></div>`)}
 // ---- 題目 ----
 function fWords(lv){const L=byLv[lv]||byLv[curLv()];return L}
-function fMakeQ(lv){const L=fWords(lv),w=L[Math.random()*L.length|0],m=Math.random()<.5?'e2z':'z2e',zs=new Set([w.zh]),es=new Set([w.en]),o=[w];for(const v of shuf(L)){if(o.length===4)break;if(zs.has(v.zh)||es.has(v.en)||zhHit(v.zh,w.zh))continue;zs.add(v.zh);es.add(v.en);o.push(v)}return {w,m,ops:shuf(o)}}
+function fMakeQ(lv){const own=lv===curLv(),w=own?lrnPick():(L0=>L0[Math.random()*L0.length|0])(fWords(lv)),L=own?byLv[w.lv]||fWords(lv):fWords(lv),m=Math.random()<.5?'e2z':'z2e',zs=new Set([w.zh]),es=new Set([w.en]),o=[w];for(const v of shuf(L)){if(o.length===4)break;if(zs.has(v.zh)||es.has(v.en)||zhHit(v.zh,w.zh))continue;zs.add(v.zh);es.add(v.en);o.push(v)}return {w,m,ops:shuf(o)}}
 function fqStart(o){FQ=Object.assign({i:0,ok:0,lv:curLv()},o);fqShow()}
 function fqShow(){const q=FQ.cur=fMakeQ(FQ.lv);openOv(`<div class="fqh">${FQ.pic||''}<div><h2>${FQ.title}</h2><p class="sub">${FQ.sub?FQ.sub(FQ):''}</p></div></div>
  <div class="q" style="text-align:center;font-size:${q.m==='e2z'?'30px':'26px'};margin:10px 0 4px">${q.m==='e2z'?esc(q.w.disp||q.w.en):esc(q.w.zh)}</div><p class="sub" style="text-align:center">${q.m==='e2z'?'這個字是什麼意思？':'英文是哪一個？'}</p>
@@ -3159,8 +3164,8 @@ function fiRoll(b){const f=fiS(),se=fSeason(),r=Math.random;
 function fiPull(){if(!FI)return;if(FI.st!=='bite'){fiStop();fiDraw();return toast('太早拉了！等浮標往下沉、出現 ❗ 再拉')}
  const f=fiS(),b=FI.b;fiStop();f.n++;if(b)f.bait--;const id=fiRoll(b);save();fiDraw();
  if(JUNK[id]){award(1);return openOv(`<div style="text-align:center">${fiPic(id,'fipic big')}<h2>釣到${JUNK[id][0]}了……</h2><p class="en" style="font-size:20px">${JUNK[id][1]}</p><p class="sub">把垃圾撿起來，河水就更乾淨了。得到 1 枚金幣！</p>${fiLeftP()}</div><div class="row"><button class="pri" data-close>${fiLeft()>0?'繼續釣魚':'好'}</button></div>`)}
- const F=FISH[id],rk=F[3],need=[0,1,2,2,5][rk],nx=nxLv();
- fqStart({bad:0,lv:rk>2&&nx?nx:curLv(),title:rk===4?'<img class="ic" src="icon/crown.webp" alt="">有什麼金光閃閃的東西！':rk===3?'💪 好大的力氣！是稀有的魚！':'<img class="ic" src="icon/rod.webp" alt="">魚上鉤了！',sub:q=>`答對 ${q.ok}／${need} 題・再答錯 ${2-q.bad} 題就會跑掉`,pic:'<img class="fqpic" src="fish/bob1.webp" alt="" style="object-fit:contain">',stopTxt:'放牠走',each:(ok,q)=>{if(!ok)q.bad++;return !(q.ok>=need||q.bad>=2)},stop:()=>fiOn()&&fiDraw(),end:q=>q.ok>=need?fiGet(id):fiAway(rk)})}
+ const F=FISH[id],rk=F[3],need=[0,1,2,3,5][rk];
+ fqStart({bad:0,lv:curLv(),title:rk===4?'<img class="ic" src="icon/crown.webp" alt="">有什麼金光閃閃的東西！':rk===3?'💪 好大的力氣！是稀有的魚！':'<img class="ic" src="icon/rod.webp" alt="">魚上鉤了！',sub:q=>`答對 ${q.ok}／${need} 題・再答錯 ${2-q.bad} 題就會跑掉`,pic:'<img class="fqpic" src="fish/bob1.webp" alt="" style="object-fit:contain">',stopTxt:'放牠走',each:(ok,q)=>{if(!ok)q.bad++;return !(q.ok>=need||q.bad>=2)},stop:()=>fiOn()&&fiDraw(),end:q=>q.ok>=need?fiGet(id):fiAway(rk)})}
 function fiAway(rk){openOv(`<div style="text-align:center"><img class="fipic big" src="fish/bob0.webp" alt=""><h2>${rk===4?'金光慢慢沉進水裡……':'魚跑掉了……'}</h2><p class="sub">${rk===4?'下次一定要抓住機會！':'下次再加油！'}</p>${fiLeftP()}</div><div class="row"><button class="pri" data-close>好</button></div>`);if(fiOn())fiDraw()}
 function fiGet(id){const f=fiS(),F=FISH[id],[a,b]=F[5],cm=Math.round((a+(b-a)*Math.pow(Math.random(),1.4))*(b<20?10:1))/(b<20?10:1),g=f.got[id]||[0,0],nw=!g[0],rec=!nw&&cm>g[1];
  f.got[id]=[g[0]+1,Math.max(g[1],cm)];S.cnt=S.cnt||{};S.cnt.fish=(S.cnt.fish||0)+1;if(id==='king'){f.kg=mkSeasonAbs();award(FI_KING)}else f.bag[id]=(f.bag[id]||0)+1;save();

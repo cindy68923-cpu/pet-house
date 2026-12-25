@@ -429,6 +429,8 @@ body.cm #cmhud .pc img.ic{display:inline-block;width:1.3em;height:1.3em;margin:0
 #town.tmap .hot>span{flex:none}
 
 .lyp{text-align:center;line-height:0}.lyp svg{height:130px;width:auto}
+
+.npq{text-align:center;font-size:28px;font-weight:700;margin:10px 0}.npq.st{font-size:20px;font-weight:600;line-height:1.6}
 </style>
 <script src="kk.js?v=2" defer></script></head>
 <body>
@@ -1987,54 +1989,51 @@ function nextGoals(){const g=[];const lp=Object.keys(PLOCK).filter(id=>!placeOpe
 /* ===== NPC 委託 ===== */
 const NATL={"W":1254,"H":732,"p":{"teacher_n":[0,0,162,240],"teacher_h":[209,0,183,240],"owner_n":[418,0,170,240],"owner_h":[627,0,178,240],"vet_n":[836,0,161,240],"vet_h":[1045,0,169,240],"groomer_n":[0,244,169,240],"groomer_h":[209,244,205,240],"uncle_n":[418,244,175,240],"uncle_h":[627,244,175,240],"trainer_n":[836,244,179,240],"trainer_h":[1045,244,186,240],"kid_n":[0,488,180,240],"kid_h":[209,488,168,240],"girl_n":[418,488,144,240],"girl_h":[627,488,144,240],"granny_n":[836,488,159,240],"granny_h":[1045,488,185,240]}};Object.entries(NATL.p).forEach(([k,[x,y,w,h]])=>{PIC['npc_'+k]=`<svg viewBox="${x} ${y} ${w} ${h}" xmlns="http://www.w3.org/2000/svg"><image href="town/npc.webp" width="${NATL.W}" height="${NATL.H}"/></svg>`});
 ['trainer','girl'].forEach((k,r)=>['n','h','a'].forEach((m,c)=>{PIC[`npc_${k}_${m}`]=`<svg viewBox="${c*210} ${r*245} 210 245" xmlns="http://www.w3.org/2000/svg"><image href="town/npc3.webp" width="630" height="490"/></svg>`}));
-const NTH={"owner":["bowl","food","toy","ball","box","bag","bottle","brush","soap","towel","blanket","basket","price","cheap","expensive","sell","buy","pay","money","store","shop","coin","dollar","receipt","discount","sale","cost","pack","package","order","deliver","customer","item"],"vet":["doctor","nurse","sick","ill","medicine","hurt","pain","fever","cough","healthy","health","hospital","ear","eye","nose","tooth","mouth","leg","tail","heart","body","check","injury","wound","temperature","weight","patient","cure","disease","virus"],"groomer":["wash","clean","dirty","hair","comb","brush","bath","shower","soap","towel","dry","wet","cut","nail","smell","beautiful","pretty","cute","ribbon","mirror","fur","style","neat"],"trainer":["sit","stand","run","jump","catch","throw","ball","wait","stay","come","follow","fast","slow","practice","exercise","strong","smart","lesson","reward","whistle","rule","behave","habit","obey","command"],"nb":["park","walk","tree","flower","grass","bird","weather","sunny","rainy","cloudy","wind","morning","evening","bench","friend","neighbor","smile","happy","lovely","bicycle","kite","picnic","lake","river","quiet","noisy","pet","puppy","butterfly"]};
 const NPCS={
- teacher:{name:'林老師（英文老師）',place:'school',hi:'今天也要好好複習喔！我從你學過的單字出 5 題，考考你記得多少。',ok:'太棒了！學過的字都還記得，繼續保持！',ng:'有幾個字忘記了沒關係，複習一下，再來挑戰！'},
- owner:{name:'老吳（用品店老闆）',place:'shop',hi:'哎呀，新到的貨單上都是英文，我看得一頭霧水。可以幫我看看這幾個字嗎？',ok:'謝啦！這下我知道貨要怎麼擺了！',ng:'嗯……好像有幾個不太對，再幫我看看吧！'},
- vet:{name:'沈醫師（獸醫）',place:'vet',hi:'有外國飼主帶毛孩來看診，病歷上寫的是英文，幫我確認這幾個字的意思好嗎？',ok:'謝謝你！這樣我就能好好幫毛孩看診了。',ng:'還有幾個字不太確定，我們再一起看看。'},
- groomer:{name:'小蔓（寵物美容師）',place:'salon',hi:'外國客人用英文留言預約美容，你可以幫我看看他們寫了什麼嗎？',ok:'太好了，我知道客人想要什麼服務了！',ng:'好像還有點看不懂，再麻煩你一次喔！'},
- trainer:{name:'阿哲（寵物訓練師）',place:'train',hi:'我想用英文口令訓練狗狗，你可以陪我複習這些字嗎？',ok:'很好！口令都記熟了，狗狗一定學得很快！',ng:'口令還不太熟，再一起練習吧！'},
+ teacher:{name:'林老師（英文老師）',place:'school',hi:'今天也要好好複習喔！我從你正在學的級別出 5 題，考考你記得多少。',ok:'太棒了！學過的字都還記得，繼續保持！',ng:'有幾個字忘記了沒關係，複習一下，再來挑戰！'},
+ owner:{name:'老吳（用品店老闆）',place:'shop',hi:'哎呀，廠商寄來一本厚厚的英文目錄，我看得一頭霧水。可以幫我看看嗎？',ok:'謝啦！這下我終於看懂目錄了！',ng:'嗯……好像有幾個不太對，再幫我看看吧！'},
+ vet:{name:'沈醫師（獸醫）',place:'vet',hi:'我在讀一篇國外的英文文章，想多學一點照顧毛孩的方法，陪我把不懂的地方弄清楚好嗎？',ok:'謝謝你！這篇文章我總算讀懂了。',ng:'還有幾個字不太確定，我們再一起看看。'},
+ groomer:{name:'小蔓（寵物美容師）',place:'salon',hi:'外國客人用英文留了好長一封留言，你可以幫我看看嗎？',ok:'太好了，這樣我就知道怎麼回信了！',ng:'好像還有點看不懂，再麻煩你一次喔！'},
+ trainer:{name:'阿哲（寵物訓練師）',place:'train',hi:'我在看一本英文的訓練手冊，有些地方卡住了，你可以陪我讀嗎？',ok:'很好！手冊讀懂了，今天的訓練一定很順利！',ng:'還有幾個地方不太懂，再一起讀一次吧！'},
  kid:{name:'小葵',place:'park',th:'nb',hi:'放學了！今天學校教了好多英文，你可以教我這幾個字嗎？',ok:'哇！你好厲害，謝謝你教我！',ng:'咦，好像不太對耶，再教我一次好不好？'},
- girl:{name:'曉晴（大學生）',place:'park',th:'nb',hi:'嗨！我在寫英文日記，想記錄今天在公園看到的東西，可以幫我想想這些字嗎？',ok:'謝謝你，今天的日記寫好了！',ng:'有幾個字還不確定，再請你幫忙喔。'},
+ girl:{name:'曉晴（大學生）',place:'park',th:'nb',hi:'嗨！我在寫英文日記，有些字一直想不起來，可以幫我想想嗎？',ok:'謝謝你，今天的日記寫好了！',ng:'有幾個字還不確定，再請你幫忙喔。'},
  uncle:{name:'阿凱（小鎮導遊）',place:'park',th:'nb',hi:'早啊！等一下要帶外國客人逛公園，我得先複習幾個英文單字。',ok:'不錯不錯，這下我可以好好介紹公園了！',ng:'哈哈，我們都還要再練習，再來一次吧！'},
- granny:{name:'春枝奶奶',place:'park',th:'nb',hi:'老朋友從國外寄來一張英文卡片，奶奶看不懂，你可以幫我看看這幾個字嗎？',ok:'原來是這個意思呀，謝謝你，乖孩子！',ng:'沒關係，慢慢來，再陪奶奶看一次。'}};
+ granny:{name:'春枝奶奶',place:'park',th:'nb',hi:'老朋友從國外寄來一封英文長信，奶奶看不懂，你可以幫我看看嗎？',ok:'原來是這個意思呀，謝謝你，乖孩子！',ng:'沒關係，慢慢來，再陪奶奶看一次。'}};
 const NB=['kid','girl','uncle','granny'];
 const nbToday=()=>NB[Math.floor(Date.now()/864e5)%4];
 const npcSt=id=>{S.npc=S.npc||{};if(S.npc.nb){const o=S.npc.nb;NB.forEach(k=>{if(!S.npc[k])S.npc[k]={f:o.f,d:k===nbToday()?o.d:''}});delete S.npc.nb}return S.npc[id]=S.npc[id]||{f:0,d:''}};
 const NPF=id=>id==='girl'?'qing':id==='trainer'?'zhe':id; // 委託代號 → 居民代號
 const npcDone=id=>npcSt(id).d===dkey();
 const npcOpen=id=>placeOpen(NPCS[id].place);
-function npcWords(id){const n=NPCS[id];let L;
- if(id==='teacher'){L=Object.keys(S.known||{}).map(k=>ALL.find(w=>w.en===k)).filter(Boolean);if(L.length<5)L=L.concat(pool())}
- else L=NTH[n.th||id].map(k=>ALL.find(w=>w.en===k)).filter(Boolean);
- const seen=new Set();return shuf(L.slice()).filter(w=>!seen.has(w.zh)&&seen.add(w.zh)).slice(0,5)}
+// 委託的題目跟著學生在學校選的級別和單元（Cindy 決定）：3 個字來自目前的單元、2 個來自同一級；林老師考這一級已經學會的字
+function npcWords(id){const lv=curLv(),un=shuf(pool().slice()),al=shuf((byLv[lv]||[]).slice()),kn=id==='teacher'?al.filter(w=>(S.known||{})[w.en]):[];
+ const seen=new Set(),out=[],add=(L,n)=>{for(const w of L){if(out.length>=n)return;if(seen.has(w.zh)||seen.has(w.en))continue;seen.add(w.zh);seen.add(w.en);out.push(w)}};
+ if(kn.length>=5)add(kn,5);else{add(un,3);add(al,5)}return shuf(out)}
+// 5 題：看英選中 1、看中選英 2、句子填空 2；教甄、GRE（SLV）全部考句子。沒有合適例句的字會改考看中選英
+function npcQs(id){const L=npcWords(id),T=SLV(curLv())?['s','s','s','s','s']:['e','z','z','s','s'],n=T.filter(x=>x==='s').length,q=[];
+ const H=L.filter(w=>ptSent(w)).slice(0,n),R=L.filter(w=>!H.includes(w)),O=T.filter(x=>x!=='s');H.forEach(w=>q.push([w,'s']));R.forEach((w,i)=>q.push([w,O[i]||'z']));return shuf(q).map(([w,m])=>qMk(w,m))}
 function npcBtn(id){if(!npcOpen(id))return '';const d=npcDone(id);return `<button class="npcb" data-npc="${id}" aria-label="${NPCS[id].name}">${PIC['npc_'+id+(d?'_h':'_n')]}<span>${d?'謝謝你！':'<img class="ic" src="icon/chat.webp" alt="">委託'}</span></button>`}
 let NQ=null;
 const rwHTML=L=>L.map(k=>`<div class="rwgot"><div class="pic">${picHTML(ITM[k].pic)}</div><div><b><img class="ic" src="icon/gift.webp" alt=""> 得到專屬獎勵：${ITM[k].name}</b><br><small>${ITM[k].desc.split('：')[1]||'到背包把它放進房間吧！'}</small></div></div>`).join('');
 function heartsHTML(f){f=Math.min(10,Math.max(0,f||0));let h='';for(let i=0;i<10;i++){const r=Math.max(0,Math.min(1,f-i));h+=r>=1?'❤️':r<=0?'🤍':`<span class="hq">🤍<span style="width:${r*100}%">❤️</span></span>`}return h+`<small class="hqn">（${Number.isInteger(f)?f:f.toFixed(2).replace(/0$/,'')}／10）</small>`}
 function npcOv(id){const gotR=npcGrant(id);const n=NPCS[id],st=npcSt(id),d=npcDone(id),hearts=heartsHTML(st.f);
- openOv(`<div class="npcov"><div class="npcp">${PIC['npc_'+id+(d?'_h':'_n')]}</div><div><h2>${n.name}</h2>${nbHome(id)}<p class="sub">好感度 ${hearts}</p>${NREW[id]?`<p class="rwp"><span class="pic">${picHTML(ITM[NREW[id]].pic)}</span>滿 5 顆心送：${ITM[NREW[id]].name}${(S.nrw||{})[id]?' <img class="ic" src="icon/check.webp" alt="">已獲得':''}</p>`:''}<p class="rwp"><span class="pic">${picHTML(ITM.r_frame.pic)}</span>滿 10 顆心送：${ITM.r_frame.name}${(S.nrw||{}).frame?' <img class="ic" src="icon/check.webp" alt="">已獲得':'（全鎮限一個）'}</p>${rwHTML(gotR)}<div class="bubble">${d?'今天的委託已經完成囉，謝謝你！明天再來找我吧！':n.hi}</div></div></div>${nbIntro(id)}
+ openOv(`<div class="npcov"><div class="npcp">${PIC['npc_'+id+(d?'_h':'_n')]}</div><div><h2>${n.name}</h2>${nbHome(id)}<p class="sub">好感度 ${hearts}</p>${NREW[id]?`<p class="rwp"><span class="pic">${picHTML(ITM[NREW[id]].pic)}</span>滿 5 顆心送：${ITM[NREW[id]].name}${(S.nrw||{})[id]?' <img class="ic" src="icon/check.webp" alt="">已獲得':''}</p>`:''}<p class="rwp"><span class="pic">${picHTML(ITM.r_frame.pic)}</span>滿 10 顆心送：${ITM.r_frame.name}${(S.nrw||{}).frame?' <img class="ic" src="icon/check.webp" alt="">已獲得':'（全鎮限一個）'}</p>${rwHTML(gotR)}<div class="bubble">${d?'今天的委託已經完成囉，謝謝你！明天再來找我吧！':n.hi}</div>${d?'':`<p class="sub">題目級別：${LN(curLv())}・單元 ${curUn()+1}（跟著你在學校選的級別和單元）</p>`}</div></div>${nbIntro(id)}
  <div class="row"><button data-close>${d?'關閉':'下次再說'}</button>${S.fm?`<button data-fk="${NPF(id)}"><img class="ic" src="icon/chat.webp" alt=""> 聊天、送禮</button>`:''}${d?'':`<button class="pri" data-npcgo="${id}">接受委託（5 題）</button>`}</div>`)}
-function npcStart(id){const ws=npcWords(id);if(ws.length<4)return toast('題目不夠，先去學校學幾個單字吧！');NQ={id,qs:ws.map((w,i)=>({w,m:i%2?'z2e':'e2z'})),i:0,ok:0,lock:false};npcQ()}
-function npcOpts(w,m){const n=NPCS[NQ.id],src=(NQ.id==='teacher'?pool():NTH[n.th||NQ.id].map(k=>ALL.find(x=>x.en===k)).filter(Boolean)).filter(x=>x.zh!==w.zh&&x.en!==w.en);
- let o=shuf(src.slice()).filter((x,i,a)=>a.findIndex(y=>y.zh===x.zh)===i).slice(0,3);
- if(o.length<3){const ex=shuf(ALL.filter(x=>x.lv===w.lv&&x.zh!==w.zh&&x.en!==w.en&&!o.some(y=>y.zh===x.zh))).slice(0,3-o.length);o=o.concat(ex)}
- return shuf([w].concat(o))}
-function npcQ(){const q=NQ.qs[NQ.i],n=NPCS[NQ.id],ops=npcOpts(q.w,q.m);q.ops=ops;
+function npcStart(id){const qs=npcQs(id);if(qs.length<4)return toast('題目不夠，先去學校學幾個單字吧！');NQ={id,qs,i:0,ok:0,lock:false};npcQ()}
+function npcQ(){const Q=NQ.qs[NQ.i],n=NPCS[NQ.id];
  openOv(`<div class="npcov sm"><div class="npcp">${PIC['npc_'+NQ.id+'_n']}</div><div><h2>${n.name}的委託</h2><p class="sub">第 ${NQ.i+1}／${NQ.qs.length} 題・全部答對就完成委託</p></div></div>
- <div class="q" style="text-align:center;font-size:${q.m==='e2z'?'30px':'26px'};font-weight:700;margin:10px 0">${q.m==='e2z'?esc(q.w.disp||q.w.en):esc(q.w.zh)}</div><p class="sub" style="text-align:center">${q.m==='e2z'?'這個字是什麼意思？':'英文是哪一個？'}</p>
- <div class="opts">${ops.map((o,i)=>`<button data-npca="${i}">${q.m==='e2z'?esc(o.zh):esc(o.disp||o.en)}</button>`).join('')}</div><div class="res" id="npr" style="text-align:center;min-height:26px;margin-top:8px"></div>`)}
-function npcAns(i){if(!NQ||NQ.lock)return;NQ.lock=true;const q=NQ.qs[NQ.i],o=q.ops[i],ok=o===q.w;if(ok)NQ.ok++;else{(NQ.bad=NQ.bad||[]).push(q.w);erAdd(q.w)}
- $('#box').querySelectorAll('[data-npca]').forEach((b,k)=>{if(q.ops[k]===q.w)b.classList.add('ok');else if(k===+i)b.classList.add('bad');b.disabled=true});
- $('#npr').innerHTML=ok?'<span style="color:var(--good)">✔ 答對了！</span>':`<span style="color:var(--bad)">✘ 正確答案：${esc(q.m==='e2z'?q.w.zh:(q.w.disp||q.w.en))}</span>`;
- setTimeout(()=>{if(!NQ)return;NQ.i++;NQ.lock=false;if(NQ.i>=NQ.qs.length)npcEnd();else npcQ()},ok?800:1600)}
+ <div class="q npq ${Q.t==='s'?'st':''}">${Q.q}</div><p class="sub" style="text-align:center">${Q.lb}</p>${qOps(Q,'data-npca')}<div class="res" id="npr" style="text-align:center;min-height:26px;margin-top:8px"></div><div class="row" id="npb"><button data-close>先離開</button></div>`)}
+function npcAns(i){if(!NQ||NQ.lock)return;NQ.lock=true;const Q=NQ.qs[NQ.i],ok=Q.ops[i]===Q.ans;if(ok){NQ.ok++;wcAdd(Q.v.en)}else{(NQ.bad=NQ.bad||[]).push(Q.v);erAdd(Q.v)}
+ qMark(Q,i,'data-npca');save();$('#npr').innerHTML=`<b style="color:var(--${ok?'good':'bad'})">${ok?'✔ 答對了！':'✘ 正確答案：'+esc(Q.ans)}</b>${qEnd(Q)}`;
+ $('#npb').innerHTML=`<button class="pri" data-npcnx>${NQ.i<NQ.qs.length-1?'下一題':'看結果'}</button>`;$('#npb button').focus({preventScroll:true});$('#npb').scrollIntoView({block:'nearest'})}
+function npcNext(){if(!NQ||!NQ.lock)return;NQ.i++;NQ.lock=false;if(NQ.i>=NQ.qs.length)npcEnd();else npcQ()}
 function npcEnd(){const id=NQ.id,n=NPCS[id],k=NQ.ok,N=NQ.qs.length,pass=k>=N;let gem=0,sm=0;if(!pass&&k&&npcSt(id).s!==dkey()){npcSt(id).s=dkey();sm=k>=3?2:1;award(sm)}
  let gotR=[],gotF='';if(pass){const st=npcSt(id);st.d=dkey();st.f=Math.round(((st.f||0)+.25)*100)/100;S.cnt=S.cnt||{};S.cnt.npc=(S.cnt.npc||0)+1;gem=5;award(gem);save();gotR=npcGrant(id);if(S.fm)gotF=fkReward(NPF(id))}
  openOv(`<div class="npcov"><div class="npcp">${PIC['npc_'+id+(pass?'_h':'_n')]}</div><div><h2>${pass?'委託完成！':'差一點點！'}</h2><p class="sub">答對 ${k}／${N} 題</p><div class="bubble">${pass?n.ok:n.ng}</div>${pass?`<p>得到 <span class="gi">${gemSVG()}</span> ${gem} 枚金幣，好感度 +¼ 顆心！</p><p class="sub">好感度 ${heartsHTML(npcSt(id).f)}</p>${rwHTML(gotR)}${gotF}`:`${sm?`<p>謝謝你的幫忙，送你 <span class="gi">${gemSVG()}</span> ${sm} 枚金幣！</p>`:''}<p class="sub">5 題全對才算完成委託，今天還可以再挑戰。</p>${NQ.bad?`<div class="about"><b>再記一次</b><br>${NQ.bad.map(w=>`<span class="en">${esc(w.disp||w.en)}</span> ${esc(w.zh)}`).join('<br>')}</div>`:''}`}</div></div>
  <div class="row">${pass?'':`<button data-npcgo="${id}">再試一次</button>`}<button class="pri" data-close>${pass?'太好了':'關閉'}</button></div>`);NQ=null;
  if(SCN&&$('#town').classList.contains('tscn'))openScene(SCN);else if(tab==='town')renderTown&&renderTown()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-npc]');if(b){const id=b.dataset.npc==='nb'?nbToday():b.dataset.npc;return npcOv(id)}
- const g=e.target.closest('[data-npcgo]');if(g)return npcStart(g.dataset.npcgo);const a=e.target.closest('[data-npca]');if(a)return npcAns(+a.dataset.npca)});
+ const g=e.target.closest('[data-npcgo]');if(g)return npcStart(g.dataset.npcgo);const a=e.target.closest('[data-npca]');if(a)return npcAns(+a.dataset.npca);if(e.target.closest('[data-npcnx]'))npcNext()});
 
 
 /* ===== 稱號 ===== */

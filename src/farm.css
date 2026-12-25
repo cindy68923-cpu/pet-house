@@ -393,3 +393,5 @@ body.cm #cmhud .pc img.ic{display:inline-block;width:1.3em;height:1.3em;margin:0
 #town.tmap .hot>span{flex:none}
 
 .lyp{text-align:center;line-height:0}.lyp svg{height:130px;width:auto}
+
+.npq{text-align:center;font-size:28px;font-weight:700;margin:10px 0}.npq.st{font-size:20px;font-weight:600;line-height:1.6}

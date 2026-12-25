@@ -7,7 +7,7 @@ const twT='<span class="twti"><img src="monster/7.webp" alt=""></span>';
 const TWF=10,TWH=3;let TWB=null;
 const twS=()=>{const a=S.tw=S.tw||[0,0,0,0,0];return a},twTot=()=>(S.tw||[]).reduce((a,b)=>a+b,0),twHp=f=>f===10?8:f===5?6:5,twPay=f=>f===10?8:f===5?3:2;
 const twWords=(t,f)=>TWR[t][1].flatMap(l=>byLv[l]).filter((_,i)=>i%TWF===f-1);
-const twPic=(t,f)=>`<span class="twp t${t}${f===10?' bo':f===5?' mi':''}"><img src="monster/${(t*5+f*3)%16}.webp" alt=""></span>`,twWho=(t,f)=>f===10?`魔王 ${TWR[t][3]}`:f===5?'小魔王':'守護者';
+const twPic=(t,f)=>`<span class="twp t${t}${f===10?' bo':f===5?' mi':''}"><img src="monster/${f===10?'b'+t:(t*5+f*3)%16}.webp" alt=""></span>`,twWho=(t,f)=>f===10?`魔王 ${TWR[t][3]}`:f===5?'小魔王':'守護者';
 const twHt=(n,m)=>`<span class="erh" role="img" aria-label="剩下 ${n}">${Array.from({length:m},(_,i)=>`<i class="${i<n?'':'off'}">♥</i>`).join('')}</span>`;
 function twBtn(){const n=twTot();return `<button class="lkbtn erbtn" data-tw="home"><span class="qbic">${twPic(4,10)}</span><span>魔王塔<small>${n?`已經爬了 ${n}／50 層`:'5 種難度，自己選一座塔挑戰'}</small></span></button>`}
 function twOv(){TWB=null;const s=twS();openOv(`<h2 class="ert">${twT} 魔王塔</h2><p class="sub">5 座塔，難度不同，想從哪一座開始都可以。每層有 3 顆心，答錯扣 1 顆，把守護者的血打光就能上樓。</p><div class="twl">${TWR.map((t,i)=>`<button class="tw t${i}" data-twt="${i}">${twPic(i,10)}<span><b>${t[0]}</b><small>${t[2]}（${t[1].map(LN).join('、')}）</small><i class="twb"><u style="width:${s[i]*10}%"></u></i><small>${s[i]>=TWF?'👑 已經登頂':`爬到第 <b class="num">${s[i]}</b>／${TWF} 層`}</small></span></button>`).join('')}</div><div class="row"><button data-close>關閉</button></div>`)}

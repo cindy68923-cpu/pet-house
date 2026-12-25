@@ -360,3 +360,5 @@ body.cm.dk #park .phud{top:62px}@media (orientation:landscape) and (max-height:5
 .tfl{display:grid;gap:8px}.tfl .lkbtn{margin:0;display:flex;align-items:center;gap:12px}#town .psban{position:absolute;z-index:21;left:50%;top:56px;transform:translateX(-50%);background:#fff8e0;color:#3b2a20;border:2px solid #e0a53a;border-radius:999px;font-weight:700;padding:5px 14px;min-height:38px;white-space:nowrap;box-shadow:0 2px 8px #0004}
 @media (max-width:520px){body.cm #town.tmap .fkbtn [data-tfun]{position:absolute;left:0;bottom:124px;white-space:nowrap}body.cm #town.tmap .fkbtn [data-fk]{bottom:165px}}
 .dtw i>*,.dtx i>*,.tajc i>*{clip-path:inset(2px)}.tastc{width:min(230px,56vw,44vh)}@media (max-width:520px){#town .psban{top:98px}}
+/* 魔王塔：5 隻魔王用 G93 的圖（monster/b0–b4.webp），不用再調色 */
+.twp.bo img{filter:drop-shadow(0 0 5px var(--tw,#7b3fb0))}.erb2 .twp.bo{width:150px;max-width:100%}@media (orientation:landscape) and (max-height:520px){.erb2 .erm .twp.bo{width:104px}}

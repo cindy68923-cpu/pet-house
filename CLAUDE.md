@@ -17,7 +17,7 @@ Cindy（高中／高職英文老師）做給學生背單字的養寵＋農場網
 
 ## 檔案結構
 - `index.html`：整個遊戲（單一檔案）。主程式在一個 `{...}` 區塊裡。
-- `src/farm.js`、`src/market.js`、`src/folk.js`、`src/wood.js`、`src/walk.js`、`src/mine.js`、`src/orchard.js`、`src/fish.js`、`src/shops.js`、`src/places.js`、`src/helper.js`、`src/book.js`、`src/lookup.js`、`src/monster.js`、`src/neigh.js`、`src/today.js`、`src/event.js`、`src/outing.js`、`src/festdata.js`、`src/fest.js`、`src/fgame.js`、`src/love.js`、`src/music.js`、`src/code.js`、`src/weather.js`、`src/cover.js`：農場、市集、新居民、木工坊、走路、鐵匠鋪＋礦坑、果園、釣魚、商店街、車站和圖書館、寵物小幫手、圖鑑、天氣、封面模組，**注入**到 index.html 的 `/*FARM_START*/` 與 `/*FARM_END*/` 之間（位置在 `function welcome(){adoptOv(true)}` 之前），內容 = farm.js + market.js + folk.js + wood.js + walk.js + mine.js + orchard.js + fish.js + weather.js + cover.js（順序以 `dev/tools/build.py` 為準）。
+- `src/farm.js`、`src/market.js`、`src/folk.js`、`src/wood.js`、`src/walk.js`、`src/mine.js`、`src/orchard.js`、`src/fish.js`、`src/shops.js`、`src/places.js`、`src/helper.js`、`src/book.js`、`src/lookup.js`、`src/monster.js`、`src/neigh.js`、`src/today.js`、`src/event.js`、`src/outing.js`、`src/festdata.js`、`src/fest.js`、`src/fgame.js`、`src/love.js`、`src/mo.js`、`src/music.js`、`src/code.js`、`src/weather.js`、`src/cover.js`：農場、市集、新居民、木工坊、走路、鐵匠鋪＋礦坑、果園、釣魚、商店街、車站和圖書館、寵物小幫手、圖鑑、天氣、封面模組，**注入**到 index.html 的 `/*FARM_START*/` 與 `/*FARM_END*/` 之間（位置在 `function welcome(){adoptOv(true)}` 之前），內容 = farm.js + market.js + folk.js + wood.js + walk.js + mine.js + orchard.js + fish.js + weather.js + cover.js（順序以 `dev/tools/build.py` 為準）。
 - `src/farm.css`：注入在 `/*FARMCSS*/` 之後、`</style>` 之前。新 CSS 規則請**加在最後面**（早期曾把新規則加在前面，結果被舊規則蓋掉）。
 - 改完 src 後重建：`python3 dev/tools/build.py`（JS 和 CSS 一起注入）。原理：
   ```python
@@ -75,13 +75,14 @@ Cindy（高中／高職英文老師）做給學生背單字的養寵＋農場網
 - **老鄰居的身分**（`src/neigh.js`，`NBI`）：原本 9 位委託 NPC 都有名字、工作、住處和英文自我介紹（第一次見面自動打開，`S.npc[id].m`）。林老師、老吳（用品店，住樓上）、沈醫師、小蔓（美容師）、阿哲、小葵（蘇阿姨的女兒，以前怕狗）、曉晴（大學生）、阿凱（導遊，住車站附近）、春枝奶奶（曉晴的奶奶、退休裁縫師）。新劇情要和這些關係一致。「👥 居民」下方有老鄰居名單，只看介紹，不能從那裡接委託。
 - **錯題怪獸**（`src/monster.js`）：單字題答錯（學校各題型、單元測驗、農場、委託、市集、礦坑）→ `erAdd(字)` 變成怪獸，新的單字出題程式答錯時也要呼叫；分級測驗不算。入口在學校單字區。3 顆愛心，依序考看英選中、看中選英、句子填空；答對 -1、答錯補滿；每隻每天最多打 2 下，最後一擊要隔天。打敗 +1 枚（每天最多 10 枚），稱號在 `TTL` 的 `er`（5／30／100／300 隻）。最多 60 隻，滿了放走最久沒碰的。圖是 G84 的 16 隻（`monster/0–15.webp`，`dev/tools/cut_monster.py` 切），每個字固定一隻（`erNo`），打敗的樣子用 CSS 做。存在 `S.er`，用單字編號壓縮（格式寫在檔案開頭，不能改）。
 - **到期複習**（`src/review.js`）：單字第一次答對後（`wcAdd` 裡呼叫 `rvAdd`）隔 1、3、7、14 天各考一次（看英選中→看中選英→聽音→句子），4 次都對就「記牢」。每天 5／10／20 個由學生選。每答對 5 個 +1 枚、每天最多 4 枚；答錯從第 1 天重來並變成錯題怪獸。名單最多 150 個。存在 `S.rv`，`m` 是壓縮過的 0／1 字串（格式不能改，用 `rvM`／`rvPut`）。共用出題 `qMk(字,'e'|'z'|'l'|'s')`。
-- **魔王塔**（`src/tower.js`，`TWR`）：5 座塔（1–2、3–4、5–6、7–8、GRE），難度自己選，每座 10 層，每層固定考那座塔的十分之一單字；3 顆心。第一次通過 +2（小魔王 +3、魔王 +8）。存在 `S.tw`。入口都在學校單字區（`.qbtns`）。
+- **魔王塔**（`src/tower.js`，`TWR`）：5 座塔（1–2、3–4、5–6、7–8、GRE），難度自己選，每座 10 層，每層固定考那座塔的十分之一單字；3 顆心。第一次通過 +2（小魔王 +3、魔王 +8）。存在 `S.tw`。5 隻魔王是 G93（`monster/b0–b4.webp`，`dev/tools/cut_boss.py` 切），小魔王和守護者用 G84。入口都在學校單字區（`.qbtns`）。
 - 封面最下面有「© Cindy，請勿複製或改作」（`src/cover.js`，Cindy 要求）。
 - **小鎮活動**（地圖左下「活動」，`tfOv` 在 `src/post.js`）：下面三項的入口，難度都由學生自己選，不綁進度。
   - **小鎮偵探**（`src/detect.js`，內容 `src/detdata.js` 的 `DTC`）：9 案，初、中、高階各 3。讀 3 項事實 → 4 位居民證詞各答對 1 題 → 指出誰和哪項事實矛盾，都對 +8 枚（每案一次）。每案只能有一個矛盾，改內容要重新核對。存在 `S.dt`。
   - **毛孩才藝比賽**（`src/talent.js`，`TAQ`／`TAA`）：聽英文口令（裝置語音）選動作，毛孩照著表演；三個組別，每場 5 題。全對沒看文字＝金牌（每天第一面 +5），其他每天 1 枚。存在 `S.tl`。
   - **郵局送信**（`src/post.js`，`PSL` 線索、`PSD` 建築）：學校旁邊的空房子（`VHS[0]` 第 6 欄標 1）開成郵局，Tom 在那裡打工。讀英文線索後在小鎮地圖走到（或點）那棟建築就送達，一次送對 +2、送錯過 +1，每天前 3 封有金幣。存在 `S.ps`。
-- 還有兩間空房子：圖書館右邊（`VHS[1]`）等 G92 新居民（繪本作家）的圖，美容院右邊（`VHS[2]`）留空。圖片清單在 `dev/plan/生圖清單第六批.md`（G92–G99：新居民、魔王塔 5 隻魔王、舞台、郵局裡面、毛孩衣服、按鈕小圖示兩張、塔裡面）。
+- **新居民阿墨**（`src/mo.js`，G92＝`town/npc4.webp`，`dev/tools/cut_g92.py` 切）：繪本作家，住在圖書館右邊的藍屋頂小屋（`VHS[1]` 第 6 欄標 2）。性別沒有設定，中文不用他／她，英文一律叫 Mo。第一次見面讀自我介紹、2 題全對 +3 枚，之後和其他居民一樣聊天、送禮、看日記；不在地圖上輪流出現。存在 `S.fm.fr.mo`。
+- 還有一間空房子：美容院右邊（`VHS[2]`）留空。圖片清單在 `dev/plan/生圖清單第六批.md`（G92–G99：新居民、魔王塔 5 隻魔王、舞台、郵局裡面、毛孩衣服、按鈕小圖示兩張、塔裡面）。
 - **查單字**（`src/lookup.js`）：入口在學校單字區上方、圖鑑的單字分頁（`data-lk`）。英文、中文都能查，變化形（went、studied）會找到原形，拼錯會列出相近的字；顯示音標、發音、意思、例句，和「第幾級・單元幾」，按「去這個單元」直接跳過去。級別單元直接從 `byLvU` 算（`lkMap`、`lkFind`），不另外存資料。
 - **心形劇情、約會、告白**（`src/love.js`）：阿哲、曉晴、阿翔、可欣、阿海、安妮。2／4／6／8 顆心各一段劇情（6、8 是約會；3 題全對才往下，+5 枚；沒全對給小獎勵、每位每天 1 次），10 顆心可以說出心意：**告白**要一束告白花束（`fl_vow`，花店 150 枚，有人到 10 顆心且看完 4 段劇情才會上架，不能送禮），5 題較難的英文全對才成功，成功才扣花束，不會被拒絕、不扣好感度；**特別的人只能一位**（`S.lov.sp`），選了不能改。也可以選「最好的朋友」（3 題、不用花束、不限人數、獎勵一樣）。結局送羈絆稱號（`l_角色`）、+20 枚、3 封信（每 7 天 1 封，讀懂 +3）。劇情維持清新，不寫肢體親密。存在 `S.lov`。阿哲、曉晴＝委託的 trainer、girl，好感度共用 `S.npc`（`FKNP`），也能聊天、送禮。
 - **在一起之後**（`src/couple.js`，內容 `src/coupledata.js`；Cindy 決定要有第二條進度和婚禮）：特別的人有「相伴星」0–10（`S.lov[id].v`）：每週約會 +1（`LOD` 每人 4 個地點，3 題全對，+5 枚）、紀念日 +1（第 7／21／84 天，`LOAN`，+5／10／20 枚）、一起過四季節日 +1、每 3 天一張紙條 +¼（`LONT`，幫忙澆水或送小禮物）。3、6 顆送禮，10 顆用 1 束豪華花束（40 枚）＋5 題全對（`LOWQ`）舉行婚禮（`LOWD`，背景是 G88＝`fest/bg_wedding.webp`；禮服 `fest/wed_a.webp`＝G89a、`wed_b.webp`＝G89b，用 `dev/tools/cut_wed.py` 切，對照表 `WDS`；主角的禮服是 G90＝`hero/{m,f}_w.webp`、`_wh.webp`，`cut_wed.py hero`），+50 枚、稱號「永恆誓約者」（`h_wed`），之後約會和紙條照舊。最好的朋友每週可以一起出去玩（同一批內容，少一句特別的話），沒有相伴星。「回憶」可以重看。小鎮地圖有特別的人的快捷按鈕（`fkTownBtn`）。

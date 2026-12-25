@@ -1309,7 +1309,7 @@ const TH_OK=i=>i<6;
 function rmTh(r,i,k){if(!r||!TH_OK(i))return '';const w=k==='wp',v=w?r.wp:r.fp;if(v!==undefined)return ITM[v]?v:'';const c=w?r.wall:r.fl;if(!c||c===ROOMDEF[i][w?1:2])return '';const t=IT.find(x=>x.cat==='theme'&&(w?x.ef.wall:x.ef.fl)===c);return t?t.id:''}
 function thPut(id){if(!TH_OK(S.ri))return false;const r=CR();if(id==='def'){Object.assign(S,{wall:RD()[1],fl:RD()[2],fl2:RD()[3]});r.wp='';r.fp=''}else{const e=ITM[id].ef,i=S.ri;if(r.wp===undefined)r.wp=rmTh(r,i,'wp');if(r.fp===undefined)r.fp=rmTh(r,i,'fp');Object.assign(S,e);if(e.wall)r.wp=id;else r.fp=id}return true}
 const rmBg=i=>[rmTh(RM(i),i,'fp'),rmTh(RM(i),i,'wp')].filter(Boolean).map(t=>`url(house/${t}_${i}.webp),`).join('')+`url(house/${i===7?YBG[S.fm?fSeason():1]:'r'+i}.webp)`;
-const YBG=['r7_spring','r7','r7','r7']; // 後院的春夏秋冬（秋 G113、冬 G114 還沒畫，先用夏天）
+const YBG=['r7_spring','r7','r7_autumn','r7']; // 後院的春夏秋冬（冬 G114 還沒畫，先用夏天）
 function roomGeo(i){const [F0,F1]=RIMG[i]||[60,100],hs=(F1-F0)/.36;return {t:F0-.62*hs,hs,wh:F0/.6}}
 const STF=()=>$('#stf')||room,STW=()=>$('#stw')||room;
 function stageV(){const st=$('#stf');return st&&st.offsetWidth?st.offsetHeight/st.offsetWidth*100:75}

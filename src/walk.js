@@ -51,7 +51,7 @@ function hwMove(x,y,s){const o=HW;hwFace(x,y);const go=(a,b)=>{if((a||b)&&o.can(
  for(const a of [.4,-.4,.8,-.8,1.15,-1.15]){const c=Math.cos(a),n=Math.sin(a);if(go((x*c-y*n)*s,(x*n+y*c)*s))return 1}return 0}
 function hwDraw(){const o=HW,h=o.el.querySelector('.hero');if(!h)return;if(h.dataset.d!==o.d){h.dataset.d=o.d;h.innerHTML=heroSVG(o.d,hwHat())}h.classList.toggle('mv',!!o.mv);h.classList.toggle('fl',o.fx<0);o.place(h)}
 function hwNear(want){const o=HW;let b=null,bd=9e9;for(const p of o.pois()){const d=Math.hypot(p.x-o.x,p.y-o.y);if(d<=p.r&&(p.id===want||d<bd)){bd=p.id===want?-1:d;b=p}}
- const g=$('#town .hwgo');if((b&&b.id)!==(HNEAR&&HNEAR.id)||(b&&b.t!==(HNEAR||{}).t)){if(g){g.classList.toggle('hide',!b);if(b)g.textContent=b.t}}HNEAR=b}
+ const g=$('#town .hwgo');if((b&&b.id)!==(HNEAR&&HNEAR.id)||(b&&b.t!==(HNEAR||{}).t)){if(g){g.classList.toggle('hide',!b);if(b)g.innerHTML=b.t}}HNEAR=b}
 function hwGo(){const p=HNEAR;if(p){for(const k in HK)delete HK[k];HJ=null;p.go()}}
 // 點地面：找得到路就自動走過去（廣度優先＋拉直）
 function hwTo(tx,ty,goal,max=1e9){const o=HW;if(!o)return false;const [W,H]=o.size,s=o.step,X=i=>(i+.5)*s,I=v=>Math.floor(v/s),key=(a,b)=>b*W+a,from=new Int32Array(W*H).fill(-2);
@@ -82,7 +82,7 @@ let TCAN=null;
 function hwRoad(x,y){for(const L of TCAN.L){const ax=L[0]*2,ay=L[1],dx=L[2]*2-ax,dy=L[3]-ay,t=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy)));if(Math.hypot(ax+dx*t-x,ay+dy*t-y)<=L[4])return true}return false}
 function hwTown(){const t=$('#town'),w=t.querySelector('.tmw'),m=t.querySelector('.tmi');if(!m)return;TCAN={L:S.br?TROAD.concat(TBRG):TROAD};m.insertAdjacentHTML('beforeend',outPetHTML()+heroHTML()+`<div class="tmroof" style='background-image:${m.style.backgroundImage}'></div>`);t.insertAdjacentHTML('beforeend',hwUI()+hwTownUI());if(!S.hero&&tab==='town')setTimeout(()=>{if(!S.hero&&tab==='town'&&$('#ov').classList.contains('hide'))hwPick()},350);
  if(!TP||!hwRoad(TP[0],TP[1]))TP=[20,76.8];
- const P=TPOI.map(([q,x,y])=>{const b=m.querySelector(q);if(!b)return null;const n=b.title||b.getAttribute('aria-label').replace(/（.*/,''),lk=b.classList.contains('lk'),sn=b.classList.contains('soon');return {id:q,x:x*2,y,r:6,t:sn?`🚧 ${n}`:lk?`🔒 ${n}`:n==='吊橋'?'👀 看看吊橋':`🚪 去${n}`,go:()=>b.click()}}).filter(Boolean);
+ const P=TPOI.map(([q,x,y])=>{const b=m.querySelector(q);if(!b)return null;const n=b.title||b.getAttribute('aria-label').replace(/（.*/,''),lk=b.classList.contains('lk'),sn=b.classList.contains('soon');return {id:q,x:x*2,y,r:6,t:sn?`🚧 ${n}`:lk?`<img class="ic" src="icon/lock.webp" alt="">${n}`:n==='吊橋'?'👀 看看吊橋':`🚪 去${n}`,go:()=>b.click()}}).filter(Boolean);
  m.querySelectorAll('.fkm,.npcm').forEach((b,i)=>{const n=b.getAttribute('aria-label'),mw=m.clientWidth||1,mh=m.clientHeight||1;P.push({id:'npc'+i,x:(b.offsetLeft+b.offsetWidth/2)/mw*200,y:(b.offsetTop+b.offsetHeight)/mh*100,r:9,t:`💬 跟${n}說話`,go:()=>b.click()})});
  const cam=()=>{w.scrollLeft=HW.x/200*m.clientWidth-w.clientWidth/2;w.scrollTop=HW.y/100*m.clientHeight-w.clientHeight*.55};
  hwStart({el:m,can:hwRoad,sp:21,size:[200,100],step:1,x:TP[0],y:TP[1],pois:()=>P,place:h=>{h.style.left=HW.x/2+'%';h.style.top=HW.y+'%';m.classList.toggle('bhall',HW.x>58&&HW.x<92&&HW.y<30);TP=[HW.x,HW.y];outFollow(HW.x,HW.y,HW.mv);if(HW.mv)cam()}});

@@ -3,7 +3,7 @@
    開始：公園散步、在場景按「帶牠來」。結束：回家（房間、我的家、散步按「回家」）。在小鎮地圖上會跟在主角後面（#tpet）。
    公園路標 WSG（狗狗 3 個、貓咪只有飲水站）：走到或點一下，就帶著牠去訓練場、飲水站、奔跑區；場景左上「回公園」接著散步，散步量和獎勵只算一次。 */
 var OUT=null,TFP=null;
-const PETPL=['water','train','vet','salon'],WSG=[['train',9,67,8,72,'⬅ 🥏 訓練場'],['water',87,55,86,66,'⬆ 🚰 飲水站'],['free',58,95,58,95,'⬇ 🐕 奔跑區']];
+const PETPL=['water','train','vet','salon'],WSG=[['train',9,67,8,72,'⬅ <img class="ic" src="icon/disc.webp" alt="">訓練場'],['water',87,55,86,66,'⬆ 🚰 飲水站'],['free',58,95,58,95,'⬇ 🐕 奔跑區']];
 function outOn(){return !!(OUT&&OUT.p===CP())}
 // 這隻毛孩現在能不能去：不行的話會說明原因
 function outCheck(id){
@@ -16,13 +16,13 @@ function outCheck(id){
  if(id==='vet'&&need()==='tort'&&stageOf()<1){toast(`${S.pet}還是小寶寶，在後院好好長大吧`);return false}
  if((id==='vet'||id==='salon')&&need()==='cat'&&!S.own.carrier){openOv(`<h2>需要外出籠</h2><p>貓咪去${PNAME(id)}會緊張，要裝進外出籠才安全。到用品店的「外出」買外出籠（15 枚金幣）。</p><div class="row"><button data-close>關閉</button><button class="pri" data-place-go="shop" data-close>去用品店</button></div>`);return false}
  return true}
-function outAsk(id){if(!outCheck(id))return;openOv(`<h2>🐾 帶${esc(S.pet)}一起去嗎？</h2><p>${esc(S.pet)}現在在家裡。要回家帶牠一起去${PNAME(id)}嗎？</p><div class="row"><button data-close>先不要</button><button class="pri" data-outgo="${id}">帶牠一起去</button></div>`)}
-const outPanel=id=>`<div class="spanel"><span>${esc(S.pet)}在家裡，沒有跟你一起來</span><button class="pri" data-outbring="${id}">🐾 帶牠來</button></div>`;
+function outAsk(id){if(!outCheck(id))return;openOv(`<h2><img class="ic" src="icon/paw.webp" alt="">帶${esc(S.pet)}一起去嗎？</h2><p>${esc(S.pet)}現在在家裡。要回家帶牠一起去${PNAME(id)}嗎？</p><div class="row"><button data-close>先不要</button><button class="pri" data-outgo="${id}">帶牠一起去</button></div>`)}
+const outPanel=id=>`<div class="spanel"><span>${esc(S.pet)}在家裡，沒有跟你一起來</span><button class="pri" data-outbring="${id}"><img class="ic" src="icon/paw.webp" alt="">帶牠來</button></div>`;
 // 結算公園散步的獎勵（回家、回小鎮地圖、換分頁時）
 function outSettle(){if(!OUT||!OUT.w)return;const w=OUT.w,i=S.pets.indexOf(OUT.p),c=S.cur;OUT.w=null;if(i<0)return;S.cur=i;const m=w.dist>45?walkPay(w,'park'):walkPay(w,'park')&&'';S.cur=c;save();renderTop();if(m)toast(m)}
 function outTown(){const w=W;W=null;OUT={p:CP(),w};outSettle();growCheck()}
 const wsgOk=()=>need()==='dog'?WSG:need()==='cat'?WSG.filter(s=>s[0]==='water'):[];
-function wSigns(){return WM==='park'?wsgOk().map(s=>`<button class="wsg${placeOpen(s[0])?'':' lk'}" data-wsg="${s[0]}" style="left:${s[1]}%;top:${s[2]}%">${placeOpen(s[0])?'':'🔒 '}${s[5]}</button>`).join(''):''}
+function wSigns(){return WM==='park'?wsgOk().map(s=>`<button class="wsg${placeOpen(s[0])?'':' lk'}" data-wsg="${s[0]}" style="left:${s[1]}%;top:${s[2]}%">${placeOpen(s[0])?'':'<img class="ic" src="icon/lock.webp" alt="">'}${s[5]}</button>`).join(''):''}
 function wSignTick(){if(WM!=='park'||!W)return;let far=true;for(const s of wsgOk()){const d=Math.hypot(W.hx-s[3],(W.hy-s[4])*.8);if(d<9)far=false;if(d<3.5&&W.arm){W.arm=false;W.go=null;return wExit(s[0])}}if(far)W.arm=true}
 function wExit(id){if(!W)return;if(!placeOpen(id))return lockOv(id);if(W.poo&&S.inv.poopbag>0)return toast('先把便便撿起來，再去別的地方吧');if(!outCheck(id))return;
  const w=W;W=null;w.go=null;OUT={p:CP(),w};if(id==='free'){WM='free';return enterPark(w)}

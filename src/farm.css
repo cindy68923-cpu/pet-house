@@ -367,3 +367,12 @@ body.cm.dk #park .phud{top:62px}@media (orientation:landscape) and (max-height:5
 @media (orientation:landscape) and (max-height:520px){.tastc{width:min(300px,100%,66vh)}}
 /* 郵局裡面：信袋可以點 */
 #town .psbag{position:absolute;left:79%;top:60%;width:20.5%;height:38%;background:none;border:0;box-shadow:none;padding:0;margin:0;min-height:0}
+/* G97 小圖示：單獨放在按鈕、標籤裡時置中，不留右邊的空隙 */
+.spk .ic,.sndb .ic{margin:0;width:1.5em;height:1.5em;vertical-align:middle}.ic.mut{filter:grayscale(1);opacity:.4}.towncards i>.ic{width:1.35em;height:1.35em}.ftag .ic{margin-right:.1em}.lost button>.ic,.lost span>.ic{margin:0}#box .pick [data-wear]>svg{width:76px;height:76px}
+body.cm #cmhud .pc img.ic{display:inline-block;width:1.3em;height:1.3em;margin:0 1px 0 0;vertical-align:-.3em}body.cm #cmhud .pc .st{white-space:nowrap}
+/* 魔王塔裡面：G99（fest/bg_tower.webp），守護者站在大廳中央，名字和血在下面 */
+#box .erm.twsc{display:block;position:relative;width:min(400px,100%,54vh);aspect-ratio:1.5;margin:0 auto 8px;border-radius:16px;overflow:hidden;background:#8d7ba8 url(fest/bg_tower.webp) center/cover}
+#box .twsc .twp,#box .twsc .twp.bo{position:absolute;left:50%;bottom:19%;width:36%;max-width:none;transform:translateX(-50%)}#box .twsc .twp.bo{width:47%}.twsc .twp img{max-height:none}
+.twsc .twnm{position:absolute;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 8px;padding:3px 8px;background:#fffbf2e6;color:#3b2a20;font-size:14px}.twsc .erh i{font-size:16px}
+.twsc.hit .twp img{animation:erhit .45s}.twsc.miss .twp img{animation:ermiss .45s}
+@media (orientation:landscape) and (max-height:520px){#box .erm.twsc{width:min(100%,46vh);margin-bottom:2px}#box .twsc .twnm{flex-wrap:nowrap;gap:6px;padding:2px 6px;white-space:nowrap}#box .twsc .twnm b{font-size:12px}#box .twsc .erh{gap:1px}#box .twsc .erh i{font-size:9px;margin:0;width:auto;line-height:1}#box .twsc #erhp{flex:none}#box .twsc .twnm b{font-size:11px}#box .twsc .twnm{gap:4px;padding:2px 3px}}

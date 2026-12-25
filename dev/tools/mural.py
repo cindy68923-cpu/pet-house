@@ -6,9 +6,9 @@ from PIL import Image
 import wallpaper as W
 K=W.K
 # 代號：（圖，上0／下1，商店樣本的中心位置 0–1）；新增壁紙加一行就好
-M={'wp5':('G119',0,.33),'wp6':('G119',1,.31)}
-# 避開窗戶：(代號,房間)：(往左移,往上移)，單位是原圖的像素；代號 '*'＝全部
-SH={('*',2):(52,0),('wp5',5):(-45,26)}
+M={'wp5':('G119',0,.33),'wp6':('G119',1,.31),'wp7':('G120',0,.32),'wp8':('G120',1,.3),'wp9':('G121',0,.3),'wp10':('G121',1,.28)}
+# 避開窗戶：(代號,房間)：(往左移,往上移，負數＝往下)，單位是原圖的像素；代號 '*'＝全部
+SH={('*',2):(52,0),('wp5',5):(-45,26),('wp7',2):(68,0),('wp7',5):(-45,0),('wp8',0):(0,-26),('wp8',1):(0,-26),('wp8',2):(36,-36),('wp8',3):(0,-26),('wp8',4):(0,-26),('wp8',5):(-50,-26)}
 def strip(g,k): # 中間的白線自動找，邊緣多切 3 像素
   im=Image.open(f'dev/art/{g}.webp').convert('RGB');a=np.array(im);r=np.where((a.min(2)>243).mean(1)>.9)[0];r=r[(r>a.shape[0]*.4)&(r<a.shape[0]*.6)]
   return im.crop((3,3,im.width-3,r.min()-3) if not k else (3,r.max()+4,im.width-3,im.height-3))
@@ -19,7 +19,9 @@ for k in sys.argv[1:] or M:
   top=np.array(im.crop((0,0,im.width,h//6)).resize((1,1),Image.BOX),float)[0,0]
   for i,(Lo,Ro,T,l,r,t,b,bl,br,f,fl,fr,fb,keep) in enumerate(W.R):
     dx,dy=SH.get((k,i)) or SH.get(('*',i)) or (0,0);im=full
-    if dy:a=np.array(full);im=Image.fromarray(np.vstack([a[dy:],a[-dy:][::-1]])) # 下面用鏡射補滿
+    a=np.array(full) # 空出來的地方用鏡射補滿
+    if dy>0:im=Image.fromarray(np.vstack([a[dy:],a[-dy:][::-1]]))
+    if dy<0:im=Image.fromarray(np.vstack([a[:-dy][::-1],a[:dy]]))
     room=Image.open(f'house/r{i}.webp').convert('RGB');w=f'dev/art/room/win{i}.png';W.WIN=Image.open(w).resize((1000*K,595*K)) if os.path.exists(w) else None
     P=[([(Lo,T),(l,t),(l,b),(Lo,bl)],0),([(r,t),(Ro,T),(Ro,br),(r,b)],2),([(l,t),(r,t),(r,b),(l,b)],1)];ms=[W.poly(p,keep) for p,_ in P];ceil=W.poly([(Lo,T),(Ro,T),(r,t),(l,t)],keep)
     allw=Image.fromarray(np.maximum.reduce([np.array(m) for m in ms]));sh=W.shade(room,allw,9,.8,1.05)**.6

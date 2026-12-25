@@ -362,3 +362,6 @@ body.cm.dk #park .phud{top:62px}@media (orientation:landscape) and (max-height:5
 .dtw i>*,.dtx i>*,.tajc i>*{clip-path:inset(2px)}.tastc{width:min(230px,56vw,44vh)}@media (max-width:520px){#town .psban{top:98px}}
 /* 魔王塔：5 隻魔王用 G93 的圖（monster/b0–b4.webp），不用再調色 */
 .twp.bo img{filter:drop-shadow(0 0 5px var(--tw,#7b3fb0))}.erb2 .twp.bo{width:150px;max-width:100%}@media (orientation:landscape) and (max-height:520px){.erb2 .erm .twp.bo{width:104px}}
+/* 才藝比賽舞台：G94（fest/bg_stage.webp），毛孩站在地板的聚光燈上 */
+.tastc{width:min(380px,100%,60vh);aspect-ratio:1.5;background:#c98b5a url(fest/bg_stage.webp) center/cover}.tastc .pet{width:44%!important;bottom:15%!important}
+@media (orientation:landscape) and (max-height:520px){.tastc{width:min(300px,100%,66vh)}}

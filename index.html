@@ -419,6 +419,9 @@ body.cm #cmhud .pc img.ic{display:inline-block;width:1.3em;height:1.3em;margin:0
 .hsbt{position:absolute;right:8px;bottom:8px;display:flex;gap:8px;z-index:5}.hsbt button{min-height:40px;padding:4px 14px;font-size:15px;box-shadow:0 2px 6px #0004}
 @media (orientation:portrait){html body.cm[data-tab=house] #view{display:block}.hsbt{display:none}}
 .held .fcpi{width:100%}.pick .fcpi{width:52px}
+@media (min-width:601px) and (max-width:859px){body.cm:not(.nc)[data-tab=room] #cmhud .tdb{display:none}}
+#cmhud+.phud{top:46px;left:8px;right:8px;z-index:1001;font-size:14px}body.cm.dk #cmhud+.phud{top:62px;font-size:16px}body:not([data-tab=room]) #cmhud+.phud{display:none}#cmhud+.phud .bar{min-width:40px}#cmhud+.phud button{flex:none}
+.pet .bub.s1{bottom:66%}.pet .bub.s0{bottom:44%}
 </style>
 <script src="kk.js?v=2" defer></script></head>
 <body>
@@ -1307,7 +1310,15 @@ function renderTop(){setTimeout(fmCheck,900);setTimeout(wkCheck,1000);
  cmHudLater();$('#stats').innerHTML=st.map(s=>`<div class="stat">${s[0]} <span class="num">${s[1]}</span><div class="bar"><i style="width:${s[1]}%;background:${s[1]<25?'var(--bad)':s[2]}"></i></div></div>`).join('')+`<div class="stat">成長 <span class="num">${stageOf()===2?'MAX':wt?'待過關':gp+'%'}</span><div class="bar"><i style="width:${gp}%;background:${wt?'#f0a03c':'var(--good)'}"></i></div></div>`+(wt?`<p class="hint" style="grid-column:1/-1;margin:2px 0 0"><img class="ic" src="icon/flag.webp" alt="">再通過 <b>${wt}</b> 個單元過關測驗，${esc(S.pet)}就能長大！</p>`:'');
 }
 /* ===== 房間 ===== */
-const room=$('#room');let deco=false;const PP={};const pW=p=>24*STM(p)*(isSpr(p)?1.6:1);
+const room=$('#room');let deco=false;const PP={};// 房間裡的大小（佔房間寬度 %）：貓最小，狗依體型，陸龜照 sc
+const RMK={c:.58,corgi:.64,beagle:.66,shiba:.7,kuro:.7,mix:.7,border:.76,husky:.8,samoyed:.8,golden:.8};
+const rmK=p=>needOf(p)==='cat'?RMK.c:RMK[(SP[p.type]||{}).spr]||1;
+const pW=p=>24*STM(p)*(isSpr(p)?1.6*rmK(p):1);
+// 拿在手上的奶瓶、玩具、梳子跟著毛孩的大小縮
+const hK=()=>{const p=CP();return isSpr(p)&&!isTort(p)?Math.max(.62,rmK(p)):1};
+// 站在碗的後面低頭：碗在 STF 裡往上多少（%），mh＝嘴巴離地多高（佔圖寬）
+const mouthDX=p=>.76*(DRKW[needOf(p)==='cat'?'cat':(SP[p.type]||{}).spr]||[.37])[0];
+function bowlUp(u){const el=room.querySelector(`.it[data-u="${u}"]`),st=STF();return el&&st.offsetHeight?el.offsetHeight/st.offsetHeight*100*.55:6}
 function crowd(p,x,y){return S.pets.some(o=>o!==p&&(o.r||0)===(p.r||0)&&PP[o.id]&&Math.abs(PP[o.id].x-x)<(pW(o)+pW(p))/2*.62&&Math.abs(PP[o.id].y-y)<13)}
 function freeSpot(p){let best=null,bd=-1;for(let k=0;k<16;k++){const x=12+Math.random()*76,y=72+Math.random()*22;if(!crowd(p,x,y))return{x,y};let d=99;S.pets.forEach(o=>{if(o!==p&&(o.r||0)===(p.r||0)&&PP[o.id])d=Math.min(d,Math.abs(PP[o.id].x-x))});if(d>bd){bd=d;best={x,y}}}return best}
 const pos=p=>PP[p.id]||(PP[p.id]=Object.assign({},freeSpot(p)));let petPos={x:50,y:82};
@@ -1332,14 +1343,14 @@ function renderRoom(){
   (d.cat==='wall'?STW():STF()).appendChild(e)});
  renderRtabs();
  S.pets.forEach((p,i)=>{if((p.r||0)!==S.ri)return;const q=pos(p);if(q.perch){q.perch=0;q.y=q.gy||88}if(crowd(p,q.x,q.y)){const f=freeSpot(p);q.x=f.x;q.y=f.y}const pe=document.createElement('div');pe.className='pet';pe.dataset.p=p.id;if(i===S.cur){pe.id='pet';petPos=q}
-  const sc=STM(p)*(isSpr(p)?1.6:1);pe.style.width=24*sc+'cqw';pe.style.left=q.x+'%';pe.style.top=q.y+'%';pe.style.zIndex=Math.round(q.y*4)+1;
-  pe.innerHTML=`<div class="flip" style="transform:${q.fl?'scaleX(-1)':''}">${isSpr(p)?sprHTML(p):petArt(p.type,mood(p),p.wear)}</div>`;if(isSpr(p)){pe.classList.add('spr');pe.dataset.pose=idlePose(p)}STF().appendChild(pe)});
+  pe.style.width=pW(p)+'cqw';pe.style.left=q.x+'%';pe.style.top=q.y+'%';const zb=q.bed&&q.bed[0]===q.y;pe.style.zIndex=zb?q.bed[1]:Math.round(q.y*4)+1; // 睡在床上時重畫，要留在床的前面
+  pe.innerHTML=`<div class="flip" style="transform:${q.fl?'scaleX(-1)':''}">${isSpr(p)?sprHTML(p):petArt(p.type,mood(p),p.wear)}</div>`;if(isSpr(p)){pe.classList.add('spr');pe.dataset.pose=idlePose(p);if(zb&&q.busy>Date.now()){const ms=q.busy-Date.now();if(stageOf(p)===2){pe.classList.add('inbed');setTimeout(()=>pe.classList.remove('inbed'),ms)}setPose(pe,'sleep',ms,p)}}STF().appendChild(pe)});
  if(S.ri===0){const dr=document.createElement('button');dr.className='door hot';dr.setAttribute('aria-label','出門到小鎮');dr.dataset.door='1';dr.innerHTML='';room.appendChild(dr)}
  room.classList.toggle('deco',deco);bubble();
 }
 function bubble(){const pe=$('#pet');if(!pe)return;pe.querySelector('.bub')?.remove();let t='';
  if(CP()&&CP().hb)t='咳咳…有毛球';else if(S.h<30)t='肚子好餓…';else if(S.c<30)t=need()==='cat'?'貓砂好髒…':need()==='tort'?'想泡泡澡…':'想上廁所…';else if(S.f<30)t='陪我玩～';else if(S.placed.some(q=>WB.test(q.id))&&wlv(CR())<=0)t=isTort(CP())?'水盆沒水了…':'水碗沒水了…';
- if(t){const b=document.createElement('div');b.className='bub';b.textContent=t;pe.appendChild(b)}}
+ if(t){const b=document.createElement('div');b.className='bub'+(isSpr(CP())&&!isTort(CP())&&stageOf()<2?' s'+stageOf():'');b.textContent=t;pe.appendChild(b)}}
 const VISIT={cushion:'💤',boxtunnel:'🐾',cattower:'🐾',catbench:'😌',waterbowl:'💧',fountain:'💧',box:'📦',box2:'📦',box3:'📦',box4:'📦',tunnel:'🐾',catbed:'💤',catbed2:'💤',catbed3:'💤',catbed4:'💤',catbed5:'💤',dogbed:'💤',coolmat:'😌',warmmat:'😌',aquarium:'👀',cattree:'🐾',scratcher:'💅'};
 const CATV=/^(aquarium|cattree|cattower|catbench|boxtunnel|scratcher)$/;
 function catJump(pe,p,q,x,y,end,zi){setPose(pe,'jump1');setTimeout(()=>{if(!pe.isConnected)return;pe.style.transition='left .55s ease-out,top .55s ease-out';setPose(pe,'jump2');q.x=x;q.y=y;pe.style.left=x+'%';pe.style.top=y+'%';pe.style.zIndex=zi;setTimeout(()=>{setPose(pe,'jump3');setTimeout(()=>{pe.style.transition='';setPose(pe,end,5000,p)},380)},580)},400)}
@@ -1347,7 +1358,7 @@ const BEDS=/^(catbed\d?|dogbed|cushion)$/;
 function bedFor(p){const b=S.placed.filter(o=>BEDS.test(o.id)&&ITM[o.id]&&(ITM[o.id].for==='both'||ITM[o.id].for===needOf(p)));if(!b.length)return null;const q=pos(p);return b.sort((m,n)=>Math.abs(m.x-q.x)-Math.abs(n.x-q.x))[0]}
 function sleepIn(p,pe,vis,dur){const q=pos(p),el=room.querySelector(`.it[data-u="${vis.u}"]`),st=STF().getBoundingClientRect();const h=el&&st.height?el.getBoundingClientRect().height/st.height*100:10;
  const tx=vis.x,ty=vis.y-h*.22,far=Math.hypot(tx-q.x,ty-q.y)>3;q.fl=tx<q.x;pe.querySelector('.flip').style.transform=q.fl?'scaleX(-1)':'';
- if(far&&isSpr(p))setPose(pe,'run',2500,p);q.x=tx;q.y=ty;pe.style.left=tx+'%';pe.style.top=ty+'%';pe.style.zIndex=Math.round(vis.y*4)+2;
+ if(far&&isSpr(p))setPose(pe,'run',2500,p);q.x=tx;q.y=ty;pe.style.left=tx+'%';pe.style.top=ty+'%';pe.style.zIndex=Math.round(vis.y*4)+2;q.bed=[ty,Math.round(vis.y*4)+2];
  const w=far?2600:0;q.busy=Date.now()+w+dur;q.perch=0;
  setTimeout(()=>{if(!pe.isConnected||(PL&&p===CP()))return;if(stageOf(p)===2){pe.classList.add('inbed');setTimeout(()=>pe.classList.remove('inbed'),dur)}if(isSpr(p))setPose(pe,'sleep',dur,p);fx('💤',tx,ty);if(Date.now()-(cool['v'+p.id]||0)>300000){cool['v'+p.id]=Date.now();p.f=cl(p.f+2);save();renderTop()}},w)}
 function wander(){if(deco)return;S&&S.pets.forEach((p,i)=>{if(PL&&i===S.cur)return;if(S.pets.length>1&&Math.random()<.35)return;const pe=room.querySelector(`.pet[data-p="${p.id}"]`);if(!pe)return;if(isTort(p))return tortWander(p,pe);if(SP[p.type]&&SP[p.type].st&&stageOf(p)===0)return;const q=pos(p);let nx=12+Math.random()*76,ny=70+Math.random()*24,vis=null;for(let k=0;k<12&&crowd(p,nx,ny);k++){nx=12+Math.random()*76;ny=70+Math.random()*24}
@@ -1358,7 +1369,7 @@ function wander(){if(deco)return;S&&S.pets.forEach((p,i)=>{if(PL&&i===S.cur)retu
  if(sp.length&&Math.random()<.35){vis=sp[Math.random()*sp.length|0];if(crowd(p,vis.x,Math.max(68,Math.min(97,vis.y))))vis=null}
  if(vis){if(BEDS.test(vis.id)&&isSpr(p)&&Math.random()<.6&&(ITM[vis.id].for==='both'||ITM[vis.id].for===needOf(p))){sleepIn(p,pe,vis,8000+Math.random()*6000);return}const box=/^box|^tunnel/.test(vis.id);nx=Math.max(8,Math.min(92,vis.x+(box?0:(Math.random()<.5?-1:1)*ITM[vis.id].size*.4)));ny=Math.max(68,Math.min(97,vis.y+.5));if(crowd(p,nx,ny)){vis=null;nx=q.x;ny=q.y}}
  if(vis)setTimeout(()=>{if(!room.querySelector(`.pet[data-p="${p.id}"]`)||(PL&&p===CP()))return;fx(VISIT[vis.id],q.x,q.y);if(Date.now()-(cool['v'+p.id]||0)>300000){cool['v'+p.id]=Date.now();p.f=cl(p.f+2);save();renderTop()}},2600);
- const exw=hasEx(p)&&stageOf(p)===2;if(exw&&vis&&vis.id==='waterbowl'){const dir=q.x<vis.x?1:-1;nx=Math.max(6,Math.min(94,vis.x-dir*.2*24*1.6));ny=Math.max(68,Math.min(97,vis.y-.4))}
+ const exw=hasEx(p)&&stageOf(p)===2;if(exw&&vis&&vis.id==='waterbowl'){const dir=q.x<vis.x?1:-1;nx=Math.max(6,Math.min(94,vis.x-dir*mouthDX(p)*pW(p)));ny=Math.max(68,Math.min(97,vis.y-bowlUp(vis.u)))}
  if(isSpr(p)){const dx=nx-q.x,dy=ny-q.y;setPose(pe,Math.abs(dx)<5&&dy<-3?'back34':(exw&&Math.hypot(dx,dy)<40?'walk':'run'),exw&&Math.hypot(dx,dy)<40?3200:2500,p)}
  if(shc&&vis&&/cattree|cattower|scratcher/.test(vis.id)){const vv=vis;setTimeout(()=>{if(!pe.isConnected||(PL&&p===CP()))return;const f=vv.x<q.x;pe.querySelector('.flip').style.transform=f?'scaleX(-1)':'';q.fl=f;if(vv.id==='scratcher'){q.busy=Date.now()+4200;setPose(pe,'bow',3800,p);return}if(Math.random()<.35){q.busy=Date.now()+4200;setPose(pe,'scratch',3800,p);return}const el=room.querySelector(`.it[data-u="${vv.u}"]`),st=STF().getBoundingClientRect();if(!el||!st.height)return;const h=el.getBoundingClientRect().height/st.height*100,ph=pe.getBoundingClientRect().height,rt=room.getBoundingClientRect().top;let py=vv.y-h*.8;if(st.top+py/100*st.height-ph<rt+2)py=vv.y-h*.5;q.gy=q.y;q.perch=1;q.busy=Date.now()+9000+Math.random()*6000;catJump(pe,p,q,vv.x,py,Math.random()<.5?'lie':'sit34',Math.round(vv.y*4)+2)},2700)}
  if(exw&&vis&&/waterbowl|coolmat|warmmat/.test(vis.id)&&!(vis.id==='waterbowl'&&wlv(CR())<=0)){const vid=vis.id,vx=vis.x;setTimeout(()=>{if(!pe.isConnected||(PL&&p===CP()))return;if(vid==='waterbowl'){const f=vx<nx;pe.querySelector('.flip').style.transform=f?'scaleX(-1)':'';q.fl=f;setPose(pe,'drink',3000,p)}else setPose(pe,'belly',4000,p)},3300)}q.fl=nx<q.x;pe.querySelector('.flip').style.transform=q.fl?'scaleX(-1)':'';q.x=nx;q.y=ny;pe.style.left=nx+'%';pe.style.top=ny+'%';pe.style.zIndex=Math.round(ny*4)+1})}
@@ -1611,15 +1622,15 @@ function startPlay(kind,id){
  if(kind==='toy'&&Date.now()-(cool['play'+S.cur]||0)<60000){closeOv();toast(`${S.pet}剛玩過，休息一下再玩吧～`);return}
  if(kind==='milk'||kind==='feed'){if(!(S.inv[id]>0))return;S.inv[id]--;if(kind==='feed')bondUp(isTort(CP())?(id==='tfruit'?5:2):4,'feed');save()}
  closeOv();if(deco){deco=false;renderRoom()}if(tab!=='room')setTab('room');else room.scrollIntoView({behavior:'smooth',block:'center'});
- const d=ITM[id];PL={kind,id,stage:'drag',eat:0,px:70,py:30,fx:70,fy:30,spd:0,gain:0,milk:100,t0:Date.now(),lastC:0,lastFx:0,face:1,moved:false};
+ const d=ITM[id];PL={kind,id,stage:'drag',eat:0,px:70,py:30,fx:70,fy:30,spd:0,gain:0,milk:100,t0:Date.now(),lastC:0,lastFx:0,face:0,moved:false};
  room.classList.add('play');$('#pet').classList.add('live');$('#acts').classList.add('off');
  if(id==='wand'){const w=document.createElementNS('http://www.w3.org/2000/svg','svg');w.setAttribute('viewBox','0 0 100 '+stageV().toFixed(2));w.classList.add('wandsvg');w.id='wandsvg';w.innerHTML='<path id="wstick" stroke="#a8693a" stroke-width="1.6" stroke-linecap="round" fill="none"/><path id="wstr" stroke="#555" stroke-width=".5" fill="none"/>';STF().appendChild(w)}
  const h=document.createElement('div');h.className='held';h.id='held';
- h.style.width=(kind==='milk'?7:kind==='feed'?10:id==='wand'?9:11)+'cqw';if(kind==='milk')h.style.transform='translate(-50%,-50%) rotate(215deg)';
+ h.style.width=(kind==='milk'?5*hK():kind==='feed'?9:({ball:7,paperball:6.5,mouse:7.5,holeball:7.5,wand:9}[id]||11)*hK())+'cqw';if(kind==='milk')h.style.transform='translate(-50%,-50%) rotate(215deg)';
  h.innerHTML=id==='laser'?`<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#ff3b3b44"/><circle cx="10" cy="10" r="4" fill="#ff2a2a"/></svg>`:kind==='milk'?BOTTLE:kind==='feed'?(PIC[d.pic]||d.pic.startsWith('cr:')?picHTML(d.pic):`<span style="font-size:8cqw;line-height:1">${d.pic}</span>`):id==='wand'?FEATHER:(PIC[d.pic]?picHTML(d.pic):`<span style="font-size:9cqw;line-height:1">${d.pic}</span>`);STF().appendChild(h);
  const hud=document.createElement('div');hud.className='phud';hud.id='phud';
  hud.innerHTML=`<span id="ptx">${kind==='teeth'?'拿著牙刷，在'+esc(S.pet)+'的嘴巴來回刷':kind==='brush'?'拿著除毛梳，在'+esc(S.pet)+'身上來回梳':kind==='feed'?'把'+d.name+'拖到食物碗裡':kind==='milk'?'拖著奶瓶，讓'+esc(S.pet)+'過來喝':'用手指拖著'+d.name+'，逗'+esc(S.pet)+'玩'}</span><div class="bar"><i id="pbar" style="width:${kind==='milk'?100:0}%;background:${kind!=='toy'?'#f4a261':'#ef7b5a'}"></i></div><button data-endplay>結束</button>`;
- room.appendChild(hud);
+ hud.addEventListener('click',e=>{if(e.target.closest('[data-endplay]')){e.stopPropagation();endPlay(true)}});$('#cmhud').after(hud);
  $('#roomHint').textContent=kind==='teeth'?'把牙刷移到毛孩嘴巴，左右來回刷，會冒出亮晶晶的泡泡。':kind==='brush'?'手指在毛孩身上左右來回滑動，就會梳下一團團的毛。':kind==='feed'?'拖著食物移到發亮的碗上，放開手指（或點一下滑鼠）就會倒進碗裡。':kind==='milk'?'把奶瓶移到毛孩嘴巴旁邊，牠就會喝；奶瓶舉太高牠會搆不到喔。':'左右上下快速晃動，毛孩撲到玩具就會更開心！';
  requestAnimationFrame(playLoop);
 }
@@ -1637,11 +1648,11 @@ function feedLoop(P,pe,hx,hy){
   room.querySelectorAll('.it').forEach(x=>{const u=+x.dataset.u,isB=S.placed.some(p=>p.u===u&&BOWLS.test(p.id));x.classList.toggle('hi',isB&&(!b||b.u===u))});
   $('#ptx').textContent=b?'放開就倒進碗裡！':`把${ITM[P.id].name}拖到發亮的碗裡`;return}
  const bw=S.placed.find(p=>p.u===P.bowl);if(!bw)return endPlay(true);
- const side=petPos.x<bw.x?-1:1,sprP=isSpr(CP()),eo=sprP?(SP[CP().type].eo||.17)*24*STM(CP())*1.6*(SP[CP().type].st?[.5,.8,1][stageOf()]:1):9,tx=Math.max(6,Math.min(94,bw.x+side*eo)),ty=Math.max(66,Math.min(97,bw.y+(sprP?-.4:.5)));
+ const side=petPos.x<bw.x?-1:1,sprP=isSpr(CP()),eo=sprP?(SP[CP().type].eo||.17)*pW(CP())*(SP[CP().type].st?[.5,.8,1][stageOf()]:1):9,tx=Math.max(6,Math.min(94,bw.x+side*eo)),ty=Math.max(66,Math.min(97,bw.y+(!sprP?.5:isTort(CP())?-.4:-bowlUp(bw.u))));
  const mx=tx-petPos.x,my=ty-petPos.y,dist=Math.hypot(mx,my),sp=.55;
  if(dist>1){petPos.x+=mx/dist*Math.min(sp,dist);petPos.y+=my/dist*Math.min(sp,dist)}
  if(pe.classList.contains('spr')){const ps=dist>1.2?'run':'eat';if(pe.dataset.pose!==ps)setPose(pe,ps);}
- const f=dist>1?(mx<0?-1:1):(bw.x<petPos.x?-1:1);if(f!==P.face){P.face=f;pe.querySelector('.flip').style.transform=f<0?'scaleX(-1)':''}
+ const f=dist>1?(mx<0?-1:1):(bw.x<petPos.x?-1:1);petPos.fl=f<0;if(f!==P.face){P.face=f;pe.querySelector('.flip').style.transform=f<0?'scaleX(-1)':''}
  pe.style.left=petPos.x+'%';pe.style.top=petPos.y+'%';pe.style.zIndex=Math.round(petPos.y*4)+1;
  if(dist<=1.2){P.eat=Math.min(100,P.eat+.55);const now=Date.now();if(now-P.lastFx>800){P.lastFx=now;fx(Math.random()<.5?'😋':'✨',(petPos.x+bw.x)/2,petPos.y-8);pe.classList.remove('hop');void pe.offsetWidth;pe.classList.add('hop')}
   held.style.transform=`translate(-50%,-50%) scale(${1-P.eat/130})`;$('#ptx').textContent=`${S.pet}正在吃${ITM[P.id].name}…`}
@@ -1650,7 +1661,7 @@ function feedLoop(P,pe,hx,hy){
 }
 function brushLoop(P,pe,hx,hy){
  const held=$('#held');held.style.left=hx+'%';held.style.top=hy+'%';
- const H=petH(),w=24*STM(CP()),L=LOOK[S.type]||{},lh=!!L.lh,now=Date.now();
+ const H=petH(),w=pW(CP())*.7,L=LOOK[S.type]||{},lh=!!L.lh,now=Date.now();
  const T=P.kind==='teeth',over=T?Math.abs(hx-petPos.x)<w*.36&&Math.abs(hy-(petPos.y-H*.46))<H*.2:Math.abs(hx-petPos.x)<w*.5&&hy>petPos.y-H-2&&hy<petPos.y+1;
  if(over&&P.spd>(T?.12:.25)){P.eat=Math.min(100,P.eat+(T?Math.min(1.4,P.spd*2.2):Math.min(1.4,P.spd*.8)*(lh?1:.85)));
   if(T&&now-P.lastFx>260){P.lastFx=now;fx(Math.random()<.5?'🫧':'✨',hx+(Math.random()*6-3),hy+14)}
@@ -1665,23 +1676,23 @@ function brushLoop(P,pe,hx,hy){
 function playLoop(){
  if(!PL)return;const P=PL,pe=$('#pet');if(!pe){PL=null;return}
  // 手持物位置：觸控時物品在手指上方一點，避免被手指擋住
- const hx=P.px,hy=P.touch?Math.max(6,P.py-7):P.py,tipY=P.kind==='milk'?hy+7.6:hy,tipX=P.kind==='milk'?hx-4:hx;
+ const hx=P.px,hy=P.touch?Math.max(6,P.py-7):P.py,mk=hK()*.71,tipY=P.kind==='milk'?hy+7.6*mk:hy,tipX=P.kind==='milk'?hx-4*mk:hx;
  const dx=hx-P.fx,dy=hy-P.fy;P.spd=P.spd*.85+Math.hypot(dx,dy*.75)*.15;P.fx=hx;P.fy=hy;
  if(P.kind==='feed'){if(feedLoop(P,pe,hx,hy)===undefined&&PL)requestAnimationFrame(playLoop);return}
  if(P.kind==='brush'||P.kind==='teeth'){if(brushLoop(P,pe,hx,hy)===undefined&&PL)requestAnimationFrame(playLoop);return}
  const held=$('#held');held.style.left=hx+'%';held.style.top=hy+'%';
  if(P.id==='wand'){const V=stageV(),sx=100,sy=V,fx=hx,fy=hy*V/100,ex=sx+(fx-sx)*.55,ey=sy+(fy-sy)*.55-6;
-  $('#wstick').setAttribute('d',`M${sx} ${sy}L${ex} ${ey}`);$('#wstr').setAttribute('d',`M${ex} ${ey}Q${(ex+fx)/2} ${Math.max(ey,fy)+4} ${fx} ${fy-4.4}`)}
+  $('#wstick').setAttribute('d',`M${sx} ${sy}L${ex} ${ey}`);$('#wstr').setAttribute('d',`M${ex} ${ey}Q${(ex+fx)/2} ${Math.max(ey,fy)+4} ${fx} ${fy-4.4*hK()}`)}
  const H=petH();
  // 目標：讓嘴巴（約在毛孩高度 55% 處）靠近物品
- const MF=pe.classList.contains('spr')&&P.kind==='milk'?.22:.5;let tx=tipX,ty=Math.max(66,Math.min(97,tipY+H*MF));
+ const bb=P.kind==='milk'&&isSpr(CP())&&stageOf()===0,hd=bb?pW(CP())*.17:0,MF=bb?.12:pe.classList.contains('spr')&&P.kind==='milk'?.22:.5;let tx=tipX+hd,ty=Math.max(66,Math.min(97,tipY+H*MF));
  const sp=P.kind==='milk'?.45:(need()==='cat'?.95:.8);
  const mx=tx-petPos.x,my=ty-petPos.y,dist=Math.hypot(mx,my);
  if(dist>1.2){petPos.x+=mx/dist*Math.min(sp,dist);petPos.y+=my/dist*Math.min(sp,dist)}
  if(pe.classList.contains('spr')){const ps=dist>1.2?'run':P.kind==='milk'?'wow':(hasEx(CP())&&stageOf()===2?'carry':'sit34');if(pe.dataset.pose!==ps)setPose(pe,ps)}
- if(Math.abs(mx)>1.5||(P.kind==='milk'&&dist<3)){const f=P.kind==='milk'&&dist<3?1:mx<0?-1:1;if(f!==P.face){P.face=f;pe.querySelector('.flip').style.transform=f<0?'scaleX(-1)':''}}
+ if(Math.abs(mx)>1.5||(P.kind==='milk'&&dist<3)){const f=P.kind==='milk'&&dist<3?1:mx<0?-1:1;petPos.fl=f<0;if(f!==P.face){P.face=f;pe.querySelector('.flip').style.transform=f<0?'scaleX(-1)':''}}
  pe.style.left=petPos.x+'%';pe.style.top=petPos.y+'%';pe.style.zIndex=Math.round(petPos.y*4)+1;
- const mouthX=petPos.x,mouthY=petPos.y-H*MF,gap=Math.hypot(tipX-mouthX,(tipY-mouthY)*.75),now=Date.now();
+ const mouthX=petPos.x-hd,mouthY=petPos.y-H*MF,gap=Math.hypot(tipX-mouthX,(tipY-mouthY)*.75),now=Date.now();
  if(P.kind==='milk'){
   const drinking=gap<6;
   if(drinking&&P.milk>0){P.milk=Math.max(0,P.milk-.45);const want=Math.round((100-P.milk)/100*20);if(want>P.gain){S.h=cl(S.h+(want-P.gain));P.gain=want;renderTop()}

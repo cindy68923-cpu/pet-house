@@ -3,10 +3,10 @@
 const plBtn=(cls,bg,ic,nm,body,pan,back='')=>{if(!S.fm)return;closeOv();hwStop();if(tab!=='town'){tab='town';$('#nav').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t==='town'));showScene('town')}const t=$('#town');SCN=null;T=null;t.className='room tscn s-shop s-'+cls;t.style.backgroundImage=`url(shops/${bg}.webp)`;t.innerHTML=`<div class="stop">${back||'<button data-town-back>⬅ 小鎮地圖</button>'}<b>${ic} ${nm}</b></div>${body}<div class="spanel opanel">${pan}</div>`;renderView()};
 // ---- 車站 ----
 // 明信片：[英文地名,中文,圖,英文內容,中文]
-const PCD=[['Blossom Hill','花開之丘','orchard/bg_spring',"Hello from Blossom Hill! The trees are pink and white, and the grass is soft. I took a nap here and missed my train!","來自花開之丘的問候！樹是粉紅色和白色的，草地好柔軟。我在這裡睡午覺，結果錯過了火車！"],
-['Clover Farm','四葉農場','orchard/bg_summer',"The farm is so green that my eyes feel rested. A farmer gave me cold milk, and I helped to fix the fence.","農場綠油油的，看得眼睛好舒服。有位農夫請我喝冰牛奶，我也幫忙修了柵欄。"],
-['Golden Field','黃金原野','orchard/bg_autumn',"Everything turns gold in the afternoon. I walked for two hours and didn't meet anyone, but I wasn't lonely at all.","下午的時候，一切都變成金色。我走了兩個小時，沒遇到半個人，但我一點也不寂寞。"],
-['Quiet Hill','寂靜之丘','orchard/bg_winter',"The trees have lost their leaves, and the birds have flown away. If you listen carefully, you can hear the church bell.","樹葉都掉光了，鳥兒也飛走了。如果仔細聽，可以聽見教堂的鐘聲。"],
+const PCD=[['Blossom Hill','花開之丘','town/pc0',"Hello from Blossom Hill! The trees are pink and white, and the grass is soft. I took a nap here and missed my train!","來自花開之丘的問候！樹是粉紅色和白色的，草地好柔軟。我在這裡睡午覺，結果錯過了火車！"],
+['Clover Farm','四葉農場','town/pc1',"The farm is so green that my eyes feel rested. A farmer gave me cold milk, and I helped to fix the fence.","農場綠油油的，看得眼睛好舒服。有位農夫請我喝冰牛奶，我也幫忙修了柵欄。"],
+['Golden Field','黃金原野','town/pc2',"Everything turns gold in the afternoon. I walked for two hours and didn't meet anyone, but I wasn't lonely at all.","下午的時候，一切都變成金色。我走了兩個小時，沒遇到半個人，但我一點也不寂寞。"],
+['Quiet Hill','寂靜之丘','town/pc3',"The trees have lost their leaves, and the birds have flown away. If you listen carefully, you can hear the church bell.","樹葉都掉光了，鳥兒也飛走了。如果仔細聽，可以聽見教堂的鐘聲。"],
 ['Cherry Lake','櫻之湖','fish/bg_spring',"Pink petals are floating on the lake like tiny boats. I wish you could see them, too!","粉紅色的花瓣像小船一樣漂在湖上。真希望你也能看到！"],
 ['Summer Pier','盛夏碼頭','fish/bg_summer',"I jumped into the water from the old pier. It was much colder than I thought, but it was the best part of my day.","我從老碼頭跳進水裡。水比我想的冰多了，但那是我一天中最棒的時刻。"],
 ['Maple Lake','緋紅之湖','fish/bg_autumn',"The leaves are as red as fire. I picked the prettiest one, and I'm using it as a bookmark now.","葉子像火一樣紅。我撿了最漂亮的一片，現在拿來當書籤。"],

@@ -11,7 +11,7 @@ function rvS(){const d=fDay();let s=S.rv;if(!s){s=S.rv={d,n:0,c:0,g:10,k:0,m:''}
 function rvAdd(en){if(!S||!S.student)return;rvS();const M=rvM();if(M.has(en)||M.size>=RVMAX||!erIdx().has(en))return;M.set(en,[0,1]);rvPut(M)}
 const rvDue=()=>{rvS();return [...rvM()].filter(x=>!x[1][1]).map(x=>x[0])};
 // ---- 共用出題：e 看英文選中文、z 看中文選英文、l 聽發音選中文、s 句子填空（沒有例句就改成 z） ----
-function qMk(v,t){let s=t==='s'?ptSent(v):null;if(t==='s'&&!s)t='z';if(t==='l'&&!audKey(v.en))t='e';if(s)return {v,t,q:`<span class="ersq">${s.q}</span>`,lb:'空格要填哪一個字？',ans:v.en,ops:s.opts,e:s.e,en:1};
+function qMk(v,t){let s=t==='s'?ptSent(v):null;if(t==='s'&&!s)t='z';if(t==='l'&&!audKey(v.en))t='e';if(s)return {v,t,q:`<span class="ersq">${s.q}</span>`,lb:'空格要填哪一個字？',ans:s.ans,ops:s.opts,e:s.e,en:1};
  const o=[v],zs=new Set([v.zh]),es=new Set([v.en.toLowerCase()]);for(const w of shuf(byLv[v.lv])){if(o.length===4)break;if(zs.has(w.zh)||es.has(w.en.toLowerCase())||zhHit(w.zh,v.zh))continue;zs.add(w.zh);es.add(w.en.toLowerCase());o.push(w)}
  const z=t==='z';return {v,t,q:t==='l'?`<button class="qlis" data-say="${esc(v.en)}" aria-label="再聽一次"><img class="ic" src="icon/sound.webp" alt="">再聽一次</button>`:esc(z?v.zh:v.disp||v.en),lb:t==='l'?'聽到的字是什麼意思？':z?'英文是哪一個？':'這個字是什麼意思？',ans:z?v.en:v.zh,ops:shuf(o).map(w=>z?w.en:w.zh),en:z}}
 const qEnd=Q=>`<p class="erw"><button class="spk" data-say="${esc(Q.v.en)}" aria-label="發音"><img class="ic" src="icon/sound.webp" alt=""></button><b class="en">${esc(Q.v.disp||Q.v.en)}</b> ${kkSpan(Q.v)} ${esc(Q.v.zh)}</p>${Q.e?zhBox(Q.v,Q.e):''}`;

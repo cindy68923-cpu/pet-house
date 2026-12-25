@@ -386,3 +386,4 @@ body.cm #cmhud .pc img.ic{display:inline-block;width:1.3em;height:1.3em;margin:0
 @media (min-width:601px) and (max-width:859px){body.cm:not(.nc)[data-tab=room] #cmhud .tdb{display:none}}
 #cmhud+.phud{top:46px;left:8px;right:8px;z-index:1001;font-size:14px}body.cm.dk #cmhud+.phud{top:62px;font-size:16px}body:not([data-tab=room]) #cmhud+.phud{display:none}#cmhud+.phud .bar{min-width:40px}#cmhud+.phud button{flex:none}
 .pet .bub.s1{bottom:66%}.pet .bub.s0{bottom:44%}
+.q.en,.q .en,.ersq,.opts button.en:not(.ok):not(.no){color:var(--ink)}

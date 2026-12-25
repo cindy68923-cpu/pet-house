@@ -959,7 +959,9 @@ const IT=[
 ['r_bask_floral','春枝奶奶的野餐籃','i_r_bask_floral',0,'deco','both',14,{},'春枝奶奶好感度滿 5 顆心的專屬獎勵'],
 ['r_frame','小鎮合照相框','i_r_frame',0,'wall','both',13,{},'第一位 NPC 好感度滿 10 顆心的專屬獎勵'],
 ['fl2','灰白磁磚','sw:fl2',12,'theme','both',0,{fl:'#d6d1cb',fl2:'#bdb7b0'},'換地板'],
-['wp4','星空壁紙','sw:wp4',12,'theme','both',0,{wall:'#6d6796'},'換壁紙']
+['wp4','星空壁紙','sw:wp4',12,'theme','both',0,{wall:'#6d6796'},'換壁紙'],
+['wp5','銀河太空人壁紙','sw:wp5',20,'theme','both',0,{wall:'#4a4287'},'整面牆是一幅畫'],
+['wp6','夏日海邊壁紙','sw:wp6',20,'theme','both',0,{wall:'#8fc4ea'},'整面牆是一幅畫']
 ].map(a=>({id:a[0],name:a[1],pic:a[2],price:a[3],cat:a[4],for:a[5],size:a[6],ef:a[7],desc:a[8]}));
 const ITM=Object.fromEntries(IT.map(i=>[i.id,i]));['brush','toothbrush','clipper','dryer','scoop'].forEach(k=>ITM[k].perm=1);
 
@@ -1946,7 +1948,7 @@ const lockTxt=id=>{const [t,n]=PLOCK[id];return t==='p'?`通過 ${n} 個單元�
 const BRK=['dog','cat_diandian','dog_beagle','cat_wazi','dog_corgi','cat_miaomiao','dog_kuro','cat_huihui','dog_golden','cat_amao','dog_border','cat_jiejie','dog_samoyed','cat_weiwei','dog_husky','cat_lianlian','cat_jiumi','cat_xiaohu','cat_meixin','cat_odin','cat_white'];
 const TLV={tort_sulcata:6,tort_leopard:10,tort_star:14,tort_aldabra:18,tort_radiated:22};
 const breedLv=k=>TLV[k]?TLV[k]:(k==='cat'||k==='dog_mix')?1:BRK.indexOf(k)<0?99:BRK.indexOf(k)+2;
-const ILVT={2:'catfood dogfood poopbag paperball ball mouse yarn scratcher chew',3:'wand rope treat bone shampoo clipper toothbrush col4',4:'carrier deworm vitsnack harness cushion plant',5:'can dcan frisbee roller holeball rug clock col5',6:'cattree fishwand laser catnip hairball window',7:'duck snuffle bottle tunnel fence shelf col1',8:'fishoil silvervine puzzle coolmat catbench frame',9:'tower boxtunnel stairs teddy poster fishkick col2',10:'box2 books catposter dogposter spray',11:'sofa doghouse dclock wp1 dryer',12:'catbed2 catshelf fl1 cactus col7',13:'catbed5 catstep worldmap sunflower col8',14:'fountain curtain dart wp2',15:'box3 hammock table fl2 col3',16:'catbed3 beanbag flamp col6',17:'cattower hoop wp3 col9',18:'catbed4 catbubble desk',19:'box4 bookshelf guitar wp4',20:'feeder game',21:'aquarium tv',22:'piano'};
+const ILVT={2:'catfood dogfood poopbag paperball ball mouse yarn scratcher chew',3:'wand rope treat bone shampoo clipper toothbrush col4',4:'carrier deworm vitsnack harness cushion plant',5:'can dcan frisbee roller holeball rug clock col5',6:'cattree fishwand laser catnip hairball window',7:'duck snuffle bottle tunnel fence shelf col1',8:'fishoil silvervine puzzle coolmat catbench frame wp6',9:'tower boxtunnel stairs teddy poster fishkick col2',10:'box2 books catposter dogposter spray wp5',11:'sofa doghouse dclock wp1 dryer',12:'catbed2 catshelf fl1 cactus col7',13:'catbed5 catstep worldmap sunflower col8',14:'fountain curtain dart wp2',15:'box3 hammock table fl2 col3',16:'catbed3 beanbag flamp col6',17:'cattower hoop wp3 col9',18:'catbed4 catbubble desk',19:'box4 bookshelf guitar wp4',20:'feeder game',21:'aquarium tv',22:'piano'};
 const ILV={};for(const l in ILVT)ILVT[l].split(' ').forEach(k=>ILV[k]=+l);
 const itemLv=id=>ILV[id]||1;
 function unlockedSet(){const u=[];for(const id in PLOCK)if(placeOpen(id))u.push('p:'+id);const L=HLV();for(const k in SP)if(!SP[k].off&&breedLv(k)<=L)u.push('b:'+k);for(let l=2;l<=L&&ILVT[l];l++)u.push('i:'+l);return u}

@@ -19,7 +19,7 @@ const MOI=["Hello! I'm Mo, and I have just moved in. I write stories and draw pi
  [["What is Mo's job?",["Making children's books","Selling houses","Teaching at the school"],"I write stories and draw pictures for children's books：寫故事、畫童書插圖。"],["Why did Mo choose this house?",["The window gives good light.","It is close to the station.","It has a large kitchen."],"because of the round window，The morning light is perfect for painting：圓窗的晨光適合畫畫。"]]];
 const moMet=()=>!!(S.fm&&((S.fm.fr||{}).mo||{}).m);
 function moHi(){if(!S.fm)return openOv(`<h2><img class="ic" src="icon/home.webp" alt=""> ${VHS[1][0]}</h2><p>門口堆滿了紙箱，新鄰居還在整理。農場開放之後再來拜訪吧！</p><div class="row"><button class="pri" data-close>關閉</button></div>`);
- rqStart({n:2,keep:true,title:'👋 新鄰居搬來了！',paper:`<div class="npcov"><div class="npcp">${npc2Pic('mo')}</div><div class="fletter wkpaper"><p>${esc(MOI[0])}</p></div></div>`,qs:MOI[2],back:closeOv,stopTxt:'晚點再來',done:ok=>{
+ rqStart({n:2,keep:true,title:'<img class="ic" src="icon/wave.webp" alt="">新鄰居搬來了！',paper:`<div class="npcov"><div class="npcp">${npc2Pic('mo')}</div><div class="fletter wkpaper"><p>${esc(MOI[0])}</p></div></div>`,qs:MOI[2],back:closeOv,stopTxt:'晚點再來',done:ok=>{
   if(ok<2)return openOv(`<h2>再聽一次吧！</h2><p>答對 ${ok}／2 題，全部答對就能認識新鄰居。</p><div class="row"><button data-close>關閉</button><button class="pri" data-fk="mo">再聽一次</button></div>`);
   const s=fkSt('mo');if(!s.m){s.m=1;fkAdd('mo',FKTALK);award(3)}save();fkRefresh();
   fkOv('mo','h','<span class="fken">Nice to meet you! Come and see my drawings anytime.</span>',`<p><b>認識了新鄰居阿墨！</b>得到 3 枚金幣，好感度 +${fkTxt(FKTALK)} 顆心。</p><p class="sub"><img class="ic" src="icon/bulb.webp" alt="">${esc(MOI[1])}</p>`)}})}

@@ -31,7 +31,7 @@ function rvGo(){const s=rvS(),l=s.g-s.n,L=shuf(rvDue()).slice(0,l>0?l:s.g);if(!L
 function rvAsk(){const B=RVB,x=B.L[B.i];B.lock=false;const Q=B.Q=qMk(x.v,['e','z','l','s'][x.s]);
  openOv(`<h2>${rvIco} 到期複習</h2><div class="erb2"><div><p class="sub">第 ${B.i+1}／${B.L.length} 個・這個字的第 ${x.s+1} 次複習</p><div class="q ${Q.t==='e'?'en':''}">${Q.q}</div><p class="sub">${Q.lb}</p></div><div>${qOps(Q,'data-rva')}<div id="err" aria-live="polite"></div><div class="row" id="erb"><button data-rv="home">先休息</button></div></div></div>`);$('#box').scrollTop=0;if(Q.t==='l')speak(x.v.en)}
 function rvAns(i){const B=RVB;if(!B||B.lock)return;B.lock=true;const s=rvS(),M=rvM(),x=B.L[B.i],Q=B.Q,w=x.v.en,ok=Q.ops[i]===Q.ans;let msg;qMark(Q,i,'data-rva');s.n++;
- if(ok){B.ok++;s.c++;wcAdd(w);if(x.s===3){M.delete(w);s.k++;B.keep.push(x.v);msg='🎉 這個字記牢了！'}else{M.set(w,[x.s+1,RVI[x.s+1]]);msg=`✔ 答對了！${RVI[x.s+1]} 天後再見`}rvPut(M);if(s.c%5===0&&s.c<=20){B.coin++;award(1)}}
+ if(ok){B.ok++;s.c++;wcAdd(w);if(x.s===3){M.delete(w);s.k++;B.keep.push(x.v);msg='<img class="ic" src="icon/party.webp" alt="">這個字記牢了！'}else{M.set(w,[x.s+1,RVI[x.s+1]]);msg=`✔ 答對了！${RVI[x.s+1]} 天後再見`}rvPut(M);if(s.c%5===0&&s.c<=20){B.coin++;award(1)}}
  else{M.set(w,[0,1]);rvPut(M);erAdd(x.v);msg='✘ 答錯了，明天再複習一次'}
  save();$('#err').innerHTML=`<b style="color:var(--${ok?'good':'bad'})">${msg}</b>${qEnd(Q)}`;
  $('#erb').innerHTML=`<button class="pri" data-rv="next">${B.i<B.L.length-1?'下一個':'看結果'}</button>`;$('#erb button').focus({preventScroll:true});$('#erb').scrollIntoView({block:'nearest'})}

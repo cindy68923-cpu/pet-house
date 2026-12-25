@@ -50,7 +50,7 @@ function hpGo(k,id){const p=S.pets.find(x=>x.id===id),H=HPJ[k];if(!p||!H||hpWhy(
   else if(k==='sniff'){const r=Math.random();if(r<.2){msg='✨ 挖到稀有種子！'+seed('3',1);pic='seedbag'}else if(r<.6)msg='寶箱裡有'+seed('2',1);else{award(8);msg='寶箱裡有 <b class="num">8</b> 枚金幣！'}}
   else if(k==='weed'){const L=F.plots.concat(F.gh||[]).filter(q=>q.s===2&&!q.hurt&&q.g<CROPS[q.c][4]&&q.lw<fDay()).slice(0,3);L.forEach(fWater);if(L.length)msg=`雜草吃光光！<b>${L.length}</b> 格作物今天不用澆水了。`;else{award(5);msg='作物都很好，牠在雜草裡找到 <b class="num">5</b> 枚金幣！'}}
   else{msg=H[2]+'！';if(k==='lucky'&&F.mk&&F.mk.d===fDay()&&!F.mk.closed)F.mk.max+=2}
-  save();renderTop();fRefresh();openOv(`<h2>🎉 ${esc(p.name)}做得好！</h2><div class="hpsc">${hpPet(p)}${hpImg(pic)}</div><p>${msg}</p><div class="row"><button data-hp>其他毛孩</button><button class="pri" data-close>太棒了</button></div>`)}})}
+  save();renderTop();fRefresh();openOv(`<h2><img class="ic" src="icon/party.webp" alt="">${esc(p.name)}做得好！</h2><div class="hpsc">${hpPet(p)}${hpImg(pic)}</div><p>${msg}</p><div class="row"><button data-hp>其他毛孩</button><button class="pri" data-close>太棒了</button></div>`)}})}
 // 農場畫面：值班中的毛孩
 function hpObj(){const h=hpS(),id=Object.values(h.j)[0],p=S.pets.find(x=>x.id===id);return p?`<button class="fobj fhp" data-hp aria-label="小幫手">${hpPet(p)}<img class="hps" src="help/scarf.webp" alt=""><span>值班中</span></button>`:`<button class="fobj fhp tg" data-hp aria-label="小幫手"><img src="help/tag.webp" alt=""><span>小幫手</span></button>`}
 document.addEventListener('click',e=>{if(!S||!S.fm)return;const g=s=>e.target.closest(s);let b;if(b=g('[data-hpgo]'))return hpGo(b.dataset.hpgo,+b.dataset.p);if(g('[data-hp]'))return hpOv()});

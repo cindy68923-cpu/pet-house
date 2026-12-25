@@ -13,10 +13,10 @@ uncle:['小鎮導遊','車站附近的公寓','公園（帶客人散步）',"Goo
 granny:['退休的裁縫師，曉晴的奶奶','公園旁邊的房子，和孫子孫女一起住','公園的長椅',"Hello, dear. I'm Chunzhi, Qing's grandmother. I made clothes for this town for forty years. Now I sit on this bench every afternoon. Dashan built it when he was young, and it is still strong!","你好呀。我是春枝，曉晴的奶奶。我替鎮上的人做了四十年的衣服。現在我每天下午都坐在這張長椅上。這是大山年輕的時候做的，到現在還很牢固呢！"]};
 const NBE=['teacher','owner','vet','groomer','kid','uncle','granny']; // 居民名單裡另外列出的老鄰居（阿哲、曉晴已經在上面）
 const nbShort=id=>NPCS[id].name.replace(/（.*/,'');
-const nbHome=id=>`<p class="sub nbh">💼 ${NBI[id][0]}<br>🏠 住在${NBI[id][1]}</p>`;
+const nbHome=id=>`<p class="sub nbh"><img class="ic" src="icon/case.webp" alt="">${NBI[id][0]}<br><img class="ic" src="icon/home.webp" alt="">住在${NBI[id][1]}</p>`;
 const nbTalk=id=>`<p class="fken">${esc(NBI[id][3])}</p><details class="nbz"><summary>看中文</summary>${esc(NBI[id][4])}</details>`;
 // 委託視窗裡的自我介紹：第一次見面自動打開，之後收起來
-function nbIntro(id){const s=npcSt(id),nw=!s.m;if(nw){s.m=1;save()}return `<details class="nbi" ${nw?'open':''}><summary>👋 ${nw?'第一次見面！':''}${nbShort(id)}的自我介紹</summary>${nbTalk(id)}</details>`}
+function nbIntro(id){const s=npcSt(id),nw=!s.m;if(nw){s.m=1;save()}return `<details class="nbi" ${nw?'open':''}><summary><img class="ic" src="icon/wave.webp" alt="">${nw?'第一次見面！':''}${nbShort(id)}的自我介紹</summary>${nbTalk(id)}</details>`}
 function nbList(){return `<h3 class="fh3"><img class="ic" src="icon/town.webp" alt=""> 老鄰居</h3><p class="sub">也可以每天聊天、送禮。到他們平常在的地方，還會請你幫忙（委託）。</p><div class="fkgrid">${NBE.map(fkCard).join('')}</div>`}
 
 // ---- 老鄰居也能聊天、送禮（好感度和委託共用 S.npc[id].f；聊天、送禮的紀錄在 S.fm.fr[id]） ----

@@ -3,11 +3,11 @@
    開始：公園散步、在場景按「帶牠來」。結束：回家（房間、我的家、散步按「回家」）。在小鎮地圖上會跟在主角後面（#tpet）。
    公園路標 WSG（狗狗 3 個、貓咪只有飲水站）：走到或點一下，就帶著牠去訓練場、飲水站、奔跑區；場景左上「回公園」接著散步，散步量和獎勵只算一次。 */
 var OUT=null,TFP=null;
-const PETPL=['water','train','vet','salon'],WSG=[['train',9,67,8,72,'⬅ <img class="ic" src="icon/disc.webp" alt="">訓練場'],['water',87,55,86,66,'⬆ 🚰 飲水站'],['free',58,95,58,95,'⬇ 🐕 奔跑區']];
+const PETPL=['water','train','vet','salon'],WSG=[['train',9,67,8,72,'⬅ <img class="ic" src="icon/disc.webp" alt="">訓練場'],['water',87,55,86,66,'⬆ <img class="ic" src="icon/tap.webp" alt="">飲水站'],['free',58,95,58,95,'⬇ <img class="ic" src="icon/paw.webp" alt="">奔跑區']];
 function outOn(){return !!(OUT&&OUT.p===CP())}
 // 這隻毛孩現在能不能去：不行的話會說明原因
 function outCheck(id){
- if(YNG.includes(id)&&need()==='dog'&&stageOf()<1){openOv(`<h2>🍼 ${esc(S.pet)}還太小了</h2><p>奶犬還不需要出門去${PNAME(id)}，在家喝奶、睡覺就好。等${esc(S.pet)}長成幼犬再一起來吧！</p><p class="sub">長成幼犬：成長值 40 以上，而且累積通過 3 個單元過關測驗。</p><div class="row"><button class="pri" data-close>知道了</button></div>`);return false}
+ if(YNG.includes(id)&&need()==='dog'&&stageOf()<1){openOv(`<h2><img class="ic" src="icon/bowl.webp" alt="">${esc(S.pet)}還太小了</h2><p>奶犬還不需要出門去${PNAME(id)}，在家喝奶、睡覺就好。等${esc(S.pet)}長成幼犬再一起來吧！</p><p class="sub">長成幼犬：成長值 40 以上，而且累積通過 3 個單元過關測驗。</p><div class="row"><button class="pri" data-close>知道了</button></div>`);return false}
  if((id==='free'&&dogOnly('奔跑區'))||(id==='train'&&dogOnly('訓練場'))||(id==='water'&&need()==='tort'&&(toast('陸龜在後院喝水、泡澡就好'),true)))return false;
  if(['free','train','water'].includes(id)&&needBond())return false;
  if(id==='park'&&need()!=='tort'&&needBond())return false;

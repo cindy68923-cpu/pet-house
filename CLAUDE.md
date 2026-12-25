@@ -32,6 +32,8 @@ Cindy（高中／高職英文老師）做給學生背單字的養寵＋農場網
   - `dev/tools/cut.py`：去背切圖 `pieces(path,n,minarea)`；`dehalo.py`：清除捲髮之間的白色殘留；`make_test_copy.py`：產生測試用 `_t.html`（會開放 `window._T`）；`conv.py`/`tier.py`：KK 音標轉換
   - `dev/plan/`：生圖清單第一～四批、農場準備清單 PDF、參考圖
 
+- **深色模式**：手機開深色模式時 `--ink` 等顏色會變淺。底色固定是淺色的元件，一定要加進 `src/farm.css` 最後面的 `:where(...){color-scheme:light}` 清單（兩行都要加），不然字會看不見。
+
 ## 測試與發佈
 - 用 Playwright 測：建 `_t.html` → 封面填 `#wn` → 按 `#cvgo` → 填 `#pn` → 按 `#go` → 關 `#box [data-close]` → 農場信自動出現，按「去農場看看」（`[data-fgo]`）。重新整理後要在封面再按一次 `#cvgo`。確認 `pageerror` 為空，並截圖手機（390×844）和電腦（1280×860）。
 - **commit 前刪掉 `_t.html`**。另一個工作階段也會推這個 repo，改之前先 `git pull --rebase`。

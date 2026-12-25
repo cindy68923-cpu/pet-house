@@ -379,3 +379,4 @@ body.cm #cmhud .pc img.ic{display:inline-block;width:1.3em;height:1.3em;margin:0
 .swt{width:64px;height:64px;object-fit:cover;border-radius:12px;box-shadow:0 0 0 1px #0002}
 .pcd>img{aspect-ratio:1.54;object-position:50% 50%}
 @media (max-height:520px) and (min-width:560px){.pcd:not(.pcno){display:flex;gap:12px;align-items:flex-start}.pcd>img{width:46%;flex:none;margin:0}}
+.dtl button{flex-direction:row;align-items:center;gap:10px}.dtl button>span{display:flex;flex-direction:column;gap:2px;min-width:0}.dtl button>img{width:64px;height:64px;flex:none;border-radius:10px;background:#fff}.dtpic{float:right;width:min(38%,170px);aspect-ratio:1;border-radius:12px;background:#fff;box-shadow:0 0 0 1px #ead9bd;margin:0 0 8px 12px}

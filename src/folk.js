@@ -9,7 +9,7 @@ const FOLK={
  kexin:['鐵匠鋪學徒',[3,4,9],["Nice! I was getting hungry.","Yes! This is exactly what I wanted!","It shines brighter than any metal in our shop!"]],
  hai:['民宿家的孩子、冒險家',[3,2,11],["Cool! This will go in my backpack.","Awesome! This is my favorite snack on a trip!","A real treasure! This beats everything I have found!"]],
  annie:['餐廳家的孩子',[1,5,8],["That's so sweet of you. Thank you!","I love it! Let's make a dessert together someday.","It's golden! It's too beautiful to eat!"]],
- tom:['背包客',[4,3,9],["Thanks, mate! Local food is the best.","Brilliant! I could eat this every day!","Golden! My friends back home will never believe this!"]],
+ tom:['背包客、郵局的打工夥伴',[4,3,9],["Thanks, mate! Local food is the best.","Brilliant! I could eat this every day!","Golden! My friends back home will never believe this!"]],
  dashan:['木工師傅',[0,6,10],["Ha! Thanks. Good food makes strong arms.","Ha ha! My favorite! I'll work twice as hard today!","Golden! I should build a special box for this!"]]};
 // 每則：[居民說的話,問題,[正解,錯,錯],中文翻譯]
 const FTALK={
@@ -87,7 +87,7 @@ function fkReward(id){const s=fkSt(id),F=S.fm,cs=CROPS.map((c,i)=>i).filter(i=>C
  FKRG.forEach((h,i)=>{if(s.f>=h&&(s.rg||0)<=i){s.rg=i+1;if(h===10)s.rw=poWk();out.push(fkRow(id,fkRnd(),`滿 ${h} 顆心的謝禮`))}});if(s.f>=10&&s.rw!==poWk()){s.rw=poWk();out.push(fkRow(id,fkRnd(),'這星期的小禮物'))}
  if(FKNP[id])out.push(rwHTML(npcGrant(FKNP[id])));return out.join('')}
 function fkTownHTML(){if(!S.fm)return '';const d=fDay();return fkToday().map((id,i)=>{const s=fkSt(id);return `<button class="fkm" data-fk="${id}" style="left:${fkSpots[i][0]}%;top:${fkSpots[i][1]}%" aria-label="${N2NAME[id]}">${npc2Pic(id,s.t===d?'h':'n')}<span>${s.t===d?'':'<img class="ic" src="icon/chat.webp" alt="">'}${N2NAME[id]}</span></button>`}).join('')}
-function fkTownBtn(){return S.fm?'<div class="mkbtns fkbtn"><button data-fklist><img class="ic" src="icon/people.webp" alt=""> 居民</button>'+(sp=>sp?`<button data-fk="${sp}">${loMark(sp)} ${N2NAME[sp]}${cpNew(sp)||loNew(sp)>0?'❗':''}</button>`:'')((S.lov||{}).sp)+'</div>':''}
+function fkTownBtn(){return S.fm?'<div class="mkbtns fkbtn"><button data-fklist><img class="ic" src="icon/people.webp" alt=""> 居民</button><button data-tfun><img class="ic" src="icon/wish.webp" alt=""> 活動</button>'+(sp=>sp?`<button data-fk="${sp}">${loMark(sp)} ${N2NAME[sp]}${cpNew(sp)||loNew(sp)>0?'❗':''}</button>`:'')((S.lov||{}).sp)+'</div>':''}
 function fkRefresh(){if(tab==='town'&&$('#town').classList.contains('tmap')){renderTown();renderView()}}
 function fkCard(id){const d=fDay(),s=fkSt(id);return `<button class="fkc" data-fk="${id}"><i>${npc2Pic(id)}</i><b>${N2NAME[id]} ${loRdy(id)||loNew(id)>0?'❗':loMark(id)}</b><small>❤️ ${fkTxt(s.f)}／10</small><small>${s.t===d?'✅':'<img class="ic" src="icon/chat.webp" alt="">'} 聊天 ${s.g===d?'✅':'<img class="ic" src="icon/gift.webp" alt="">'} 送禮</small></button>`}
 function fkList(){const d=fDay();openOv(`<h2><img class="ic" src="icon/people.webp" alt=""> 鎮上的居民</h2><p class="sub">每天可以跟每位居民聊天 1 次、送禮 1 次。💗＝有專屬故事的人，❗＝有新的劇情或信件。</p><div class="fkgrid">${N2.concat(N3).map(fkCard).join('')}</div>${nbList()}<div class="row"><button data-close>關閉</button></div>`)}

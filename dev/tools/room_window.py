@@ -14,13 +14,14 @@ for dy in range(-8,9): # 對齊牆角
     if best is None or e<best[0]:best=(e,dy,dx)
 _,dy,dx=best;print('位移',dy,dx)
 p=np.pad(np.array(n),((8,8),(8,8),(0,0)),mode='edge');n=p[8-dy:8-dy+595,8-dx:8-dx+1000];Image.fromarray(n).save(f'house/r{i}.webp',quality=90)
-# 窗戶形狀（在 1000×595 圖上量）：每個拱（左,右,頂）、拱的下緣、窗台（左,上,右,下）
+# 窗戶形狀（在 Cindy 給的 1000×595 原圖上量，會跟著位移）：每個拱（左,右,頂）、拱的下緣、窗台（左,上,右,下）、其他凸出來的石塊
 from PIL import ImageDraw
-WD={1:([(582,713),(692,823)],157,322,(574,319,831,339))}
-A,top,base,sill=WD[i];Q=4;m=Image.new('L',(1000*Q,595*Q));dr=ImageDraw.Draw(m)
+WD={1:([(582,713),(692,823)],156,321,(574,318,831,338)),
+  2:([(385,514),(490,619)],188,352,(378,350,624,370),(380,251,410,271),(592,251,622,271))}
+A,top,base,sill,*ex=WD[i];mv=lambda q:(q[0]+dx,q[1]+dy,q[2]+dx,q[3]+dy);A=[(p+dx,q+dx) for p,q in A];top+=dy;base+=dy;sill=mv(sill);ex=[mv(q) for q in ex];Q=4;m=Image.new('L',(1000*Q,595*Q));dr=ImageDraw.Draw(m)
 for x0,x1 in A:
   r=(x1-x0)/2;dr.ellipse([x0*Q,top*Q,x1*Q,(top+2*r)*Q],fill=255);dr.rectangle([x0*Q,(top+r)*Q,x1*Q,base*Q],fill=255)
-dr.rounded_rectangle([v*Q for v in sill],3*Q,fill=255)
+for q in [sill,*ex]:dr.rounded_rectangle([v*Q for v in q],3*Q,fill=255)
 m=m.resize((1000,595),Image.LANCZOS);m.save(f'dev/art/room/win{i}.png')
 if '-v' in sys.argv: # 看留空的形狀對不對：窗戶以外塗成綠色
   v=Image.new('RGB',(1000,595),(120,190,140));v.paste(Image.fromarray(n),(0,0),m);v.crop((sill[0]-40,top-40,sill[2]+40,sill[3]+40)).resize(((sill[2]-sill[0]+80)*4,(sill[3]-top+80)*4),Image.LANCZOS).save(sys.argv[-1])

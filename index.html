@@ -603,7 +603,7 @@ table.ttl td{vertical-align:middle}
 #park .spot{position:absolute;transform:translate(-50%,-100%);font-size:7cqw;line-height:1;pointer-events:none;transition:opacity .4s}
 #park .spot.done{opacity:.35}
 #park .spot small{display:block;font-size:max(11px,2.2cqw);text-align:center;color:#2c4a1e;font-weight:700}
-#park .poo{position:absolute;transform:translate(-50%,-100%);font-size:6cqw;z-index:800;cursor:pointer;min-height:0;padding:4px;background:#fff8;border-radius:50%;box-shadow:0 0 0 3px #f4a261}
+#park .poo .ic{display:block;margin:0;width:1.2em;height:1.2em}#park .poo{position:absolute;transform:translate(-50%,-100%);font-size:6cqw;z-index:800;cursor:pointer;min-height:0;padding:4px;background:#fff8;border-radius:50%;box-shadow:0 0 0 3px #f4a261}
 .towncards{display:grid;gap:8px}
 .backbtn{min-height:36px;padding:4px 14px;font-size:14px;margin-bottom:10px}
 .towncards button{display:flex;gap:12px;align-items:center;text-align:left;padding:10px 14px}
@@ -1458,15 +1458,15 @@ document.addEventListener('click',e=>{const pk=e.target.closest('[data-pick]');i
 room.addEventListener('click',e=>{if(e.target.closest('[data-door]')&&!PL&&!deco)setTab('town')});
 /* ===== 房間動作 ===== */
 function renderActs(){
- if(!inRoom()){const a=[];if(CP())a.push(['call','📣',`叫 ${CP().name} 過來`]);a.push(['deco',deco?'✅':'🪑',deco?'完成裝飾':'裝飾模式']);$('#acts').innerHTML=a.map(x=>`<button ${x[0]==='call'?'data-call':`data-a="${x[0]}"`}><b>${x[1]}</b>${x[2]}</button>`).join('');return}
- if(isTort(CP())){const t=[['feed','🥬','餵食'],['pat','🤚','摸摸'],['soak','🛁','泡澡'],['shell','🧽','刷殼'],['cut','🦴','墨魚骨'],['care','💊','保健'],['twalk','🚶','散步'],['deco',deco?'<img class="ic" src="icon/check.webp" alt="">':'🪑',deco?'完成裝飾':'裝飾模式']];$('#acts').innerHTML=t.map(x=>`<button data-a="${x[0]}"><b>${x[1]}</b>${x[2]}</button>`).join('');return}
+ if(!inRoom()){const a=[];if(CP())a.push(['call','<img class="ic" src="icon/horn.webp" alt="">',`叫 ${CP().name} 過來`]);a.push(['deco',deco?'<img class="ic" src="icon/check.webp" alt="">':'<img class="ic" src="icon/chair.webp" alt="">',deco?'完成裝飾':'裝飾模式']);$('#acts').innerHTML=a.map(x=>`<button ${x[0]==='call'?'data-call':`data-a="${x[0]}"`}><b>${x[1]}</b>${x[2]}</button>`).join('');return}
+ if(isTort(CP())){const t=[['feed','<img class="ic" src="icon/cabbage.webp" alt="">','餵食'],['pat','<img class="ic" src="icon/heart.webp" alt="">','摸摸'],['soak','<img class="ic" src="icon/tub.webp" alt="">','泡澡'],['shell','<img class="ic" src="icon/scrub.webp" alt="">','刷殼'],['cut','<img class="ic" src="icon/cuttle.webp" alt="">','墨魚骨'],['care','<img class="ic" src="icon/pill.webp" alt="">','保健'],['twalk','<img class="ic" src="icon/tree.webp" alt="">','散步'],['deco',deco?'<img class="ic" src="icon/check.webp" alt="">':'<img class="ic" src="icon/chair.webp" alt="">',deco?'完成裝飾':'裝飾模式']];$('#acts').innerHTML=t.map(x=>`<button data-a="${x[0]}"><b>${x[1]}</b>${x[2]}</button>`).join('');return}
  const dog=need()==='dog';
- const a=[['feed','<img class="ic" src="icon/bowl.webp" alt="">','餵食'],['play','🧶','玩耍'],['clean',dog?'🧻':'🧹',dog?'換尿布墊':'清貓砂'],['bath','🛁','洗澡']];
- a.push(['walk',dog?'🐕':'🐈','散步']);
- if(S.placed.some(p=>['catbed','dogbed','doghouse','catbed2','catbed3','catbed4','catbed5','coolmat','warmmat','hammock','box3'].includes(p.id)))a.push(['nap','💤','睡午覺']);
- if(S.placed.some(p=>['cattree','catstep'].includes(p.id))&&need()==='cat')a.push(['climb','🐾','爬跳台']);
- a.splice(4,0,['brush','🪮','梳毛'],['teeth','🪥','刷牙'],['nails','✂️','剪指甲'],['care','💊','保健'],['collar','<img class="ic" src="wear/bow.webp" alt="">','穿搭']);
- a.push(['deco',deco?'✅':'🪑',deco?'完成裝飾':'裝飾模式']);
+ const a=[['feed','<img class="ic" src="icon/bowl.webp" alt="">','餵食'],['play','<img class="ic" src="icon/yarn.webp" alt="">','玩耍'],['clean',dog?'<img class="ic" src="icon/pad.webp" alt="">':'<img class="ic" src="icon/litter.webp" alt="">',dog?'換尿布墊':'清貓砂'],['bath','<img class="ic" src="icon/tub.webp" alt="">','洗澡']];
+ a.push(['walk','<img class="ic" src="icon/tree.webp" alt="">','散步']);
+ if(S.placed.some(p=>['catbed','dogbed','doghouse','catbed2','catbed3','catbed4','catbed5','coolmat','warmmat','hammock','box3'].includes(p.id)))a.push(['nap','<img class="ic" src="icon/sleep.webp" alt="">','睡午覺']);
+ if(S.placed.some(p=>['cattree','catstep'].includes(p.id))&&need()==='cat')a.push(['climb','<img class="ic" src="icon/paw.webp" alt="">','爬跳台']);
+ a.splice(4,0,['brush','<img class="ic" src="icon/comb.webp" alt="">','梳毛'],['teeth','<img class="ic" src="icon/tbrush.webp" alt="">','刷牙'],['nails','<img class="ic" src="icon/nails.webp" alt="">','剪指甲'],['care','<img class="ic" src="icon/pill.webp" alt="">','保健'],['collar','<img class="ic" src="wear/bow.webp" alt="">','穿搭']);
+ a.push(['deco',deco?'<img class="ic" src="icon/check.webp" alt="">':'<img class="ic" src="icon/chair.webp" alt="">',deco?'完成裝飾':'裝飾模式']);
  $('#acts').innerHTML=a.map(x=>`<button data-a="${x[0]}"><b>${x[1]}</b>${x[2]}</button>`).join('');
 }
 $('#acts').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;act(b.dataset.a)});
@@ -1789,7 +1789,7 @@ function walkLoop(ts){
  d.style.left=W.x+'%';d.style.top=W.y+'%';d.style.zIndex=Math.round(W.y*4);
  const now=Date.now();
  wPals(dt);W.spots.forEach((o,i)=>{if(o.pal){if(!o.done&&Math.abs(o.x-W.x)<(fr?19:16)&&Math.abs(o.y-W.y)<(fr?10:5))wMeet(o,i,d);return}if(!o.done&&Math.abs(o.x-W.x)<8&&Math.abs(o.y-W.y)<9){o.done=true;W.sniff=Date.now();if(hasEx(CP())&&stageOf()===2&&/🌼|🍂|🦋/.test(o.e)&&Math.random()<.6)W.hold={p:'belly',t:Date.now()+2200};W.gain+=5;S.f=cl(S.f+5);$('#sp'+i).classList.add('done');pfx('💕',o.x,o.y);d.classList.remove('hop');void d.offsetWidth;d.classList.add('hop');renderTop();$('#wtx').textContent=`${S.pet}${'來'+o.n.replace(/^(來|看|吃)/,'$1')}，快樂 +5`}});
- if(need()==='dog'&&!W.poo&&!W.poo2&&W.dist>110){const b=document.createElement('button');b.className='poo';b.textContent='💩';b.setAttribute('aria-label','撿起便便');const px=Math.max(6,Math.min(94,W.x-W.face*8));b.style.left=px+'%';b.style.top=W.y+'%';park.appendChild(b);W.poo={el:b};W.hold={p:'poop',t:Date.now()+1800};$('#wtx').textContent=`${S.pet}大便了！點一下便便，用拾便袋撿起來`;toast(`${S.pet}大便了！點一下用拾便袋撿起來`)}
+ if(need()==='dog'&&!W.poo&&!W.poo2&&W.dist>110){const b=document.createElement('button');b.className='poo';b.innerHTML='<img class="ic" src="icon/poop.webp" alt="">';b.setAttribute('aria-label','撿起便便');const px=Math.max(6,Math.min(94,W.x-W.face*8));b.style.left=px+'%';b.style.top=W.y+'%';park.appendChild(b);W.poo={el:b};W.hold={p:'poop',t:Date.now()+1800};$('#wtx').textContent=`${S.pet}大便了！點一下便便，用拾便袋撿起來`;toast(`${S.pet}大便了！點一下用拾便袋撿起來`)}
  const pr=Math.min(100,W.dist/(tw?2:3));$('#wbar').style.width=pr+'%';
  if(pr>=100){if(tw)return endWalk(false);if(!W.full){W.full=1;$('#wtx').textContent='散步完成！可以繼續逛，想回家就按「回家」';toast(`散步完成！${S.pet}好開心`)}}
  wSignTick();if(W!==w0)return;
@@ -1821,7 +1821,7 @@ function zmInit(){let z=1;try{z=localStorage.getItem('petvocab-zm')!=='0'}catch(
 function rscFit(){const c=$('#rsc');if(!c||!document.body.classList.contains('cm'))return;requestAnimationFrame(()=>{if(c.scrollWidth>c.clientWidth+2){const pe=room.querySelector('.pet.live'),cr=c.getBoundingClientRect();let x=c.scrollWidth/2;if(pe){const r=pe.getBoundingClientRect();x=r.left+r.width/2-cr.left+c.scrollLeft}c.scrollLeft=Math.max(0,x-c.clientWidth/2)}if(c.scrollHeight>c.clientHeight+2)c.scrollTop=c.scrollHeight})}
 zmInit();setTimeout(rscFit,900);addEventListener('resize',()=>{clearTimeout(rscFit.t);rscFit.t=setTimeout(rscFit,250)});
 document.addEventListener('click',e=>{if(!e.target.closest('[data-zoom]'))return;const z=!document.body.classList.contains('zm');document.body.classList.toggle('zm',z);try{localStorage.setItem('petvocab-zm',z?'1':'0')}catch(err){}cmHud();rscFit()});
-function cmHud(){const h=$('#cmhud');if(!h||!document.body.classList.contains('cm')||!S||!S.pets)return;const p=CP();const st=[['🍖',S.h],['😊',S.f],['<img class="ic" src="icon/bubble.webp" alt="">',S.c],['<img class="ic" src="icon/heart.webp" alt="">',Math.floor(bondOf(p))]];
+function cmHud(){const h=$('#cmhud');if(!h||!document.body.classList.contains('cm')||!S||!S.pets)return;const p=CP();const st=[['<img class="ic" src="icon/meat.webp" alt="">',S.h],['<img class="ic" src="icon/smile.webp" alt="">',S.f],['<img class="ic" src="icon/bubble.webp" alt="">',S.c],['<img class="ic" src="icon/heart.webp" alt="">',Math.floor(bondOf(p))]];
  h.innerHTML=(p?`<button class="pc" data-sheet="pet">${petArt(p.type,mood(p),p.wear)}<b>${esc(p.name)}</b>${st.map(x=>`<span class="st${x[1]<25?' lo':''}">${x[0]}${x[1]}</span>`).join('')} ▾</button>`:`<button data-adopt>＋ 領養</button>`)+
  (tab==='room'?`<button data-sheet="room"><img class="ic" src="icon/home.webp" alt=""> ${esc(CR().name)} ▾</button><button class="care" data-sheet="acts"><img class="ic" src="icon/paw.webp" alt="">照顧</button><button class="zb" data-zoom aria-label="切換房間大小"><img class="ic" src="icon/find.webp" alt=""></button>${document.body.classList.contains('dk')?`<button data-daily aria-label="每日任務"><img class="ic" src="icon/cal.webp" alt=""><span class="dlb"> 每日任務</span></button>`:''}`:'')+tdBtn()+`<button class="gm" data-place-go="shop" aria-label="金幣（點一下去用品店）">${gemSVG()}<span class="num">${S.gems}</span></button><button class="sndc" data-sndb aria-label="聲音設定">${sndIc()}</button>${document.fullscreenEnabled&&document.body.classList.contains('dk')?`<button class="fsb" data-fs aria-label="全螢幕">⛶ ${document.fullscreenElement?'離開全螢幕':'全螢幕'}</button>`:''}`}
 document.addEventListener('fullscreenchange',cmHud);

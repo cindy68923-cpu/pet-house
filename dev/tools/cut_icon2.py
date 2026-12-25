@@ -1,11 +1,11 @@
-"""G97、G98（各 4×4 按鈕小圖示）→ icon/*.webp（128×128）。用法：python dev/tools/cut_icon2.py G97"""
+"""G97、G98、G101（各 4×4 按鈕小圖示）→ icon/*.webp（128×128）。用法：python dev/tools/cut_icon2.py G97"""
 import os,sys;sys.path.insert(0,os.path.dirname(__file__))
 from cut import alpha_of
 from PIL import Image
 import numpy as np
 from scipy import ndimage
-N={'G97':'lock bulb drop basket hammer rod pick can cup medal rings sound pot shield flag tree','G98':'paw heart check open case cake box compass train bowl flowers disc sleep bubble hands crown'}
-HOLE={'lock':300,'can':300,'cup':150,'rings':300,'medal':25,'flag':0,'pot':40,'hands':0} # 圍起來的白色空隙：大於這個面積就清掉（0＝不清）
+N={'G97':'lock bulb drop basket hammer rod pick can cup medal rings sound pot shield flag tree','G98':'paw heart check open case cake box compass train bowl flowers disc sleep bubble hands crown','G101':'meat smile yarn pad litter tub comb tbrush nails pill cabbage scrub cuttle chair horn poop'}
+HOLE={'lock':300,'can':300,'cup':150,'rings':300,'medal':25,'flag':0,'pot':40,'hands':0,'comb':60,'nails':300,'chair':100,'scrub':40,'yarn':60,'horn':60} # 圍起來的白色空隙：大於這個面積就清掉（0＝不清）
 g=sys.argv[1];im=Image.open(f'dev/art/{g}.webp').convert('RGB');R=np.array(im);H,W=R.shape[:2];A=alpha_of(im);lo=R.min(2)
 lab,n=ndimage.label(ndimage.binary_dilation(A>40,iterations=2));sz=ndimage.sum(A>40,lab,range(1,n+1));cm=ndimage.center_of_mass(A>40,lab,range(1,n+1))
 N=N[g].split();G=[[] for _ in N]

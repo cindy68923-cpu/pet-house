@@ -117,4 +117,4 @@ Cindy（高中／高職英文老師）做給學生背單字的養寵＋農場網
 - **G71（花 7 束）已收到、核對過**，等花店製作時使用。
 - **G72（麵包 6 種）已收到、核對過**，等麵包店製作時使用；貝果中間的白洞切圖時要清成透明。
 - **第四批全部收齊**，清單在 `dev/plan/生圖清單第四批.md`。之後 Cindy 再傳新圖：存成 `dev/art/G編號.webp`、用 `cut.py` 確認物件切得開、跟清單逐項核對，再用表格回報。
-- **第七批（G100–G111）清單在 `dev/plan/生圖清單第七批.md`**，等 Cindy 傳圖。G100（告白花束、豪華花束）已上線（`dev/tools/cut_bouquet.py`）。G106 的壁紙和地板：目前房間背景是整張圖（`.room.img` 把 `.wall`、`.floor` 藏起來），買了壁紙看不出效果，圖到了要一起修。
+- **第七批（G100–G111）清單在 `dev/plan/生圖清單第七批.md`**，等 Cindy 傳圖。G100（告白花束、豪華花束）已上線（`dev/tools/cut_bouquet.py`）；G101（照顧毛孩 16 個圖示：meat、smile、yarn、pad、litter、tub、comb、tbrush、nails、pill、cabbage、scrub、cuttle、chair、horn、poop，`cut_icon2.py G101`）已上線。G106 的壁紙和地板：目前房間背景是整張圖（`.room.img` 把 `.wall`、`.floor` 藏起來），買了壁紙看不出效果，圖到了要一起修。

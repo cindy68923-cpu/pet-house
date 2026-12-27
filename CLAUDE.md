@@ -17,7 +17,7 @@ Cindy（高中／高職英文老師）做給學生背單字的養寵＋農場網
 
 ## 檔案結構
 - `index.html`：整個遊戲（單一檔案）。主程式在一個 `{...}` 區塊裡。
-- `src/farm.js`、`src/market.js`、`src/folk.js`、`src/wood.js`、`src/walk.js`、`src/mine.js`、`src/orchard.js`、`src/fish.js`、`src/shops.js`、`src/places.js`、`src/dino.js`、`src/helper.js`、`src/book.js`、`src/lookup.js`、`src/monster.js`、`src/neigh.js`、`src/today.js`、`src/event.js`、`src/outing.js`、`src/festdata.js`、`src/fest.js`、`src/lyra.js`、`src/fgame.js`、`src/love.js`、`src/mo.js`、`src/music.js`、`src/code.js`、`src/weather.js`、`src/cover.js`：農場、市集、新居民、木工坊、走路、鐵匠鋪＋礦坑、果園、釣魚、商店街、車站和圖書館、寵物小幫手、圖鑑、天氣、封面模組，**注入**到 index.html 的 `/*FARM_START*/` 與 `/*FARM_END*/` 之間（位置在 `function welcome(){adoptOv(true)}` 之前），內容 = farm.js + market.js + folk.js + wood.js + walk.js + mine.js + orchard.js + fish.js + weather.js + cover.js（順序以 `dev/tools/build.py` 為準）。
+- `src/farm.js`、`src/market.js`、`src/folk.js`、`src/wood.js`、`src/walk.js`、`src/mine.js`、`src/orchard.js`、`src/fish.js`、`src/shops.js`、`src/places.js`、`src/dino.js`、`src/relic.js`、`src/ruin.js`、`src/helper.js`、`src/book.js`、`src/lookup.js`、`src/monster.js`、`src/neigh.js`、`src/today.js`、`src/event.js`、`src/outing.js`、`src/festdata.js`、`src/fest.js`、`src/lyra.js`、`src/fgame.js`、`src/love.js`、`src/mo.js`、`src/music.js`、`src/code.js`、`src/weather.js`、`src/cover.js`：農場、市集、新居民、木工坊、走路、鐵匠鋪＋礦坑、果園、釣魚、商店街、車站和圖書館、寵物小幫手、圖鑑、天氣、封面模組，**注入**到 index.html 的 `/*FARM_START*/` 與 `/*FARM_END*/` 之間（位置在 `function welcome(){adoptOv(true)}` 之前），內容 = farm.js + market.js + folk.js + wood.js + walk.js + mine.js + orchard.js + fish.js + weather.js + cover.js（順序以 `dev/tools/build.py` 為準）。
 - `src/farm.css`：注入在 `/*FARMCSS*/` 之後、`</style>` 之前。新 CSS 規則請**加在最後面**（早期曾把新規則加在前面，結果被舊規則蓋掉）。
 - 改完 src 後重建：`python3 dev/tools/build.py`（JS 和 CSS 一起注入）。原理：
   ```python
@@ -114,24 +114,28 @@ Cindy（高中／高職英文老師）做給學生背單字的養寵＋農場網
 5. ~~天氣~~（已完成：雨、颱風、寒流、電視天氣預報、農場四季背景）。
 6. ~~圖鑑與稱號徽章~~（已完成）。
 
-## 進行中的計畫：遠古之卵更新（小恐龍、玻璃屋、圖書館和博物館的獎勵都已上線，剩下遺跡）
+## 遠古之卵更新（小恐龍、玻璃屋、圖書館和博物館的獎勵、遺跡全部上線）
 完整內容和生圖指令在 `dev/plan/交接給Code_遠古之卵更新.md`（另一個 Claude 對話的整理，Cindy 已同意方向）。
 - **小恐龍和玻璃屋（第一批圖）已完成上線**（`src/dino.js`，存在 `S.dn`）：
   - 博物館滿 15 件，館長寄英文信送蛋（已達標的打開遊戲就會收到）。6 號房單獨開放：還沒擴建時存在 `S.dn.rm`，一律用 `RM(6)`／`dnRm()` 讀；擴建到那間時由 `src/wood.js` 搬進 `S.rooms`。背景是 `house/r6_dino.webp`。
   - 答對 10 題 1 道裂痕、一天最多 1 道，5 道後點蛋孵化、取名。題數用 `S.rec`＋`S.fm.qa` 的總數差計算；新的出題程式如果兩個都沒記，答對時要呼叫 `dnHit()`。
   - 互動：摸摸（每天算 5 次）、答 1 題採葉子或餵自己的高麗菜（每天算 3 次）、英文小檔案（3 題全對）。親近度 0–100，沒有懲罰。
-  - 加新恐龍＝`DNK` 一筆＋一張圖；加新的蛋＝`dnEgg('來源')`（第 2、3 顆還沒有來源，等遺跡）。
+  - 加新恐龍＝`DNK` 一筆＋一張圖；加新的蛋＝在 `RNE`（`src/ruin.js`）加一筆：第 2 顆＝第一次通過遺跡守護者（`gd`），第 3 顆＝打開 5 個遠古寶箱（`bx`），Cindy 同意；都要先收過博物館的蛋，玻璃屋一次只放一顆，前一顆孵出來才送下一顆。
 - **圖書館、博物館的獎勵已完成上線**（`src/relic.js`，存在 `S.rl={g:{代號:日期},w,n,f}`）：
   - 獎勵寫在 `RWD` 表格（14 樣，含蛋），加新獎勵＝加一筆，已達標的玩家自動補發。用 `rlOn('代號')` 查有沒有解鎖。背包有「遠古收藏」（`rlOv`）。
   - 向日葵（夏）、龍焰辣椒（秋，市價 45，全遊戲最高）＝`CROPS` 第 12、13 種，圖是 `farm/c12.webp`、`c13.webp`（橫排 6 格）；`CRL` 記解鎖代號，`cropOn(c)` 沒解鎖時不會出現在種子店、謝禮、小幫手。是不是水果用 `isFru(c)`，不要再寫 `>=8`。採購單只用原本 8 種（`i<12`）。
   - 月光魚＝`FISH.moon`（季節欄 4＝不分季節），真實時間晚上 6–12 點（`rlNight`），河邊換成 `bg_night.webp`。新作物、月光魚都**不算進「全知之書」**（`BKN`）。
-  - 古代鑰匙：每星期開 1 個遠古寶箱（`rlBox`，3 題全對才打開，可以馬上再試），10–15 枚＋2 樣東西；開過的總數存 `S.rl.n`，之後給第三顆蛋用。
+  - 古代鑰匙：每星期開 1 個遠古寶箱（`rlBox`，3 題全對才打開，可以馬上再試），10–15 枚＋2 樣東西；開過的總數存 `S.rl.n`，第三顆蛋用。
   - 擺飾 `rl_lamp`（點一下開關燈，`p.on`）、`rl_bean`（毛孩會睡）、`rl_case`（點開讀過的文章）、`rl_gem`；帽子 `digger`；化石地板 `fl3`（`wallpaper.py fl3`）。G129、G130、G133 用 `dev/tools/cut_reward.py` 切。
-  - 兩張地圖和遠古釣竿目前只能收藏，等遺跡做好才有用；腔棘魚 `coel` 還沒放進 `FISH`。
-- 最後是 G134–G138 的**遺跡**（圖都收到了，還沒做）：G135 大廳、G136 地下湖、G137 守護者（左：戰鬥、右：被打敗）、G138 石門關／開和空白石碑，都在 `dev/art/`，還沒切圖。
+- **失落的遠古遺跡已完成上線**（`src/ruin.js`，圖在 `relic/`，用 `dev/tools/cut_ruin.py` 切 G135–G138；存在 `S.rn`，格式寫在檔案開頭）：
+  - 入口：兩張地圖都拿到後，小鎮地圖果園左邊的山壁下出現石門（`rnTownHot`，路是 `TRUN`）。讀門前的英文石碑、3 題全對才打開。
+  - 大廳可以操控主角走路（世界座標 150×100；`body.cm` 沿用 `s-mine` 的全螢幕，另加 `s-ruin`）。每天 3 顆琥珀（位置在 `RNSP`，右下角會被搖桿擋住，不要放），答對 1 題挖到；背包可以打磨（3 題全對）、做成房間擺飾 `rl_amber`；出貨箱原礦 8 枚、打磨後 25 枚。琥珀不算進 `ORE`、圖鑑和博物館。
+  - 遺跡守護者：學生自選短碑文或長碑文（`RNT.e`／`h`，各 4 篇、每篇 5 題，加新的接在後面），答對 5 題通過，3 顆愛心，答錯的題目不公布答案、會再出現；輸了可以馬上再挑戰。每天 1 次、+8 枚。第一次通過打開往地下湖的門。
+  - 地下湖：共用 `fish.js`，`FLK=1`；要遠古釣竿，不受颱風影響，每天次數和河邊一起算。腔棘魚＝`FISH.coel`（季節欄 5，28%、魚餌 45%，40 枚），不算進「全知之書」。
+  - 大廳的遠古寶箱和背包裡「遠古收藏」是同一個。配樂 `MUS.ruin`。
 - **已收到**：G126＝`dino/egg.webp`（6 階段橫排，每格 320×300，`dev/tools/cut_egg.py`）；G127＝`dino/tri.webp`（8 動作橫排，每格 400×380，順序寫在 `dev/tools/cut_dino.py`；三款用同樣的倍率 1.02，大小才一致）；G139＝`dino/long.webp`；G140＝`dino/steg.webp`。G128＝`house/r6_dino.webp`。第一批都接到遊戲了。第二批：G129 向日葵、G130 龍焰辣椒（兩張選了果實尾端彎成火焰的那張）已上線；G131 已切成 `fish/moon.webp`（月光魚）、`fish/coel.webp`（腔棘魚），用 `dev/tools/cut_fish2.py`；G132 已切成 `relic/*.webp`（key 鑰匙、box0／box1 寶箱關／開、map1／map2／map 地圖上半／下半／完整、ambore 琥珀原礦、amber 琥珀、rod 遠古釣竿），用 `dev/tools/cut_relic.py`；G133 已上線。G134 化石地板已上線，G135–G138 已收到。
 - 內容：圖書館讀 3／5／6／8／10／12／14 篇、博物館捐 3／5／7／10／12／15／18 件各解鎖一樣東西；原本的金幣保留；已達標的自動補發。
-- **Cindy 的決定寫在交接檔第六節，以那裡為準**：蛋維持 15 件；恐龍三款（三角龍 G127、長頸龍 G139、劍龍 G140）隨機孵出、不重複、都收集得到；恐龍和獎勵寫成表格，方便以後加；辣椒秋天種；月光魚晚上 6 點後；玻璃屋拿到蛋才換背景。還要問：第二、三顆蛋的取得方式。
+- **Cindy 的決定寫在交接檔第六節，以那裡為準**：蛋維持 15 件；恐龍三款（三角龍 G127、長頸龍 G139、劍龍 G140）隨機孵出、不重複、都收集得到；恐龍和獎勵寫成表格，方便以後加；辣椒秋天種；月光魚晚上 6 點後；玻璃屋拿到蛋才換背景。
 - 核對時發現的事（交接檔沒寫到或已過時）：
   - 存檔代碼現在是 PV4，新欄位會自動記下，`src/code4.js` 不用也不能改。
   - 新作物接在 `CROPS` 第 12 種以後，但 `fKc(k)>=8` 目前代表「水果、不能放升級機」，要改成看季節欄是不是 9。

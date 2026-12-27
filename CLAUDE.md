@@ -17,7 +17,7 @@ Cindy（高中／高職英文老師）做給學生背單字的養寵＋農場網
 
 ## 檔案結構
 - `index.html`：整個遊戲（單一檔案）。主程式在一個 `{...}` 區塊裡。
-- `src/farm.js`、`src/market.js`、`src/folk.js`、`src/wood.js`、`src/walk.js`、`src/mine.js`、`src/orchard.js`、`src/fish.js`、`src/shops.js`、`src/places.js`、`src/helper.js`、`src/book.js`、`src/lookup.js`、`src/monster.js`、`src/neigh.js`、`src/today.js`、`src/event.js`、`src/outing.js`、`src/festdata.js`、`src/fest.js`、`src/lyra.js`、`src/fgame.js`、`src/love.js`、`src/mo.js`、`src/music.js`、`src/code.js`、`src/weather.js`、`src/cover.js`：農場、市集、新居民、木工坊、走路、鐵匠鋪＋礦坑、果園、釣魚、商店街、車站和圖書館、寵物小幫手、圖鑑、天氣、封面模組，**注入**到 index.html 的 `/*FARM_START*/` 與 `/*FARM_END*/` 之間（位置在 `function welcome(){adoptOv(true)}` 之前），內容 = farm.js + market.js + folk.js + wood.js + walk.js + mine.js + orchard.js + fish.js + weather.js + cover.js（順序以 `dev/tools/build.py` 為準）。
+- `src/farm.js`、`src/market.js`、`src/folk.js`、`src/wood.js`、`src/walk.js`、`src/mine.js`、`src/orchard.js`、`src/fish.js`、`src/shops.js`、`src/places.js`、`src/dino.js`、`src/helper.js`、`src/book.js`、`src/lookup.js`、`src/monster.js`、`src/neigh.js`、`src/today.js`、`src/event.js`、`src/outing.js`、`src/festdata.js`、`src/fest.js`、`src/lyra.js`、`src/fgame.js`、`src/love.js`、`src/mo.js`、`src/music.js`、`src/code.js`、`src/weather.js`、`src/cover.js`：農場、市集、新居民、木工坊、走路、鐵匠鋪＋礦坑、果園、釣魚、商店街、車站和圖書館、寵物小幫手、圖鑑、天氣、封面模組，**注入**到 index.html 的 `/*FARM_START*/` 與 `/*FARM_END*/` 之間（位置在 `function welcome(){adoptOv(true)}` 之前），內容 = farm.js + market.js + folk.js + wood.js + walk.js + mine.js + orchard.js + fish.js + weather.js + cover.js（順序以 `dev/tools/build.py` 為準）。
 - `src/farm.css`：注入在 `/*FARMCSS*/` 之後、`</style>` 之前。新 CSS 規則請**加在最後面**（早期曾把新規則加在前面，結果被舊規則蓋掉）。
 - 改完 src 後重建：`python3 dev/tools/build.py`（JS 和 CSS 一起注入）。原理：
   ```python
@@ -114,10 +114,15 @@ Cindy（高中／高職英文老師）做給學生背單字的養寵＋農場網
 5. ~~天氣~~（已完成：雨、颱風、寒流、電視天氣預報、農場四季背景）。
 6. ~~圖鑑與稱號徽章~~（已完成）。
 
-## 進行中的計畫：遠古之卵更新（2026-12-27 記下，還沒寫程式）
+## 進行中的計畫：遠古之卵更新（小恐龍和玻璃屋已上線，其他獎勵還沒做）
 完整內容和生圖指令在 `dev/plan/交接給Code_遠古之卵更新.md`（另一個 Claude 對話的整理，Cindy 已同意方向）。
-- **先等 Cindy 傳 G126（蛋 6 階段）、G127（三角龍寶寶）、G128（遠古玻璃屋）**，到齊才開始寫小恐龍；接著 G129–G133（向日葵、龍焰辣椒、月光魚／腔棘魚、寶物、擺飾帽子），最後 G134–G138（遺跡）。
-- **已收到**：G126＝`dino/egg.webp`（6 階段橫排，每格 320×300，`dev/tools/cut_egg.py`）；G127＝`dino/tri.webp`（8 動作橫排，每格 400×380，順序寫在 `dev/tools/cut_dino.py`；三款用同樣的倍率 1.02，大小才一致）；G139＝`dino/long.webp`；G140＝`dino/steg.webp`。第一批只剩 G128。都還沒接到遊戲。
+- **小恐龍和玻璃屋（第一批圖）已完成上線**（`src/dino.js`，存在 `S.dn`）：
+  - 博物館滿 15 件，館長寄英文信送蛋（已達標的打開遊戲就會收到）。6 號房單獨開放：還沒擴建時存在 `S.dn.rm`，一律用 `RM(6)`／`dnRm()` 讀；擴建到那間時由 `src/wood.js` 搬進 `S.rooms`。背景是 `house/r6_dino.webp`。
+  - 答對 10 題 1 道裂痕、一天最多 1 道，5 道後點蛋孵化、取名。題數用 `S.rec`＋`S.fm.qa` 的總數差計算；新的出題程式如果兩個都沒記，答對時要呼叫 `dnHit()`。
+  - 互動：摸摸（每天算 5 次）、答 1 題採葉子或餵自己的高麗菜（每天算 3 次）、英文小檔案（3 題全對）。親近度 0–100，沒有懲罰。
+  - 加新恐龍＝`DNK` 一筆＋一張圖；加新的蛋＝`dnEgg('來源')`（第 2、3 顆還沒有來源，等遺跡）。
+- 接著 G129–G133（向日葵、龍焰辣椒、月光魚／腔棘魚、寶物、擺飾帽子），最後 G134–G138（遺跡）。
+- **已收到**：G126＝`dino/egg.webp`（6 階段橫排，每格 320×300，`dev/tools/cut_egg.py`）；G127＝`dino/tri.webp`（8 動作橫排，每格 400×380，順序寫在 `dev/tools/cut_dino.py`；三款用同樣的倍率 1.02，大小才一致）；G139＝`dino/long.webp`；G140＝`dino/steg.webp`。G128＝`house/r6_dino.webp`。第一批都接到遊戲了。第二批：G129 向日葵、G130 龍焰辣椒（兩張選了果實尾端彎成火焰的那張）已收到並核對，還沒切圖；還缺 G131–G133。
 - 內容：圖書館讀 3／5／6／8／10／12／14 篇、博物館捐 3／5／7／10／12／15／18 件各解鎖一樣東西；原本的金幣保留；已達標的自動補發。
 - **Cindy 的決定寫在交接檔第六節，以那裡為準**：蛋維持 15 件；恐龍三款（三角龍 G127、長頸龍 G139、劍龍 G140）隨機孵出、不重複、都收集得到；恐龍和獎勵寫成表格，方便以後加；辣椒秋天種；月光魚晚上 6 點後；玻璃屋拿到蛋才換背景。還要問：第二、三顆蛋的取得方式。
 - 核對時發現的事（交接檔沒寫到或已過時）：

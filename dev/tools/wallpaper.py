@@ -15,6 +15,7 @@ def clean(im): # 天空藍：拿掉被邊緣切到一半的雲，左右接起來
 P={'wp1':(cut(20,18,465,461),.72),'wp2':(clean(cut(525,16,1013,502)),.74),'wp3':(cut(1040,16,1498,502),.74),'wp4':(cut(20,560,468,952),.72)}
 F={'fl1':(mir(cut(524,572,1013,983)),),'fl2':(cut(1099,588,1452,942),)}
 SW={'wp1':(18,14,508,503),'wp2':(524,14,1014,503),'wp3':(1029,14,1519,503),'wp4':(18,519,508,1008),'fl1':(524,519,1014,1008),'fl2':(1029,519,1519,1008)}
+G3=Image.open('dev/art/G134.webp').convert('RGB');F['fl3']=(Image.fromarray(np.roll(np.array(G3.crop((2,2,1252,1252)).resize((432,432),Image.LANCZOS)),-144,0)),) # 化石地板（博物館獎勵）；只做這款：wallpaper.py fl3
 # 房間：外左,外右,上｜後牆 左,右,上,下｜側牆外側下緣 左,右｜地板上緣,地板外側 左,右,地板下緣｜要留著的東西（門牌、門、窗）
 R=[(45,960,44, 120,907,86,438, 503,500, 453,538,535,562,[(78,74,291,168,28),(764,172,908,453,0)]),
 (41,953,44, 102,879,88,437, 508,508, 453,540,540,562,[(77,74,298,168,28)]),
@@ -45,9 +46,13 @@ def put(acc,al,tex,m,sh,mul=1):
 def save(acc,al,f):
   o=np.dstack([np.where(al>0,acc/np.maximum(al,1e-3),0).clip(0,255),al*255]).astype(np.uint8);Image.fromarray(o).resize((1000,595),Image.LANCZOS).save(f,quality=86)
 if __name__=='__main__':
-  for k,b in SW.items():cut(*b).resize((160,160),Image.LANCZOS).save(f'house/pat_{k}.webp',quality=88)
+  ONLY=[a for a in sys.argv[1:] if a in P or a in F];RMS=[a for a in sys.argv[1:] if a.isdigit()]
+  if ONLY:P={k:v for k,v in P.items() if k in ONLY};F={k:v for k,v in F.items() if k in ONLY}
+  if 'fl3' in F:G3.crop((627,418,1254,1045)).resize((160,160),Image.LANCZOS).save('house/pat_fl3.webp',quality=88)
+  for k,b in SW.items():
+   if k in P or k in F:cut(*b).resize((160,160),Image.LANCZOS).save(f'house/pat_{k}.webp',quality=88)
   for i,(Lo,Ro,T,l,r,t,b,bl,br,f,fl,fr,fb,keep) in enumerate(R):
-    if len(sys.argv)>1 and str(i) not in sys.argv[1:]:continue # 只重做指定的房間：wallpaper.py 1
+    if RMS and str(i) not in RMS:continue # 只重做指定的房間：wallpaper.py 1
     room=Image.open(f'house/r{i}.webp').convert('RGB');w=f'dev/art/room/win{i}.png';WIN=Image.open(w).resize((1000*K,595*K)) if os.path.exists(w) else None
     back=poly([(l,t),(r,t),(r,b),(l,b)],keep);left=poly([(Lo,T),(l,t),(l,b),(Lo,bl)],keep);right=poly([(r,t),(Ro,T),(Ro,br),(r,b)],keep);ceil=poly([(Lo,T),(Ro,T),(r,t),(l,t)],keep)
     allw=Image.fromarray(np.maximum(np.maximum(np.array(back),np.array(left)),np.array(right)));sh=shade(room,allw,5,.72,1.05)
@@ -61,4 +66,4 @@ if __name__=='__main__':
     m=poly([(l,f),(r,f),(Ro,fr),(Ro,fb),(Lo,fb),(Lo,fl)]);sh=shade(room,m,9,.7,1.25);xl=l-(l-Lo)*(fb-f)/(fl-f);xr=r+(Ro-r)*(fb-f)/(fr-f)
     for k,(tile,) in F.items():
       w,h=1250,330;acc=np.zeros((595*K,1000*K,3));al=np.zeros((595*K,1000*K,1))
-      acc,al=put(acc,al,warp(tile,w+4,h+4,[(l,f),(r,f),(xr,fb),(xl,fb)],[(0,0),(w,0),(w,h),(0,h)]),m,sh);save(acc,al,f'house/{k}_{i}.webp')
+      acc,al=put(acc,al,warp(tile,w+4,h+4,[(l,f),(r,f),(xr,fb),(xl,fb)],[(0,0),(w,0),(w,h),(0,h)]),m,np.minimum(sh,1.06) if k=='fl3' else sh);save(acc,al,f'house/{k}_{i}.webp')

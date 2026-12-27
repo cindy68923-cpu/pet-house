@@ -81,7 +81,7 @@ function fkRnd(){const n=[...new Set(S.pets.map(needOf))],L=[['w','木材',3],['
  const [k,nm,q]=L[Math.random()*L.length|0];if(nm){wkS()[k]+=q;return [wkIco(k==='w'?'wood':'stone'),`${nm} ×${q}`]}if(GF[k]){gfAdd(k,1);return [gfPic(k),GF[k][0]+' ×1']}giveItem(k);return [picHTML(ITM[k].pic),ITM[k].name+' ×1']}
 const fkRow=(id,[p,t],n)=>`<div class="rwgot"><div class="pic">${p}</div><div><b><img class="ic" src="icon/gift.webp" alt=""> ${N2NAME[id]}送你：${t}</b><br><small>${n}</small></div></div>`;
 // 5 顆心、10 顆心的謝禮：當季種子；老鄰居另外有專屬獎勵（npcGrant）
-function fkReward(id){const s=fkSt(id),F=S.fm,cs=CROPS.map((c,i)=>i).filter(i=>CROPS[i][3]===fSeason()),out=[];
+function fkReward(id){const s=fkSt(id),F=S.fm,cs=CROPS.map((c,i)=>i).filter(i=>CROPS[i][3]===fSeason()&&cropOn(i)),out=[];
  const give=(t,n)=>{const c=cs.find(i=>FOLK[id][1].includes(i))??cs[Math.random()*cs.length|0],k=fK(c,t);F.seeds[k]=(F.seeds[k]||0)+n;out.push(`<div class="rwgot"><div class="pic">${seedPic(k)}</div><div><b><img class="ic" src="icon/gift.webp" alt=""> ${N2NAME[id]}送你：${fName(k)}種子 ×${n}</b><br><small>已經放進背包了</small></div></div>`)};
  if(s.f>=5&&!s.r5){s.r5=1;give('2',3)}if(s.f>=10&&!s.r10){s.r10=1;give('g',1)}
  FKRG.forEach((h,i)=>{if(s.f>=h&&(s.rg||0)<=i){s.rg=i+1;if(h===10)s.rw=poWk();out.push(fkRow(id,fkRnd(),`滿 ${h} 顆心的謝禮`))}});if(s.f>=10&&s.rw!==poWk()){s.rw=poWk();out.push(fkRow(id,fkRnd(),'這星期的小禮物'))}
@@ -103,8 +103,8 @@ function fkAns(i){if(!FKQ||FKQ.lock)return;FKQ.lock=true;const {id,q,ops}=FKQ,ok
  $('#fkb').innerHTML=ok?`<button class="pri" data-fk="${id}">好</button>`:`<button data-fk="${id}">先不聊了</button><button class="pri" data-fktalk="${id}">再聊一次</button>`;fkRefresh()}
 function fkGift(id){const s=fkSt(id),F=S.fm;if(s.g===fDay())return;fMig(F);const ks=fSort(F.bag);
  openOv(`<div class="fqh"><span class="mkqp">${npc2Pic(id)}</span><div><h2><img class="ic" src="icon/gift.webp" alt=""> 送什麼給${N2NAME[id]}？</h2><p class="sub">星等越高，好感度加越多；送到最愛的東西會再多加。</p></div></div>${ks.length?`<div class="grid">${ks.map(k=>`<div class="card">${itemPic(k)}<b>${fName(k)}</b><small class="num">x${F.bag[k]}・好感度 +${fkTxt(FKG[fKt(k)])}</small><button class="pri" data-fkgive="${k}" data-to="${id}">送 1 個</button></div>`).join('')}</div>`:(gfGiftCards(id)?'':'<p class="empty">背包裡沒有可以送的東西，先去農場收成，或到花店、麵包店買吧！</p>')}${gfGiftCards(id)}<div class="row"><button data-fk="${id}">返回</button>${ks.length?'':'<button class="pri" data-fgo>去農場</button>'}</div>`)}
-function fkGive(id,k){const s=fkSt(id),F=S.fm;if(s.g===fDay()||!(F.bag[k]>0))return;const c=fKc(k),t=fKt(k),fav=FOLK[id][1].includes(c),n=FKG[t]+(fav?FKFAV:0);
- F.bag[k]--;if(!F.bag[k])delete F.bag[k];s.g=fDay();if(fav&&!s.lk.includes(c))s.lk.push(c);fkAdd(id,n);S.cnt=S.cnt||{};S.cnt.fkgift=(S.cnt.fkgift||0)+1;const rw=fkReward(id);save();fkRefresh();
+function fkGive(id,k){const s=fkSt(id),F=S.fm;if(s.g===fDay()||!(F.bag[k]>0))return;const c=fKc(k),t=fKt(k),sun=c===12&&(GFV[id]||[]).includes('fl_sunflower'),fav=sun||FOLK[id][1].includes(c),n=FKG[t]+(fav?FKFAV:0);
+ F.bag[k]--;if(!F.bag[k])delete F.bag[k];s.g=fDay();if(fav&&!sun&&!s.lk.includes(c))s.lk.push(c);fkAdd(id,n);S.cnt=S.cnt||{};S.cnt.fkgift=(S.cnt.fkgift||0)+1;const rw=fkReward(id);save();fkRefresh();
  fkOv(id,t==='g'||fav?'h':'n',`<span class="fken">${esc(FOLK[id][2][t==='g'?2:fav?1:0])}</span>`,`<p><b>送出 ${fName(k)}，好感度 +${fkTxt(n)} 顆心！</b>${fav?'<br><img class="ic" src="icon/heart.webp" alt="">這是最愛的作物！':''}</p>${rw}`)}
 document.addEventListener('click',e=>{if(!S||!S.fm)return;let b;if(e.target.closest('[data-fklist]'))return fkList();
  if(b=e.target.closest('[data-fka]'))return fkAns(+b.dataset.fka);if(b=e.target.closest('[data-fktalk]'))return fkTalk(b.dataset.fktalk);

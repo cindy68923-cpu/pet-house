@@ -5,7 +5,7 @@ const npc2Full=id=>`<i class="nfull" style="background-position:${N2.indexOf(id)
 const MK_LIC=50,MK_FEE=10,MK_GOAL=300;
 const mkSlots=()=>(S.fm.big?8:6)+(hpDid('basket')?1:0),mkMax=()=>(S.fm.stall===2?10:8)+(S.fm.big?2:0)+(hpDid('lucky')?2:0); // big：木工坊做的大攤位
 var MKF=null;
-const CPL={cabbage:['cabbage','cabbages'],strawberry:['box of strawberries','boxes of strawberries'],corn:['ear of corn','ears of corn'],watermelon:['watermelon','watermelons'],sweetpotato:['sweet potato','sweet potatoes'],pumpkin:['pumpkin','pumpkins'],radish:['radish','radishes'],cauliflower:['cauliflower','cauliflowers'],cherry:['bag of cherries','bags of cherries','cherries'],peach:['peach','peaches','peaches'],apple:['apple','apples','apples'],tangerine:['tangerine','tangerines','tangerines']};
+const CPL={cabbage:['cabbage','cabbages'],strawberry:['box of strawberries','boxes of strawberries'],corn:['ear of corn','ears of corn'],watermelon:['watermelon','watermelons'],sweetpotato:['sweet potato','sweet potatoes'],pumpkin:['pumpkin','pumpkins'],radish:['radish','radishes'],cauliflower:['cauliflower','cauliflowers'],cherry:['bag of cherries','bags of cherries','cherries'],peach:['peach','peaches','peaches'],apple:['apple','apples','apples'],tangerine:['tangerine','tangerines','tangerines'],sunflower:['sunflower','sunflowers'],dragonpepper:['basket of dragon peppers','baskets of dragon peppers']};
 const NUMW=['','one','two','three'];
 const mkOpen=(d=fDay())=>fWkend(d)||!!MKF;
 const mkSeasonAbs=(d=fDay())=>fSN(d);

@@ -43,7 +43,7 @@ function wkCheck(){const j=wkJob();if(!j||!S.student||fDay()<j.d+j.n||!$('#ov').
  S.wk.job=null;let h='';
  if(j.k==='yard'){if(!S.yard)S.yard=mkYard();h=`<p>有草地、水池、曬太陽的保溫燈、可以睡覺的隧道和小石坡。現在可以去「領養」陸龜了！</p>`}
  else if(WKX[j.k]){const X=WKX[j.k];X.fin();h=`${X.pic?`<img class="${j.k==='bridge'?'wkbr':'fqpic big'}" src="farm/${X.pic}.webp" alt="">`:''}<p>${X.msg}</p>`}
- else{const lv=+j.k[1],nx=HOUSE[lv];for(let i=S.rooms.length;i<nx[1];i++)S.rooms.push(mkRoom(i));S.hl=Math.max(S.hl||0,lv);h=`<p>你的家變成了<b>${nx[0]}</b>！新房間可以放家具，也可以把毛孩叫過去住。</p>${houseSVG(lv,0)}`}
+ else{const lv=+j.k[1],nx=HOUSE[lv];for(let i=S.rooms.length;i<nx[1];i++)S.rooms.push(i===6&&dnRm()||mkRoom(i));if(dnRm()&&S.rooms[6])delete S.dn.rm;S.hl=Math.max(S.hl||0,lv);h=`<p>你的家變成了<b>${nx[0]}</b>！新房間可以放家具，也可以把毛孩叫過去住。</p>${houseSVG(lv,0)}`}
  save();renderAll();if(tab==='house')renderHouse();if($('#town').classList.contains('tmap'))renderTown();else if($('#town').classList.contains('s-wood')&&tab==='town')wkScene();else if(tab==='farm')fRefresh();else if($('#town').classList.contains('s-fmarket')&&tab==='town')mkScene('market');
  openOv(`<div class="npcov"><div class="npcp">${npc2Pic('dashan','h')}</div><div><h2><img class="ic" src="icon/party.webp" alt="">${WKJ[j.k][0]}完工了！</h2><div class="bubble fken">The work is done! Come and take a look!</div></div></div>${h}<div class="row"><button data-close>等一下再看</button><button class="pri" data-wksee="${j.k}">去看看</button></div>`)}
 // ---- 木工坊場景 ----

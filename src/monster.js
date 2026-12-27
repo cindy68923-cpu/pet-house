@@ -34,7 +34,7 @@ function erAsk(){const B=ERB,x=B.L[B.i],v=x.v;B.lock=false;let q,lb,s=x.hp===1?p
 function erAns(i){const B=ERB;if(!B||B.lock)return;B.lock=true;const s=erS(),M=erM(),x=B.L[B.i],v=x.v,ok=B.ops[i]===B.ans;let msg;
  $('#box').querySelectorAll('[data-era]').forEach((b,j)=>{if(B.ops[j]===B.ans)b.classList.add('ok');else if(j===i)b.classList.add('no');b.disabled=true});
  delete M[x.k];const hp=ok?x.hp-1:ERHP;
- if(ok){B.hit++;wcAdd(v.en);if(hp){M[x.k]=hp*10+x.h+1;msg=`✔ 打中了！還剩 ${hp} 滴血${x.h+1>=ERDAY?'，明天再來':''}`}else{s.k++;B.win.push(x);if(s.n<ERCOIN){s.n++;B.coin++;award(1);msg='<img class="ic" src="icon/party.webp" alt="">打敗了！金幣 +1'}else msg='<img class="ic" src="icon/party.webp" alt="">打敗了！'}}
+ if(ok){B.hit++;wcAdd(v.en);dnHit();if(hp){M[x.k]=hp*10+x.h+1;msg=`✔ 打中了！還剩 ${hp} 滴血${x.h+1>=ERDAY?'，明天再來':''}`}else{s.k++;B.win.push(x);if(s.n<ERCOIN){s.n++;B.coin++;award(1);msg='<img class="ic" src="icon/party.webp" alt="">打敗了！金幣 +1'}else msg='<img class="ic" src="icon/party.webp" alt="">打敗了！'}}
  else{M[x.k]=ERHP*10+x.h;msg=x.hp<ERHP?'✘ 沒打中，怪獸的血補滿了':'✘ 沒打中，下次再來'}
  erPut(M);save();const m=$('#box .erm');m.classList.add(ok?'hit':'miss');if(ok&&!hp)m.querySelector('.erp').outerHTML=erPic(x.k,'x');$('#erhp').innerHTML=erHp(hp);
  $('#err').innerHTML=`<b style="color:var(--${ok?'good':'bad'})">${msg}</b><p class="erw"><button class="spk" data-say="${esc(v.en)}" aria-label="發音"><img class="ic" src="icon/sound.webp" alt=""></button><b class="en">${esc(v.disp||v.en)}</b> ${kkSpan(v)} ${esc(v.zh)}</p>${B.sn?zhBox(v,B.sn.e):''}`;

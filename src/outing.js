@@ -27,7 +27,10 @@ function wSignTick(){if(WM!=='park'||!W)return;let far=true;for(const s of wsgOk
 function wExit(id){if(!W)return;if(!placeOpen(id))return lockOv(id);if(W.poo&&S.inv.poopbag>0)return toast('先把便便撿起來，再去別的地方吧');if(!outCheck(id))return;
  const w=W;W=null;w.go=null;OUT={p:CP(),w};if(id==='free'){WM='free';return enterPark(w)}
  tab='town';showScene('town');openScene(id)}
-function outPark(){const w=W||(OUT&&OUT.w);if(!w)return;W=null;WM='park';enterPark(w)}
+// 飲水站、訓練場：帶著毛孩就有公園的按鈕（從公園來的接著散步；從小鎮地圖來的開始新的散步）
+const outBack=id=>['water','train'].includes(id)&&outOn()&&!OUT.tmp&&placeOpen('park');
+function outPark(){const w=W||(OUT&&OUT.w);if(!w){const k='walk'+S.cur,o=cool[k];cool[k]=0;startWalk(false);cool[k]=o;if(W&&Date.now()-(o||0)<120000)W.np=1;return} // np：剛散步過，再逛不重複給獎勵
+ W=null;WM='park';enterPark(w)}
 // 小鎮地圖：跟在主角後面
 function outPetHTML(){if(!outOn()||OUT.tmp)return '';const p=CP(),ad=stageOf()===2,c=isSpr(p)?24*STM(p)*1.6*(need()==='cat'?(ad?.36:.46):ad?.58:.66):24*STM(p)*.62;TFP=null;return `<div class="pet live${isSpr(p)?' spr':''}" id="tpet" data-pose="sit" style="width:${(c*.3).toFixed(2)}%"><div class="flip">${isSpr(p)?sprHTML(p):petArt(p.type,'happy',p.wear)}</div></div>`}
 function outFollow(hx,hy,mv){const e=$('#tpet');if(!e)return;if(!TFP)TFP=[hx-7,hy+.3];const a=hx-TFP[0],b=hy-TFP[1],m=Math.hypot(a,b),D=7;if(m>D){TFP[0]+=a/m*(m-D);TFP[1]+=b/m*(m-D)}

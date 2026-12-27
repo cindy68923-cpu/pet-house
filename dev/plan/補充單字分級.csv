@@ -91,7 +91,7 @@ reader,讀者,n.,常用衍生字,10,ready,1,1,1
 obviously,顯然地,adv.,常用衍生字,10,obvious,2,1,2
 apparently,顯然、似乎,adv.,常用衍生字,10,apparent,4,2,4
 slightly,稍微,adv.,常用衍生字,10,slight,4,1,4
-relatively,相對地,adv.,常用衍生字,10,relative,1,2,1
+relatively,相對地,adv.,常用衍生字,10,relative,1,2,3
 fully,充分地,adv.,常用衍生字,10,full,1,2,1
 basically,基本上,adv.,常用衍生字,10,basic,2,2,2
 anymore,（不）再,adv.,常用衍生字,10,,,5,5
@@ -354,7 +354,7 @@ additionally,此外,adv.,常用衍生字,10,additional,3,6,3
 sufficiently,充足地,adv.,常用衍生字,10,sufficient,3,4,3
 fairness,公平,n.,常用衍生字,10,fairy,3,6,5
 diner,用餐者、小餐館,n.,常用衍生字,10,dine,3,6,5
-finely,精細地,adv.,常用衍生字,10,fine,1,6,1
+finely,精細地,adv.,常用衍生字,10,fine,1,6,3
 correction,更正,n.,常用衍生字,10,correct,1,5,3
 grower,種植者,n.,常用衍生字,10,grow,1,6,3
 baseline,基準線,n.,常用衍生字,10,,,6,5
@@ -504,14 +504,14 @@ nutritional,營養的,adj.,常用衍生字,10,nutrition,5,6,6
 sickness,疾病、噁心,n.,常用衍生字,10,sick,1,5,3
 roadside,路邊,n.,常用衍生字,10,,,6,3
 impair,損害,v.,常用衍生字,10,pair,1,6,5
-presently,目前、不久,adv.,常用衍生字,10,present,1,6,1
+presently,目前、不久,adv.,常用衍生字,10,present,1,6,3
 distributor,經銷商,n.,常用衍生字,10,distribute,4,6,6
 impatient,不耐煩的,adj.,常用衍生字,10,patient,2,6,4
 sewer,下水道,n.,常用衍生字,10,sew,4,6,6
 catcher,捕手,n.,常用衍生字,10,catch,1,6,3
 prevalence,盛行、普遍,n.,常用衍生字,10,,,6,6
 cautiously,謹慎地,adv.,常用衍生字,10,cautious,5,6,5
-timely,及時的,adj.,常用衍生字,10,time,1,6,1
+timely,及時的,adj.,常用衍生字,10,time,1,6,3
 readiness,準備就緒,n.,常用衍生字,10,ready,1,6,3
 rhetorical,修辭的,adj.,常用衍生字,10,rhetoric,5,6,6
 desperation,絕望,n.,常用衍生字,10,desperate,4,6,6
@@ -745,11 +745,11 @@ horseback,馬背,n.,常用衍生字,10,,,6,4
 warden,管理員、典獄長,n.,常用衍生字,10,ward,6,6,5
 willingly,樂意地,adv.,常用衍生字,10,willing,2,6,2
 vividly,生動地,adv.,常用衍生字,10,vivid,3,6,3
-heavenly,天堂般的,adj.,常用衍生字,10,heaven,2,6,2
+heavenly,天堂般的,adj.,常用衍生字,10,heaven,2,6,4
 assimilation,同化、吸收,n.,常用衍生字,10,,,6,6
 cultivation,耕種、培養,n.,常用衍生字,10,cultivate,6,6,6
 reshape,重塑,v.,常用衍生字,10,shape,1,6,3
-ordinarily,通常,adv.,常用衍生字,10,ordinary,2,6,2
+ordinarily,通常,adv.,常用衍生字,10,ordinary,2,6,4
 emptiness,空虛,n.,常用衍生字,10,empty,2,6,4
 barefoot,赤腳地,adv.,常用衍生字,10,,,6,3
 waver,猶豫、動搖,v.,常用衍生字,10,wave,1,6,5
@@ -796,7 +796,7 @@ hairy,多毛的,adj.,常用衍生字,10,hair,1,6,3
 shadowy,陰暗的,adj.,常用衍生字,10,shadow,3,6,5
 speculative,推測的、投機的,adj.,常用衍生字,10,speculate,5,6,6
 deterrent,威懾物,n.,常用衍生字,10,deter,6,6,6
-squarely,正對著、直接地,adv.,常用衍生字,10,square,1,6,1
+squarely,正對著、直接地,adv.,常用衍生字,10,square,1,6,4
 timeless,永恆的,adj.,常用衍生字,10,time,1,6,3
 orbital,軌道的,adj.,常用衍生字,10,orbit,4,6,6
 checkpoint,檢查站,n.,常用衍生字,10,,,6,4
@@ -851,8 +851,8 @@ footnote,註腳,n.,常用衍生字,10,,,6,5
 notation,記號、標記法,n.,常用衍生字,10,note,1,6,5
 incompatible,不相容的,adj.,常用衍生字,10,compatible,5,6,6
 stairway,樓梯,n.,常用衍生字,10,,,6,3
-earthly,塵世的,adj.,常用衍生字,10,earth,1,6,1
-dearly,深深地、昂貴地,adv.,常用衍生字,10,dear,1,6,1
+earthly,塵世的,adj.,常用衍生字,10,earth,1,6,4
+dearly,深深地、昂貴地,adv.,常用衍生字,10,dear,1,6,4
 rejoin,重新加入,v.,常用衍生字,10,join,1,6,3
 perverse,反常的、任性的,adj.,常用衍生字,10,,,6,6
 obsessive,著迷的、強迫性的,adj.,常用衍生字,10,obsess,6,6,6
@@ -889,7 +889,7 @@ heartland,中心地帶,n.,常用衍生字,10,,,6,6
 extraction,抽取、提煉,n.,常用衍生字,10,extract,6,6,6
 courtship,求愛、追求,n.,常用衍生字,10,court,2,6,4
 shortfall,短缺,n.,常用衍生字,10,,,6,5
-principally,主要地,adv.,常用衍生字,10,principal,2,6,2
+principally,主要地,adv.,常用衍生字,10,principal,2,6,4
 lookout,瞭望台、守望者,n.,常用衍生字,10,,,6,5
 alternatively,或者,adv.,常用衍生字,10,alternative,4,6,4
 proportional,成比例的,adj.,常用衍生字,10,proportion,5,6,6

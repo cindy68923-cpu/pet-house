@@ -32,6 +32,7 @@ Cindy（高中／高職英文老師）做給學生背單字的養寵＋農場網
   - `dev/tools/cut.py`：去背切圖 `pieces(path,n,minarea)`；`dehalo.py`：清除捲髮之間的白色殘留；`make_test_copy.py`：產生測試用 `_t.html`（會開放 `window._T`）；`conv.py`/`tier.py`：KK 音標轉換
   - `dev/plan/`：生圖清單第一～四批、農場準備清單 PDF、參考圖
 
+- **iPhone 固定畫面跑位**：iOS 26 的系統錯誤，鍵盤收起後 `position:fixed` 的元件會往上偏，重新整理也不會好。`src/iosfix.js` 偵測偏多少並推回來；新增 `position:fixed` 的元件要加進 `src/farm.css` 的 `html.vo` 清單。
 - **深色模式**：手機開深色模式時 `--ink` 等顏色會變淺。底色固定是淺色的元件，一定要加進 `src/farm.css` 最後面的 `:where(...){color-scheme:light}` 清單（兩行都要加），不然字會看不見。
 
 ## 測試與發佈

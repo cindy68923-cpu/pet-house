@@ -462,6 +462,8 @@ body.cm #cmhud .pc img.ic{display:inline-block;width:1.3em;height:1.3em;margin:0
 @media (orientation:portrait){#town.s-lake .opanel{left:25%!important;right:2%!important;width:auto!important}}
 /* 單字列表：點單字看字卡 */
 .rvrow .rvw{display:block;width:100%;text-align:left;background:none;border:0;box-shadow:none;padding:4px 2px;margin:0;min-height:44px;color:inherit;font:inherit;border-radius:8px;cursor:pointer}.rvrow .rvw .z{display:block}.rvrow .rvw .w{text-decoration:underline dotted 1.5px;text-underline-offset:4px}
+/* 單字複習：整個視窗一起滑，「關閉／開始測驗」固定在視窗底部 */
+#box .rvlist{max-height:none;overflow:visible}#box:has(.rvtabs)>.row:last-child{position:sticky;bottom:-20px;margin:8px -20px -20px;padding:10px 20px 14px;background:var(--card);box-shadow:0 -1px 0 var(--line);z-index:2}
 /* iPhone 固定畫面跑位的修正（iosfix.js）：position:fixed 的元件都要列在這裡 */
 html.vo :is(nav,.ov,.toast,.sheet,#navt,#cover,#evfw,#fvg,#bkban,#town.tmap,#town.s-mine){translate:0 var(--vo)}
 /* 深色模式：底色固定是淺色的元件，一律用淺色配色，裡面的字才看得清楚。新增淺色底的元件要加進來。 */

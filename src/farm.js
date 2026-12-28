@@ -46,7 +46,7 @@ function fWords(lv){const L=byLv[lv]||byLv[curLv()];return L}
 function fMakeQ(lv){const own=lv===curLv(),w=own?lrnPick():(L0=>L0[Math.random()*L0.length|0])(fWords(lv)),L=own?byLv[w.lv]||fWords(lv):fWords(lv),m=Math.random()<.5?'e2z':'z2e',zs=new Set([w.zh]),es=new Set([w.en]),o=[w];for(const v of shuf(L)){if(o.length===4)break;if(zs.has(v.zh)||es.has(v.en)||zhHit(v.zh,w.zh))continue;zs.add(v.zh);es.add(v.en);o.push(v)}return {w,m,ops:shuf(o)}}
 function fqStart(o){FQ=Object.assign({i:0,ok:0,lv:curLv()},o);fqShow()}
 function fqShow(){const q=FQ.cur=fMakeQ(FQ.lv);openOv(`<div class="fqh">${FQ.pic||''}<div><h2>${FQ.title}</h2><p class="sub">${FQ.sub?FQ.sub(FQ):''}</p></div></div>
- <div class="q" style="text-align:center;font-size:${q.m==='e2z'?'30px':'26px'};margin:10px 0 4px">${q.m==='e2z'?esc(q.w.disp||q.w.en):esc(q.w.zh)}</div><p class="sub" style="text-align:center">${q.m==='e2z'?'這個字是什麼意思？':'英文是哪一個？'}</p>
+ <div class="q" style="text-align:center;font-size:${q.m==='e2z'?'30px':'26px'};margin:10px 0 4px">${q.m==='e2z'?esc(q.w.disp||q.w.en):esc(q.w.zh)+posTag(q.w)}</div><p class="sub" style="text-align:center">${q.m==='e2z'?'這個字是什麼意思？':'英文是哪一個？'}</p>
  <div class="opts">${q.ops.map((v,i)=>`<button data-fqa="${i}">${q.m==='e2z'?esc(v.zh):esc(v.disp||v.en)}</button>`).join('')}</div><div id="fqr" style="text-align:center;min-height:26px;margin-top:8px"></div><div class="row"><button data-fqstop>${FQ.stopTxt||'先不要了'}</button></div>`)}
 function fqAns(i){if(!FQ||FQ.lock)return;FQ.lock=true;const q=FQ.cur,ok=q.ops[i]===q.w;S.fm.qa[ok?0:1]++;if(ok){FQ.ok++;wcAdd(q.w.en)}else erAdd(q.w);
  $('#box').querySelectorAll('[data-fqa]').forEach((b,k)=>{if(q.ops[k]===q.w)b.classList.add('ok');else if(k===i)b.classList.add('bad');b.disabled=true});

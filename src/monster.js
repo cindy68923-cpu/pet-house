@@ -29,7 +29,7 @@ function erGo(){const L=erList().filter(erOk).slice(0,ERN);if(!L.length)return e
 function erAsk(){const B=ERB,x=B.L[B.i],v=x.v;B.lock=false;let q,lb,s=x.hp===1?ptSent(v):null;
  if(s){B.sn=s;q=`<span class="ersq">${s.q}</span>`;lb='空格要填哪一個字？';B.ans=s.ans;B.ops=s.opts}
  else{const e=x.hp===ERHP,o=[v],zs=new Set([v.zh]),es=new Set([v.en.toLowerCase()]);B.sn=null;for(const w of shuf(byLv[v.lv])){if(o.length===4)break;if(zs.has(w.zh)||es.has(w.en.toLowerCase())||zhHit(w.zh,v.zh))continue;zs.add(w.zh);es.add(w.en.toLowerCase());o.push(w)}
-  q=esc(e?v.disp||v.en:v.zh);lb=e?'這個字是什麼意思？':'英文是哪一個？';B.ans=e?v.zh:v.en;B.ops=shuf(o).map(w=>e?w.zh:w.en)}
+  q=e?esc(v.disp||v.en):esc(v.zh)+posTag(v);lb=e?'這個字是什麼意思？':'英文是哪一個？';B.ans=e?v.zh:v.en;B.ops=shuf(o).map(w=>e?w.zh:w.en)}
  openOv(`${erT}<div class="erb2"><div><p class="sub">第 ${B.i+1}／${B.L.length} 隻</p><div class="erm">${erPic(x.k)}<div id="erhp">${erHp(x.hp)}</div></div><div class="q">${q}</div><p class="sub">${lb}</p></div><div><div class="opts">${B.ops.map((o,i)=>`<button data-era="${i}" class="${x.hp===ERHP?'':'en'}">${esc(o)}</button>`).join('')}</div><div id="err" aria-live="polite"></div><div class="row" id="erb"><button data-er="home">先休息</button></div></div></div>`);$('#box').scrollTop=0}
 function erAns(i){const B=ERB;if(!B||B.lock)return;B.lock=true;const s=erS(),M=erM(),x=B.L[B.i],v=x.v,ok=B.ops[i]===B.ans;let msg;
  $('#box').querySelectorAll('[data-era]').forEach((b,j)=>{if(B.ops[j]===B.ans)b.classList.add('ok');else if(j===i)b.classList.add('no');b.disabled=true});

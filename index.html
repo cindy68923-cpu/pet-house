@@ -1820,7 +1820,7 @@ function goPlace(id){
  if(PETPL.includes(id)&&outOn()&&!outCheck(id))return;
  openScene(id);
 }
-const SPOS={vet:[70,73],salon:[74,77],water:[30,74],train:[50,84]};
+const SPOS={vet:[70,73],salon:[74,77],water:[30,74],train:[50,80]};
 function scenePet(id,pose){const p=CP();if(!p||!SPOS[id])return'';const [x,y]=SPOS[id],w=24*STM(p)*(isSpr(p)?1.6:1)*.72*(id==='water'&&need()==='cat'?.62:1);return isSpr(p)?`<div class="pet live spr${id==='water'?' pcat':''}" id="spet" data-pose="${pose||'sit'}" style="width:${w}cqw;left:${x}%;top:${y}%"><div class="flip">${sprHTML(p)}</div></div>`:`<div class="pet live" id="spet" style="width:${w}cqw;left:${x}%;top:${y}%"><div class="flip">${petArt(p.type,'happy',p.wear)}</div></div>`}
 function openScene(id){SCN=id;T=null;const t=$('#town');t.className='room tscn s-'+id;t.style.backgroundImage=`url(town/${id}.webp)`;
  const pl=PLACES.find(p=>p[0]===id),top=`<div class="stop"><button data-town-back>⬅ 小鎮地圖</button><b>${pl[2]} ${pl[1]}</b>${outBack(id)?`<button data-outpark><img class="ic" src="icon/tree.webp" alt="">${OUT.w?'回公園':'去公園'}</button>`:''}</div>`,al=PETPL.includes(id)&&!outOn();let body='';
@@ -1947,30 +1947,34 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-sheet]');i
 /* ===== 狗狗訓練場：接球、接飛盤 ===== */
 let T=null;
 function trainHTML(){const toys=[['ball','🎾','網球'],['frisbee','<img class="ic" src="icon/disc.webp" alt="">','飛盤']].filter(t=>S.own[t[0]]);const cd=Date.now()-(cool['train'+S.cur]||0)<180000;
- return scenePet('train','sitf')+`<div class="toy hide" id="ttoy"></div><div class="spanel" id="tpanel"><span id="ttx">${cd?`${esc(S.pet)}剛練習完，休息一下再來`:`選玩具，再點草地把它丟出去！接到 <b id="tn">0</b>／5`}</span>${toys.map((t,i)=>`<button data-ttoy="${t[0]}" class="${i===0?'on':''}">${t[1]} ${t[2]}</button>`).join('')}</div>`}
+ return scenePet('train','sitf')+`<div class="toy hide" id="ttoy"></div><div class="spanel" id="tpanel"><span id="ttx">${cd?`${esc(S.pet)}剛練習完，休息一下再來`:`點草地，把玩具丟得遠遠的！接到 <b id="tn">0</b>／5`}</span>${toys.map((t,i)=>`<button data-ttoy="${t[0]}" class="${i===0?'on':''}">${t[1]} ${t[2]}</button>`).join('')}</div>`}
 function trainInit(){const cd=Date.now()-(cool['train'+S.cur]||0)<180000;const own=S.own.ball?'ball':'frisbee';T={toy:own,ph:cd?'done':'ready',n:0,x:SPOS.train[0],y:SPOS.train[1],gain:0,air:0};const pe=$('#spet');if(pe)pe.style.transition='none'}
-function tW(){return 24*STM(CP())*(isSpr(CP())?1.6:1)*.72}
+// 草地有遠近：越裡面（y 越小）畫得越小。玩具一律丟到草地深處：點裡面就落在那裡，點前面就朝那個方向丟遠
+const tK=y=>.5+.5*cl((y-44)/36*100)/100;
+function tAim(x,y){const far=y<=60,ty=far?Math.max(45,y):50,tx=far?x:50+(x-50)*47/Math.max(12,97-y),e=24*Math.sqrt(Math.max(0,1-((ty-62)/20)**2))+14;return [Math.min(50+e,Math.max(50-e,tx)),ty]}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ttoy]');if(b&&T){T.toy=b.dataset.ttoy;$('#tpanel').querySelectorAll('[data-ttoy]').forEach(x=>x.classList.toggle('on',x===b))}});
-document.addEventListener('pointerdown',e=>{if(!T||T.ph!=='ready'||SCN!=='train'||tab!=='town')return;if(e.target.closest('button,.spanel'))return;const r=$('#town').getBoundingClientRect(),x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100;if(y<38||y>92||x<4||x>96)return;e.preventDefault();throwToy(x,y)});
-function throwToy(x,y){const toy=$('#ttoy'),fr=T.toy==='frisbee',dur=fr?1400:900,sx=50,sy=97;T.ph='fly';T.tx=x;T.ty=y;T.t0=performance.now();T.dur=dur;T.caught=false;
+document.addEventListener('pointerdown',e=>{if(!T||T.ph!=='ready'||SCN!=='train'||tab!=='town')return;if(e.target.closest('button,.spanel'))return;const r=$('#town').getBoundingClientRect(),x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100;if(y<12||y>97)return;e.preventDefault();throwToy(...tAim(x,y))});
+function throwToy(x,y){const toy=$('#ttoy'),fr=T.toy==='frisbee',dur=fr?1700:1150,sx=50,sy=97;T.ph='fly';T.lt=0;T.tx=x;T.ty=y;T.t0=performance.now();T.dur=dur;T.caught=false;
  toy.textContent=fr?'🥏':'🎾';toy.classList.remove('hide');toy.style.left=sx+'%';toy.style.top=sy+'%';
  $('#ttx').textContent=fr?'飛盤飛出去了！':'球丟出去了！';requestAnimationFrame(trainLoop)}
-function trainLoop(now){if(!T||SCN!=='train'||!$('#spet'))return;const pe=$('#spet'),toy=$('#ttoy'),fr=T.toy==='frisbee',W2=tW();
+function trainLoop(now){if(!T||SCN!=='train'||!$('#spet'))return;const pe=$('#spet'),toy=$('#ttoy'),fr=T.toy==='frisbee',dt=Math.min(.05,T.lt?(now-T.lt)/1000:0);T.lt=now;
  let tgx,tgy;
- if(T.ph==='fly'||T.ph==='chase'){const k=Math.min(1,(now-T.t0)/T.dur),ix=50+(T.tx-50)*k,iy=97+(T.ty-97)*k-(fr?14:26)*Math.sin(Math.PI*k);
-  if(T.ph==='fly'){toy.style.left=ix+'%';toy.style.top=iy+'%';toy.style.transform=`translate(-50%,-50%) rotate(${fr?k*720:k*540}deg)`;if(k>=1){T.ph='chase'}}
-  tgx=T.tx;tgy=T.ty+2;
+ if(T.ph==='fly'||T.ph==='chase'){const k=Math.min(1,(now-T.t0)/T.dur),m=fr?1-(1-k)**2:k,ix=50+(T.tx-50)*m,iy=97+(T.ty-97)*m-(fr?14:30)*Math.sin(Math.PI*k);
+  if(T.ph==='fly'){toy.style.left=ix+'%';toy.style.top=iy+'%';toy.style.transform=`translate(-50%,-50%) scale(${1-.55*m}) rotate(${fr?k*720:k*540}deg)`;if(k>=1){T.ph='chase';T.t1=now}}
+  else if(!fr){const q=Math.min(1,(now-T.t1)/650);toy.style.top=T.ty-Math.abs(Math.sin(q*Math.PI*2))*(1-q)*7+'%'} // 落地彈兩下
+  tgx=T.tx;tgy=T.ty+1;
   // 飛盤：狗狗在落地前追到就算空中接住
-  const near=Math.hypot(T.x-tgx,(T.y-tgy)*1.3)<5;
+  const near=Math.hypot(T.x-tgx,(T.y-tgy)*1.3)<3;
   if(near&&(T.ph==='chase'||(fr&&k>.75))){if(T.ph==='fly'&&fr){T.air=1}T.ph='back';toy.classList.add('hide');pe.dataset.pose='carry';$('#ttx').textContent=T.air?`空中接住！${S.pet}好厲害！`:`${S.pet}咬到${fr?'飛盤':'球'}了，帶回來囉`}
  }
- if(T.ph==='back'){tgx=50;tgy=88}
- if(T.ph==='fly'||T.ph==='chase'||T.ph==='back'){const mx=tgx-T.x,my=tgy-T.y,d=Math.hypot(mx,my*1.3),sp=fr?1.05:.95;
-  if(d>1){const st=Math.min(sp,d);T.x+=mx/d*st;T.y+=my/d*st;const f=mx<0;pe.querySelector('.flip').style.transform=f?'scaleX(-1)':'';if(T.ph!=='back')pe.dataset.pose='run';else pe.dataset.pose=hasEx(CP())&&stageOf()===2?'carry':'run'}
+ if(T.ph==='back'){[tgx,tgy]=SPOS.train}
+ if(T.ph==='fly'||T.ph==='chase'||T.ph==='back'){const mx=tgx-T.x,my=tgy-T.y,d=Math.hypot(mx,my*1.3),sp=(now-T.t0<(fr?80:250)&&T.ph==='fly'?0:fr?54:46)*tK(T.y)*dt; // 每秒的速度，螢幕更新快慢不影響；遠處看起來比較慢
+  if(d>1){const st=Math.min(sp,d);T.x+=mx/d*st;T.y+=my/d*st;if(T.y>58)T.x=Math.min(84-(T.y-55)*.9,Math.max(40+(T.y-58)*.45,T.x)); // 靠近入口時走中間，不踩到兩邊的石柱
+   if(Math.abs(mx)>.8)pe.querySelector('.flip').style.transform=mx<0?'scaleX(-1)':'';if(!sp&&T.ph==='fly');else if(T.ph!=='back')pe.dataset.pose='run';else pe.dataset.pose=hasEx(CP())&&stageOf()===2?'carry':'run'}
   else if(T.ph==='back'){T.n++;const g=(fr?5:4)+(T.air?3:0);T.gain+=g;S.f=cl(S.f+g);if(T.n%2===0)S.grow++;T.air=0;save();renderTop();pe.dataset.pose=hasEx(CP())&&stageOf()===2?'bow':'happy';$('#tn')&&0;
    if(T.n>=5){T.ph='done';cool['train'+S.cur]=Date.now();dN('play');useToy(T.toy);S.cnt=S.cnt||{};S.cnt.train=(S.cnt.train||0)+1;$('#ttx').textContent=`練習完成！${S.pet}接了 5 次，快樂 +${T.gain}`;toast(`訓練完成！快樂 +${T.gain}`);growCheck()}
    else{T.ph='ready';$('#ttx').innerHTML=`接到了！快樂 +${g}　再丟一次（<b>${T.n}</b>／5）`}}
-  pe.style.left=T.x+'%';pe.style.top=T.y+'%';pe.style.zIndex=Math.round(T.y*4)}
+  pe.style.left=T.x+'%';pe.style.top=T.y+'%';pe.style.transformOrigin='50% 100%';pe.style.transform=`translate(-50%,-100%) scale(${tK(T.y)})`;pe.style.zIndex=Math.round(T.y*4)}
  if(T.ph!=='ready'&&T.ph!=='done')requestAnimationFrame(trainLoop)}
 /* ===== 我的家總覽（整棟剖面圖） ===== */
 const HGEO=[[30,314,157,86],[193,314,157,86],[30,224,157,84],[193,224,157,84],[30,134,157,84],[193,134,157,84],[30,70,320,58]];

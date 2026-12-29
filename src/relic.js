@@ -38,6 +38,6 @@ function rlLoot(){const L=[()=>{const cs=CROPS.map((_,i)=>i).filter(i=>CROPS[i][
  if(S.mn&&S.mn.pk)[['ag',2],['au',1],['gm',1]].forEach(([k,n])=>L.push(()=>{const o=mnS().ore;o[k]=(o[k]||0)+n;return [mnImg(k,'mnic'),`${ORE[k][0]} ×${n}`]}));
  if(S.fs&&S.fs.rod)L.push(()=>{S.fs.bait=(S.fs.bait||0)+3;return [fiPic('bait'),'香香魚餌 ×3']});return L[Math.random()*L.length|0]()}
 // ---- 房間裡的擺飾：小夜燈開關、魔法書櫃 ----
-const RLT=/^(rl_lamp|rl_case|flamp)$/;
-room.addEventListener('click',e=>{if(deco||PL||!S)return;const t=e.target.closest('.it.rlt'),p=t&&S.placed.find(o=>o.u===+t.dataset.u);if(!p)return;if(p.id==='rl_case')return lbList();p.on=nOn(p)?0:1;save();renderRoom()});
+const RLT=/^(rl_lamp|rl_case|flamp|lp_.+)$/;
+room.addEventListener('click',e=>{if(deco||PL||!S)return;const t=e.target.closest('.it.rlt'),p=t&&S.placed.find(o=>o.u===+t.dataset.u);if(!p)return;if(p.id==='rl_case')return lbList();lmOv(p.u)});
 document.addEventListener('click',e=>{if(!S||!S.fm)return;if(e.target.closest('[data-rlov]'))return rlOv();if(e.target.closest('[data-rlbox]'))return rlBox()});

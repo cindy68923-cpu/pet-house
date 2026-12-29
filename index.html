@@ -469,6 +469,13 @@ html.vo :is(nav,.ov,.toast,.sheet,#navt,#cover,#evfw,#fvg,#bkban,#town.tmap,#tow
 /* 題目裡的詞性 */
 .qpos{display:block;font-family:inherit;font-size:16px;font-weight:400;line-height:1.4;color:var(--mute)}
 @media(max-height:480px){.qpos{display:inline;margin-left:10px}}
+/* 夜晚模式（night.js）：光線圖用相乘的方式蓋上去；室外的蓋在人物下面，人物另外調暗，文字牌子不變暗 */
+html.nt #town.tmap .tmi,html.nt #town.tscn,html.nt #park,html.nt #room{isolation:isolate}
+html.nt :is(#town.tmap .tmi,#town.tscn,#park)::before,html.nt #room:not(.deco)::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply}
+html.nt #room:not(.deco)::after{z-index:880;background:var(--ntr)}html.nt #room:not(.deco)::before{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;background:var(--ntw)}html.nt #town.tmap{background-image:linear-gradient(var(--ntc) 0 0);background-blend-mode:multiply}
+html.nt :is(#town.tmap,#town.s-farm,#town.s-fmarket,#town.s-orch,#town.s-river:not(.s-lake),#town.s-water,#town.s-train,#town.s-station,#park) :is(.hwim,.pet .flip,.fkm>:not(span),.npcm>:not(span),.fplot>:not(.ftag),.fobj>img,.ortree>img,.fihero,.firod,.fnpc>:not(span),.rnhot>img){filter:brightness(var(--ntb)) saturate(.9)}
+html.nt #town .tmroof{background-color:var(--ntc);background-blend-mode:multiply}
+.it.lon svg{filter:drop-shadow(0 0 1.6cqw #ffd97a88)}.it.loff svg{filter:brightness(.8)}.it.loff svg ellipse:last-child{display:none}
 /* 深色模式：底色固定是淺色的元件，一律用淺色配色，裡面的字才看得清楚。新增淺色底的元件要加進來。 */
 :where(.rnst,.rlrow,.rlch,.rlmap,.fc .mn,.pt .opts button.ok,.pt .opts button.no,#town .ftag,#town .fobj span,.fletter,.fchips span,#town .spanel.fpanel,.fmach,.ftier,.ftier.t2,.ftier.t3,.ftier.tg,#town .mkbtns button,#town .fnpc span,#town .mkit em,.mkpick.on,#town .spanel button:not(.pri),#town .stop button,#town.tmap .hot>span,#town.tmap .hot.soon>span,#town .fkm span,.wkneed>span,.mnlv b,.mnlv small,#town .hwtl button,body.cm #navt,.gfhint,.trtab,.pcd,.lobox,.lost>*,.lost .on,.lobx,.lobx.me,.nbb,#park .wsg,#park .wsg.lk,.evs i,#evfw button,.fvk .on i,.fgh button,.fgl,.fgar,.fgar.no,.fgab button,.fgsq button,.fgsq button.lit,.fgpr button.up,.fgpr button.ok,.fgti .gbar,.fgti s.ok,.twb,.dtl .dn,.dtw .dn,.dtx input:checked+span,.tastc,.tamc,.tamc.m1,#town .psban,.twsc .twnm,.dtpic,.dtcert,.zhtr,.about,.it .wlv,.bub,.phud,.phud .bar,.phud button,.daily,.task.box,.units button.done,.goals,.npcb,#town .npcm,.npcov .bubble,#box .opts button.ok,#box .opts button.bad,.ttb,.ttb.lk,#bkban,#box button.done.late,.units button.pass,.pt .bar,.rvrow.k,.fc,.fillbox .gapl,#town .shot span,#town .stop b,#town .spanel,.pl,.gt.g1,.gt.g2,.gt.g3,.dlgbox,.gmixb,.gunits .done,.gcard .exs,.gramwait,.plbtn,.ok,.no,.rc,body.cm .cmhud button,body.cm.zm .cmhud .zb){color-scheme:light;color:#3b2a20}
 button:where(.rnst,.rlrow,.rlch,.rlmap,.fc .mn,.pt .opts button.ok,.pt .opts button.no,#town .ftag,#town .fobj span,.fletter,.fchips span,#town .spanel.fpanel,.fmach,.ftier,.ftier.t2,.ftier.t3,.ftier.tg,#town .mkbtns button,#town .fnpc span,#town .mkit em,.mkpick.on,#town .spanel button:not(.pri),#town .stop button,#town.tmap .hot>span,#town.tmap .hot.soon>span,#town .fkm span,.wkneed>span,.mnlv b,.mnlv small,#town .hwtl button,body.cm #navt,.gfhint,.trtab,.pcd,.lobox,.lost>*,.lost .on,.lobx,.lobx.me,.nbb,#park .wsg,#park .wsg.lk,.evs i,#evfw button,.fvk .on i,.fgh button,.fgl,.fgar,.fgar.no,.fgab button,.fgsq button,.fgsq button.lit,.fgpr button.up,.fgpr button.ok,.fgti .gbar,.fgti s.ok,.twb,.dtl .dn,.dtw .dn,.dtx input:checked+span,.tastc,.tamc,.tamc.m1,#town .psban,.twsc .twnm,.dtpic,.dtcert,.zhtr,.about,.it .wlv,.bub,.phud,.phud .bar,.phud button,.daily,.task.box,.units button.done,.goals,.npcb,#town .npcm,.npcov .bubble,#box .opts button.ok,#box .opts button.bad,.ttb,.ttb.lk,#bkban,#box button.done.late,.units button.pass,.pt .bar,.rvrow.k,.fc,.fillbox .gapl,#town .shot span,#town .stop b,#town .spanel,.pl,.gt.g1,.gt.g2,.gt.g3,.dlgbox,.gmixb,.gunits .done,.gcard .exs,.gramwait,.plbtn,.ok,.no,.rc,body.cm .cmhud button,body.cm.zm .cmhud .zb){color:#3b2a20}
@@ -957,7 +964,7 @@ const IT=[
 ['bookshelf','書櫃','bookshelf',20,'deco','both',18,{},''],
 ['tv','電視櫃','tv',25,'deco','both',26,{},''],
 ['desk','書桌','desk',18,'deco','both',24,{},''],
-['flamp','立燈','flamp',12,'deco','both',9,{},''],
+['flamp','立燈','flamp',12,'deco','both',9,{},'晚上會照亮房間，點一下開燈、關燈'],
 ['aquarium','魚缸','aquarium',22,'deco','both',18,{},'貓咪最愛盯著看'],
 ['beanbag','懶骨頭','beanbag',14,'deco','both',18,{},''],
 ['piano','鋼琴','🎹',30,'deco','both',18,{},''],
@@ -1400,14 +1407,14 @@ function renderRoom(){
   e.style.cssText=`left:${p.x}%;top:${p.y}%;width:${d.size*.82}cqw;z-index:${d.cat==='wall'?1:Math.round(p.y*4)};`+(PIC[d.pic]?'':`font-size:${d.size*.74}cqw;width:auto`);
   e.innerHTML=picHTML(p.on&&d.id==='rl_lamp'?'rl_lamp1':d.pic)+'<button class="x" aria-label="收回背包">✕</button>';
   if(d.id==='litterbox'&&!S.pets.some(q=>needOf(q)==='cat'&&q.c<50))e.querySelector('.dirt')?.remove();
-  if(d.id==='tthermo')e.classList.add('tm');if(RLT.test(d.id))e.classList.add('rlt');if((p.on&&d.id==='rl_lamp')||d.id==='rl_gem')e.classList.add('rlglow',d.id);if(WB.test(d.id)){const w=Math.round(wlv(CR()));e.classList.add('wb');if(w<=0)e.classList.add('wbe');e.insertAdjacentHTML('beforeend',`<span class="wlv${w<=0?' emp':w<40?' low':''}"><img class="ic" src="icon/drop.webp" alt="">${w<=0?'沒水了':w+'%'}</span>`)}
+  if(d.id==='tthermo')e.classList.add('tm');if(RLT.test(d.id))e.classList.add('rlt');if((p.on&&d.id==='rl_lamp')||d.id==='rl_gem')e.classList.add('rlglow',d.id);if(d.id==='flamp')e.classList.add(p.on===0?'loff':'lon');if(WB.test(d.id)){const w=Math.round(wlv(CR()));e.classList.add('wb');if(w<=0)e.classList.add('wbe');e.insertAdjacentHTML('beforeend',`<span class="wlv${w<=0?' emp':w<40?' low':''}"><img class="ic" src="icon/drop.webp" alt="">${w<=0?'沒水了':w+'%'}</span>`)}
   (d.cat==='wall'?STW():STF()).appendChild(e)});
  renderRtabs();
  S.pets.forEach((p,i)=>{if((p.r||0)!==S.ri)return;const q=pos(p);if(q.perch){q.perch=0;q.y=q.gy||88}if(crowd(p,q.x,q.y)){const f=freeSpot(p);q.x=f.x;q.y=f.y}const pe=document.createElement('div');pe.className='pet';pe.dataset.p=p.id;if(i===S.cur){pe.id='pet';petPos=q}
   pe.style.width=pW(p)+'cqw';pe.style.left=q.x+'%';pe.style.top=q.y+'%';const zb=q.bed&&q.bed[0]===q.y;pe.style.zIndex=zb?q.bed[1]:Math.round(q.y*4)+1; // 睡在床上時重畫，要留在床的前面
   pe.innerHTML=`<div class="flip" style="transform:${q.fl?'scaleX(-1)':''}">${isSpr(p)?sprHTML(p):petArt(p.type,mood(p),p.wear)}</div>`;if(isSpr(p)){pe.classList.add('spr');pe.dataset.pose=idlePose(p);if(zb&&q.busy>Date.now()){const ms=q.busy-Date.now();if(stageOf(p)===2){pe.classList.add('inbed');setTimeout(()=>pe.classList.remove('inbed'),ms)}setPose(pe,'sleep',ms,p)}}STF().appendChild(pe)});
  if(S.ri===0){const dr=document.createElement('button');dr.className='door hot';dr.setAttribute('aria-label','出門到小鎮');dr.dataset.door='1';dr.innerHTML='';room.appendChild(dr)}
- room.classList.toggle('deco',deco);bubble();dnDraw();
+ room.classList.toggle('deco',deco);bubble();dnDraw();nRoom();requestAnimationFrame(nRoom);
 }
 function bubble(){const pe=$('#pet');if(!pe)return;pe.querySelector('.bub')?.remove();let t='';
  if(CP()&&CP().hb)t='咳咳…有毛球';else if(S.h<30)t='肚子好餓…';else if(S.c<30)t=need()==='cat'?'貓砂好髒…':need()==='tort'?'想泡泡澡…':'想上廁所…';else if(S.f<30)t='陪我玩～';else if(S.placed.some(q=>WB.test(q.id))&&wlv(CR())<=0)t=isTort(CP())?'水盆沒水了…':'水碗沒水了…';
@@ -1523,7 +1530,7 @@ const SND=(()=>{const K='petSnd';let cfg={bgm:true,sfx:true};try{Object.assign(c
  function stopBgm(){if(bgmT){clearInterval(bgmT);bgmT=null}if(ac){bgmG.gain.cancelScheduledValues(ac.currentTime);bgmG.gain.setValueAtTime(bgmG.gain.value,ac.currentTime);bgmG.gain.linearRampToValueAtTime(0,ac.currentTime+.6)}}
  return{add(k,f){ST[k]=f({tone,hit,pluckKS,piano,bassUp,mf,pick})},_cur:()=>cur,_off(c){ac=c;fx=null;nb=null;for(const k in KSC)delete KSC[k];master=ac.createGain();master.gain.value=.9;master.connect(ac.destination);bgmG=ac.createGain();bgmG.gain.value=.9;const lim=ac.createDynamicsCompressor();lim.threshold.value=-20;lim.knee.value=6;lim.ratio.value=10;lim.attack.value=.003;lim.release.value=.2;bgmG.connect(lim);lim.connect(master);sfxG=ac.createGain();sfxG.connect(master);nextT=0;step=0},clip,hush,up,_dead:()=>{dead=true},_sched(T,st){cur=st||cur;want=cur;sched(T)},scene,cfg,voice,set(k,v){cfg[k]=v;sv();if(k==='bgm'){v?startBgm():stopBgm()}},init,_ac:()=>ac,meow,woof,purr}})();
 window.SNDX=SND;window.SNDOFF=!(SND.cfg.bgm||SND.cfg.sfx);setTimeout(()=>document.querySelectorAll('[data-sndb]').forEach(x=>x.innerHTML=sndIc()));function musicScene(){const mz=muScn();if(mz)return mz;if(tab==='town'){if(typeof SCN!=='undefined'&&SCN&&/^(shop|salon|vet)$/.test(SCN))return'cafe';if(SCN==='school')return'cafe';return'out'}if(tab==='park')return'out';if(tab==='room'&&S&&S.ri===7)return'out';return'cafe'}setInterval(()=>{try{SND.scene(musicScene())}catch(e){}},700);function petVoice(o){const p=CP();if(!p)return;SND.voice(needOf(p),stageOf(p)<2,o)}
-function sndOv(){const c=SND.cfg;openOv(`<h2><img class="ic" src="icon/sound.webp" alt="">聲音設定</h2><div class="sndrow"><span><img class="ic" src="icon/music.webp" alt="">背景音樂</span><button data-snd="bgm" class="${c.bgm?'on':''}">${c.bgm?'開':'關'}</button></div><div class="sndrow"><span><img class="ic" src="icon/paw.webp" alt="">貓狗叫聲</span><button data-snd="sfx" class="${c.sfx?'on':''}">${c.sfx?'開':'關'}</button></div><div class="about"><b>關於</b>字語大陸：開拓者<br>製作：Cindy Tsai &amp; 幾隻貓</div><p class="hint">在上課時可以先把聲音關掉。如果沒有聲音，請把手機音量調大，並確認沒有開啟靜音模式。</p><div class="row"><button class="pri" data-close>完成</button></div>`)}
+function sndOv(){const c=SND.cfg;openOv(`<h2><img class="ic" src="icon/sound.webp" alt="">聲音和畫面設定</h2><div class="sndrow"><span><img class="ic" src="icon/music.webp" alt="">背景音樂</span><button data-snd="bgm" class="${c.bgm?'on':''}">${c.bgm?'開':'關'}</button></div><div class="sndrow"><span><img class="ic" src="icon/paw.webp" alt="">貓狗叫聲</span><button data-snd="sfx" class="${c.sfx?'on':''}">${c.sfx?'開':'關'}</button></div><div class="sndrow"><span><img class="ic" src="icon/bulb.webp" alt="">晚上天色變暗</span><button data-nsw class="${nOff()?'':'on'}">${nOff()?'關':'開'}</button></div><div class="about"><b>關於</b>字語大陸：開拓者<br>製作：Cindy Tsai &amp; 幾隻貓</div><p class="hint">在上課時可以先把聲音關掉。如果沒有聲音，請把手機音量調大，並確認沒有開啟靜音模式。</p><div class="row"><button class="pri" data-close>完成</button></div>`)}
 document.addEventListener('click',e=>{if(e.target.closest('[data-sndb]'))return sndOv();const b=e.target.closest('[data-snd]');if(b){const k=b.dataset.snd;SND.set(k,!SND.cfg[k]);if(k==='sfx'&&SND.cfg.sfx)petVoice({gap:0});sndOv();window.SNDOFF=!(SND.cfg.bgm||SND.cfg.sfx);document.querySelectorAll('[data-sndb]').forEach(x=>x.innerHTML=sndIc())}});
 
 room.addEventListener('click',e=>{
@@ -1987,10 +1994,10 @@ function renderHouse(){
   if(!r)return `<g data-expand style="cursor:pointer"><rect x="${X}" y="${Y}" width="${Wd}" height="${Ht}" fill="#3a2a1e" opacity=".6"/><rect x="${X+Wd/2-110}" y="${Y+Ht/2-62}" width="220" height="124" rx="24" fill="#fffbf2e8"/><image href="icon/lock.webp" x="${X+Wd/2-28}" y="${Y+Ht/2-54}" width="56" height="56"/><text x="${X+Wd/2}" y="${Y+Ht/2+44}" text-anchor="middle" font-size="34" font-weight="700" fill="#6b5a4e">${d[0]}</text></g>`;
   const [F0,F1]=HFL[i],fH=(F1-F0)/.36,fT=F0-.62*fH,wH=(F0-Y)/.6,We=Math.min(Wd,Ht*1.68);
   const items=r.placed.slice().sort((a,b)=>(ITM[a.id]&&ITM[a.id].cat==='wall'?-1:0)||a.y-b.y).map(p=>{const dd=ITM[p.id];if(!dd)return'';const wall=dd.cat==='wall',sz=dd.size/100*We,bx=X+p.x/100*Wd,by=wall?Y+p.y/100*wH:fT+p.y/100*fH;
-   if(PIC[dd.pic])return embed(PIC[dd.pic],bx-sz/2,by-sz,sz,sz);return `<text x="${bx.toFixed(1)}" y="${by.toFixed(1)}" font-size="${(sz*.9).toFixed(1)}" text-anchor="middle">${dd.pic}</text>`}).join('');
+   const pc=PIC[p.id==='rl_lamp'&&p.on?'rl_lamp1':dd.pic];if(pc){const m=/viewBox="[-\d.]+ [-\d.]+ ([\d.]+) ([\d.]+)"/.exec(pc),w=sz*.82,h=m?w*m[2]/m[1]:w;return embed(pc,bx-w/2,by-h,w,h)}return `<text x="${bx.toFixed(1)}" y="${by.toFixed(1)}" font-size="${(sz*.9).toFixed(1)}" text-anchor="middle">${dd.pic}</text>`}).join('');
   const pets=S.pets.filter(p=>(p.r||0)===i).map((p,k,arr)=>{const w=We*.24*STM(p)*(isSpr(p)?1.6:1),q=PP[p.id]||{x:30+k*22,y:88};const bx=X+(arr.length>1?(18+k*(64/Math.max(1,arr.length-1))):q.x)/100*Wd,by=fT+Math.max(70,Math.min(96,q.y))/100*fH;if(isSpr(p)&&SP[p.type].sh)return sprSVG(p,sprPose(mood(p)),bx-w/2,by-w*.917,w,w*.917);if(isSpr(p))return saSVG(sprSrc(p,sprPose(mood(p))),bx-w/2,by-w*.917,w,w*.917);return embed(petArt(p.type,mood(p),p.wear),bx-w/2,by-w*.92,w,w*.92)}).join('');
   return `<g data-hr="${i}" tabindex="0" role="button" aria-label="進入${esc(r.name)}"><clipPath id="hc${i}"><rect x="${X}" y="${Y}" width="${Wd}" height="${Ht}"/></clipPath><rect class="rm" x="${X}" y="${Y}" width="${Wd}" height="${Ht}" fill="#fff" fill-opacity="0" stroke="none"/><g clip-path="url(#hc${i})">${items}${i===6?dnMini(X,Y,Wd,Ht):''}${pets}</g></g>`}).join('');
- $('#house').innerHTML=`<svg viewBox="0 0 1536 1024"><image href="house/all2.webp" width="1536" height="1024"/>${rooms}</svg><div class="hsbt">${HOUSE[(S.hl||0)+1]?'<button class="pri" data-expand><img class="ic" src="icon/scaffold.webp" alt="">擴建</button>':''}${S.yard?'<button data-room="7" data-go-room><img class="ic" src="icon/sprout.webp" alt="">後院</button>':'<button data-yard><img class="ic" src="icon/lock.webp" alt="">後院</button>'}</div>`;
+ $('#house').innerHTML=`<svg viewBox="0 0 1536 1024"><image href="house/all2.webp" width="1536" height="1024"/>${rooms}${nHouse()}</svg><div class="hsbt">${HOUSE[(S.hl||0)+1]?'<button class="pri" data-expand><img class="ic" src="icon/scaffold.webp" alt="">擴建</button>':''}${S.yard?'<button data-room="7" data-go-room><img class="ic" src="icon/sprout.webp" alt="">後院</button>':'<button data-yard><img class="ic" src="icon/lock.webp" alt="">後院</button>'}</div>`;
 }
 document.addEventListener('click',e=>{if(e.target.closest('[data-house]'))return setTab('house');const h=e.target.closest('#house [data-hr]');if(h){S.ri=+h.dataset.hr;if(!inRoom()){const j=S.pets.findIndex(p=>(p.r||0)===S.ri);if(j>=0){S.cur=j;prevStage=stageOf()}}save();setTab('room');renderAll()}
  if(e.target.closest('[data-go-room]')&&tab==='house')setTab('room')});
@@ -3214,7 +3221,7 @@ const fiOn=()=>tab==='town'&&$('#town').classList.contains('s-river'),fiLeft=()=
 const fiLeftP=()=>`<p class="fileft">${fiLeft()>0?`<img class="ic" src="icon/rod.webp" alt="">用掉 1 次，今天還能釣 <b class="num">${fiLeft()}</b> 次`:'<img class="ic" src="icon/rod.webp" alt="">用掉 1 次，今天的次數用完了，明天再來！'}</p>`; // 結果視窗會蓋住次數，所以視窗裡也要寫
 function fiStop(){if(FI){clearTimeout(FI.tm);FI=null}}
 function fiScene(lk){if(!S.fm)return;FLK=lk===1?1:0;hwStop();fiStop();closeOv();if(tab!=='town'){tab='town';$('#nav').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t==='town'));showScene('town');renderView()}fiDraw()}
-function fiDraw(){const f=fiS(),t=$('#town'),se=fSeason(),ty=!FLK&&fWx()==='typhoon',st=FI?FI.st:'',rod=FLK?rlOn('rod'):f.rod;SCN=null;T=null;t.className='room tscn s-river'+(FLK?' s-lake':'');t.style.backgroundImage=FLK?'url(relic/bg_lake.webp)':`url(fish/bg_${rlNight()?'night':SEAS[se][1]}.webp)`;
+function fiDraw(){const f=fiS(),t=$('#town'),se=fSeason(),ty=!FLK&&fWx()==='typhoon',st=FI?FI.st:'',rod=FLK?rlOn('rod'):f.rod;SCN=null;T=null;t.className='room tscn s-river'+(FLK?' s-lake':rlNight()||nDark()?' nst':'');t.style.backgroundImage=FLK?'url(relic/bg_lake.webp)':`url(fish/bg_${rlNight()||nDark()?'night':SEAS[se][1]}.webp)`;
  const line=FI?`<svg class="filine" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M${FLK?'21 64':'27.5 40'} Q45 ${FLK?st==='bite'?58:68:st==='bite'?46:58} 62 ${st==='bite'?57:54}"/></svg><button class="fibob ${st}" data-fipull aria-label="${st==='bite'?'拉竿':'浮標'}"><img src="fish/${st==='bite'?'bob1':'bob0'}.webp" alt="">${st==='bite'?'<em>❗</em>':''}</button>`:'';
  const pan=ty?'<span><img class="ic" src="icon/storm.webp" alt="">颱風天河水暴漲，不能靠近河邊！明天再來吧。</span>':FLK&&!rod?`<span>湖水好深，一般的釣竿搆不到。博物館捐出 18 件展品，會得到<b>遠古釣竿</b>（現在 ${muN()} 件）。</span>`:!rod?'<span>要有<b>釣竿</b>才能釣魚，用品店買得到。</span><button class="pri" data-place-go="shop"><img class="ic" src="icon/paw.webp" alt="">去用品店</button>':FI?(st==='bite'?'<span><b>魚上鉤了！</b></span><button class="pri" data-fipull><img class="ic" src="icon/rod.webp" alt="">拉竿！</button>':'<span>等魚上鉤……</span><button data-fistop>收線</button>'):fiLeft()<=0?'<span>今天的魚都躲起來了，明天再來！</span>':`<span>今天還能釣 <b>${fiLeft()}</b> 次</span><button class="pri" data-ficast="0"><img class="ic" src="icon/rod.webp" alt="">拋竿</button>${f.bait?`<button data-ficast="1"><img class="ic" src="fish/bait.webp" alt="">用魚餌（${f.bait}）</button>`:''}`;
  t.innerHTML=`<div class="stop">${FLK?'<button data-ruinin>⬅ 回大廳</button><b><img class="ic" src="icon/rod.webp" alt="">地下湖</b>':`<button data-town-back>⬅ 小鎮地圖</button><b><img class="ic" src="icon/rod.webp" alt="">河邊・${SEAS[se][0]}天${fRain()&&!ty?'・下雨':''}</b>`}</div>${rod?`<img class="firod" src="${FLK?'relic':'fish'}/rod.webp" alt="">`:''}<img class="fihero" src="hero/${S.hero||'m'}_full.webp" alt="">${line}<div class="spanel opanel">${pan}${FI?'':'<button data-fibag aria-label="我的魚" title="我的魚"><img class="ic" src="icon/bucket.webp" alt=""></button><button data-fihelp aria-label="怎麼玩">❓</button>'}</div>`}
@@ -3576,8 +3583,8 @@ function rlLoot(){const L=[()=>{const cs=CROPS.map((_,i)=>i).filter(i=>CROPS[i][
  if(S.mn&&S.mn.pk)[['ag',2],['au',1],['gm',1]].forEach(([k,n])=>L.push(()=>{const o=mnS().ore;o[k]=(o[k]||0)+n;return [mnImg(k,'mnic'),`${ORE[k][0]} ×${n}`]}));
  if(S.fs&&S.fs.rod)L.push(()=>{S.fs.bait=(S.fs.bait||0)+3;return [fiPic('bait'),'香香魚餌 ×3']});return L[Math.random()*L.length|0]()}
 // ---- 房間裡的擺飾：小夜燈開關、魔法書櫃 ----
-const RLT=/^rl_(lamp|case)$/;
-room.addEventListener('click',e=>{if(deco||PL||!S)return;const t=e.target.closest('.it.rlt'),p=t&&S.placed.find(o=>o.u===+t.dataset.u);if(!p)return;if(p.id==='rl_case')return lbList();p.on=p.on?0:1;save();renderRoom()});
+const RLT=/^(rl_lamp|rl_case|flamp)$/;
+room.addEventListener('click',e=>{if(deco||PL||!S)return;const t=e.target.closest('.it.rlt'),p=t&&S.placed.find(o=>o.u===+t.dataset.u);if(!p)return;if(p.id==='rl_case')return lbList();p.on=nOn(p)?0:1;save();renderRoom()});
 document.addEventListener('click',e=>{if(!S||!S.fm)return;if(e.target.closest('[data-rlov]'))return rlOv();if(e.target.closest('[data-rlbox]'))return rlBox()});
 /* ===== 失落的遠古遺跡（兩張古代地圖都拿到後，小鎮地圖的山壁下出現石門） =====
    存檔：S.rn={o:石門打開了,w:打敗守護者幾次,d:上次打敗的日期,r:{e:[讀過的短碑文],h:[讀過的長碑文]},g:{d:日期,l:[今天挖過的琥珀]},a:{ambore:琥珀原礦,amber:打磨好的琥珀}}
@@ -5442,6 +5449,43 @@ var VOI=/iP(hone|ad|od)/.test(navigator.userAgent)||(/Macintosh/.test(navigator.
 function voFix(){const v=window.visualViewport,h=document.documentElement;if(!VOI||!v)return;const a=document.activeElement,ty=a&&(a.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)),o=ty||Math.abs(v.scale-1)>.02?0:Math.round(v.offsetTop);
  if(o>3){h.style.setProperty('--vo',o+'px');h.classList.add('vo')}else if(h.classList.contains('vo')){h.classList.remove('vo');h.style.removeProperty('--vo')}}
 if(VOI&&window.visualViewport){['resize','scroll'].forEach(n=>visualViewport.addEventListener(n,voFix));window.addEventListener('scroll',voFix,{passive:true});['focusin','focusout','orientationchange','pageshow','click'].forEach(n=>window.addEventListener(n,()=>{voFix();setTimeout(voFix,350)}));voFix()}
+/* ===== 夜晚模式：跟著現實時間（17:30 開始變暗、19:00 全暗，05:00–06:30 天亮） =====
+   做法：在畫面上蓋一層「光線圖」（mix-blend-mode:multiply），底色是夜晚的藍，有燈的地方挖亮；不換圖、不存進存檔。
+   室外：#town、#park 用 ::before（在人物和按鈕的下面），人物、作物用 --ntb 調暗，文字牌子維持亮的。
+   房間：#room::after 蓋在家具和毛孩上面，開著的燈（NLT）會照亮四周；「裝飾模式」不變暗。店裡面維持開燈的樣子。
+   新增室外場景：在 NSC 加一筆（class 名稱：[燈的 x%, y%, 半徑（寬度的 %）]）。開關在聲音設定，記在 localStorage pethouse-night。 */
+var NTK='pethouse-night',NTV=-1;
+var nOff=()=>{try{return localStorage.getItem(NTK)==='0'}catch(e){return false}};
+var nHr=()=>{const d=new Date();return window.FHR??d.getHours()+d.getMinutes()/60};
+var nLv=()=>{if(nOff())return 0;const h=nHr();return h>=19||h<5?1:h>=17.5?(h-17.5)/1.5:h<6.5?(6.5-h)/1.5:0},nDark=()=>nLv()>=.6;
+// 白天 → 夕陽 → 夜晚
+var nMix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t)),nCol=(l,c)=>`rgb(${l<.45?nMix([255,255,255],[255,208,166],l/.45):nMix([255,208,166],c,(l-.45)/.55)})`;
+var NOUT=[104,116,178],NIN=[122,128,186]; // 室外、房間的夜色
+// 地圖上的燈（四季同一個位置）：[x%, y%, 半徑%, 亮度]
+var NMAP=[...[[19.3,41.6],[20.4,56.6],[28.9,55.2],[32.2,41.3],[41.3,41.3],[44.2,36.4],[44,55.2],[64.8,59.6],[66.6,74.2],[17.8,74.2],[58,26.1],[76.7,25],[91.6,11.6],[97.5,11.6]].map(p=>[...p,3.6,.95]),
+[20.2,18.6,3.4,.8],[29.4,18.6,3.4,.8],[24.8,19.5,2.4,.7],[42,21.6,2.2,.8],[45.8,21.6,4,.85],[50.2,21.6,2.2,.8],[31.4,36.6,2,.8],[36.7,37.5,3,.75],[41.9,36.6,2,.8],[36.5,24.7,1.2,.8],[49.4,45,2.2,.8],[53.2,45,1.8,.8],[57.2,45.6,1.8,.8],[61.2,45.6,1.8,.8],
+[22.6,76,3.6,.85],[30.6,76,3.6,.85],[38.6,76,3.6,.85],[46.4,76,3.6,.85],[54.2,76.8,3.2,.95],[61.6,76,3.8,.85],[72.8,69,3.2,.85],[78.3,69,3.8,.85],[84,69,3.2,.85],[90.6,62,2.2,.8],[95.8,62,2.2,.8],[94,71,2.6,.7],[7.8,60.4,2.2,.8],[11.8,60.4,2.2,.8],[9.8,55,1.6,.7],[12.6,32.8,1.4,.7],[12.2,21,2.2,.6],[59.2,21,2.2,.6],[72,53,2.4,.6]];
+var NSC={'s-farm:not(.s-gh)':[[19,28,9,.7]],'s-gh':[[50,18,20,.55],[14,22,13,.5],[85,22,13,.5]],'s-fmarket':[[14,26,15,.75],[50,12,22,.5],[76,30,13,.75],[94,26,13,.75],[50,62,26,.45]],'s-orch':[[88,16,8,.7]],'s-river:not(.s-lake):not(.nst)':[],'s-water':[[11.5,14,13,.95],[36,26,12,.55],[74,46,11,.4]],'s-train':[[37,14,8,.5],[50,50,30,.35]],'s-station':[[25,12,22,.95],[80,38,13,.8],[25,40,30,.95],[25,40,24,.9]]};
+var NPK=[[78,30,14,.95],[11.5,33,10,.9],[43,45,14,.35]];
+var nGrad=(L,l,asp,c='255,240,205')=>L.map(([x,y,r,a,k])=>`radial-gradient(ellipse ${r}% ${+(r*asp).toFixed(2)}% at ${x}% ${y}%,rgba(${k||c},${(a*l).toFixed(2)}) 0%,rgba(${k||c},${(a*l*.62).toFixed(2)}) 38%,rgba(${k||c},0) 100%)`).concat('').join(',');
+// 房間裡會發光的東西：[半徑%, 亮度, 顏色, 燈頭在圖的多高（0＝最上面）]
+var NLT={flamp:[34,1,'255,236,190',.2],rl_lamp:[25,1,'255,232,180',.3],rl_gem:[15,.8,'226,206,255',.4],aquarium:[17,.75,'190,232,255',.5]};
+// 房間窗戶的玻璃：[x%, y%, 半寬%, 半高%]，晚上把窗外變暗（畫在家具後面）；5 號房是方形的窗戶
+var NWN={1:[[65,41.6,4.6,14],[75.2,41.6,4.6,14]],2:[[45.2,48,4.6,14],[56.9,48,4.6,14]],3:[[50.2,43.7,4.6,14],[61,43.7,4.6,14],[71.9,43.7,4.6,14]],4:[[68,43,5.6,16]]};
+var nWin=(i,l)=>{const k=`rgba(66,80,150,${(.85*l).toFixed(2)})`;return i===5?`linear-gradient(${k} 0 0) 54.4% 35.5%/37.5% 38% no-repeat,linear-gradient(${k} 0 0) 26.9% 42.9%/9.8% 30% no-repeat`:(NWN[i]||[]).map(([x,y,a,b])=>`radial-gradient(ellipse ${a}% ${b}% at ${x}% ${y}%,${k} 72%,transparent 100%)`).join(',')||'none'};
+var nOn=p=>p.id==='flamp'?p.on!==0:p.id==='rl_lamp'?!!p.on:!!NLT[p.id];
+function nRoom(){const l=nLv(),R=$('#room');if(!R||!S||!S.student)return;if(!l){R.style.removeProperty('--ntr');return}const r=R.getBoundingClientRect();if(!r.width)return;const L=[];
+ S.placed.forEach(p=>{const d=NLT[p.id],e=d&&nOn(p)&&R.querySelector(`.it[data-u="${p.u}"]`);if(!e)return;const b=e.getBoundingClientRect();L.push([+((b.left+b.width/2-r.left)/r.width*100).toFixed(1),+((b.top+b.height*d[3]-r.top)/r.height*100).toFixed(1),d[0],d[1],d[2]])});
+ if(S.ri===7)L.push([16,22,22,.95],[79,27,24,.95]); // 後院：門廊的燈籠、大燈
+ R.style.setProperty('--ntw',nWin(S.ri,l));R.style.setProperty('--ntr',nGrad(L,l,r.width/r.height)+`linear-gradient(${nCol(l,NIN)} 0 0)`)}
+// 整棟房子：有開燈的房間亮起來
+function nHouse(){const l=nLv();if(!l)return '';return `<g style="mix-blend-mode:multiply" pointer-events="none"><rect width="1536" height="1024" fill="${nCol(l,NIN)}"/>${HG2.map((g,i)=>{const r=RM(i);return r&&r.placed.some(p=>/^(flamp|rl_lamp)$/.test(p.id)&&nOn(p))?`<rect x="${g[0]}" y="${g[1]}" width="${g[2]}" height="${g[3]}" rx="6" fill="#ffedc4" opacity="${l}"/>`:''}).join('')}</g>`}
+function nTick(f){const l=nLv();if(l===NTV&&!f)return;const was=NTV;NTV=l;let e=$('#ntcss');if(!e){e=document.createElement('style');e.id='ntcss';document.head.appendChild(e)}
+ document.documentElement.classList.toggle('nt',l>0);const c=nCol(l,NOUT),bg=(L,a)=>nGrad(L,l,a)+`linear-gradient(${c} 0 0)`;
+ e.textContent=l?`html{--ntb:${(1-.42*l).toFixed(2)};--ntc:${c}}html.nt #town.tmap .tmi::before{background:${bg(NMAP,2)}}html.nt #park::before{background:${bg(NPK,1.68)}}`+Object.keys(NSC).map(k=>`html.nt #town.${k}::before{background:${bg(NSC[k],1.68)}}`).join(''):'';
+ if(was>=0&&S&&S.student){nRoom();if(tab==='house')renderHouse()}}
+nTick();setInterval(nTick,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)nTick()});addEventListener('resize',()=>nRoom());
+document.addEventListener('click',e=>{if(!e.target.closest('[data-nsw]'))return;try{localStorage.setItem(NTK,nOff()?'1':'0')}catch(x){}nTick(1);sndOv()});
 /*FARM_END*/
 function welcome(){coverShow(false)}
 function renderAll(){dBadge();fmNav();setTimeout(fmCheck,1200);if(!$('#town').innerHTML)renderTown();if(!$('#house').classList.contains('hide'))renderHouse();renderTop();renderRoom();renderActs();renderView()}

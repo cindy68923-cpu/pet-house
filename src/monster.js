@@ -27,12 +27,12 @@ function erOv(){ERB=null;const s=erS(),L=erList(),n=L.filter(erOk).length;
 // ---- 對戰 ----
 function erGo(){const L=erList().filter(erOk).slice(0,ERN);if(!L.length)return erOv();ERB={L:shuf(L),i:0,win:[],hit:0,coin:0};new Set(L.filter(x=>x.hp===1).map(x=>x.v.o)).forEach(zhLoad);erAsk()}
 function erAsk(){const B=ERB,x=B.L[B.i],v=x.v;B.lock=false;let q,lb,s=x.hp===1?ptSent(v):null;
- if(s){B.sn=s;q=`<span class="ersq">${s.q}</span>`;lb='空格要填哪一個字？';B.ans=s.ans;B.ops=s.opts}
+ if(s){B.sn=s;q=`<span class="ersq">${s.q}</span>`;lb='空格要填哪一個字？';B.ans=s.ans;B.ops=s.opts;B.mp=s.mp}
  else{const e=x.hp===ERHP,o=[v],zs=new Set([v.zh]),es=new Set([v.en.toLowerCase()]);B.sn=null;for(const w of shuf(byLv[v.lv])){if(o.length===4)break;if(zs.has(w.zh)||es.has(w.en.toLowerCase())||zhHit(w.zh,v.zh))continue;zs.add(w.zh);es.add(w.en.toLowerCase());o.push(w)}
-  q=e?esc(v.disp||v.en):esc(v.zh)+posTag(v);lb=e?'這個字是什麼意思？':'英文是哪一個？';B.ans=e?v.zh:v.en;B.ops=shuf(o).map(w=>e?w.zh:w.en)}
+  q=e?esc(v.disp||v.en):esc(v.zh)+posTag(v);lb=e?'這個字是什麼意思？':'英文是哪一個？';B.ans=e?v.zh:v.en;B.ops=shuf(o).map(w=>e?w.zh:w.en);B.mp=opMap(o)}
  openOv(`${erT}<div class="erb2"><div><p class="sub">第 ${B.i+1}／${B.L.length} 隻</p><div class="erm">${erPic(x.k)}<div id="erhp">${erHp(x.hp)}</div></div><div class="q">${q}</div><p class="sub">${lb}</p></div><div><div class="opts">${B.ops.map((o,i)=>`<button data-era="${i}" class="${x.hp===ERHP?'':'en'}">${esc(o)}</button>`).join('')}</div><div id="err" aria-live="polite"></div><div class="row" id="erb"><button data-er="home">先休息</button></div></div></div>`);$('#box').scrollTop=0}
 function erAns(i){const B=ERB;if(!B||B.lock)return;B.lock=true;const s=erS(),M=erM(),x=B.L[B.i],v=x.v,ok=B.ops[i]===B.ans;let msg;
- $('#box').querySelectorAll('[data-era]').forEach((b,j)=>{if(B.ops[j]===B.ans)b.classList.add('ok');else if(j===i)b.classList.add('no');b.disabled=true});
+ $('#box').querySelectorAll('[data-era]').forEach((b,j)=>{if(B.ops[j]===B.ans)b.classList.add('ok');else if(j===i)b.classList.add('no');b.disabled=true});opMean('data-era',B.mp);
  delete M[x.k];const hp=ok?x.hp-1:ERHP;
  if(ok){B.hit++;wcAdd(v.en);dnHit();if(hp){M[x.k]=hp*10+x.h+1;msg=`✔ 打中了！還剩 ${hp} 滴血${x.h+1>=ERDAY?'，明天再來':''}`}else{s.k++;B.win.push(x);if(s.n<ERCOIN){s.n++;B.coin++;award(1);msg='<img class="ic" src="icon/party.webp" alt="">打敗了！金幣 +1'}else msg='<img class="ic" src="icon/party.webp" alt="">打敗了！'}}
  else{M[x.k]=ERHP*10+x.h;msg=x.hp<ERHP?'✘ 沒打中，怪獸的血補滿了':'✘ 沒打中，下次再來'}

@@ -49,11 +49,14 @@ function fqShow(){const q=FQ.cur=fMakeQ(FQ.lv);openOv(`<div class="fqh">${FQ.pic
  <div class="q" style="text-align:center;font-size:${q.m==='e2z'?'30px':'26px'};margin:10px 0 4px">${q.m==='e2z'?esc(q.w.disp||q.w.en):esc(q.w.zh)+posTag(q.w)}</div><p class="sub" style="text-align:center">${q.m==='e2z'?'這個字是什麼意思？':'英文是哪一個？'}</p>
  <div class="opts">${q.ops.map((v,i)=>`<button data-fqa="${i}">${q.m==='e2z'?esc(v.zh):esc(v.disp||v.en)}</button>`).join('')}</div><div id="fqr" style="text-align:center;min-height:26px;margin-top:8px"></div><div class="row"><button data-fqstop>${FQ.stopTxt||'先不要了'}</button></div>`)}
 function fqAns(i){if(!FQ||FQ.lock)return;FQ.lock=true;const q=FQ.cur,ok=q.ops[i]===q.w;S.fm.qa[ok?0:1]++;if(ok){FQ.ok++;wcAdd(q.w.en)}else erAdd(q.w);
- $('#box').querySelectorAll('[data-fqa]').forEach((b,k)=>{if(q.ops[k]===q.w)b.classList.add('ok');else if(k===i)b.classList.add('bad');b.disabled=true});
+ $('#box').querySelectorAll('[data-fqa]').forEach((b,k)=>{if(q.ops[k]===q.w)b.classList.add('ok');else if(k===i)b.classList.add('bad');b.disabled=true});opMean('data-fqa',opMap(q.ops));
  $('#fqr').innerHTML=ok?`<span style="color:var(--good)">✔ 答對了！${FQ.okTxt||''}</span>`:`<span style="color:var(--bad)">✘ 正確答案：${esc(q.m==='e2z'?q.w.zh:(q.w.disp||q.w.en))}</span>`;
- const more=FQ.each?FQ.each(ok,FQ):true;save();
- setTimeout(()=>{if(!FQ)return;FQ.lock=false;FQ.i++;if(more===false||(FQ.n&&FQ.i>=FQ.n)){const f=FQ;FQ=null;f.end&&f.end(f)}else fqShow()},ok?750:1600)}
-document.addEventListener('click',e=>{const a=e.target.closest('[data-fqa]');if(a)return fqAns(+a.dataset.fqa);
+ const more=FQ.each?FQ.each(ok,FQ):true;save();const me=FQ,last=more===false||(FQ.n&&FQ.i+1>=FQ.n);
+ FQ.nx=()=>{if(FQ!==me)return;FQ.nx=null;FQ.lock=false;FQ.i++;if(more===false||(FQ.n&&FQ.i>=FQ.n)){const f=FQ;FQ=null;f.end&&f.end(f)}else fqShow()};
+ // 答對：1.5 秒後自動繼續；答錯：等學生看完四個選項的意思，自己按「繼續」
+ if(ok)return setTimeout(()=>me.nx&&me.nx(),1500);
+ const r=$('#fqr').nextElementSibling;if(last)r.innerHTML='';r.insertAdjacentHTML('beforeend','<button class="pri" data-fqnx>繼續</button>');r.scrollIntoView({block:'nearest'})}
+document.addEventListener('click',e=>{if(e.target.closest('[data-fqnx]'))return FQ&&FQ.nx&&FQ.nx();const a=e.target.closest('[data-fqa]');if(a)return fqAns(+a.dataset.fqa);
  if(e.target.closest('[data-fqstop]')){const f=FQ;FQ=null;closeOv();if(f&&f.stop)f.stop(f);return}
  const l=e.target.closest('[data-fletter]');if(l)return fmLetter(l.dataset.fletter==='1');
  if(e.target.closest('[data-fgo]')){closeOv();return setTab('farm')}

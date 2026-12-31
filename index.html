@@ -481,6 +481,8 @@ html.nt #town .tmroof{background-color:var(--ntc);background-blend-mode:multiply
 .mnpop{animation:mnpop .6s cubic-bezier(.3,1.6,.5,1)}@keyframes mnpop{0%{transform:scale(.2) rotate(-14deg);filter:brightness(2.2)}60%{transform:scale(1.18) rotate(4deg);filter:brightness(1.35)}100%{transform:none;filter:none}}
 /* 答題後選項旁邊的意思 */
 .opts button.opd{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 12px}#box .opts button.opd:disabled{opacity:1}.opm{font-size:15px;font-weight:400;color:var(--mute);margin-left:auto;text-align:right}.opts .ok .opm,.opts .no .opm,.opts .bad .opm{color:inherit}#box .opts button.opd.bad{color:#8a1f18}
+/* 文法題詳解 */
+.gmx{margin-top:10px;padding:12px 14px;border:1.5px solid light-dark(#f0dcb4,#6b5638);border-radius:14px;background:light-dark(#fff8ea,#3a2f28);font-size:16px;line-height:1.6;text-align:left}.gmx h3{margin:0 0 4px;font-size:17px}.gmx p{margin:4px 0}.gmx .gms{font-size:18px;line-height:1.5;color:var(--ink)}.gmx .gms b{color:light-dark(#1f7a47,#7fd6a1)}.gmx ol,.gmx ul{margin:2px 0 6px;padding-left:22px}.gmx li{margin:2px 0}.gmx summary{cursor:pointer;color:var(--mute);padding:4px 0}
 /* 深色模式：底色固定是淺色的元件，一律用淺色配色，裡面的字才看得清楚。新增淺色底的元件要加進來。 */
 :where(.rnst,.rlrow,.rlch,.rlmap,.fc .mn,.pt .opts button.ok,.pt .opts button.no,#town .ftag,#town .fobj span,.fletter,.fchips span,#town .spanel.fpanel,.fmach,.ftier,.ftier.t2,.ftier.t3,.ftier.tg,#town .mkbtns button,#town .fnpc span,#town .mkit em,.mkpick.on,#town .spanel button:not(.pri),#town .stop button,#town.tmap .hot>span,#town.tmap .hot.soon>span,#town .fkm span,.wkneed>span,.mnlv b,.mnlv small,#town .hwtl button,body.cm #navt,.gfhint,.trtab,.pcd,.lobox,.lost>*,.lost .on,.lobx,.lobx.me,.nbb,#park .wsg,#park .wsg.lk,.evs i,#evfw button,.fvk .on i,.fgh button,.fgl,.fgar,.fgar.no,.fgab button,.fgsq button,.fgsq button.lit,.fgpr button.up,.fgpr button.ok,.fgti .gbar,.fgti s.ok,.twb,.dtl .dn,.dtw .dn,.dtx input:checked+span,.tastc,.tamc,.tamc.m1,#town .psban,.twsc .twnm,.dtpic,.dtcert,.zhtr,.about,.it .wlv,.bub,.phud,.phud .bar,.phud button,.daily,.task.box,.units button.done,.goals,.npcb,#town .npcm,.npcov .bubble,#box .opts button.ok,#box .opts button.bad,.ttb,.ttb.lk,#bkban,#box button.done.late,.units button.pass,.pt .bar,.rvrow.k,.fc,.fillbox .gapl,#town .shot span,#town .stop b,#town .spanel,.pl,.gt.g1,.gt.g2,.gt.g3,.dlgbox,.gmixb,.gunits .done,.gcard .exs,.gramwait,.plbtn,.ok,.no,.rc,body.cm .cmhud button,body.cm.zm .cmhud .zb){color-scheme:light;color:#3b2a20}
 button:where(.rnst,.rlrow,.rlch,.rlmap,.fc .mn,.pt .opts button.ok,.pt .opts button.no,#town .ftag,#town .fobj span,.fletter,.fchips span,#town .spanel.fpanel,.fmach,.ftier,.ftier.t2,.ftier.t3,.ftier.tg,#town .mkbtns button,#town .fnpc span,#town .mkit em,.mkpick.on,#town .spanel button:not(.pri),#town .stop button,#town.tmap .hot>span,#town.tmap .hot.soon>span,#town .fkm span,.wkneed>span,.mnlv b,.mnlv small,#town .hwtl button,body.cm #navt,.gfhint,.trtab,.pcd,.lobox,.lost>*,.lost .on,.lobx,.lobx.me,.nbb,#park .wsg,#park .wsg.lk,.evs i,#evfw button,.fvk .on i,.fgh button,.fgl,.fgar,.fgar.no,.fgab button,.fgsq button,.fgsq button.lit,.fgpr button.up,.fgpr button.ok,.fgti .gbar,.fgti s.ok,.twb,.dtl .dn,.dtw .dn,.dtx input:checked+span,.tastc,.tamc,.tamc.m1,#town .psban,.twsc .twnm,.dtpic,.dtcert,.zhtr,.about,.it .wlv,.bub,.phud,.phud .bar,.phud button,.daily,.task.box,.units button.done,.goals,.npcb,#town .npcm,.npcov .bubble,#box .opts button.ok,#box .opts button.bad,.ttb,.ttb.lk,#bkban,#box button.done.late,.units button.pass,.pt .bar,.rvrow.k,.fc,.fillbox .gapl,#town .shot span,#town .stop b,#town .spanel,.pl,.gt.g1,.gt.g2,.gt.g3,.dlgbox,.gmixb,.gunits .done,.gcard .exs,.gramwait,.plbtn,.ok,.no,.rc,body.cm .cmhud button,body.cm.zm .cmhud .zb){color:#3b2a20}
@@ -2425,9 +2427,9 @@ function quizClick(e){
   if(t.hasAttribute('data-skip')){Q.locked=true;rec(0);spellDone(false);return}
   return}
  if(t.dataset.op!=null&&!Q.locked){Q.locked=true;const ok=t.dataset.op===Q.ans;if(Q.gmix){const it=Q.items[Q.i];Q.ut=Q.ut||{};const r=Q.ut[it[4]]=Q.ut[it[4]]||{t:it[3],n:0,w:0};r.n++;if(!ok)r.w++}rec(ok);if(ok){if(Q.m==='sent')dWord(Q.items[Q.i].en);else if(['e2z','z2e','listen'].includes(Q.m))dWord(Q.wen);else dN('gram')}else if(['e2z','z2e','listen','sent'].includes(Q.m))erAdd(Q.items[Q.i]);
-  $('#box').querySelectorAll('[data-op]').forEach(b=>{if(b.dataset.op===Q.ans)b.classList.add('ok')});if(!ok)t.classList.add('no');opMean('data-op',Q.mp);
+  $('#box').querySelectorAll('[data-op]').forEach(b=>{if(b.dataset.op===Q.ans)b.classList.add('ok')});if(!ok)t.classList.add('no');opMean('data-op',Q.mp);const gid=Q.gu||(Q.gmix&&Q.items[Q.i][4]);if(Q.m==='gram')gmMean('data-op',Q.items[Q.i][1],gid);
   if(ok){award(GV[Q.m]);Q.earn+=GV[Q.m];Q.ok++}
-  $('#fb').innerHTML=(ok?`<b style="color:var(--good)">答對了！${GV[Q.m]?'+'+GV[Q.m]+' 金幣':''}</b>`:`<b style="color:var(--bad)">答案是 ${esc(Q.ans)}</b>`)+(Q.note?`<br>${esc(Q.note)}`:'')+(Q.m==='sent'?zhBox(Q.items[Q.i],Q.items[Q.i].ex):'')+(Q.m==='gram'&&Q.gut?`<br><small style="color:var(--mute)"><img class="ic" src="icon/book.webp" alt="">這題考：${esc(Q.gut)}</small>`:'');if(Q.m==='dfill'){const b=$('#box .fillbox');if(b)b.outerHTML=fillBox(Q.items[Q.i],true)}
+  $('#fb').innerHTML=(ok?`<b style="color:var(--good)">答對了！${GV[Q.m]?'+'+GV[Q.m]+' 金幣':''}</b>`:`<b style="color:var(--bad)">答案是 ${esc(Q.ans)}</b>`)+(Q.m==='gram'?gmEx(Q.items[Q.i],gid):Q.note?`<br>${esc(Q.note)}`:'')+(Q.m==='sent'?zhBox(Q.items[Q.i],Q.items[Q.i].ex):'')+(Q.m==='gram'&&Q.gut?`<br><small style="color:var(--mute)"><img class="ic" src="icon/book.webp" alt="">這題考：${esc(Q.gut)}</small>`:'');if(Q.m==='dfill'){const b=$('#box .fillbox');if(b)b.outerHTML=fillBox(Q.items[Q.i],true)}
   $('#box').querySelector('.prog').outerHTML=head();$('#nx').classList.remove('hide');$('#nx').scrollIntoView({block:'nearest'})}
 }
 $('#box').addEventListener('click',e=>{const s=e.target.closest('[data-slot]');if(s&&Q&&Q.m==='spell'&&!Q.locked){Q.fill.splice(+s.dataset.slot);drawSlots()}});
@@ -5521,6 +5523,187 @@ function nTick(f){const l=nLv();if(l===NTV&&!f)return;const was=NTV;NTV=l;let e=
  if(was>=0&&S&&S.student){nRoom();if(tab==='house')renderHouse()}}
 nTick();setInterval(nTick,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)nTick()});addEventListener('resize',()=>nRoom());
 document.addEventListener('click',e=>{if(!e.target.closest('[data-nsw]'))return;try{localStorage.setItem(NTK,nOff()?'1':'0')}catch(x){}nTick(1);sndOv()});
+/* ===== 文法題詳解的內容 =====
+   GST：每個文法單元的解題步驟（用 | 分行）。國中用單元編號 jh..，普高、技高的單元重點相同，共用後面的編號（sh00_00 和 vh00_00 → 00_00）。
+   GXN：個別題目另外寫的理由，用完整題目當鑰匙，取代題庫裡太簡略的說明。
+   GDK：選項旁邊的說明（who＝代替人…），依單元分組；動詞、形容詞的詞形由 gram.js 自動判斷。 */
+const GST={
+jh33:'先找主詞：I、you／複數、還是第三人稱單數（he、she、it、一個人或一樣東西）。|再看句子有沒有一般動詞。有一般動詞就不能再放 be 動詞；後面接形容詞、名詞或地點，才用 be 動詞。|主詞是第三人稱單數時，一般動詞加 -s／-es，have 變 has，問句和否定句用 does。',
+jh01:'先判斷名詞可不可數。water、milk、bread 這類不可數名詞沒有複數，也不能直接加 a。|可數名詞再看單複數：前面有 two、many、these，或動詞是 are，就用複數。|不規則複數（children、feet、mice、sheep）要個別記，不能再加 -s。',
+jh04:'先看後面的名詞：單數、複數，還是不可數。|泛指「一個」用 a／an，看的是發音：母音發音開頭用 an。|特定的、前面提過的、世界上只有一個的用 the；三餐和球類前面通常不加。|this／these 指近的，that／those 指遠的；these、those 接複數。',
+jh02:'看空格在句子裡的位置。|動詞前面當主詞用主格（I、he、they）；動詞或介系詞後面用受格（me、him、them）。|後面有名詞用所有格（my、his）；後面沒有名詞、意思是「…的東西」用所有格代名詞（mine、his）。|做動作的人和承受動作的人是同一個，用反身代名詞（myself）。',
+jh03:'先看句子是肯定、否定還是問句：肯定句多用 some，否定句和一般問句用 any。|請求或邀請別人時，問句也用 some。|句子裡沒有 not、意思卻是「沒有」，用 no 或 nothing。|every 後面接單數名詞；everyone、something 這類字當主詞，動詞用單數。',
+jh05:'have got＝「擁有」，have／has 在這裡是助動詞。|主詞是第三人稱單數用 has got，其他用 have got。|否定直接在 have／has 後面加 not，問句把 Have／Has 移到句首，不用 do／does。',
+jh29:'先看回答，或看句子缺了什麼資訊：人、事物、地點、時間、原因、方法。|再選疑問詞：who 人、what 事物、where 地點、when 時間、why 原因、how 方法、which 從選項中挑、whose 誰的。|how 後面可以接字問程度：how many＋複數名詞、how much＋不可數名詞或價錢、how long 多久、how often 多常。',
+jh25:'祈使句沒有主詞，直接用原形動詞開頭；否定用 Don’t＋原形動詞。|Let’s 後面也接原形動詞。|感嘆句看空格後面：有名詞用 What（單數可數名詞要加 a／an）；只有形容詞或副詞用 How。',
+jh12:'先找時間線索：now、Look!、Listen! 用現在進行式；at that time、then、when＋過去式，常用過去進行式。|進行式一定要有 be 動詞＋V-ing，兩個缺一不可。|be 動詞跟著主詞和時間變化：am／is／are、was／were。',
+jh09:'句子裡是一般動詞，問句和否定句就要借 do／does／did。|過去時間用 did；現在式看主詞，第三人稱單數用 does，其他用 do。|用了助動詞，後面的動詞一定回到原形。',
+jh20:'先看句子描述的次數，判斷頻率高低：always＞usually＞often＞sometimes＞seldom＞never。|位置：一般動詞前面，be 動詞和助動詞後面。|次數用 once、twice、three times，後面加 a week／a month。',
+jh23:'先看後面接的是時間還是地點。|時間：時刻用 at；星期、日期用 on；月、季節、年用 in。特定某天的早上、晚上也用 on。|地點：in 在裡面、on 在上面、at 在某個點；兩者之間用 between。',
+jh27:'看後面的句型。|It is＋形容詞＋(for 人)＋to V：It 是虛主詞，真正的主詞是 to V。|天氣、時間、距離的主詞也用 It。|意思是「某處有…」用 There is／are，be 動詞跟著後面的名詞。',
+jh15:'先找時間線索：every day、usually 表示習慣，用現在式；yesterday、last week、ago 用過去式。|現在式再看主詞：第三人稱單數，動詞加 -s／-es。|過去式不看主詞，但 be 動詞要分 was／were。',
+jh11:'看到 tomorrow、next week、soon 等未來時間，用 will＋原形動詞或 be going to＋原形動詞。|if、when、before 等引導的時間、條件子句，用現在式代替未來式。|主要子句才用 will。',
+jh17:'數一數比較的對象。|兩者比較、後面有 than，用比較級；三者以上、有 the 或 in／of 範圍，用最高級；as…as 中間用原級。|短字加 -er／-est，長字前面加 more／most，兩種不能同時用。',
+jh10:'先弄懂句子的意思，再選語氣：能力或許可用 can，義務用 must／have to，建議用 should，可能用 may。|mustn’t 是「禁止」，don’t have to 是「不必」，意思不同。|情態助動詞後面一律接原形動詞，也不加 -s。',
+jh21:'先讀前後兩部分的關係：並列用 and，轉折用 but，選擇用 or，結果用 so。|祈使句後面：「就會」用 and，「否則」用 or。|固定搭配：both…and、either…or、neither…nor。',
+jh22:'先讀兩個句子的關係：時間、原因、條件，還是讓步。|because 後面接原因；if 接條件；although／though 是「雖然」；until 是「直到」。|because 和 so、although 和 but，一個句子只能用一個。|because 接句子，because of 接名詞。',
+jh06:'看空格前面的字。|want、hope、decide、plan 後面接 to V；enjoy、finish、mind、keep、practice 後面接 V-ing。|介系詞後面一定接 V-ing。|放在句首當主詞，用 V-ing（或 to V），動詞用單數。',
+jh24:'看動詞後面接了什麼。|人在前：give／buy＋人＋物，中間不加介系詞。|物在前：give、send、show、tell 用 to 人；buy、make、cook 用 for 人。|make／keep／leave＋受詞後面，用形容詞說明受詞的狀態。',
+jh28:'先看主詞是人、東西，還是 It。|人＋spend＋時間或錢＋on 物／V-ing；人＋pay＋錢＋for 物。|東西＋cost＋(人)＋錢。|It takes＋(人)＋時間＋to V。',
+jh07:'look、sound、smell、taste、feel 在這裡是連綴動詞，用來說明主詞的狀態。|後面直接接形容詞，不接副詞。|後面如果是名詞，要加 like：look like＋名詞。',
+jh19:'看空格修飾的是什麼：修飾動詞、形容詞用副詞；修飾名詞，或放在 be 動詞後面，用形容詞。|多數副詞是形容詞加 -ly。|fast、hard、late 形容詞和副詞同形；good 的副詞是 well；hardly 是「幾乎不」，不是「努力地」。',
+jh08:'看主要動詞是哪一類。|make、let、have＋受詞＋原形動詞。|see、hear、watch、feel＋受詞＋原形動詞（整個過程）或 V-ing（正在進行）。|help＋受詞＋(to) V。',
+jh14:'形容詞放在名詞前面，或放在 be 動詞、連綴動詞後面。|-ed 形容人的感覺「感到…的」，-ing 形容事物「令人…的」。|修飾 something、anything、nothing 的形容詞要放在後面。',
+jh13:'先看有沒有明確的過去時間（yesterday、ago、last…）。有就用過去式，不能用現在完成式。|表示經驗、已完成、持續到現在，用 have／has＋p.p.。|for＋一段時間，since＋起點；already 用在肯定句，yet 用在否定句和問句句尾。',
+jh16:'先問：主詞是做動作，還是被動作影響？「被…」就用 be＋p.p.。|時態由 be 動詞決定：is／are、was／were、will be。|動作者用 by 帶出來。',
+jh34:'先找分詞修飾的名詞，再問它和動作的關係。|名詞自己做動作、正在做，或「令人…的」用 V-ing。|名詞被動、已經完成，或「感到…的」用 p.p.。|句子已經有主要動詞時，這裡不能再放一個動詞。',
+jh18:'先找先行詞是人還是事物。|再看子句缺什麼：缺主詞用 who／which／that；缺受詞用 whom／which／that；後面直接接名詞、意思是「…的」用 whose。|子句裡的動詞要跟先行詞一致。',
+jh30:'問句放進另一個句子裡，就不再是問句。|語序改成「疑問詞＋主詞＋動詞」，也不再用 do／does／did。|原本是 Yes／No 問句，用 if 或 whether（是否）連接。',
+jh31:'先看前面的句子是肯定還是否定，附加問句要相反。never、seldom 也算否定。|助動詞跟前句同一種：be 對 be，一般動詞用 do／does／did。|主詞改用代名詞。|特別的：Let’s…, shall we?；祈使句…, will you?',
+jh26:'先看前句是肯定還是否定：肯定用 So，否定用 Neither。|後面用倒裝：助動詞（或 be 動詞）＋主詞。|助動詞的種類和時態跟前句一致，但要配合新的主詞。Neither 已經有否定的意思，不再加 not。',
+jh32:'看句子的搭配。|too＋形容詞＋to V：太…而不能。so＋形容詞＋that＋句子：如此…以致於。形容詞＋enough＋to V：夠…可以。|if 句：可能發生的事，if 子句用現在式，主要子句用 will。|和現在事實相反，if 子句用過去式（be 用 were），主要子句用 would。',
+'00_00':'先找先行詞：是人還是事物。|再看子句缺什麼：缺主詞用 who／which；缺受詞用 whom／which；後面緊接名詞、意思是「…的」用 whose。|空格前面有介系詞，只能用 whom（人）或 which（事物），不能用 that 或 who。',
+'00_01':'Those who＝凡是…的人們，是複數，動詞用複數。|Anyone who／a person who 是單數，動詞用第三人稱單數。|who 在子句裡當主詞，後面直接接動詞；動詞的時態看整句的時間。',
+'00_02':'空格前面有逗點，是補充說明的用法。|這裡不能用 that，也不能省略關係代名詞。|人當主詞用 who，當受詞用 whom；事物用 which；「…的」用 whose。|which 也可以代替前面整句話。',
+'00_03':'逗點後面還有一個完整的動詞，兩個句子需要關係代名詞連接，所以不能用 them 或 it。|人用 of whom，事物用 of which。|數量詞看意思：both 兩者都、neither 兩者都不、all 全部、none 全部都不；動詞跟著單複數。',
+'00_04':'句子已經有主要動詞，空格只是修飾前面的名詞，所以用分詞。|名詞自己做動作用 V-ing（＝who／which＋主動動詞）。|名詞是被動的用 p.p.（＝which is／was＋p.p.）。|過去式和現在式動詞不能直接放在這裡。',
+'00_05':'空格引導的子句前面沒有先行詞，所以用複合關係代名詞或 what。|指人用 whoever，指任何事物用 whatever，從幾個當中挑用 whichever。|what＝the thing that，指某件特定的事。',
+'00_06':'先看子句缺什麼。|缺主詞或受詞：事物用 whatever，人用 whoever。|子句完整：時間用 whenever，地點用 wherever。|後面緊接形容詞或副詞，用 however（無論多麼…）。',
+'01_00':'疑問詞引導的子句在這裡當名詞用，不是問句。|語序是「疑問詞＋主詞＋動詞」，不倒裝，也不用 do／does／did。|選疑問詞時看子句缺什麼；整個子句當主詞時，動詞用單數。',
+'01_01':'先檢查空格後面的句子完不完整。|完整，只是需要一個連接詞，用 that。|缺主詞或受詞才用 what。|that 放句首當主詞時不能省略，也常改寫成 It…that…。',
+'01_02':'句子的意思是「是否」，用 if 或 whether。|放在句首當主詞、介系詞後面、後面緊接 or not 或 to V，只能用 whether。|後面的子句用直述語序。',
+'01_03':'先看先行詞：地點、時間還是原因。|再檢查子句：句子完整，用關係副詞 where／when／why。|子句缺主詞或受詞，用 which／that，就算先行詞是地點也一樣。|the way 和 how 只能用一個。',
+'01_04':'句子的意思是「不論是…還是…」。|用 Whether 開頭，中間用 or 連接兩種情況，也可以用 or not。|後面的主要子句要完整，有自己的主詞和動詞。',
+'01_05':'No matter＋疑問詞＝無論…。|看子句缺什麼：人 who、事物 what、地點 where、時間 when。|後面緊接形容詞或副詞用 how。|語序是「主詞＋動詞」，不倒裝。No matter what＝Whatever，兩個不能一起用。',
+'01_06':'前面是 fact、news、idea 這類抽象名詞，後面的子句說明它的「內容」，用 that。|檢查方法：that 後面的句子完整，就是同位語。|如果子句缺主詞或受詞，那是關係子句，才可以用 which。',
+'02_00':'感官動詞（see、hear、watch、feel、notice）＋受詞，後面看受詞和動作的關係。|受詞自己做：原形動詞（整個過程）或 V-ing（正在進行）。|受詞被動：p.p.。|感官動詞本身是被動（was seen）時，後面要用 to V。',
+'02_01':'看是哪一個使役動詞，再看受詞是主動還是被動。|make、have、let＋人＋原形動詞；get＋人＋to V；help＋人＋(to) V。|受詞是東西、「被…」時，have／get＋物＋p.p.。|make 變被動（be made）時，後面用 to V。',
+'02_02':'want、hope、decide、plan、agree、promise、refuse 後面接 to V。|want、ask、tell、expect、advise 可以接「人＋to V」。|hope 不能接「人＋to V」，要改成 hope (that)＋句子。',
+'02_03':'看句子給的線索，判斷是推測還是遺憾。|有把握的推測：must have p.p.（一定已經）；不可能：can’t／couldn’t have p.p.；不確定：may／might have p.p.。|過去的遺憾：should have p.p.（本來應該，卻沒做）；needn’t have p.p.（本來不必，卻做了）。',
+'03_00':'看空格的位置和前面的字。|當主詞、放在介系詞後面，用 V-ing。enjoy、finish、mind、avoid、keep 後面也接 V-ing。|look forward to、be used to 的 to 是介系詞，後面接 V-ing。|stop、remember、forget 接 to V 是「去做（還沒做）」，接 V-ing 是「做過或正在做的事」。',
+'04_00':'主詞是被動的，而且和現在有關（已經被…），用 has／have been＋p.p.。|主詞單數用 has，複數用 have。|been 不能少，少了就變成主動。',
+'04_01':'「正在被…」用 be 動詞＋being＋p.p.。|現在用 am／is／are being，過去用 was／were being。|being 不能換成 been：been 是完成式用的。',
+'05_00':'找時間線索：for＋一段時間、since＋起點、already、yet、ever，用 have／has＋p.p.。|有 yesterday、ago、last… 等明確過去時間，改用過去式。|have been to 是去過、已經回來；have gone to 是去了、還沒回來。',
+'05_01':'動作從過去開始，一直持續到現在，用 have／has been＋V-ing。|主詞單數用 has，其他用 have。|know、like、own 這類狀態動詞不用進行式，改用 have／has＋p.p.。',
+'05_02':'句子裡有兩件過去的事，先排出先後。|先發生的用 had＋p.p.，後發生的用過去式。|主詞不管單數複數，一律用 had。',
+'05_03':'by＋未來時間、by the time＋現在式，表示「到那時已經完成」，主要子句用 will have＋p.p.。|by the time 引導的時間子句用現在式代替未來。|will 後面一律用 have，不用 has。',
+'06_00':'後面有 than，用比較級。|much、far、even、a lot 可以加強比較級，very 不行。|比較的對象要對等：用 that 代替單數或不可數名詞，用 those 代替複數名詞。',
+'06_01':'as…as 中間放原級，不放比較級。|否定可以用 not as…as 或 not so…as。|數量用 as many＋複數名詞＋as、as much＋不可數名詞＋as。|as…as possible＝as…as one can：盡可能…。',
+'06_02':'句型是 The＋比較級…, the＋比較級…：越…就越…。|兩邊都要有 the，也都要用比較級，不能用原級或最高級。|修飾名詞時，名詞要跟著移到前面：the more money you have。',
+'06_03':'倍數放在最前面。|倍數＋as＋原級＋as；或倍數＋比較級＋than。|倍數＋the＋名詞（size、length…）＋of。|看到後面是 as 就用原級，看到 than 就用比較級。',
+'07_00':'看 time 後面接什麼。|接名詞用 for：It’s time for lunch。|接 to V 或 for 人 to V：該是做…的時候了。|接「主詞＋動詞」的句子，動詞用過去式，但意思是現在早就該做了。',
+'07_01':'說的是和「現在」事實相反的假設。|if 子句用過去式，be 動詞一律用 were。|主要子句用 would／could／might＋原形動詞。',
+'07_02':'說的是和「過去」事實相反的假設。|if 子句用 had＋p.p.，主要子句用 would／could／might have＋p.p.。|如果主要子句有 now，說的是現在的結果，用 would＋原形動詞。|省略 if 時，把 Had 移到句首。',
+'07_03':'說的是未來幾乎不可能，或「萬一」的情況。|If＋主詞＋were to V，主要子句用 would＋原形動詞。|If＋主詞＋should＋V（萬一），主要子句可以用 will、would 或祈使句。|省略 if 時，把 Were 或 Should 移到句首。',
+'07_04':'先判斷「好像…」是不是真的。|和現在事實相反，用過去式，be 動詞用 were。|和過去事實相反，用 had＋p.p.。|如果看起來真的是這樣，就用一般的時態。',
+'07_05':'I wish／If only 表示不是事實的願望，動詞要往過去退一步。|對現在的願望，用過去式（be 用 were）或 could。|對過去的遺憾，用 had＋p.p.。|希望別人或情況改變，用 would＋原形動詞。',
+'08_00':'先找主要子句的主詞，它就是分詞的主詞。|主詞自己做動作用 V-ing，主詞被動用 p.p.。|比主要動作更早完成，用 Having＋p.p.；否定把 Not 放最前面。|如果分詞前面有自己的名詞，就看那個名詞是主動還是被動。',
+'09_00':'否定的字放在句首，主要子句要倒裝：助動詞＋主詞＋動詞。|Not until＋時間／子句：倒裝的是後面的主要子句，until 子句不倒裝。|No sooner had…than；Hardly／Scarcely had…when，搭配不能混用。',
+'09_01':'Never、Seldom、Rarely、Little、Nowhere 等否定字放在句首，後面要倒裝。|be 動詞句：be＋主詞；完成式：have／has／had＋主詞＋p.p.；一般動詞：do／does／did＋主詞＋原形動詞。|助動詞已經表示時態，後面的動詞用原形。',
+'09_02':'先看前句：肯定用 so，否定用 neither／nor。|後面倒裝：助動詞或 be 動詞＋主詞。|助動詞的種類和時態跟前句一致，再配合新主詞的單複數。neither／nor 已經是否定，不再加 not。',
+'09_03':'So＋形容詞／副詞放在句首，後面倒裝：be 動詞或助動詞＋主詞。|So 後面是形容詞，通常用 be 動詞；是副詞，一般動詞要借 do／does／did。|Such＋be＋名詞＋that：…是如此強烈，以致於…。',
+'09_04':'地方副詞放在句首，後面用「動詞＋主詞」。|動詞的單複數跟著「後面」的主詞，不是前面的地點名詞。|主詞是代名詞（he、it、they）時不倒裝：Here it comes。',
+'09_05':'Not only 放在句首，它後面的那半句要倒裝：助動詞／be 動詞＋主詞。|but (also) 後面的半句用正常語序。|一般動詞借 do／does／did，後面的動詞用原形。',
+'09_06':'Only＋時間、方法或條件放在句首，「主要子句」要倒裝。|only when／only after／only if 引導的子句本身不倒裝。|Only 修飾的是主詞（Only Tom…）時，不倒裝。',
+'09_07':'「形容詞／副詞／名詞＋as＋主詞＋動詞」＝雖然…。|放在最前面的名詞不加 a／an。|看動詞決定詞性：be 動詞配形容詞，一般動詞配副詞。|這個 as 已經有「雖然」的意思，主要子句不用再加 but。',
+'10_00':'It 是虛主詞，真正的主詞是後面的 to V。|形容詞描述「事情」（easy、important、dangerous）用 for 人。|形容詞評論「人」（kind、nice、careless、foolish）用 of 人。',
+'10_01':'It 是虛主詞，真正的主詞是後面的 that 子句，that 後面接完整的句子。|important、necessary、essential、vital 後面的 that 子句用 (should)＋原形動詞，不管主詞和時態。|clear、true、possible、likely 後面用一般的時態。',
+'10_02':'There＋be 已經有動詞，後面的分詞是用來修飾名詞。|名詞自己做動作用 V-ing，名詞被動用 p.p.。|be 動詞的單複數跟著後面的名詞。',
+'11_00':'把 It is…that 拿掉，剩下的句子仍然完整，就是強調句。|強調的不管是人、事物、時間或地點，都可以用 that；強調人也可以用 who。|強調時間或地點時，要用 that，不用 which。',
+'11_01':'What…是名詞子句當主詞，意思是「…的事」，be 動詞用單數。|What＋主詞＋do＋is 後面說明做的動作，用 (to)＋原形動詞。|All＋主詞＋do is (to) V：所做的只是…。',
+'11_02':'疑問詞＋to V 可以當名詞用，＝疑問詞＋主詞＋should＋V。|看缺什麼選疑問詞：做什麼 what、怎麼做 how、哪裡 where、何時 when、哪一個 which。|疑問詞後面用 to＋原形動詞。why 不用這個句型。',
+'11_03':'先找前面被比較的名詞，空格就是代替它，避免重複。|單數或不可數名詞用 that，複數名詞用 those。|it 和 them 指的是同一個東西，不能用來代替「另一個」；that／those 後面可以接 of 或 in…。'};
+const GXN={
+'All things ___, it was a good trip.':'All things considered 是慣用語，意思是「整體來說、把所有事情都考慮進去」。things 是「被考慮」的，所以用過去分詞 considered。這裡分詞前面有自己的主詞 things，和主要子句的主詞 it 不同，所以要保留。',
+'Generally ___, boys like sports.':'Generally speaking 是慣用語，意思是「一般來說」。說話的人主動「說」，所以用 speaking；這類慣用語不用管主要子句的主詞是誰。',
+'Strictly ___, this answer is not correct.':'Strictly speaking 是慣用語，意思是「嚴格來說」。說話的人主動「說」，所以用 speaking；這類慣用語不用管主要子句的主詞是誰。',
+'Strictly ___, this is not allowed.':'Strictly speaking 是慣用語，意思是「嚴格來說」。說話的人主動「說」，所以用 speaking；這類慣用語不用管主要子句的主詞是誰。',
+'Strange as it ___, it is true.':'Strange as it may sound 意思是「雖然聽起來很奇怪」，＝Although it may sound strange。形容詞 strange 移到最前面，as 後面用正常語序：主詞＋動詞。',
+'We often go out ___ night.':'「在晚上」固定說 at night。早上、下午、傍晚則用 in：in the morning、in the evening。',
+'___ kind of you!':'How＋形容詞：多麼…啊！kind 是形容詞，後面沒有名詞，所以用 How。How kind of you! 意思是「你人真好！」'};
+const GQW={what:'什麼',who:'誰',whom:'誰（受格）',where:'哪裡',when:'何時',why:'為什麼',how:'如何',which:'哪一個',whose:'誰的'},
+GRL={who:'代替人，當主詞',whom:'代替人，當受詞',which:'代替事物',whose:'…的，後面接名詞',that:'代替人或事物',what:'＝the thing that，前面沒有先行詞',where:'地點，後面接完整句子',when:'時間，後面接完整句子',why:'原因，後面接完整句子',how:'方法，前面不能有 the way'},
+GNC={...GQW,that:'後面接完整句子，本身沒有意思',what:'什麼；…的事物',whether:'是否',if:'是否；如果',because:'因為'},
+GCP={...GQW,what:'什麼；…的事物',whoever:'任何人；無論誰',whomever:'任何人（受格）',whatever:'任何事物；無論什麼',whichever:'其中任何一個；無論哪個',whenever:'無論何時',wherever:'無論哪裡',however:'無論多麼…','no matter':'無論（後面要接疑問詞）',although:'雖然'},
+GCJ={and:'和；就會',but:'但是',or:'或者；否則',so:'所以',because:'因為，後面接句子','because of':'因為，後面接名詞',if:'如果',although:'雖然',though:'雖然',before:'在…之前',after:'在…之後',until:'直到',while:'當…的時候（同時）',when:'當…的時候',since:'自從；因為',unless:'除非',both:'兩者都，搭配 and',either:'兩者之一，搭配 or',neither:'兩者都不，搭配 nor',nor:'也不，搭配 neither',whether:'不論；是否'},
+GAF={so:'肯定句的附和',neither:'否定句的附和',nor:'否定句的附和',either:'也不，放在否定句句尾',too:'也，放在肯定句句尾'},
+GTM={since:'從…以來，後面接起點',for:'後面接一段時間',ago:'…以前，配過去式',already:'已經，用在肯定句',yet:'用在否定句、問句的句尾',ever:'曾經，常用在問句',never:'從來沒有',just:'剛剛'},
+GTH={that:'代替單數或不可數名詞',those:'代替複數名詞',it:'指前面同一個東西',them:'指前面同一批東西',one:'任何一個，泛指',ones:'那些，泛指'};
+const GDK={jh18:GRL,'00_00':GRL,'00_01':{...GRL,those:'複數，凡是…的人',anyone:'單數，任何…的人'},'00_02':{...GRL,that:'不能放在逗點後面',it:'代名詞，不能連接兩個句子'},
+'00_03':{whom:'介系詞後面，指人',which:'介系詞後面，指事物',who:'不能放在介系詞後面',that:'不能放在介系詞後面',them:'代名詞，不能連接兩個句子',both:'兩者都',all:'全部都',none:'全部都不',neither:'兩者都不',most:'大部分',some:'一些',one:'其中一個',every:'後面要接名詞，不能接 of'},
+'01_03':GRL,'11_00':{that:'強調句用 that',who:'強調的是人時也可以用',which:'用來代替事物',what:'＝the thing that',whom:'代替人，當受詞',where:'哪裡；地點',when:'何時；時間',it:'強調句的開頭',there:'某處有…'},
+'01_00':GNC,'01_01':GNC,'01_02':GNC,'01_06':GNC,jh30:GNC,'11_02':GQW,jh29:{...GQW,many:'how many＋複數名詞',much:'how much＋不可數名詞、價錢',long:'how long：多久、多長',often:'how often：多常',old:'how old：幾歲',far:'how far：多遠',tall:'how tall：多高','how many':'多少＋複數名詞','how much':'多少＋不可數名詞、價錢','how long':'多久、多長','how often':'多常','how old':'幾歲','how far':'多遠'},
+'00_05':GCP,'00_06':GCP,'01_05':GCP,jh21:GCJ,jh22:GCJ,'01_04':GCJ,'09_00':{than:'搭配 No sooner',when:'搭配 Hardly／Scarcely',before:'搭配 Hardly／Scarcely',then:'然後，不是連接詞',after:'在…之後'},
+jh26:GAF,'09_02':GAF,jh13:GTM,'05_00':GTM,'11_03':GTH,'06_00':{...GTH,very:'不能修飾比較級',much:'…得多，可以修飾比較級',many:'很多，後面接複數名詞',few:'很少，後面接複數名詞',little:'很少，後面接不可數名詞',fewer:'比較少，後面接複數名詞',less:'比較少，後面接不可數名詞','a little':'一點點，可以修飾比較級',than:'比',as:'搭配 as…as'},
+'06_01':{as:'as＋原級＋as',so:'not so＋原級＋as',than:'搭配比較級',like:'像',many:'後面接複數名詞',much:'後面接不可數名詞',possible:'as…as possible：盡可能'},
+'06_03':{as:'as＋原級＋as',than:'搭配比較級',so:'不用在倍數句型',twice:'兩倍',half:'一半'},
+jh02:{i:'主格，當主詞',he:'主格，當主詞',she:'主格，當主詞',we:'主格，當主詞',they:'主格，當主詞',me:'受格，放動詞、介系詞後',him:'受格，放動詞、介系詞後',us:'受格，放動詞、介系詞後',them:'受格，放動詞、介系詞後',my:'所有格，後面接名詞',your:'所有格，後面接名詞',our:'所有格，後面接名詞',their:'所有格，後面接名詞',its:'所有格，後面接名詞',her:'受格；所有格',his:'所有格；他的東西',mine:'我的東西',yours:'你的東西',hers:'她的東西',ours:'我們的東西',theirs:'他們的東西',myself:'我自己',yourself:'你自己',himself:'他自己',herself:'她自己',itself:'它自己',ourselves:'我們自己',yourselves:'你們自己',themselves:'他們自己'},
+jh04:{a:'一個，子音發音開頭',an:'一個，母音發音開頭',the:'特定的、只有一個的',this:'這個，近、單數',that:'那個，遠、單數',these:'這些，近、複數',those:'那些，遠、複數'},
+jh03:{some:'一些，肯定句、請求',any:'任何，否定句、問句',no:'沒有，後面接名詞',every:'每一個，後面接單數名詞',all:'所有的，後面接複數名詞',many:'很多，後面接複數名詞',much:'很多，後面接不可數名詞',something:'某樣東西',anything:'任何東西，否定句、問句',nothing:'沒有東西',everything:'每樣東西',someone:'某個人',anyone:'任何人，否定句、問句',everyone:'每個人，動詞用單數',nobody:'沒有人',somebody:'某個人',anybody:'任何人，否定句、問句',everybody:'每個人，動詞用單數'},
+jh10:{can:'能夠；可以',could:'以前能夠；可以',may:'可以；也許',might:'也許',must:'必須；一定',should:'應該','have to':'必須，配 I／you／複數','has to':'必須，配第三人稱單數','had to':'必須，過去式',"mustn't":'禁止','must not':'禁止',"don't have to":'不必',"doesn't have to":'不必，配第三人稱單數',"needn't":'不必',"can't":'不能；不可能',"shouldn't":'不應該'},
+jh20:{always:'總是',usually:'通常',often:'經常',sometimes:'有時候',seldom:'很少',never:'從不',usual:'通常的，是形容詞',once:'一次',twice:'兩次','how often':'多常','how long':'多久','how many':'多少＋複數名詞','how much':'多少＋不可數名詞、價錢'},
+jh23:{at:'時刻；某個地點',in:'月、年、季節；在裡面',on:'星期、日期；在上面',by:'在旁邊；最晚在…前',between:'兩者之間',among:'三者以上之間',under:'在下面',for:'為了；長達'},
+jh27:{it:'虛主詞；天氣、時間',there:'某處有…',for:'對某人來說',of:'評論人的個性'},'10_00':{it:'虛主詞',there:'某處有…',for:'對某人來說，描述事情',of:'評論這個人'},'10_01':{...GNC,it:'虛主詞',there:'某處有…'},
+jh32:{so:'so＋形容詞＋that',too:'too＋形容詞＋to V',enough:'形容詞＋enough＋to V',very:'非常，不能搭配 that',that:'搭配 so',to:'後面接原形動詞',will:'可能發生的事',would:'和現在事實相反'},
+jh25:{what:'後面要有名詞',how:'後面接形容詞或副詞','what a':'後面接單數名詞','what an':'後面接單數名詞（母音發音開頭）'},
+jh24:{to:'give／send／show…物＋to 人',for:'buy／make／cook…物＋for 人'},jh16:{by:'後面接做動作的人',with:'後面接工具'},
+'07_01':{would:'假設的結果，接原形動詞',will:'真的會發生的未來'},'07_03':{would:'假設的結果，接原形動詞',will:'將會',should:'萬一',were:'假設語氣的 be 動詞'},'07_05':{would:'希望別人或情況改變',could:'希望自己能夠',will:'真的會發生的未來',can:'現在真的能夠'},jh11:{will:'將會，接原形動詞',"won't":'將不會，接原形動詞',would:'假設；過去的未來'},
+jh31:{'shall we':"搭配 Let’s",'will you':'搭配祈使句'}};
+/* ===== 文法題的詳解（文法區、綜合測驗） =====
+   答題後：每個選項旁邊說明它是什麼（gmMean）；下面是「詳解」：完整句子＋為什麼＋怎麼判斷＋這個單元的重點（gmEx）。
+   內容在 gramdata.js；詞形（原形、V-ing、p.p.…）由這裡自動判斷，判斷不出來就不寫，不會亂猜。 */
+const GIR='go went gone;eat ate eaten;take took taken;give gave given;write wrote written;see saw seen;do did done;come came come;become became become;run ran run;begin began begun;drink drank drunk;sing sang sung;swim swam swum;ring rang rung;sink sank sunk;know knew known;grow grew grown;throw threw thrown;blow blew blown;fly flew flown;draw drew drawn;show showed shown;speak spoke spoken;break broke broken;steal stole stolen;choose chose chosen;wake woke woken;forget forgot forgotten;get got gotten;drive drove driven;ride rode ridden;rise rose risen;hide hid hidden;bite bit bitten;fall fell fallen;wear wore worn;tear tore torn;shake shook shaken;freeze froze frozen;lie lay lain;have had had;make made made;say said said;pay paid paid;lay laid laid;tell told told;sell sold sold;find found found;hear heard heard;hold held held;stand stood stood;understand understood understood;sit sat sat;win won won;meet met met;lead led led;feed fed fed;leave left left;feel felt felt;keep kept kept;sleep slept slept;sweep swept swept;lose lost lost;build built built;send sent sent;lend lent lent;spend spent spent;bend bent bent;teach taught taught;catch caught caught;bring brought brought;buy bought bought;think thought thought;fight fought fought;seek sought sought;hang hung hung;stick stuck stuck;strike struck struck;dig dug dug;shine shone shone;shoot shot shot;deal dealt dealt;mean meant meant;burn burned burned;learn learned learned;cut cut cut;put put put;let let let;set set set;hit hit hit;hurt hurt hurt;cost cost cost;shut shut shut;quit quit quit;read read read;spread spread spread'.split(';').map(x=>x.split(' '));
+const GDB=new Set('stop,plan,drop,shop,chat,clap,jog,rob,hug,beg,rub,grab,trip,slip,skip,step,ship,wrap,nod,pat,begin,forget,admit,permit,prefer,refer,occur,regret,commit,control,run,swim,sit,cut,put,let,set,hit,get,win,dig,shut,quit,bet,ban,tap,trap,spin,big,hot,fat,thin,sad,wet,red,slim,fit'.split(',')); // 加字尾時要重複最後一個字母
+const gmG=b=>b==='lie'||b==='die'||b==='tie'?b.slice(0,-2)+'ying':/(ee|oe|ye)$/.test(b)||b==='be'?b+'ing':/e$/.test(b)?b.slice(0,-1)+'ing':GDB.has(b)?b+b.slice(-1)+'ing':b+'ing',
+ gmS=b=>b==='have'?'has':/[^aeiou]y$/.test(b)?b.slice(0,-1)+'ies':/(s|x|z|ch|sh|o)$/.test(b)?b+'es':b+'s',
+ gmD=b=>/e$/.test(b)?b+'d':/[^aeiou]y$/.test(b)?b.slice(0,-1)+'ied':GDB.has(b)?b+b.slice(-1)+'ed':b+'ed',
+ gmC=(b,x)=>/e$/.test(b)?b+x.slice(1):/[^aeiou]y$/.test(b)?b.slice(0,-1)+'i'+x:GDB.has(b)?b+b.slice(-1)+x:b+x;
+const GNER=new Set('good,well,bad,little,much,many,far,half,popular,correct,perfect,famous,careful,useful,useless,tired,bored,modern,boring,honest,active,nervous,single,double,second,first,last,next,both,very,also,just,then,only,even,here,there,now'.split(',')); // 不加 -er／-est 的字
+let GVB=null,GAJ=null,GPS=null;
+function gmIdx(){if(GVB)return;GVB=new Map();GAJ=new Map();GPS=new Map();const add=(M,f,b,k)=>{if(!M.has(f))M.set(f,[]);const L=M.get(f);if(!L.some(x=>x[0]===b&&x[1]===k))L.push([b,k])},ir=new Set(GIR.map(x=>x[0]));
+ const V=b=>{add(GVB,b,b,'b');add(GVB,gmG(b),b,'g');add(GVB,gmS(b),b,'s')};GIR.forEach(([b,p,n])=>{V(b);if(p===n)add(GVB,p,b,'d');else{add(GVB,p,b,'p');add(GVB,n,b,'n')}});add(GVB,'got','get','n');
+ [...WORDS.map(w=>[w[0],w[3]]),['jog','v.'],['litter','v.']].forEach(([en,ps])=>{const b=String(en).toLowerCase();if(!/^[a-z]+$/.test(b))return;ps=String(ps||'');if(/\bv/.test(ps)&&!ir.has(b)&&!['be','do','can','will','must','may','shall'].includes(b)){V(b);add(GVB,gmD(b),b,'d')}
+  const A=/\badj|(^|[^a-z])a\./.test(ps),D=/\badv/.test(ps);if((A||D)&&b!=='half'&&b!=='am'){add(GAJ,b,b,'0');if(b.length<8&&!/ly$/.test(b)&&!GNER.has(b)){add(GAJ,gmC(b,'er'),b,'1');add(GAJ,gmC(b,'est'),b,'2')}}const c=A&&!D&&!/\bn/.test(ps)?'形容詞':D&&!A&&!/\bn/.test(ps)?'副詞':/^n\.$/.test(ps.trim())?'名詞':'';if(c)GPS.set(b,GPS.has(b)&&GPS.get(b)!==c?'':c)});
+ [['good','better','best'],['well','better','best'],['bad','worse','worst'],['much','more','most'],['many','more','most'],['little','less','least']].forEach(([b,c,s])=>{add(GAJ,b,b,'0');add(GAJ,c,b,'1');add(GAJ,s,b,'2')})}
+const GMK={b:'原形動詞',s:'現在式，配第三人稱單數',g:'V-ing',p:'過去式',n:'過去分詞（p.p.）',d:'過去式／過去分詞'},GMA={...GMK,g:'V-ing，主動或正在進行',n:'p.p.，被動或已完成',d:'p.p.，被動或已完成'},GMW={am:'be 動詞現在式，配 I',is:'be 動詞現在式，配單數',are:'be 動詞現在式，配 you／複數',was:'be 動詞過去式，配單數',were:'be 動詞過去式，配 you／複數',be:'be 動詞原形',being:'be 動詞的 V-ing',been:'be 動詞的過去分詞',has:'配第三人稱單數',have:'原形；配 I／you／複數',had:'過去式',having:'have 的 V-ing',do:'原形；配 I／you／複數',does:'配第三人稱單數',did:'過去式',"isn't":'否定，配單數',"aren't":'否定，配 you／複數',"wasn't":'過去式否定，配單數',"weren't":'過去式否定，配 you／複數',"don't":'否定，配 I／you／複數',"doesn't":'否定，配第三人稱單數',"didn't":'過去式否定',"hasn't":'否定，配第三人稱單數',"haven't":'否定，配 I／you／複數',"hadn't":'過去式否定'},
+ GMM={'must have':'一定（已經）…了',"can't have":'不可能（已經）…',"couldn't have":'不可能（已經）…','should have':'本來應該…，卻沒做',"shouldn't have":'本來不該…，卻做了','may have':'可能（已經）…了','might have':'可能（已經）…了',"needn't have":'本來不必…，卻做了'};
+const GACT=new Set(['00_04','08_00','10_02','jh34']),GCMP=new Set(['jh17','06_00','06_01','06_02','06_03','jh19']),GPOS=new Set(['jh07','jh19','09_07']),GNOV=new Set(['jh01','jh02','jh03','jh04','jh07','jh14','jh17','jh19','jh20','jh23','06_00','06_01','06_02','06_03','09_07']),GHYP=new Set(['07_00','07_01','07_02','07_03','07_04','07_05']),
+ GEMO=new Set('interest,excite,surprise,bore,tire,confuse,amaze,frighten,disappoint,satisfy,embarrass,shock,scare,please,relax,touch,move,annoy,worry,exhaust'.split(',')),
+ GSJ="(?:i|you|he|she|it|we|they|this|that|the|my|your|his|her|our|their|a|an|tom|mary|people)\\b",GAX="(?:am|is|are|was|were|do|does|did|have|has|had|can|could|will|would|shall|should|may|might|must)(?:n't)?";
+const gmU=id=>String(id||'').replace(/^[sv]h/,''),gmLow=o=>String(o).toLowerCase().replace(/[’]/g,"'").replace(/[.?!,]+$/,'').trim();
+// 動詞詞形：回傳 [原形,詞形]；同一個字有兩種可能（read、come）就不判斷
+function gmV(w,L){const P=(GVB.get(w)||[]).filter(x=>(!L||L.has(x[0]))&&!(w==='found'&&x[0]==='found'));if(!P.length)return null;const b=P.filter(x=>x[0]===P[0][0]);return b.length>1?(b.length===2&&b.some(x=>x[1]==='p')&&b.some(x=>x[1]==='n')?[b[0][0],'d']:null):P.length>1?null:P[0]}
+const gmPP=w=>(GVB.get(w)||[]).some(x=>x[1]==='n'||x[1]==='d'),gmIs=(w,k)=>(GVB.get(w)||[]).some(x=>x[1]===k);
+function gmPh(t){let m;if(/^(is|are|am|was|were) been\b/.test(t))return '沒有這種寫法';if(/^(is|are|am|was|were|be) (died|happened|arrived|rained|snowed|slept|fallen|come)$/.test(t))return '這個動詞沒有被動';
+ if(m=t.match(/^((?:must|can't|couldn't|should|shouldn't|may|might|needn't) have)(?: (been|[a-z]+))?\b/))if(!m[2]||m[2]==='been'||gmPP(m[2]))return GMM[m[1]];
+ const n=/n't|\bnot\b/.test(t)?'（否定）':'',x=t.replace("won't",'will').replace("can't",'can').replace(/n't/,'').replace(/ not\b/,'').split(' ');if(x.length<2||x.length>4)return '';const [a,b,c,d]=x,L=x[x.length-1],be1=/^(am|is|are)$/.test(a),be2=/^(was|were)$/.test(a),h=/^(have|has)$/.test(a),r=s=>s+n;
+ if(x.length===2){if(a==='to'&&(gmIs(b,'b')||b==='be'||b==='do'))return '不定詞（to V）';
+  if(be1&&b==='being')return r('後面接 p.p.：現在正在被…');if(be2&&b==='being')return r('後面接 p.p.：當時正在被…');if(h&&b==='been')return r('現在完成式的 be 動詞');if(a==='had'&&b==='been')return r('過去完成式的 be 動詞');
+  if((be1||be2)&&gmIs(b,'g'))return r(be1?'現在進行式':'過去進行式');if((be1||be2)&&gmPP(b))return r(be1?'現在式被動：被…':'過去式被動：被…');if(a==='be'&&gmPP(b))return r('被動的原形：被…');
+  if((h||a==='had')&&gmPP(b))return r(h?'現在完成式':'過去完成式');if(/^(will|would|can|could|should|may|might|must)$/.test(a)&&(gmIs(b,'b')||b==='be'))return r(a==='will'?'未來式':a==='would'?'would＋原形動詞':'助動詞＋原形動詞');if(a==='will'&&b==='have')return r('後面接 p.p.：未來完成式');if(a==='having'&&gmPP(b))return r('完成式分詞：比較早完成');if(/^(do|does|did)$/.test(a)&&gmIs(b,'b'))return r('助動詞＋原形動詞')}
+ if(x.length===3){if((be1||be2)&&b==='being'&&gmPP(c))return r(be1?'現在正在被…':'當時正在被…');if(h&&b==='been'&&gmIs(c,'g'))return r('現在完成進行式');if(a==='had'&&b==='been'&&gmIs(c,'g'))return r('過去完成進行式');if(h&&b==='been'&&gmPP(c))return r('現在完成式被動：已經被…');if(a==='had'&&b==='been'&&gmPP(c))return r('過去完成式被動');
+  if(a==='will'&&b==='have'&&gmPP(c))return r('未來完成式');if(a==='will'&&b==='be'&&gmPP(c))return r('未來式被動：將被…');if(a==='will'&&b==='be'&&gmIs(c,'g'))return r('未來進行式');if(/^(would|could|might)$/.test(a)&&b==='have'&&(c==='been'||gmPP(c)))return r(`${a} have＋p.p.：和過去事實相反`);if(a==='to'&&b==='be'&&gmPP(c))return '不定詞的被動'}
+ return ''}
+const GMTG=new Set(['jh31']),GMIV=new Set(['jh30','01_00','01_02','01_05','09_00','09_01','09_03','09_05','09_06','jh26','09_02']);
+// 一題四個選項 → Map(選項, 說明)
+function gmLabs(ops,uid,right=ops[0]){gmIdx();const u=gmU(uid),D=GDK[u]||{},R=new Map(),T=ops.map(gmLow),strip=t=>t.replace(/^the /,'');
+ const cnt={},cc={};T.forEach(t=>{const w=t.split(' ').pop(),s=new Set((GVB.get(w)||[]).map(x=>x[0]));s.forEach(b=>cnt[b]=(cnt[b]||0)+1);new Set((GAJ.get(strip(t).replace(/^(more|most) /,''))||[]).map(x=>x[0])).forEach(b=>cc[b]=(cc[b]||0)+1)});
+ const LV=new Set(Object.keys(cnt).filter(b=>cnt[b]>1)),LA=new Set(Object.keys(cc).filter(b=>cc[b]>1));
+ const inv=GMIV.has(u),RI=new RegExp(`^${GAX} ${GSJ}`),RS=new RegExp(`^${GSJ} `);
+ const ans=Math.max(0,ops.indexOf(right)); // 先算正解；和正解說明相同的錯誤選項不寫，免得混淆
+ for(const i of [ans,...ops.keys()].filter((x,j)=>!j||x!==ans)){const o=ops[i],t=T[i];let z='';if(D[t])z=D[t];
+  else if(GMTG.has(u)&&/^[a-z']+ (i|you|he|she|it|we|they|there)$/.test(t))z=/n't/.test(t)?'否定的附加問句':'肯定的附加問句';
+  else if(inv&&RI.test(t))z='倒裝語序';else if(inv&&RS.test(t)&&t.split(' ').length>1)z='一般語序，沒有倒裝';
+  else if(GCMP.has(u)){const m=/^(more|most) (.+)$/.exec(strip(t)),k=m?m[2]:strip(t),P=(GAJ.get(k)||[]).filter(x=>LA.has(x[0]));if(m&&(GAJ.get(k)||[]).some(x=>x[1]!=='0'))z=`${k} 已經是${(GAJ.get(k)||[]).some(x=>x[1]==='1')?'比較級':'最高級'}，不能再加 ${m[1]}`;else if(m&&P.some(x=>x[1]==='0')){const er=P[0][0];const E=ops.map(q=>strip(gmLow(q))).find(q=>(GAJ.get(q)||[]).some(x=>x[0]===er&&x[1]===(m[1]==='more'?'1':'2')));z=E?`要寫成 ${E}`:er.length<=5&&!GNER.has(er)?'短字不加 '+m[1]:m[1]==='more'?'比較級':'最高級'}else if(!m&&P.length===1||!m&&P.length&&P.every(x=>x[1]===P[0][1]))z=['原級','比較級','最高級'][P[0][1]]}
+  if(!z&&u==='jh14'){const P=gmV(t,LV);if(P&&GEMO.has(P[0]))z=P[1]==='g'?'令人…的，形容事物':P[1]==='d'?'感到…的，形容人':''}
+  if(!z&&u==='jh28'){const b=(GVB.get(t)||[]).map(x=>x[0]);z=b.includes('spend')?'主詞是人，接 on 物／V-ing':b.includes('cost')?'主詞是東西':b.includes('pay')?'主詞是人，搭配 for':b.includes('take')?'花時間，主詞常用 It':''}
+  if(!z&&GPOS.has(u)){const w=/^(am|as|so|being)$/.test(t)?' ':GPS.get(t);z=w||(/ly$/.test(t)&&!/[^aeiou]yly$/.test(t)&&GPS.get(t.slice(0,-2))==='形容詞'&&!['good','fast','little','big','old','young','tall','small','long','difficult','great'].includes(t.slice(0,-2))?'副詞':'')}
+  if(!z&&!GNOV.has(u)){if(GMW[t])z=t==='were'&&GHYP.has(u)?'假設語氣的 be 動詞':GMW[t];else if(!t.includes(' ')){const P=gmV(t,LV);if(P)z=(GACT.has(u)?GMA:GMK)[P[1]]||'';else if((GVB.get(t)||[]).filter(x=>LV.has(x[0])).length>1)z=''}else z=gmPh(t)}
+  if((z=z.trim())&&(i===ans||z!==R.get(ops[ans])))R.set(o,z)};return R}
+function gmMean(at,ops,uid){const M=gmLabs(ops,uid);$('#box').querySelectorAll(`[${at}]`).forEach(b=>{const z=M.get(b.textContent);if(!z||b.querySelector('.opm'))return;b.classList.add('opd');b.insertAdjacentHTML('beforeend',`<small class="opm">${esc(z)}</small>`)})}
+const gmFull=(q,a)=>/___/.test(q)?esc(q).replace(/_{3,}/g,(P=>()=>/^(x|×)/.test(a)?'':`<b>${esc(P.length>1?P.shift():P[0])}</b>`)((q.match(/_{3,}/g)||[]).length>1?a.split(' / '):[a])).replace(/ {2,}/g,' ').trim():`<b>${esc(a)}</b>`;
+function gmEx(it,uid){const u=gmU(uid),st=GST[u],U=uid&&GU(uid);let s=gmFull(it[0],it[1][0]);if(/^(x|×)/.test(it[1][0]))s=s.replace(/^([a-z])/,c=>c.toUpperCase());
+ return `<div class="gmx"><h3><img class="ic" src="icon/bulb.webp" alt="">詳解</h3><p class="en gms">${s}</p><p><b>為什麼：</b>${esc(GXN[it[0]]||it[2]||'')}</p>${st?`<b>怎麼判斷：</b><ol>${st.split('|').map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}${U?`<details><summary>這個單元的重點：${esc(U.t)}</summary><ul>${U.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></details>`:''}</div>`}
 /*FARM_END*/
 function welcome(){coverShow(false)}
 function renderAll(){dBadge();fmNav();setTimeout(fmCheck,1200);if(!$('#town').innerHTML)renderTown();if(!$('#house').classList.contains('hide'))renderHouse();renderTop();renderRoom();renderActs();renderView()}

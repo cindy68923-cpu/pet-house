@@ -212,7 +212,7 @@ body.cm #town .hwtl{left:132px;bottom:3%;flex-direction:row}body.cm #town.tmap .
 #town .plme{pointer-events:none}#town .muex{position:absolute;transform:translateX(-50%);pointer-events:none}#town .muex img{display:block;width:100%;height:auto;filter:drop-shadow(0 2px 2px #0005)}.muno img{filter:brightness(0) opacity(.35)}.muno{opacity:.8}
 /* 寵物小幫手 */
 .hpp{object-fit:contain;object-position:50% 100%;display:block;width:84px;height:77px;flex:none}.hprow{display:flex;gap:10px;align-items:center;border:1px solid var(--line,#ead9c6);border-radius:14px;padding:8px;margin:8px 0;text-align:left}.hprow>div{flex:1;min-width:0}.hprow.off .hpp{filter:grayscale(.7);opacity:.6}.hprow small{display:block;color:var(--mute)}.hpjb{display:grid;gap:6px;margin-top:4px}.hpjb button{text-align:left;padding:6px 10px}.hpjb button b,.hpjb button small{display:block}.hpsc{display:flex;align-items:flex-end;justify-content:center;gap:16px;margin:8px 0}.hpsc .hpp{width:120px;height:110px}.hpsc .fqpic{width:90px;height:auto}
-#town .fhp{left:.8%;top:60%;width:11%}#town .fhp .hpp{width:100%;height:auto;filter:drop-shadow(0 3px 4px #0004)}#town .fhp:not(.tg) .hps{position:absolute;width:34%;right:0;top:0}#town .fhp.tg{width:7%;left:2.5%}
+#town .fhp{left:.8%;top:60%;width:11%}#town .fhp .hpp{width:100%;height:auto;filter:drop-shadow(0 3px 4px #0004)}#town .hpw{display:block;position:relative;font-style:normal}#town .hpw u.cl{position:absolute;display:block;text-decoration:none}#town .hpw u.cl svg,#town .hpw u.cl img{display:block;width:100%;height:auto}#town .fhp.tg{width:7%;left:2.5%}
 /* 圖鑑 */
 .bkbtn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:0 0 14px;padding:8px 14px}.bkbtn img{width:46px;height:46px}.bkbtn small{display:block;color:var(--mute);font-weight:400}
 .bkhd{display:flex;align-items:center;gap:10px}.bkhd img{width:44px;height:44px}.bkhd h2{flex:1;margin:0}.bktb{display:flex;gap:6px;overflow-x:auto;padding:8px 0;margin-bottom:6px;scrollbar-width:none}.bktb::-webkit-scrollbar{display:none}.bktb button{flex:none;padding:5px 11px;min-height:34px;font-size:14px}.bktb .on,.bklv .on{background:var(--ink,#3b2a20);color:var(--bg,#fff)}
@@ -445,6 +445,9 @@ html.nt #town .tmroof{background-color:var(--ntc);background-blend-mode:multiply
 .mnpop{animation:mnpop .6s cubic-bezier(.3,1.6,.5,1)}@keyframes mnpop{0%{transform:scale(.2) rotate(-14deg);filter:brightness(2.2)}60%{transform:scale(1.18) rotate(4deg);filter:brightness(1.35)}100%{transform:none;filter:none}}
 /* 答題後選項旁邊的意思 */
 .opts button.opd{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 12px}#box .opts button.opd:disabled{opacity:1}.opm{font-size:15px;font-weight:400;color:var(--mute);margin-left:auto;text-align:right}.opts .ok .opm,.opts .no .opm,.opts .bad .opm{color:inherit}#box .opts button.opd.bad{color:#8a1f18}
+/* 博物館：橫放時面板放在右下角的地板上，不擋展示櫃 */
+@media (orientation:landscape){body.cm #town.s-museum .opanel{top:auto!important;bottom:2%!important;right:1.5%!important;max-width:none;flex-direction:row;align-items:center}}
+#town .fhp:not(.tg)>span{margin-top:1px;top:auto;bottom:auto;position:relative}
 /* 文法題詳解 */
 .gmx{margin-top:10px;padding:12px 14px;border:1.5px solid light-dark(#f0dcb4,#6b5638);border-radius:14px;background:light-dark(#fff8ea,#3a2f28);font-size:16px;line-height:1.6;text-align:left}.gmx h3{margin:0 0 4px;font-size:17px}.gmx p{margin:4px 0}.gmx .gms{font-size:18px;line-height:1.5;color:var(--ink)}.gmx .gms b{color:light-dark(#1f7a47,#7fd6a1)}.gmx ol,.gmx ul{margin:2px 0 6px;padding-left:22px}.gmx li{margin:2px 0}.gmx summary{cursor:pointer;color:var(--mute);padding:4px 0}
 /* 深色模式：底色固定是淺色的元件，一律用淺色配色，裡面的字才看得清楚。新增淺色底的元件要加進來。 */

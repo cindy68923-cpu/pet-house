@@ -2,7 +2,7 @@
    存檔：S.wk={w:木材,s:石材,job:{k:專案,d:開工日,n:天數}}。不需要農場也能用。
    新專案存檔：田地＝S.fm.plots 變 20 格、溫室＝S.fm.gh（4 格）、大攤位＝S.fm.big、吊橋＝S.br。 */
 const WKP={w:3,s:5};
-// id:[名稱,木材,石材,工錢,天數,英文施工單,中文,[問題,[正解,錯,錯]]…]；材料＋工錢的總價：h1 80、h2 250、h3 500、後院 120、田地 180、攤位 150、溫室 400、吊橋 220（2027-01 調漲）
+// id:[名稱,木材,石材,工錢,天數,英文施工單,中文,[問題,[正解,錯,錯]]…]；材料＋工錢的總價：h1 80、h2 250、h3 500、後院 120、大草原 400、田地 180、攤位 150、溫室 400、吊橋 220（2027-01 調漲）
 const WKJ={
 h1:['兩房小屋',8,5,31,1,"I will build a bedroom next to your living room. Please move small things away from the wall before I start. It will be noisy in the morning, but I will stop working at four so your pets can rest.","我會在客廳旁邊蓋一間臥室。開工前，請把牆邊的小東西移開。早上會有點吵，不過我四點就會收工，讓你的毛孩可以休息。",[
  ["What is Dashan going to build?",["A bedroom","A kitchen","A garage"]],["Where will the new room be?",["Next to the living room","Behind the garden","On the roof"]],["What should you do before the work starts?",["Move small things away from the wall","Paint the wall white","Buy a new bed"]],["When will it be noisy?",["In the morning","Late at night","After dinner"]],["Why will Dashan stop working at four?",["So the pets can rest","Because it gets dark","Because the shop closes"]]]],
@@ -20,12 +20,16 @@ gh:['溫室',32,22,194,3,"I will build a small glass house on your farm. It has 
  ["What is Dashan going to build?",["A small glass house","A wooden boat","A stone tower"]],["How many plots are there in the new building?",["Four","Twelve","Two"]],["Why must you water the plants yourself?",["Rain cannot get inside","The soil is too hot","The plants are too old"]],["What will happen to the crops inside when the season changes?",["They will stay alive","They will all die","They will turn blue"]],["When should you keep your pets away?",["While Dashan carries the glass","While the crops grow","While it rains"]]]],
 bridge:['修吊橋',30,14,60,3,"The old bridge to the mountain is broken, and nobody can cross it now. First, I will take away the old boards because they are too weak. Next, I will use big stones to hold the posts. Then I will tie everything together with new rope. Please do not walk on the bridge until I hang a green flag on it.","通往山上的舊吊橋壞了，現在沒有人能過去。首先，我會拆掉舊木板，因為它們太脆弱了。接著，我會用大石頭固定橋柱。然後，我會用新的繩子把所有東西綁牢。在我掛上綠色旗子之前，請不要走上吊橋。",[
  ["Why can nobody cross the bridge now?",["It is broken","It is covered with ice","It is too crowded"]],["Why will Dashan take away the old boards?",["They are too weak","They are too long","They are too expensive"]],["What will hold the posts?",["Big stones","Old boards","Green flags"]],["What will tell you that the bridge is safe?",["A green flag","A red light","A loud bell"]],["Where does the bridge go?",["To the mountain","To the beach","To the library"]]]]};
+// 第二個院子
+WKJ.yard2=['大草原',30,22,200,3,"Big tortoises need more space than small ones, so I will open up the land next to your yard. First, I will build a wooden hut with a straw roof, where the tortoises can sleep. Then I will dig a shallow mud hole. Tortoises enjoy lying in mud because it keeps them cool and protects their skin from insects. I will also hang the lamp very high, so even the tallest tortoise will not touch it.","大型陸龜需要的空間比小型的多，所以我會把你家院子旁邊的土地開闢出來。首先，我會蓋一間稻草屋頂的木頭草棚，讓陸龜睡覺。接著我會挖一個淺淺的泥巴坑。陸龜喜歡躺在泥巴裡，因為泥巴能讓牠們涼快，也能保護皮膚不被蟲咬。我還會把燈掛得很高，就算是最高的陸龜也不會碰到。",[
+ ["Why will Dashan open up more land?",["Big tortoises need more space","He wants to grow rice","The old yard is broken"]],["What will the roof of the hut be made of?",["Straw","Glass","Stone"]],["Why do tortoises like lying in mud?",["It keeps them cool","It tastes good","It makes them run faster"]],["Why will the lamp be very high?",["So the tortoises will not touch it","So people in town can see it","So it will look like the moon"]],["What is the hut for?",["Sleeping","Cooking","Selling vegetables"]]]];
 // 小鎮與農場的專案：icon、說明、鎖住原因（''＝可以蓋）、完成了沒、完工、完工說明
 const WKX={
 field:{i:'<img class="ic" src="icon/sprout.webp" alt="">',t:'田地從 12 格變成 20 格',lock:()=>S.fm?'':'農場開放後才能蓋',done:()=>!!S.fm&&S.fm.plots.length>=20,fin:()=>{while(S.fm.plots.length<20)S.fm.plots.push({s:0})},msg:'田地變成 <b>20 格</b>了！新的 8 格是草地，要先開墾才能播種。'},
 gh:{i:'<img class="ic" src="icon/green.webp" alt="">',t:'4 格田地，四季的種子都能種，換季也不會枯死',lock:()=>S.fm?'':'農場開放後才能蓋',done:()=>!!(S.fm&&S.fm.gh),fin:()=>{S.fm.gh=S.fm.gh||Array.from({length:4},()=>({s:1}))},msg:'溫室蓋好了！在農場點<b>溫室</b>就能進去。裡面淋不到雨，記得每天澆水。',pic:'ghouse'},
 stall:{i:'<img class="ic" src="icon/basket.webp" alt="">',t:'擺攤從 6 種東西變成 8 種，每場多 2 位客人',lock:()=>!S.fm?'農場開放後才能蓋':S.fm.lic?'':'要先到鎮公所申請攤位執照',done:()=>!!(S.fm&&S.fm.big),fin:()=>{S.fm.big=1},msg:'大攤位做好了！下次擺攤可以擺 <b>8 種</b>作物，客人也會多 2 位。',pic:'board'},
 bridge:{i:'<img class="ic" src="icon/bridge.webp" alt="">',t:'通往山上的路，修好就能走到礦坑',lock:()=>S.fm?'':'農場開放後才能蓋',done:()=>!!S.br,fin:()=>{S.br=1},msg:'吊橋修好了，可以走到山上的礦坑了！挖礦需要十字鎬，可以到鐵匠鋪買。',pic:'br1'}};
+WKX.yard2={i:'<img class="ic" src="icon/tree.webp" alt="">',t:'第二個院子，有草棚和泥巴坑，還能多養 2 隻陸龜',lock:()=>S.yard?'':'要先蓋好後院',done:()=>!!S.yard2,fin:()=>{S.yard2=S.yard2||mkYard2()},msg:'大草原開好了！從房間上方的選單就能過去。到了大草原，可以把陸龜叫過來住，也可以<b>再多養 2 隻陸龜</b>。'};
 var WKQ=null;
 function wkBagAppend(){const W=S.wk;if(!W||!(W.w||W.s))return;$('#view').insertAdjacentHTML('beforeend',`<h2 style="margin-top:16px"><img class="ic" src="icon/logs.webp" alt="">建材</h2><div class="grid">${[['w','wood','木材'],['s','stone','石材']].filter(x=>W[x[0]]).map(([k,i,n])=>`<div class="card">${wkIco(i,'mnic')}<b>${n}</b><small class="en">${i}</small><small class="num">x${W[k]}</small></div>`).join('')}</div>`)}
 const wkS=()=>S.wk=S.wk||{w:0,s:0,job:null};
@@ -37,7 +41,7 @@ const wkCoin=n=>`<span class="price">${gemSVG()}<span class="num">${n}</span></s
 const wkMiss=k=>{const J=WKJ[k],W=wkS();return Math.max(0,J[1]-W.w)*WKP.w+Math.max(0,J[2]-W.s)*WKP.s};
 const wkOK=k=>WKX[k]?!WKX[k].done()&&!WKX[k].lock():k==='yard'?!S.yard&&HLV()>=YARDLV:k===wkHouse();
 function wkTownHot(){return `<button class="hot" data-wk aria-label="木工坊" title="木工坊" style="${tBox([27,60,34.7,81])}"><span>${wkJob()?'<img class="ic" src="icon/hammer.webp" alt="">':''}木工坊</span></button>`}
-function wkTownCard(){const c=$('#view .towncards');if(c)c.insertAdjacentHTML('afterbegin',`<button data-wk><i><img class="ic" src="icon/hammer.webp" alt=""></i><div><b>木工坊${wkJob()?`（施工中，還有 ${wkLeft()} 天）`:''}</b><span>找大山師傅擴建房子，蓋後院、溫室和更大的田地</span></div></button>`)}
+function wkTownCard(){const c=$('#view .towncards');if(c)c.insertAdjacentHTML('afterbegin',`<button data-wk><i><img class="ic" src="icon/hammer.webp" alt=""></i><div><b>木工坊${wkJob()?`（施工中，還有 ${wkLeft()} 天）`:''}</b><span>找大山師傅擴建房子，蓋院子、溫室和更大的田地</span></div></button>`)}
 // ---- 完工檢查：天數到了就交屋 ----
 function wkCheck(){const j=wkJob();if(!j||!S.student||fDay()<j.d+j.n||!$('#ov').classList.contains('hide'))return;
  S.wk.job=null;let h='';
@@ -84,4 +88,4 @@ document.addEventListener('click',e=>{if(!S)return;const g=s=>e.target.closest(s
  if(g('[data-wk]')){closeOv();return wkScene()}if(g('[data-wkbr]'))return wkBridge();if(g('[data-wktalk]'))return wkTalk();if(g('[data-wklist]'))return wkList();if(g('[data-wkshop]'))return wkShop();
  if(b=g('[data-wkbuy]'))return wkBuy(b.dataset.wkbuy,+b.dataset.n);if(b=g('[data-wkorder]'))return wkOrder(b.dataset.wkorder);if(b=g('[data-wkfill]'))return wkFill(b.dataset.wkfill);
  if(b=g('[data-wkquiz]'))return wkQuiz(b.dataset.wkquiz);if(b=g('[data-wka]'))return wkAns(+b.dataset.wka);if(g('[data-wknext]'))return wkNext();
- if(b=g('[data-wksee]')){closeOv();const k=b.dataset.wksee;if(k==='bridge')return wkBridge();if(k==='stall')return mkScene('market');if(k==='field'||k==='gh'){setTab('farm');if(k==='gh'){FGH=1;fRefresh()}return}if(b.dataset.wksee==='yard'){S.ri=7;save();setTab('room')}else setTab('house');renderAll()}});
+ if(b=g('[data-wksee]')){closeOv();const k=b.dataset.wksee;if(k==='bridge')return wkBridge();if(k==='stall')return mkScene('market');if(k==='field'||k==='gh'){setTab('farm');if(k==='gh'){FGH=1;fRefresh()}return}if(k==='yard'||k==='yard2'){S.ri=k==='yard'?7:8;save();setTab('room')}else setTab('house');renderAll()}});

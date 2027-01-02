@@ -32,6 +32,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-lmon]'),b=
 function nRoom(){const l=nLv(),R=$('#room');if(!R||!S||!S.student)return;if(!l){R.style.removeProperty('--ntr');return}const r=R.getBoundingClientRect();if(!r.width)return;const L=[];
  S.placed.forEach(p=>{const d=NLT[p.id],e=d&&nOn(p)&&R.querySelector(`.it[data-u="${p.u}"]`);if(!e)return;const b=e.getBoundingClientRect();L.push([+((b.left+b.width/2-r.left)/r.width*100).toFixed(1),+((b.top+b.height*d[3]-r.top)/r.height*100).toFixed(1),d[0],d[1],d[2]||LCL[p.lc||0][1]])});
  if(S.ri===7)L.push([16,22,22,.95],[79,27,24,.95]); // 後院：門廊的燈籠、大燈
+ if(S.ri===8)L.push([85.2,14,26,.95]); // 大草原：高高的大燈
  R.style.setProperty('--ntw',nWin(S.ri,l));R.style.setProperty('--ntr',nGrad(L,l,r.width/r.height)+`linear-gradient(${nCol(l,NIN)} 0 0)`)}
 // 整棟房子：有開燈的房間亮起來
 function nHouse(){const l=nLv();if(!l)return '';return `<g style="mix-blend-mode:multiply" pointer-events="none"><rect width="1536" height="1024" fill="${nCol(l,NIN)}"/>${HG2.map((g,i)=>{const r=RM(i),q=r&&r.placed.find(p=>LMK(p.id)&&nOn(p));return q?`<rect x="${g[0]}" y="${g[1]}" width="${g[2]}" height="${g[3]}" rx="6" fill="rgb(${LCL[q.lc||0][1]})" opacity="${l}"/>`:''}).join('')}</g>`}

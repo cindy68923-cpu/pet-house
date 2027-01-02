@@ -24,7 +24,7 @@ bridge:['修吊橋',30,14,60,3,"The old bridge to the mountain is broken, and no
 const WKX={
 field:{i:'<img class="ic" src="icon/sprout.webp" alt="">',t:'田地從 12 格變成 20 格',lock:()=>S.fm?'':'農場開放後才能蓋',done:()=>!!S.fm&&S.fm.plots.length>=20,fin:()=>{while(S.fm.plots.length<20)S.fm.plots.push({s:0})},msg:'田地變成 <b>20 格</b>了！新的 8 格是草地，要先開墾才能播種。'},
 gh:{i:'<img class="ic" src="icon/green.webp" alt="">',t:'4 格田地，四季的種子都能種，換季也不會枯死',lock:()=>S.fm?'':'農場開放後才能蓋',done:()=>!!(S.fm&&S.fm.gh),fin:()=>{S.fm.gh=S.fm.gh||Array.from({length:4},()=>({s:1}))},msg:'溫室蓋好了！在農場點<b>溫室</b>就能進去。裡面淋不到雨，記得每天澆水。',pic:'ghouse'},
-stall:{i:'<img class="ic" src="icon/basket.webp" alt="">',t:'擺攤從 6 種作物變成 8 種，每場多 2 位客人',lock:()=>!S.fm?'農場開放後才能蓋':S.fm.lic?'':'要先到鎮公所申請攤位執照',done:()=>!!(S.fm&&S.fm.big),fin:()=>{S.fm.big=1},msg:'大攤位做好了！下次擺攤可以擺 <b>8 種</b>作物，客人也會多 2 位。',pic:'board'},
+stall:{i:'<img class="ic" src="icon/basket.webp" alt="">',t:'擺攤從 6 種東西變成 8 種，每場多 2 位客人',lock:()=>!S.fm?'農場開放後才能蓋':S.fm.lic?'':'要先到鎮公所申請攤位執照',done:()=>!!(S.fm&&S.fm.big),fin:()=>{S.fm.big=1},msg:'大攤位做好了！下次擺攤可以擺 <b>8 種</b>作物，客人也會多 2 位。',pic:'board'},
 bridge:{i:'<img class="ic" src="icon/bridge.webp" alt="">',t:'通往山上的路，修好就能走到礦坑',lock:()=>S.fm?'':'農場開放後才能蓋',done:()=>!!S.br,fin:()=>{S.br=1},msg:'吊橋修好了，可以走到山上的礦坑了！挖礦需要十字鎬，可以到鐵匠鋪買。',pic:'br1'}};
 var WKQ=null;
 function wkBagAppend(){const W=S.wk;if(!W||!(W.w||W.s))return;$('#view').insertAdjacentHTML('beforeend',`<h2 style="margin-top:16px"><img class="ic" src="icon/logs.webp" alt="">建材</h2><div class="grid">${[['w','wood','木材'],['s','stone','石材']].filter(x=>W[x[0]]).map(([k,i,n])=>`<div class="card">${wkIco(i,'mnic')}<b>${n}</b><small class="en">${i}</small><small class="num">x${W[k]}</small></div>`).join('')}</div>`)}

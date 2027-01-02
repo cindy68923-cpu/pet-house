@@ -1419,6 +1419,8 @@ const pW=p=>24*STM(p)*(isSpr(p)?1.6*rmK(p):1);
 const hK=()=>{const p=CP();return isSpr(p)&&!isTort(p)?Math.max(.62,rmK(p)):1};
 // 站在碗的後面低頭：碗在 STF 裡往上多少（%），mh＝嘴巴離地多高（佔圖寬）
 const mouthDX=p=>.76*(DRKW[needOf(p)==='cat'?'cat':(SP[p.type]||{}).spr]||[.37])[0];
+// 陸龜吃飯、喝水：站在盆子旁邊、嘴巴剛好到盆緣，畫在盆子前面（不然小龜會整隻被擋住）。dir＝盆子在牠的右邊 1、左邊 -1
+function tortBowl(p,b,fromX){const w=ITM[b.id].size*.41*.7+(SP[p.type].eo||.17)*pW(p);let dir=fromX<b.x?1:-1;if(b.x-dir*w<6||b.x-dir*w>94)dir=-dir;return [b.x-dir*w,Math.min(97,b.y+.6),dir]}
 function bowlUp(u){const el=room.querySelector(`.it[data-u="${u}"]`),st=STF();return el&&st.offsetHeight?el.offsetHeight/st.offsetHeight*100*.55:6}
 function crowd(p,x,y){return S.pets.some(o=>o!==p&&(o.r||0)===(p.r||0)&&PP[o.id]&&Math.abs(PP[o.id].x-x)<(pW(o)+pW(p))/2*.62&&Math.abs(PP[o.id].y-y)<13)}
 const offPond=(r,x,y)=>r===8&&y<88?Math.min(x,64):x; // 大草原的水池在右邊，平常不站在水池上
@@ -1711,8 +1713,8 @@ function tortGo(p,pe,tx,ty,end,dur,ic,cb){const q=pos(p),d=Math.hypot(tx-q.x,(ty
  setTimeout(()=>{if(!pe.isConnected)return;pe.style.transition='';if(end){setPose(pe,end,dur,p);if(ic)fx(ic,tx,ty)}if(cb)cb()},t*1000+150)}
 function tortWander(p,pe){const q=pos(p);if(q.busy&&Date.now()<q.busy)return;if(stageOf(p)===0||Math.random()<.45)return;
  const pl=S.placed,r=Math.random();let o=null;
- if(isYd(S.ri)&&r<.5){const c=Object.values(tSpots());pl.forEach(it=>{if(it.id==='thide')c.push([it.x,Math.min(97,it.y+1),'sleep','💤']);if(it.id==='tlamp')c.push([it.x,Math.min(97,it.y+2),'lie','☀️']);if(WB.test(it.id)&&wlv(CR())>0)c.push([it.x-6*rmK(p),Math.min(97,it.y+.5),'drink','💧'])});o=c[Math.random()*c.length|0];if(crowd(p,o[0],o[1]))o=null}
- if(o)return tortGo(p,pe,o[0],o[1],o[2],7000+Math.random()*5000,o[3],()=>{if(Date.now()-(cool['v'+p.id]||0)>300000){cool['v'+p.id]=Date.now();p.f=cl(p.f+2);if(o[2]==='bath')p.c=cl(p.c+3);save();renderTop()}});
+ if(isYd(S.ri)&&r<.5){const c=Object.values(tSpots());pl.forEach(it=>{if(it.id==='thide')c.push([it.x,Math.min(97,it.y+1),'sleep','💤']);if(it.id==='tlamp')c.push([it.x,Math.min(97,it.y+2),'lie','☀️']);if(WB.test(it.id)&&wlv(CR())>0){const t=tortBowl(p,it,q.x);c.push([t[0],t[1],'drink','💧',t[2]])}});o=c[Math.random()*c.length|0];if(crowd(p,o[0],o[1]))o=null}
+ if(o)return tortGo(p,pe,o[0],o[1],o[2],7000+Math.random()*5000,o[3],()=>{if(o[4]){q.fl=o[4]<0;pe.querySelector('.flip').style.transform=q.fl?'scaleX(-1)':''}if(Date.now()-(cool['v'+p.id]||0)>300000){cool['v'+p.id]=Date.now();p.f=cl(p.f+2);if(o[2]==='bath')p.c=cl(p.c+3);save();renderTop()}});
  let nx=q.x+(Math.random()<.5?-1:1)*(8+Math.random()*18),ny=q.y+(Math.random()-.5)*10;nx=Math.max(10,Math.min(90,nx));ny=Math.max(70,Math.min(94,ny));nx=offPond(S.ri,nx,ny);if(crowd(p,nx,ny))return;
  tortGo(p,pe,nx,ny,Math.random()<.25?(Math.random()<.5?'dig':'eat'):null,4000)}
 function tortAct(a){const p=CP(),pe=$('#pet');if(!p)return;
@@ -1770,7 +1772,8 @@ function feedLoop(P,pe,hx,hy){
   room.querySelectorAll('.it').forEach(x=>{const u=+x.dataset.u,isB=S.placed.some(p=>p.u===u&&BOWLS.test(p.id));x.classList.toggle('hi',isB&&(!b||b.u===u))});
   $('#ptx').textContent=b?'放開就倒進碗裡！':`把${ITM[P.id].name}拖到發亮的碗裡`;return}
  const bw=S.placed.find(p=>p.u===P.bowl);if(!bw)return endPlay(true);
- const side=petPos.x<bw.x?-1:1,sprP=isSpr(CP()),eo=sprP?(SP[CP().type].eo||.17)*pW(CP())*(SP[CP().type].st?[.5,.8,1][stageOf()]:1):9,tx=Math.max(6,Math.min(94,bw.x+side*eo)),ty=Math.max(66,Math.min(97,bw.y+(!sprP?.5:isTort(CP())?-.4:-bowlUp(bw.u))));
+ let side=petPos.x<bw.x?-1:1,sprP=isSpr(CP()),eo=sprP?(SP[CP().type].eo||.17)*pW(CP())*(SP[CP().type].st?[.5,.8,1][stageOf()]:1):9,tx=Math.max(6,Math.min(94,bw.x+side*eo)),ty=Math.max(66,Math.min(97,bw.y+(!sprP?.5:isTort(CP())?-.4:-bowlUp(bw.u))));
+ if(isTort(CP())){if(!P.tb)P.tb=tortBowl(CP(),bw,petPos.x);[tx,ty]=P.tb}
  const mx=tx-petPos.x,my=ty-petPos.y,dist=Math.hypot(mx,my),sp=.55;
  if(dist>1){petPos.x+=mx/dist*Math.min(sp,dist);petPos.y+=my/dist*Math.min(sp,dist)}
  if(pe.classList.contains('spr')){const ps=dist>1.2?'run':'eat';if(pe.dataset.pose!==ps)setPose(pe,ps);}
